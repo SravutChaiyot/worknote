@@ -1,4 +1,5 @@
 {
   "url": "https://gjmuwarypyxbacmwdloa.supabase.co",
-  "anonKey": "sb_publishable_E-Y6e_g4sf7xsB5rT0f6gg_NRV1RVc8"
+  "anonKey": "คีย์ sb_publishable_... ของคุณ",
+  "guest": { "email": "viewer@example.com", "password": "รหัสผ่านที่ตั้งไว้" }
 }
