@@ -1,5 +1,8 @@
 {
   "url": "https://gjmuwarypyxbacmwdloa.supabase.co",
   "anonKey": "sb_publishable_E-Y6e_g4sf7xsB5rT0f6gg_NRV1RVc8",
-  "guest": { "email": "viewer@example.com", "password": "12345" }
+  "guest": {
+    "email": "viewer@example.com",
+    "password": "123456"
+  }
 }
