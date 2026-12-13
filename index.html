@@ -10,8 +10,9 @@
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
-  --bg:#eef1f5; --surface:#fff; --ink:#17202e; --muted:#5b6676; --line:#d7dde6;
-  --accent:#1f4e8c; --on-accent:#fff; --now:#c2410c; --danger:#b3261e; --warn:#8a5a00; --ok:#1d7347;
+  --bg:#f2f4f8; --surface:#fff; --ink:#141a26; --muted:#5d6878; --line:#e3e7ee;
+  --accent:#2457c5; --on-accent:#fff;
+  --r:18px; --r-s:12px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.16); --now:#c2410c; --danger:#b3261e; --warn:#8a5a00; --ok:#1d7347;
   --task:#1f4e8c; --meeting:#7a3e9d; --follow:#0f766e;
   /* สีประจำวันแบบไทย อาทิตย์-เสาร์ */
   --d0:#d93a36; --d1:#e9b400; --d2:#e0609b; --d3:#2f9e57; --d4:#ee7d22; --d5:#2f86d6; --d6:#8250b8;
@@ -19,51 +20,76 @@
   accent-color:var(--accent); scrollbar-color:var(--thumb) var(--bg);
 }
 :root[data-theme=dark]{
-  --bg:#12161d; --surface:#1b212b; --ink:#e7ebf1; --muted:#9aa5b5; --line:#2f3846;
-  --accent:#7fb0f0; --on-accent:#0e1a2b; --now:#ffa057; --danger:#ff8a80; --warn:#f0c060; --ok:#6fd39b;
+  --bg:#0d1118; --surface:#161c26; --ink:#e8ecf3; --muted:#9aa6b8; --line:#272f3c;
+  --accent:#86b1ff; --on-accent:#0c1830; --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 28px -14px rgba(0,0,0,.6); --now:#ffa057; --danger:#ff8a80; --warn:#f0c060; --ok:#6fd39b;
   --task:#7fb0f0; --meeting:#cf9ae8; --follow:#5fd0c2; --thumb:#6b7789; color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:0.9375rem/1.6 Sarabun,"Leelawadee UI","Noto Sans Thai",Thonburi,system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 12px;white-space:nowrap}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-s);padding:7px 14px;white-space:nowrap;transition:border-color .15s,background-color .15s,box-shadow .15s}
 button:hover{border-color:var(--accent)}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600;box-shadow:0 6px 14px -8px var(--accent)}
+button:disabled{cursor:default;opacity:.7}
+button.loading{cursor:progress;opacity:.85}
+.spin{display:inline-block;width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-.15em;margin-right:.5em;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 button.danger{color:var(--danger)}
 button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;white-space:normal;text-align:left}
-input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;max-width:100%}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:8px 12px;max-width:100%}
 input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);flex:none}
 textarea{width:100%;resize:vertical;min-height:70px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1{font-size:1.5rem;margin:0;line-height:1.35}
 h2{font-size:1.0625rem;margin:22px 0 8px}
-.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}
-.side{background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
-.brand{font-size:1.25rem;font-weight:700;padding:0 10px 12px}
-.side button{border:0;background:none;text-align:left;padding:8px 10px;display:flex;gap:9px;align-items:center}
-.side button[aria-current=page]{background:var(--bg);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:12px 0 12px 12px;padding:14px 10px;position:sticky;top:12px;height:calc(100vh - 24px);display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.brand{font-size:1.25rem;font-weight:700;padding:2px 10px 14px}
+.side button{border:0;background:none;text-align:left;padding:9px 12px;display:flex;gap:10px;align-items:center;border-radius:var(--r-s)}
+.side button:hover{background:var(--bg)}
+.side button[aria-current=page]{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-weight:700}
 .badge{margin-left:auto;background:var(--danger);color:var(--surface);border-radius:99px;font-size:0.6875rem;min-width:19px;padding:0 5px;text-align:center;font-weight:700}
-.main{padding:14px 22px 60px;max-width:1180px;width:100%}
-.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.top input{flex:1;min-width:160px}
-.banner{background:var(--surface);border:1px solid var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.main{padding:14px 26px 60px;max-width:1240px;width:100%}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-top:2px}
+.top input{flex:1;min-width:160px;border-radius:999px;padding-inline:16px}
+.banner{background:var(--surface);border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));border-radius:var(--r-s);box-shadow:var(--shadow);padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .banner span{flex:1;min-width:200px}
+.banner button{margin-left:8px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.dayhead{border-top:10px solid var(--day);background:var(--surface);border-radius:4px 4px 10px 10px;padding:14px 18px;margin-bottom:14px}
 .dayhead p{margin:2px 0 0;color:var(--muted)}
-.quick{display:flex;gap:8px}.quick input{flex:1}
+.quick{display:flex;gap:8px}.quick input{flex:1;min-width:0}
 .cols{display:grid;grid-template-columns:3fr 2fr;gap:0 22px;align-items:start}
-.list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.row{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-top:1px solid var(--line)}
+/* การ์ด (Bento): ทุกกลุ่มข้อมูลอยู่ในการ์ดมุมมน */
+.tile,.list,.tl-scroll,pre.report{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.tile{padding:16px 18px;min-width:0;grid-column:span 12}
+.tile h2{margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile .count{font-size:.8125rem;font-weight:600;background:var(--bg);color:var(--muted);border-radius:99px;padding:0 9px;min-width:26px;text-align:center}
+.tile.danger{border-color:color-mix(in srgb,var(--danger) 40%,var(--line))}
+.tile.danger .count{background:color-mix(in srgb,var(--danger) 14%,var(--surface));color:var(--danger)}
+.tile .list{border:0;box-shadow:none;border-radius:0;background:none;overflow:visible}
+.tile .row{padding-inline:2px}
+.tile .empty{border:0;background:var(--bg);border-radius:var(--r-s)}
+.tile.hero{position:relative;overflow:hidden;padding-left:26px}
+.tile.hero::before{content:"";position:absolute;inset:0 auto 0 0;width:8px;background:var(--day)}
+.tile.hero h1{font-size:1.75rem}
+.tile.hero .quick{margin-top:12px;max-width:34rem}
+.tile.stat{grid-column:span 3;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.tile.stat b{font-size:2.25rem;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.tile.stat span{color:var(--muted)}
+.tile.stat.bad b{color:var(--danger)}
+.w5{grid-column:span 5}.w7{grid-column:span 7}
+.list{overflow:hidden}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-start;padding:11px 14px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.row .grow{flex:1;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.row .grow{flex:1 1 11rem;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
 .row .grow:hover b{text-decoration:underline}
 .row b{font-weight:600}
 .row.done b{text-decoration:line-through;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--muted);font-size:0.8125rem}
-.empty{padding:14px;color:var(--muted);text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:8px}
-.pill{border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:0.75rem;line-height:1.6;white-space:nowrap}
+.empty{padding:16px;color:var(--muted);text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:var(--r)}
+.pill{border:1px solid currentColor;border-radius:99px;padding:0 8px;font-size:0.75rem;line-height:1.6;white-space:nowrap}
 .p0{color:var(--danger);font-weight:700}.p1{color:var(--warn)}.p2,.p3{color:var(--muted)}
 .late{color:var(--danger);font-weight:600}
 .al-late{color:var(--danger);font-weight:700}.al-now{color:var(--now);font-weight:700}.al-soon{color:var(--warn)}
@@ -75,11 +101,11 @@ h2{font-size:1.0625rem;margin:22px 0 8px}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 .filters label{display:flex;gap:5px;align-items:center;font-size:0.8125rem;color:var(--muted)}
 .kanban{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
-.kcol{background:var(--line);border-radius:8px;padding:8px;min-height:220px}
+.kcol{background:color-mix(in srgb,var(--line) 55%,var(--bg));border:1px solid var(--line);border-radius:var(--r);padding:10px;min-height:220px}
 .kcol h3{margin:0 0 8px;font-size:0.875rem}
-.card{background:var(--surface);border-radius:6px;padding:8px 10px;margin-bottom:8px;cursor:grab;overflow-wrap:anywhere;display:block;width:100%;text-align:left;white-space:normal}
+.card{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r-s);padding:9px 12px;margin-bottom:8px;cursor:grab;overflow-wrap:anywhere;display:block;width:100%;text-align:left;white-space:normal}
 .over{outline:2px dashed var(--accent);outline-offset:-2px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 .dow{background:var(--surface);text-align:center;font-weight:700;padding:5px;border-bottom:5px solid var(--day)}
 .cell{background:var(--surface);min-height:108px;padding:4px;cursor:pointer;min-width:0}
 .cal.week .cell{min-height:340px}
@@ -100,17 +126,23 @@ button.hol{width:100%;border:0;background:none;padding:0;white-space:normal;curs
 body.ro :is([data-act="new"],[data-act="save"],[data-act="delete"],[data-act="del-item"],[data-act="add-check"],[data-act="add-log"],[data-act="add-name"],[data-act="add-action"],[data-act="to-task"],[data-act="follow-from-task"],[data-act="summary-auto"],[data-act="summary-tasks"],[data-act="import"],[data-act="wipe"],[data-act="remove-sample"],[data-act="export-json"],[data-act="notify"],#quick){display:none!important}
 body.nologin .side,body.nologin .top{display:none}
 body.nologin .app{display:block}
-.login{max-width:22rem;margin:10vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
-.login h1{margin:0 0 14px}
+body.nologin .main{max-width:none;min-height:100vh;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+body.nologin #view{width:100%}
+.login{width:100%;max-width:26rem;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:28px 26px}
+.login .logo{inline-size:48px;block-size:48px;border-radius:14px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:1.5rem;font-weight:700;margin-bottom:12px}
+.login h1{margin:0 0 4px}
+.login .sub{margin:0 0 18px}
 .login .chk{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px}
 .login .chk input{margin-top:3px;flex:none}
 .login input[type=email],.login input[type=password]{width:100%}
 .login .guestbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .login .guestbox button{width:100%}
+.login form>button.primary{width:100%;padding-block:10px}
+.login button .spin{margin-right:.5em}
 .login .tips{margin:10px 0 0;padding-left:1.1em}
 .login .tips li{margin-bottom:4px}
 body.ro :is(input,textarea,select):disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
-dialog{width:min(720px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--surface);color:var(--ink)}
+dialog{width:min(720px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.45);padding:0;background:var(--surface);color:var(--ink)}
 dialog:modal{overscroll-behavior:contain}
 dialog::backdrop{background:rgba(10,15,25,.55);overflow:hidden;overscroll-behavior:contain}
 .dh,.df{display:flex;gap:8px;align-items:center;padding:11px 16px;position:sticky;background:var(--surface);z-index:2;flex-wrap:wrap}
@@ -133,19 +165,27 @@ dialog::backdrop{background:rgba(10,15,25,.55);overflow:hidden;overscroll-behavi
 .tag{display:inline-flex;gap:4px;align-items:center;background:var(--bg);border-radius:99px;padding:1px 4px 1px 10px;margin:0 5px 5px 0}
 .tag button{border:0;background:none;padding:0 5px}
 .warnbox{color:var(--danger);font-weight:600;margin-bottom:10px}
-pre.report{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit}
+pre.report{white-space:pre-wrap;padding:16px 18px;font:inherit}
 .toasts{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:50;max-width:min(380px,92vw)}
-.toast{background:var(--ink);color:var(--surface);border-radius:8px;padding:9px 13px;display:flex;gap:12px;align-items:center}
-.toast button{background:none;color:inherit;border-color:currentColor}
+.toast{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 34px -12px rgba(16,24,40,.38);padding:10px 14px 10px 10px;display:flex;gap:10px;align-items:center;animation:pop .22s ease-out}
+.toast .ti{flex:none;inline-size:26px;block-size:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8125rem;background:var(--bg);color:var(--muted)}
+.toast .ti .spin{margin:0;color:var(--accent)}
+.toast .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.toast.ok .ti{background:color-mix(in srgb,var(--ok) 18%,var(--surface));color:var(--ok)}
+.toast.err{border-color:color-mix(in srgb,var(--danger) 50%,var(--line))}
+.toast.err .ti{background:color-mix(in srgb,var(--danger) 16%,var(--surface));color:var(--danger)}
+.toast button{padding:3px 10px;color:var(--accent);font-weight:600}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 @media (max-width:50em){
   .app{display:block}
-  .side{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:3px;border-right:0;border-top:1px solid var(--line)}
+  .side{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;height:auto;margin:0;flex-direction:row;padding:4px;border-radius:var(--r) var(--r) 0 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
   .brand{display:none}
-  .side button{flex:1;flex-direction:column;gap:0;padding:3px 0;font-size:0.6562rem;justify-content:center;position:relative;min-width:0}
-  .side button[aria-current=page]{box-shadow:inset 0 3px 0 var(--accent)}
+  .side button{flex:1 0 auto;flex-direction:column;gap:0;padding:3px 6px;font-size:0.6562rem;justify-content:center;position:relative;min-width:3.75rem}
+  .side button{border-radius:12px}
   .side .badge{position:absolute;top:0;right:2px;min-width:16px;font-size:0.625rem}
   .main{padding:10px 10px 90px}
   .cols,.g2,.g3,.action{grid-template-columns:minmax(0,1fr)}
+  .bento{gap:10px}.tile{padding:14px}.tile.stat{grid-column:span 6}.tile.hero{padding-left:22px}.tile.hero h1{font-size:1.4rem}.w5,.w7{grid-column:span 12}
   .cell{min-height:70px;padding:2px}
   .cal:not(.week) .hol{font-size:0.5625rem;white-space:nowrap;overflow:hidden;text-overflow:clip}
   .cal .chip{font-size:0.625rem;padding:0 2px;white-space:nowrap;text-overflow:clip}
@@ -158,7 +198,7 @@ pre.report{white-space:pre-wrap;background:var(--surface);border:1px solid var(-
 /* ไทม์ไลน์: คอลัมน์แรกเป็นชื่อ (ติดซ้ายเวลาเลื่อน) ที่เหลือเป็นวัน */
 .tl-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
 .tl-ctl .sep{inline-size:1px;block-size:1.4rem;background:var(--line);margin:0 4px}
-.tl-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.tl-scroll{overflow-x:auto}
 .tl{--name-w:11rem;display:grid;grid-template-columns:var(--name-w) repeat(var(--n),minmax(1.75rem,1fr));min-inline-size:min-content;position:relative}
 .tl-day{text-align:center;padding:2px 0;font-size:.8125rem;line-height:1.25;border-bottom:1px solid var(--line);background:var(--surface);z-index:1;display:flex;flex-direction:column}
 .tl-day small{font-size:.6875rem;color:var(--muted)}
@@ -192,7 +232,10 @@ pre.report{white-space:pre-wrap;background:var(--surface);border:1px solid var(-
 .tl-meet.past{opacity:.6}
 .tl-meet.now{background:var(--meeting);color:var(--surface);font-weight:700}
 @media (max-width:50em){.tl{--name-w:7rem}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* แจ้งเตือนที่เกิดตอนเปิดหน้าต่างอยู่: ขึ้นด้านบนกลางจอ เพื่อไม่บังปุ่มบันทึก/ยกเลิกด้านล่างของหน้าต่าง */
+.toasts{pointer-events:none}.toast{pointer-events:auto}
+dialog .toasts{top:14px;bottom:auto;right:auto;left:50%;transform:translateX(-50%);width:min(400px,94vw)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.toast{animation:none}.spin{animation-duration:1.6s}}
 </style>
 </head>
 <body>
@@ -245,8 +288,8 @@ const KIND = {tasks:['งาน','title'], meetings:['ประชุม','title
 const quoted = (coll, rec) => { const [label, key] = KIND[coll], n = String(rec?.[key] || '').trim(); return label + (n ? ` “${n.length > 40 ? n.slice(0, 40) + '…' : n}”` : ''); };
 /* หน้าแชร์ของผู้ดูแล: แจ้งว่าสำเร็จหลังเขียนลงฐานข้อมูลได้จริงเท่านั้น ถ้าเขียนไม่ได้จะมีข้อความบันทึกไม่สำเร็จแทน */
 function done(msg, label, fn) {
-  if (DBMODE && !RO && SH.lastBatch) SH.lastBatch.then(failed => { if (!failed) toast(msg, label, fn); });
-  else toast(msg, label, fn);
+  if (DBMODE && !RO && SH.lastBatch) SH.lastBatch.then(failed => { if (!failed) toast(msg, label, fn, 'ok'); });
+  else toast(msg, label, fn, 'ok');
 }
 
 /* ---------- ตัวช่วย ---------- */
@@ -842,17 +885,18 @@ function viewToday() {
     soon = sortTasks(open.filter(x => x.due > t && x.due <= addDays(t,7))),
     meets = sortMeet(db.meetings.filter(m => m.date === t)),
     follows = db.follows.filter(f => f.status !== 'closed' && f.nextDate && f.nextDate <= t).sort((a,b) => a.nextDate.localeCompare(b.nextDate));
-  return `<div class="dayhead" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>
-    <p>งานเลยกำหนด ${late.length}, ครบกำหนดวันนี้ ${now.length}, ประชุม ${meets.length}, ต้องติดตาม ${follows.length}</p>${holidayLine(t)}</div>
-  <form class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button class="primary">เพิ่มงาน</button></form>
-  <div class="cols"><section>
-    ${late.length ? `<h2 class="late">เลยกำหนด</h2>${list(late.map(taskRow))}` : ''}
-    <h2>ครบกำหนดวันนี้</h2>${list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด')}
-    <h2>ภายใน 7 วัน</h2>${list(soon.map(taskRow), 'ไม่มีงานใน 7 วันข้างหน้า')}
-  </section><section>
-    <h2>ประชุมวันนี้</h2>${list(meets.map(meetRow), 'วันนี้ไม่มีประชุม')}
-    <h2>ถึงวันต้องติดตาม</h2>${list(follows.map(followRow), 'ไม่มีเรื่องค้างติดตาม')}
-  </section></div>`;
+  const tile = (title, n, body, cls = '', tone = '') => `<section class="tile ${cls}"><h2 class="${tone}"><span>${title}</span><span class="count">${n}</span></h2>${body}</section>`;
+  const stat = (n, label, cls = '') => `<div class="tile stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
+  return `<div class="bento">
+  <div class="tile dayhead hero" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>${holidayLine(t)}
+    <form class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button class="primary">เพิ่มงาน</button></form></div>
+  ${stat(late.length, 'งานเลยกำหนด', late.length ? 'bad' : '')}${stat(now.length, 'ครบกำหนดวันนี้')}${stat(meets.length, 'ประชุมวันนี้')}${stat(follows.length, 'ต้องติดตาม')}
+  ${late.length ? tile('เลยกำหนด', late.length, list(late.map(taskRow)), 'danger', 'late') : ''}
+  ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
+  ${tile('ประชุมวันนี้', meets.length, list(meets.map(meetRow), 'วันนี้ไม่มีประชุม'), 'w5')}
+  ${tile('ภายใน 7 วัน', soon.length, list(soon.map(taskRow), 'ไม่มีงานใน 7 วันข้างหน้า'), 'w7')}
+  ${tile('ถึงวันต้องติดตาม', follows.length, list(follows.map(followRow), 'ไม่มีเรื่องค้างติดตาม'), 'w5')}
+  </div>`;
 }
 
 /* ---------- ตัวกรอง ---------- */
@@ -1227,12 +1271,19 @@ function commit() {
 }
 function reload(rec) { const type = ed.type; ed = null; openEditor(type, rec.id); }
 
-function remove(coll, id) {
+/* btn = ปุ่มลบที่กด (แสดง spinner ระหว่างรอฐานข้อมูล) · onDone = ทำเมื่อลบสำเร็จ เช่น ปิดหน้าต่างแก้ไข */
+function remove(coll, id, btn, onDone) {
   const i = db[coll].findIndex(x => x.id === id);
   if (i < 0) return;
   const [gone] = db[coll].splice(i, 1), what = quoted(coll, gone);
   save(); render();
-  done(`ลบ${what} แล้ว`, 'เลิกทำ', () => { if (!byId(coll, gone.id)) db[coll].splice(i, 0, gone); save(); render(); done(`กู้คืน${what} แล้ว`); });
+  const undo = () => { if (!byId(coll, gone.id)) db[coll].splice(i, 0, gone); save(); render(); done(`กู้คืน${what} แล้ว`); };
+  const b = btn && pendingBatch();
+  if (!b) { onDone?.(); return done(`ลบ${what} แล้ว`, 'เลิกทำ', undo); }
+  spin(btn, b, 'กำลังลบ…').then(failed => {
+    if (failed) { if (!byId(coll, gone.id)) db[coll].splice(Math.min(i, db[coll].length), 0, gone); render(); return; } /* ลบไม่สำเร็จ: คืนรายการ คงหน้าต่างไว้ให้ลองใหม่ */
+    onDone?.(); toast(`ลบ${what} แล้ว`, 'เลิกทำ', undo, 'ok');
+  });
 }
 
 function showAlerts() {
@@ -1444,7 +1495,7 @@ async function shRun(ops) {
       else if (mark) SH.last[o.k][o.id] = mark; else delete SH.last[o.k][o.id];
     }
   }
-  if (failed) toast(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`);
+  if (failed) fail(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`);
   return failed;
 }
 
@@ -1452,9 +1503,9 @@ async function shRun(ops) {
 async function sharedDownload(name, text) {
   let d = null;
   try { if (typeof claude !== 'undefined') d = await claude.use('downloads'); } catch (e) {}
-  if (!d) return toast('หน้านี้ดาวน์โหลดไฟล์ไม่ได้ ลองเปิดจาก claude.ai ในบัญชีของเจ้าของ');
+  if (!d) return fail('หน้านี้ดาวน์โหลดไฟล์ไม่ได้ ลองเปิดจาก claude.ai ในบัญชีของเจ้าของ');
   try { await d.save({filename:name, data:text}); toast(`${name.startsWith('สมุดงาน-สำรอง') ? 'สำรองข้อมูล' : 'ส่งออก'}แล้ว: ไฟล์ ${name}`); }
-  catch (e) { if (e?.code !== 'declined') toast('บันทึกไฟล์ไม่สำเร็จ (' + (e?.code || 'ผิดพลาด') + ')'); }
+  catch (e) { if (e?.code !== 'declined') fail('บันทึกไฟล์ไม่สำเร็จ (' + (e?.code || 'ผิดพลาด') + ')'); }
 }
 
 /* ---------- กล่องยืนยันในหน้า (แทน confirm() ที่ถูกปิดกั้นในหน้าแชร์) ---------- */
@@ -1559,34 +1610,34 @@ async function noteSend() {
   if (cur.notes.length >= NOTE_MAX) return toast('ฝากโน้ตได้สูงสุด ' + NOTE_MAX + ' รายการ ให้ผู้ดูแลลบโน้ตเก่าก่อน');
   const n = {id:'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at:new Date().toISOString(), type, target:id, title, text, status:'open'};
   const next = {name:SH.me, notes:[...cur.notes, n]}, btn = dlg.querySelector('[data-act="note-send"]');
-  if (btn) btn.disabled = true;
+  const req = SH.dbx.doc('requests/' + SH.uid).set(next);
+  spin(btn, req, 'กำลังส่ง…');
   try {
-    await SH.dbx.doc('requests/' + SH.uid).set(next);
+    await req;
     SH.notes[SH.uid] = next;
     closeEditor(true); render();
-    toast('ส่งโน้ตถึงผู้ดูแลแล้ว ดูสถานะได้ที่หน้า “โน้ตที่ฝากไว้”');
-  } catch (e) { if (btn) btn.disabled = false; toast(noteErr(e)); }
+    toast('ส่งโน้ตถึงผู้ดูแลแล้ว ดูสถานะได้ที่หน้า “โน้ตที่ฝากไว้”', null, null, 'ok');
+  } catch (e) { fail(noteErr(e)); }
 }
 
 /* ผู้ดูแล: แก้โน้ตของผู้เยี่ยมชมคนหนึ่ง (next = null ลบทั้งเอกสาร) */
-async function noteSave(uid, next, okMsg, undo) {
-  const prev = SH.notes[uid], ref = SH.dbx.doc('requests/' + uid);
-  if (next?.notes.length) SH.notes[uid] = next; else delete SH.notes[uid];
-  render();
+async function noteSave(uid, next, okMsg, undo, btn) {
+  const ref = SH.dbx.doc('requests/' + uid);
+  const req = next?.notes.length ? ref.set(next) : ref.delete();
+  spin(btn, req);
   try {
-    if (next?.notes.length) await ref.set(next); else await ref.delete();
-    if (undo) toast(okMsg, 'เลิกทำ', undo); else toast(okMsg);
-  } catch (e) {
-    if (prev) SH.notes[uid] = prev; else delete SH.notes[uid];
-    render(); toast('บันทึกไม่สำเร็จ ลองอีกครั้ง');
-  }
+    await req;
+    if (next?.notes.length) SH.notes[uid] = next; else delete SH.notes[uid];
+    render();
+    toast(okMsg, undo ? 'เลิกทำ' : null, undo, 'ok');
+  } catch (e) { fail('บันทึกไม่สำเร็จ ลองอีกครั้ง'); }
 }
 function noteChange(el, fn, okMsg, withUndo) {
   const cur = SH.notes[el.dataset.uid];
   if (!cur) return;
   const prev = JSON.parse(JSON.stringify(cur));
   const next = {...cur, notes:fn(cur.notes)};
-  noteSave(el.dataset.uid, next, okMsg, withUndo ? () => noteSave(el.dataset.uid, prev, 'กู้คืนโน้ตแล้ว') : null);
+  noteSave(el.dataset.uid, next, okMsg, withUndo ? () => noteSave(el.dataset.uid, prev, 'กู้คืนโน้ตแล้ว') : null, el);
 }
 /* ---------- เวอร์ชันวางบนเว็บสาธารณะ (GitHub Pages ฯลฯ): ดูอย่างเดียว อ่านข้อมูลจาก data.json ---------- */
 const ST = {state:'loading', at:'', err:''}, ST_PREFS = ['be','theme','showTh','showIntl'];
@@ -1621,7 +1672,7 @@ function staticBanner() {
 /* ไม่ใช้ไลบรารีภายนอก: คุยกับ Supabase ผ่าน fetch ตรง ๆ (Auth = /auth/v1, ข้อมูล = /rest/v1)
    สิทธิ์ถูกบังคับที่ฝั่งเซิร์ฟเวอร์ด้วย Row Level Security (ดูไฟล์ setup.sql) ต่อให้แก้โค้ดหน้าเว็บก็ข้ามสิทธิ์ไม่ได้
    ที่อยู่โปรเจกต์และ anon key อ่านจาก config.json (anon key เปิดเผยได้ตามการออกแบบของ Supabase) */
-const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', err:'', profiles:[], poll:0, rows:[], guest:null};
+const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', err:'', profiles:[], poll:0, rows:[], guest:null, cfgErr:'', viaGuest:false};
 const SP_STORE = KEY + '.supa';
 const spIn = () => SP.state === 'in';
 const spStore = remember => { try { return remember ? localStorage : sessionStorage; } catch (e) { return null; } };
@@ -1769,18 +1820,20 @@ async function spStartApp() {
   SP.dbx = dbx;
 }
 async function spSignIn(email, password, remember, asGuest) {
-  SP.err = ''; if (!asGuest) SP.email = email; SP.state = 'busy'; render();
+  SP.err = ''; SP.viaGuest = !!asGuest; if (!asGuest) SP.email = email; SP.state = 'busy'; render();
   try {
     const r = await fetch(SP.url + '/auth/v1/token?grant_type=password', {method:'POST', headers:{apikey:SP.key, 'Content-Type':'application/json'}, body:JSON.stringify({email, password})});
     if (!r.ok) throw new Error(r.status === 400 || r.status === 401 ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : `เข้าสู่ระบบไม่ได้ (${r.status}) ลองอีกครั้ง`);
     spSetSession(await r.json(), remember);
     await spLoadProfile();
     await spStartApp();
+    toast('เข้าสู่ระบบแล้ว', null, null, 'ok');
   } catch (e) {
     const bad = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
-    spLogout(asGuest && (e.message === 'pending' || e.message === 'noprofile') ? 'โหมดเข้าดูอย่างเดียวยังไม่เปิดใช้งาน แจ้งผู้ดูแลให้ตั้งค่าบัญชีผู้เยี่ยมชม'
+    const msg = asGuest && (e.message === 'pending' || e.message === 'noprofile') ? 'โหมดเข้าดูอย่างเดียวยังไม่เปิดใช้งาน แจ้งผู้ดูแลให้ตั้งค่าบัญชีผู้เยี่ยมชม'
       : asGuest && e.message === bad ? 'ปุ่มเข้าดูอย่างเดียวใช้ไม่ได้ในตอนนี้ (บัญชีผู้เยี่ยมชมถูกปิดหรือเปลี่ยนรหัสผ่านแล้ว) แจ้งผู้ดูแล หรือเข้าสู่ระบบด้วยบัญชีของคุณ'
-      : e.message === 'pending' ? 'บัญชีนี้รอผู้ดูแลอนุมัติ แจ้งผู้ดูแลให้อนุมัติแล้วลองใหม่' : e.message === 'noprofile' ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน ให้ผู้ดูแลตรวจสอบบัญชีของคุณ' : /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง' : e.message);
+      : e.message === 'pending' ? 'บัญชีนี้รอผู้ดูแลอนุมัติ แจ้งผู้ดูแลให้อนุมัติแล้วลองใหม่' : e.message === 'noprofile' ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน ให้ผู้ดูแลตรวจสอบบัญชีของคุณ' : /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง' : e.message;
+    spLogout(msg); fail(msg);
   }
 }
 async function initSupa() {
@@ -1790,6 +1843,7 @@ async function initSupa() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const c = await r.json();
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c?.url || '') || typeof c?.anonKey !== 'string' || c.anonKey.length < 20) throw new Error('config');
+    if (!/^[A-Za-z0-9._~+\/=-]+$/.test(c.anonKey)) { SP.cfgErr = 'key'; throw new Error('key'); } /* คีย์ต้องเป็นอักษรอังกฤษ/ตัวเลขล้วน ไม่งั้น fetch จะล้มด้วยข้อความที่อ่านไม่รู้เรื่อง */
     SP.url = c.url; SP.key = c.anonKey;
     /* ปุ่ม "เข้าดูอย่างเดียว" ใช้บัญชีกลางที่ผู้ดูแลใส่ไว้ใน config.json (guest.email / guest.password) · ไม่มีหรือรูปแบบผิด = ไม่แสดงปุ่ม */
     const g = c.guest;
@@ -1807,16 +1861,16 @@ function renderLogin() {
   document.body.classList.add('nologin');
   $('#nav').innerHTML = ''; $('#banners').innerHTML = '';
   const s = SP.state;
-  $('#view').innerHTML = `<div class="login"><h1>สมุดงาน</h1>` + (s === 'noconfig'
-    ? `<div class="banner"><span><span class="late">ยังไม่ได้ตั้งค่าการเชื่อมต่อ</span> ต้องมีไฟล์ config.json (url และ anonKey ของโปรเจกต์ Supabase) อยู่ข้างไฟล์ index.html ดูวิธีในคู่มือ README</span></div>`
+  $('#view').innerHTML = `<div class="login"><div class="logo" aria-hidden="true">ส</div><h1>สมุดงาน</h1>` + (s === 'noconfig'
+    ? `<div class="banner"><span><span class="late">ยังไม่ได้ตั้งค่าการเชื่อมต่อ</span> ต้องมีไฟล์ config.json (url และ anonKey ของโปรเจกต์ Supabase) อยู่ข้างไฟล์ index.html ดูวิธีในคู่มือ README${SP.cfgErr === 'key' ? '<br><b>สาเหตุ:</b> ค่า anonKey ต้องเป็นตัวอักษรอังกฤษและตัวเลขล้วน (ขึ้นต้น sb_publishable_ หรือ eyJ) ตรวจว่าไม่มีภาษาไทย ช่องว่าง หรือข้อความตัวอย่างติดมาด้วย' : ''}</span></div>`
     : s === 'boot' ? '<p class="meta">⏳ กำลังตรวจสอบ…</p>'
-    : `<form id="login" autocomplete="on"><label class="f"><span>อีเมล</span><input type="email" name="email" autocomplete="username" value="${esc(SP.email || '')}" required ${s === 'busy' ? 'disabled' : ''}></label>
+    : `<p class="meta sub">เข้าสู่ระบบเพื่อดูและจัดการงาน</p><form id="login" autocomplete="on"><label class="f"><span>อีเมล</span><input type="email" name="email" autocomplete="username" value="${esc(SP.email || '')}" required ${s === 'busy' ? 'disabled' : ''}></label>
     <label class="f"><span>รหัสผ่าน</span><input type="password" name="password" autocomplete="current-password" required ${s === 'busy' ? 'disabled' : ''}></label>
     <label class="chk"><input type="checkbox" name="remember"><span>จำการเข้าสู่ระบบในเครื่องนี้ (ไม่ควรติ๊กในเครื่องที่ใช้ร่วมกัน)</span></label>
     ${SP.err ? `<p class="late" role="alert">${esc(SP.err)}</p>` : ''}
-    <button class="primary" type="submit" ${s === 'busy' ? 'disabled' : ''}>${s === 'busy' ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}</button>
+    <button class="primary" type="submit" ${s === 'busy' ? 'disabled' : ''}>${s === 'busy' && !SP.viaGuest ? '<span class="spin" aria-hidden="true"></span>กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}</button>
     <p class="meta">ยังไม่มีบัญชี? ขอให้ผู้ดูแลสร้างให้ ระบบไม่เปิดให้สมัครเอง</p></form>
-    ${SP.guest ? `<div class="guestbox"><button type="button" data-act="guest-login" ${s === 'busy' ? 'disabled' : ''}>👁 เข้าดูอย่างเดียว (ไม่ต้องมีบัญชี)</button>
+    ${SP.guest ? `<div class="guestbox"><button type="button" data-act="guest-login" ${s === 'busy' ? 'disabled' : ''}>${s === 'busy' && SP.viaGuest ? '<span class="spin" aria-hidden="true"></span>กำลังเข้า…' : '👁 เข้าดูอย่างเดียว (ไม่ต้องมีบัญชี)'}</button>
     <ul class="meta tips"><li>ดูงาน ประชุม ปฏิทิน และไทม์ไลน์ได้ทั้งหมด แต่ไม่เห็นเบอร์โทร อีเมล และ LINE ของผู้ติดต่อ</li>
     <li>แก้ไขข้อมูลหรือฝากโน้ตไม่ได้ ถ้าต้องการฝากโน้ตขอแก้ไข ให้ขอบัญชีส่วนตัวจากผู้ดูแล แล้วเข้าสู่ระบบด้านบน</li></ul></div>` : ''}`) + '</div>';
 }
@@ -1845,17 +1899,22 @@ document.addEventListener('change', async e => {
   if (!SUPA || !id || RO) return;
   const p = SP.profiles.find(x => x.id === id), role = el.value;
   if (!p || !['admin', 'guest', 'viewer', 'pending'].includes(role)) return;
+  el.disabled = true; el.setAttribute('aria-busy', 'true');
   try {
     await spFetch('/rest/v1/profiles?id=eq.' + spQ(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:{role}});
     p.role = role;
-    toast(`เปลี่ยนสิทธิ์ของ ${p.name || p.email} เป็น “${ROLE_TH[role]}” แล้ว`);
-  } catch (err) { el.value = p.role; toast('เปลี่ยนสิทธิ์ไม่สำเร็จ ลองอีกครั้ง'); }
+    toast(`เปลี่ยนสิทธิ์ของ ${p.name || p.email} เป็น “${ROLE_TH[role]}” แล้ว`, null, null, 'ok');
+  } catch (err) { el.value = p.role; fail('เปลี่ยนสิทธิ์ไม่สำเร็จ ลองอีกครั้ง'); }
+  finally { el.disabled = false; el.removeAttribute('aria-busy'); }
 });
 /* ---------- แจ้งในแอป ---------- */
-function toast(text, label, fn) {
+/* kind: ok = สำเร็จ · err = ผิดพลาด · busy = กำลังทำ (มี spinner ไม่หายเอง ปิดด้วย box.remove()) · ไม่ระบุ = แจ้งทั่วไป */
+const TOAST_ICON = {ok:'✓', err:'!', busy:'', info:'i'};
+function toast(text, label, fn, kind = 'info') {
   const box = document.createElement('div');
-  box.className = 'toast';
-  box.innerHTML = `<span>${esc(text)}</span>`;
+  box.className = 'toast ' + kind;
+  box.setAttribute('role', kind === 'err' ? 'alert' : 'status');
+  box.innerHTML = `<span class="ti" aria-hidden="true">${kind === 'busy' ? '<span class="spin"></span>' : TOAST_ICON[kind] || 'i'}</span><span class="tx">${esc(text)}</span>`;
   if (label) {
     const b = document.createElement('button');
     b.textContent = label;
@@ -1866,8 +1925,22 @@ function toast(text, label, fn) {
   if (dlg.open) { host = $('.toasts', dlg) || dlg.appendChild(Object.assign(document.createElement('div'), {className:'toasts', ariaLive:'polite'})); }
   host.append(box);
   while (host.children.length > 3) host.firstElementChild.remove();
-  setTimeout(() => box.remove(), label ? 8000 : 4000);
+  if (kind !== 'busy') setTimeout(() => box.remove(), label ? 8000 : kind === 'err' ? 6000 : 4000);
+  return box;
 }
+const fail = text => toast(text, null, null, 'err');
+/* ปุ่มที่รอฐานข้อมูล: แสดง spinner และกันกดซ้ำ จนกว่าจะเสร็จ (สำเร็จหรือไม่ก็ตามจะกลับเป็นปุ่มปกติ) */
+function spin(btn, p, label) {
+  if (!btn || !btn.isConnected || btn.classList.contains('loading')) return p;
+  const html = btn.innerHTML;
+  btn.classList.add('loading'); btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+  btn.innerHTML = `<span class="spin" aria-hidden="true"></span><span>${esc(label || btn.dataset.busy || 'กำลังบันทึก…')}</span>`;
+  const restore = () => { if (!btn.isConnected) return; btn.classList.remove('loading'); btn.disabled = false; btn.removeAttribute('aria-busy'); btn.innerHTML = html; };
+  Promise.resolve(p).then(restore, restore);
+  return p;
+}
+/* การเขียนฐานข้อมูลที่เพิ่งสั่งไป (เฉพาะผู้ดูแลหน้าที่มีฐานข้อมูล) ไม่มี = บันทึกในเครื่องเสร็จทันที */
+const pendingBatch = () => DBMODE && !RO ? SH.lastBatch : null;
 
 /* ---------- คัดลอกและดาวน์โหลด ---------- */
 async function copy(text, msg = 'คัดลอกแล้ว นำไปวางได้เลย') {
@@ -1879,7 +1952,7 @@ async function copy(text, msg = 'คัดลอกแล้ว นำไปว�
     ta.select();
     const ok = document.execCommand('copy');
     ta.remove();
-    if (!ok) return toast('คัดลอกไม่สำเร็จ');
+    if (!ok) return fail('คัดลอกไม่สำเร็จ');
   }
   toast(msg);
 }
@@ -1956,8 +2029,14 @@ async function importJSON(file) {
     const raw = JSON.parse(await file.text());
     if (raw.version !== VERSION || !['tasks','meetings','follows','contacts'].every(k => Array.isArray(raw[k]))) throw 0;
     data = normalize(raw);
-  } catch (e) { return toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดงาน'); }
-  const apply = () => { db = data; save(); closeEditor(true); render(); toast('นำเข้าข้อมูลแล้ว'); };
+  } catch (e) { return fail('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดงาน'); }
+  const apply = () => {
+    db = data; save(); closeEditor(true); render();
+    const b = pendingBatch();
+    if (!b) return toast('นำเข้าข้อมูลแล้ว', null, null, 'ok');
+    const t = toast('กำลังนำเข้าข้อมูล…', null, null, 'busy');
+    b.then(failed => { t.remove(); if (!failed) toast('นำเข้าข้อมูลแล้ว', null, null, 'ok'); });
+  };
   if (confirmSync(`ข้อมูลปัจจุบันจะถูกแทนที่ทั้งหมด\nไฟล์นี้มี งาน ${data.tasks.length}, ประชุม ${data.meetings.length}, ประสานงาน ${data.follows.length}, ผู้ติดต่อ ${data.contacts.length}, วันหยุดที่เพิ่มเอง ${data.holidays.length}\nดำเนินการต่อหรือไม่`, apply)) apply();
 }
 
@@ -2011,13 +2090,16 @@ const ACT = {
   open: el => openEditor(el.dataset.type, el.dataset.id),
   person: el => showPerson(el.dataset.id),
   close: () => { closeEditor(); render(); },
-  save: () => {
+  save: el => {
     const wasNew = ed.isNew, coll = COLL[ed.type], rec = commit();
     if (!rec) return;
-    closeEditor(true); render();
-    done(`${wasNew ? 'เพิ่ม' : 'แก้ไข'}${quoted(coll, rec)} เรียบร้อยแล้ว`);
+    const msg = `${wasNew ? 'เพิ่ม' : 'แก้ไข'}${quoted(coll, rec)} เรียบร้อยแล้ว`, b = pendingBatch();
+    if (!b) { closeEditor(true); render(); return done(msg); }
+    /* มีฐานข้อมูล: คงหน้าต่างไว้พร้อม spinner จนเขียนเสร็จ สำเร็จค่อยปิดและแจ้ง ถ้าไม่สำเร็จคงหน้าต่างไว้ให้กดบันทึกซ้ำ (toast ผิดพลาดมาจาก shRun) */
+    render();
+    spin(el, b).then(failed => { if (failed) return; if (ed && ed.d.id === rec.id) closeEditor(true); render(); toast(msg, null, null, 'ok'); });
   },
-  delete: () => { const {type, d} = ed; closeEditor(true); remove(COLL[type], d.id); },
+  delete: el => { const {type, d} = ed; remove(COLL[type], d.id, el, () => closeEditor(true)); },
   'del-item': el => { ed.d[el.dataset.list].splice(Number(el.dataset.i), 1); redraw(); },
   'add-check': () => { flushOne('newCheck'); refocus('[data-f=newCheck]'); },
   'add-log': () => {
@@ -2072,7 +2154,7 @@ const ACT = {
   'export-public': () => exportPublic(),
   'export-csv': () => exportCSV(),
   'export-ics': () => download(`นัดหมาย-${today()}.ics`, buildICS(), 'text/calendar'),
-  logout: () => spLogout(),
+  logout: () => { spLogout(); toast('ออกจากระบบแล้ว', null, null, 'ok'); },
   'guest-login': () => { if (SUPA && SP.guest && SP.state === 'login') spSignIn(SP.guest.email, SP.guest.password, false, true); },
   'note-item': () => { if (ed && canNote()) showNote(ed.type, ed.d.id); },
   'note-send': () => { if (canNote()) noteSend(); },
@@ -2111,7 +2193,11 @@ document.addEventListener('click', e => {
   if (!el) return;
   e.preventDefault();
   if (locked() && MUTATING.has(el.dataset.act)) return; /* หน้าแชร์: ผู้ดูแก้ไม่ได้ */
+  if (el.classList.contains('loading')) return; /* กำลังรอผลอยู่ ไม่รับกดซ้ำ */
+  const before = DBMODE ? SH.lastBatch : null;
   ACT[el.dataset.act](el);
+  /* ปุ่มอื่นที่สั่งเขียนฐานข้อมูล: แสดง spinner จนเสร็จ */
+  if (DBMODE && SH.lastBatch && SH.lastBatch !== before && el.tagName === 'BUTTON') spin(el, SH.lastBatch);
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { query = e.target.value.trim(); render(); return; }
@@ -2148,6 +2234,7 @@ document.addEventListener('submit', e => {
   const t = NORM.tasks({title, due:today(), received:today()});
   db.tasks.push(t);
   save(); render(); $('#quick input').focus();
+  spin($('#quick button'), pendingBatch());
   done(`เพิ่ม${quoted('tasks', t)} แล้ว`);
 });
 document.addEventListener('keydown', e => {
