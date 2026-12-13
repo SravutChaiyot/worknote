@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="text-scale" content="scale">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
-<title>สมุดงาน (ดูอย่างเดียว)</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>สมุดงาน</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
 :root{
@@ -97,7 +97,14 @@ button.hol{width:100%;border:0;background:none;padding:0;white-space:normal;curs
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:0.8125rem;margin:8px 0}
 .legend span{border-left:4px solid var(--c);padding-left:6px}
 /* โหมดดูอย่างเดียว (หน้าแชร์): ซ่อนทุกปุ่มที่เปลี่ยนข้อมูล */
-body.ro :is([data-act="new"],[data-act="add-on"],[data-act="save"],[data-act="delete"],[data-act="del-item"],[data-act="add-check"],[data-act="add-log"],[data-act="add-name"],[data-act="add-action"],[data-act="to-task"],[data-act="follow-from-task"],[data-act="summary-auto"],[data-act="summary-tasks"],[data-act="import"],[data-act="wipe"],[data-act="remove-sample"],[data-act="export-json"],[data-act="notify"],#quick){display:none!important}
+body.ro :is([data-act="new"],[data-act="save"],[data-act="delete"],[data-act="del-item"],[data-act="add-check"],[data-act="add-log"],[data-act="add-name"],[data-act="add-action"],[data-act="to-task"],[data-act="follow-from-task"],[data-act="summary-auto"],[data-act="summary-tasks"],[data-act="import"],[data-act="wipe"],[data-act="remove-sample"],[data-act="export-json"],[data-act="notify"],#quick){display:none!important}
+body.nologin .side,body.nologin .top{display:none}
+body.nologin .app{display:block}
+.login{max-width:22rem;margin:10vh auto 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.login h1{margin:0 0 14px}
+.login .chk{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px}
+.login .chk input{margin-top:3px;flex:none}
+.login input[type=email],.login input[type=password]{width:100%}
 body.ro :is(input,textarea,select):disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 dialog{width:min(720px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--surface);color:var(--ink)}
 dialog:modal{overscroll-behavior:contain}
@@ -210,8 +217,11 @@ const KEY = 'worknote.v1', VERSION = 1;
 /* SHARED: เวอร์ชันที่เผยแพร่ให้คนอื่นดู (เก็บข้อมูลใน db ของแพลตฟอร์ม ไม่ใช่ localStorage) */
 const SHARED = false;
 /* STATIC: เวอร์ชันวางบนเว็บสาธารณะ (เช่น GitHub Pages) อ่านข้อมูลจากไฟล์ data.json ดูอย่างเดียวเสมอ */
-const STATIC = true;
-const HOSTED = SHARED || STATIC;
+const STATIC = false;
+/* SUPA: เวอร์ชันมีล็อกอิน admin/guest ใช้ฐานข้อมูล Supabase (ฟรี) วางหน้าเว็บบน GitHub Pages ได้ ข้อมูลไม่เปิดสาธารณะ */
+const SUPA = true;
+const HOSTED = SHARED || STATIC || SUPA;
+const DBMODE = SHARED || SUPA; /* โหมดที่ข้อมูลอยู่ในฐานข้อมูลภายนอก */
 let RO = HOSTED, ready = !HOSTED; /* RO = ดูอย่างเดียว, ready = โหลดข้อมูลจริงครบแล้ว */
 const locked = () => HOSTED && (RO || !ready);
 /* ถามยืนยัน: เครื่องตัวเองใช้ confirm() เหมือนเดิม ส่วนหน้าแชร์ใช้กล่องในหน้า (confirm ถูกปิดกั้น) */
@@ -226,6 +236,14 @@ const CHANNELS = ['โทร','อีเมล','LINE','พบตัว','อื
 const REPEAT = {'':'ไม่ทำซ้ำ', daily:'ทุกวัน', weekly:'ทุกสัปดาห์', monthly:'ทุกเดือน'};
 const ICON = {task:'📌', meeting:'👥', follow:'📞'};
 const COLL = {task:'tasks', meeting:'meetings', follow:'follows', person:'contacts', holiday:'holidays'};
+/* ข้อความแจ้งผลหลังทำรายการ: บอกว่าทำอะไรกับอะไรสำเร็จ */
+const KIND = {tasks:['งาน','title'], meetings:['ประชุม','title'], follows:['เรื่องประสานงาน','topic'], contacts:['ผู้ติดต่อ','name'], holidays:['วันหยุด','name']};
+const quoted = (coll, rec) => { const [label, key] = KIND[coll], n = String(rec?.[key] || '').trim(); return label + (n ? ` “${n.length > 40 ? n.slice(0, 40) + '…' : n}”` : ''); };
+/* หน้าแชร์ของผู้ดูแล: แจ้งว่าสำเร็จหลังเขียนลงฐานข้อมูลได้จริงเท่านั้น ถ้าเขียนไม่ได้จะมีข้อความบันทึกไม่สำเร็จแทน */
+function done(msg, label, fn) {
+  if (DBMODE && !RO && SH.lastBatch) SH.lastBatch.then(failed => { if (!failed) toast(msg, label, fn); });
+  else toast(msg, label, fn);
+}
 
 /* ---------- ตัวช่วย ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -304,7 +322,7 @@ function load() {
   db = sampleData(); // ยังไม่เขียนลงเครื่องจนกว่าผู้ใช้จะแก้ไข กันข้อมูลตัวอย่างไปทับของจริง
 }
 function save() {
-  if (SHARED) return sharedSave();
+  if (DBMODE) return sharedSave();
   if (STATIC) return staticSave();
   try { localStorage.setItem(KEY, JSON.stringify(db)); }
   catch (e) { saveError = 'บันทึกไม่สำเร็จ (พื้นที่เต็มหรือถูกปิดกั้น) ให้ Export ข้อมูลเก็บไว้ทันที'; renderBanners(); }
@@ -741,24 +759,25 @@ const PAGES = [['today','☀️','วันนี้'],['tasks','📌','งา�
 
 function render() {
   document.documentElement.dataset.theme = db.settings.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : db.settings.theme;
+  if (SUPA) { document.body.classList.toggle('nologin', !spIn()); if (!spIn()) { renderLogin(); return; } }
   renderNav(); renderBanners();
   const view = $('#view');
   if (query) view.innerHTML = viewSearch();
-  else view.innerHTML = ({today:viewToday, tasks:viewTasks, follows:viewFollows, meetings:viewMeetings, calendar:viewCalendar, contacts:viewContacts, report:viewReport, holidays:viewHolidays, timeline:viewTimeline})[route]();
+  else view.innerHTML = ({today:viewToday, tasks:viewTasks, follows:viewFollows, meetings:viewMeetings, calendar:viewCalendar, contacts:viewContacts, report:viewReport, holidays:viewHolidays, timeline:viewTimeline, notes:viewNotes, users:viewUsers})[route]();
   if (HOSTED) lockUI();
 }
 function renderNav() {
   const all = alerts(), count = fn => all.filter(fn).length;
   const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task'), follows: count(a => a.type === 'follow'),
-    meetings: count(a => a.type === 'meeting' || a.type === 'action'), calendar: count(a => a.type !== 'action')};
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), calendar: count(a => a.type !== 'action'), notes: RO ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
-  $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + PAGES.map(([k,i,n]) =>
+  $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : [])].map(([k,i,n]) =>
     `<button data-act="go" data-to="${k}" ${(route === k || (k === 'calendar' && (route === 'holidays' || route === 'timeline'))) && !query ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${n}${badge[k] ? `<span class="badge">${badge[k]}</span>` : ''}</button>`).join('');
 }
 function renderBanners() {
   if (!db) return;
-  let h = SHARED ? sharedBanner() : STATIC ? staticBanner() : '';
+  let h = DBMODE ? sharedBanner() : STATIC ? staticBanner() : '';
   const due = alerts();
   if (due.length) h += `<div class="banner alert"><span>⏰ <b>${countText(due)}</b></span><button data-act="alerts">ดูทั้งหมด</button></div>`;
   if (saveError) h += `<div class="banner"><span class="late">${esc(saveError)}</span><button data-act="export-json">Export ข้อมูล</button></div>`;
@@ -1113,7 +1132,7 @@ function drawEditor() {
   dlg.dataset.view = 'editor';
   dlg.innerHTML = `<div class="dh"><h2>${ed.isNew ? 'เพิ่ม' : 'แก้ไข'}${TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db">${FORMS[ed.type](ed.d)}${datalists()}</div>
-  <div class="df">${ed.isNew ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
+  <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : locked() ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
   <span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="save">บันทึก</button></div>`;
   dlg.scrollTop = top;
 }
@@ -1207,9 +1226,9 @@ function reload(rec) { const type = ed.type; ed = null; openEditor(type, rec.id)
 function remove(coll, id) {
   const i = db[coll].findIndex(x => x.id === id);
   if (i < 0) return;
-  const [gone] = db[coll].splice(i, 1);
+  const [gone] = db[coll].splice(i, 1), what = quoted(coll, gone);
   save(); render();
-  toast('ลบแล้ว', 'เลิกทำ', () => { if (!byId(coll, gone.id)) db[coll].splice(i, 0, gone); save(); render(); });
+  done(`ลบ${what} แล้ว`, 'เลิกทำ', () => { if (!byId(coll, gone.id)) db[coll].splice(i, 0, gone); save(); render(); done(`กู้คืน${what} แล้ว`); });
 }
 
 function showAlerts() {
@@ -1255,7 +1274,7 @@ function showPerson(id) {
 /* เจ้าของหน้า = แก้ไขได้ คนอื่น = ดูอย่างเดียว · แต่ละรายการเป็นเอกสารของตัวเอง (tasks/<id> ฯลฯ)
    เบอร์โทร/อีเมล/LINE ของผู้ติดต่ออยู่ใน private/<id> ซึ่งฐานข้อมูลไม่ให้ใครนอกจากเจ้าของอ่าน */
 const SH = {state:'loading', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, timer:0, busy:0, stale:false, pendingRender:false,
-  queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
+  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
 const SH_COLLS = ['tasks','meetings','follows','contacts','holidays'], SH_PRIV = ['phone','email','line'], SH_LOCAL = ['be','theme','showTh','showIntl'];
 let shC = 0;
 const nextC = () => (shC = Math.max(shC + 1, Date.now())); /* ลำดับการสร้าง ใช้เรียงรายการให้คงที่ */
@@ -1348,17 +1367,30 @@ async function initShared() {
   let dbx = null, user = null;
   try { if (typeof claude !== 'undefined') { dbx = await claude.use('db'); user = await claude.use('user'); } } catch (e) {}
   if (!dbx) { clearTimeout(SH.timer); SH.state = 'signedout'; render(); return; }
-  try { RO = !(user && await user.isOwner()); } catch (e) { RO = true; }
+  shStart(dbx, user);
+}
+/* เริ่มอ่านข้อมูลจากฐานข้อมูล (dbx) ตามสิทธิ์ของผู้ใช้ (user) · ใช้ร่วมกับเวอร์ชัน Supabase */
+async function shStart(dbx, user) {
+  /* ผู้ดูแล = เจ้าของหรือผู้ได้สิทธิ์ Editor (แก้ไขได้ทุกอย่าง) · คนอื่นที่ล็อกอินแล้ว = ผู้เยี่ยมชม ดูอย่างเดียวและฝากโน้ตได้ */
+  try { RO = !(user && await user.canEdit()); } catch (e) { RO = true; }
+  try { SH.uid = String(user ? await user.id() : '') || ''; } catch (e) {}
+  try { SH.me = String((await user?.me?.())?.name || '').slice(0, 60) || 'ผู้เยี่ยมชม'; } catch (e) { SH.me = 'ผู้เยี่ยมชม'; }
   SH.dbx = dbx;
   render();
   try {
     for (const k of [...SH_COLLS, ...(RO ? [] : ['private'])]) dbx.collection(k).onSnapshot(s => shOnColl(k, s), shFail);
     dbx.doc('meta/settings').onSnapshot(shOnSettings, shFail);
   } catch (e) { shFail(); }
+  /* โน้ตขอแก้ไข: ผู้ดูแลเห็นทุกคน ผู้เยี่ยมชมเห็นเฉพาะของตัวเอง (อ่านไม่ได้ก็ไม่เป็นไร ไม่กระทบการดูข้อมูล) */
+  try {
+    if (!RO) dbx.collection('requests').onSnapshot(s => { SH.notes = {}; s.docs.forEach(d => { SH.notes[d.id] = {...d.data()}; }); shRender(); }, () => {});
+    else if (SH.uid) dbx.doc('requests/' + SH.uid).onSnapshot(s => { SH.notes = s.exists ? {[SH.uid]: {...s.data()}} : {}; shRender(); }, () => {});
+  } catch (e) {}
 }
 
 /* ---------- บันทึก: เทียบกับที่เก็บอยู่ แล้วเขียนเฉพาะรายการที่เปลี่ยน ทีละรายการ ---------- */
 function sharedSave() {
+  SH.lastBatch = null;
   if (RO) { SH.local = {}; SH_LOCAL.forEach(f => { SH.local[f] = db.settings[f]; }); return; } /* คนดูปรับธีม/ปีได้เฉพาะในหน้าตัวเอง */
   if (SH.state !== 'ready' || !SH.dbx) return;
   const ops = [];
@@ -1386,7 +1418,9 @@ function sharedSave() {
   if (sj !== SH.last.settings) { ops.push({op:'set', path:'meta/settings', data:st, k:'settings'}); SH.last.settings = sj; }
   if (!ops.length) return;
   SH.busy++;
-  SH.queue = SH.queue.then(() => shRun(ops)).finally(() => {
+  const run = SH.queue.then(() => shRun(ops));
+  SH.lastBatch = run;
+  SH.queue = run.finally(() => {
     SH.busy--;
     if (!SH.busy) setTimeout(() => { if (!SH.busy && SH.stale) { SH.stale = false; shRefresh([...SH_COLLS, 'settings']); } }, 1000);
   });
@@ -1407,6 +1441,7 @@ async function shRun(ops) {
     }
   }
   if (failed) toast(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`);
+  return failed;
 }
 
 /* ---------- ดาวน์โหลดผ่านความสามารถ downloads ---------- */
@@ -1414,7 +1449,7 @@ async function sharedDownload(name, text) {
   let d = null;
   try { if (typeof claude !== 'undefined') d = await claude.use('downloads'); } catch (e) {}
   if (!d) return toast('หน้านี้ดาวน์โหลดไฟล์ไม่ได้ ลองเปิดจาก claude.ai ในบัญชีของเจ้าของ');
-  try { await d.save({filename:name, data:text}); toast('บันทึกไฟล์แล้ว'); }
+  try { await d.save({filename:name, data:text}); toast(`${name.startsWith('สมุดงาน-สำรอง') ? 'สำรองข้อมูล' : 'ส่งออก'}แล้ว: ไฟล์ ${name}`); }
   catch (e) { if (e?.code !== 'declined') toast('บันทึกไฟล์ไม่สำเร็จ (' + (e?.code || 'ผิดพลาด') + ')'); }
 }
 
@@ -1440,16 +1475,112 @@ function sharedBanner() {
   if (SH.state === 'signedout') return box('เข้าสู่ระบบ claude.ai แล้วเปิดหน้านี้จากลิงก์ที่เจ้าของแชร์ให้ จึงจะเห็นข้อมูล (โหมดดูอย่างเดียว)');
   if (SH.state === 'loading') return box('⏳ กำลังโหลดข้อมูล…');
   if (SH.state === 'offline') return box('<span class="late">เชื่อมต่อฐานข้อมูลไม่ได้ในตอนนี้</span> ข้อมูลที่เห็นอาจเก่า และจะไม่บันทึกการแก้ไข ลองเปิดหน้านี้ใหม่');
-  if (RO) return box('👁 <b>โหมดดูอย่างเดียว</b> เจ้าของเป็นคนอัปเดตข้อมูล · เจ้าของหน้านี้อาจเห็นว่าใครเปิดดูและเมื่อไร · ไม่แสดงเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ');
+  const who = SH.me && SH.me !== 'ผู้เยี่ยมชม' ? ' · ' + esc(SH.me) : '';
+  if (RO) return box(`${SUPA ? '<button data-act="logout" style="float:right">ออกจากระบบ</button>' : ''}👁 <b>ผู้เยี่ยมชม</b>${who} · <b>โหมดดูอย่างเดียว</b> แก้ข้อมูลไม่ได้ ถ้าอยากให้แก้อะไร เปิดรายการแล้วกด “ฝากโน้ตขอแก้ไข” เพื่อบอกผู้ดูแล${SHARED ? ' · เจ้าของหน้านี้อาจเห็นว่าใครเปิดดู' : ''}`);
+  const base = `🔑 <b>ผู้ดูแล</b>${who} · แก้ไขได้ทุกอย่าง${SUPA ? '<button data-act="logout">ออกจากระบบ</button>' : ''}`;
   if (!['tasks','meetings','follows','contacts'].some(k => db[k].length))
-    return box('ยังไม่มีข้อมูลในหน้านี้ ถ้ามีข้อมูลอยู่ในไฟล์ สมุดงาน.html เดิม: ในไฟล์เดิมกด ตั้งค่า › สำรองข้อมูล (JSON) แล้วมาที่นี่กด ตั้งค่า › นำเข้าไฟล์สำรอง');
-  return '';
+    return box(base + '<br>ยังไม่มีข้อมูลในหน้านี้ ถ้ามีข้อมูลอยู่ในไฟล์ สมุดงาน.html เดิม: ในไฟล์เดิมกด ตั้งค่า › สำรองข้อมูล (JSON) แล้วมาที่นี่กด ตั้งค่า › นำเข้าไฟล์สำรอง');
+  return box(base);
 }
 function lockUI() {
   document.body.classList.toggle('ro', locked());
   if (!locked()) return;
   document.querySelectorAll('[draggable]').forEach(e => e.removeAttribute('draggable'));
   document.querySelectorAll('input[data-done]').forEach(e => { e.disabled = true; });
+}
+/* ---------- โน้ตขอแก้ไขจากผู้เยี่ยมชม (guest) ถึงผู้ดูแล (admin) ---------- */
+/* หน้าแชร์ claude.ai: โน้ตเก็บใน requests/<รหัสผู้ใช้> คนละเอกสาร ผู้เยี่ยมชมเขียนได้เฉพาะของตัวเอง ผู้ดูแลเห็นทั้งหมด
+   หน้า GitHub Pages: ไม่มีเซิร์ฟเวอร์ จึงคัดลอกข้อความให้ไปส่งให้ผู้ดูแลเอง */
+const NOTE_TYPES = {task:['tasks','งาน'], meeting:['meetings','ประชุม'], follow:['follows','เรื่องประสานงาน']};
+let noteCtx = null;
+const notesEnabled = () => DBMODE && SH.state === 'ready';
+const canNote = () => HOSTED && RO && ready && (STATIC || SH.state === 'ready');
+const NOTE_MAX = 100;
+
+function noteList() {
+  const out = [];
+  for (const [uid, d] of Object.entries(SH.notes)) (d.notes || []).forEach(n => out.push({...n, uid, who:d.name || 'ผู้เยี่ยมชม'}));
+  return out.sort((a, b) => (a.status === 'open' ? 0 : 1) - (b.status === 'open' ? 0 : 1) || (a.at < b.at ? 1 : -1));
+}
+const openNotes = () => noteList().filter(n => n.status === 'open').length;
+const noteTime = at => { const d = new Date(at); return isNaN(d) ? '' : `${fmt(ymd(d))} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+
+function viewNotes() {
+  const all = noteList(), admin = !RO;
+  const row = n => {
+    const [coll, label] = NOTE_TYPES[n.type] || ['', 'รายการ'], exists = coll && byId(coll, n.target);
+    return `<div class="row"><span aria-hidden="true">${n.status === 'open' ? '💬' : '✅'}</span><div class="grow" style="cursor:auto">
+      <div>${admin ? `<strong>${esc(n.who)}</strong> · ` : ''}<span>${esc(label)} “${esc(n.title)}”</span></div>
+      <div style="white-space:pre-wrap;margin:3px 0">${esc(n.text)}</div>
+      <span class="meta"><span>${esc(noteTime(n.at))}</span><span>${n.status === 'open' ? 'รอผู้ดูแลดำเนินการ' : 'ดำเนินการแล้ว'}</span></span></div>
+      ${admin ? `<span class="acts">${exists ? `<button data-act="note-open" data-type="${esc(n.type)}" data-id="${esc(n.target)}">เปิดรายการ</button>` : ''}
+        ${n.status === 'open' ? `<button data-act="note-done" data-uid="${esc(n.uid)}" data-id="${esc(n.id)}">✓ ดำเนินการแล้ว</button>` : ''}
+        <button class="danger" data-act="note-del" data-uid="${esc(n.uid)}" data-id="${esc(n.id)}">ลบ</button></span>` : ''}</div>`;
+  };
+  const text = admin ? 'ยังไม่มีโน้ตขอแก้ไข ผู้เยี่ยมชมฝากโน้ตได้จากหน้ารายละเอียดของงาน ประชุม และเรื่องประสานงาน'
+    : 'ยังไม่มีโน้ต เปิดรายการงานหรือประชุม แล้วกด “ฝากโน้ตขอแก้ไข” เพื่อบอกผู้ดูแล';
+  return `<div class="head"><h1>${admin ? 'โน้ตขอแก้ไขจากผู้เยี่ยมชม' : 'โน้ตที่ฝากไว้'}</h1></div>${list(all.map(row), text)}`;
+}
+
+function showNote(type, id) {
+  const [coll, label] = NOTE_TYPES[type] || [], rec = coll && byId(coll, id);
+  if (!rec) return;
+  noteCtx = {type, id, title:rec[KIND[coll][1]] || ''};
+  ed = null; dlg.dataset.view = 'note';
+  dlg.innerHTML = `<div class="dh"><h2>💬 ฝากโน้ตขอแก้ไข</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db"><p>เรื่อง: <strong>${esc(label)} “${esc(noteCtx.title)}”</strong></p>
+  <label class="f"><span>บอกผู้ดูแลว่าอยากให้แก้อะไร</span><textarea rows="5" maxlength="1000" placeholder="เช่น ขอเลื่อนกำหนดส่งเป็นวันที่ 20 ธ.ค."></textarea></label>
+  <p class="meta">${STATIC ? 'หน้านี้ส่งข้อความเองไม่ได้ ระบบจะคัดลอกข้อความไว้ให้ แล้วนำไปส่งให้ผู้ดูแลทาง LINE หรืออีเมล' : 'ผู้ดูแลจะเห็นโน้ตนี้ในหน้า “โน้ตที่ฝากไว้” ข้อมูลงานจะยังไม่ถูกแก้จนกว่าผู้ดูแลจะทำเอง'}</p></div>
+  <div class="df"><span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="note-send">${STATIC ? 'คัดลอกโน้ต' : 'ส่งโน้ต'}</button></div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.querySelector('textarea').focus();
+}
+
+const noteErr = e => SUPA || e?.code === 'unavailable' || navigator.onLine === false
+  ? 'ส่งโน้ตไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'
+  : 'ส่งโน้ตไม่ได้: ลิงก์นี้ยังไม่ให้ผู้เยี่ยมชมเขียนได้ ให้ผู้ดูแลตั้งสิทธิ์คุณเป็น Contributor (ผู้ร่วมแก้ไข) ก่อน';
+
+async function noteSend() {
+  const box = dlg.querySelector('textarea'), text = (box?.value || '').trim();
+  if (!noteCtx) return;
+  if (!text) return toast('พิมพ์โน้ตก่อนส่ง');
+  const {type, id, title} = noteCtx, [coll, label] = NOTE_TYPES[type];
+  if (STATIC) {
+    closeEditor(true); render();
+    return copy(`ฝากโน้ตขอแก้ไข (สมุดงาน)\nเรื่อง: ${label} “${title}”\nข้อความ: ${text}`, 'คัดลอกโน้ตแล้ว นำไปส่งให้ผู้ดูแลทาง LINE หรืออีเมลได้เลย');
+  }
+  const cur = SH.notes[SH.uid] || {notes:[]};
+  if (cur.notes.length >= NOTE_MAX) return toast('ฝากโน้ตได้สูงสุด ' + NOTE_MAX + ' รายการ ให้ผู้ดูแลลบโน้ตเก่าก่อน');
+  const n = {id:'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), at:new Date().toISOString(), type, target:id, title, text, status:'open'};
+  const next = {name:SH.me, notes:[...cur.notes, n]}, btn = dlg.querySelector('[data-act="note-send"]');
+  if (btn) btn.disabled = true;
+  try {
+    await SH.dbx.doc('requests/' + SH.uid).set(next);
+    SH.notes[SH.uid] = next;
+    closeEditor(true); render();
+    toast('ส่งโน้ตถึงผู้ดูแลแล้ว ดูสถานะได้ที่หน้า “โน้ตที่ฝากไว้”');
+  } catch (e) { if (btn) btn.disabled = false; toast(noteErr(e)); }
+}
+
+/* ผู้ดูแล: แก้โน้ตของผู้เยี่ยมชมคนหนึ่ง (next = null ลบทั้งเอกสาร) */
+async function noteSave(uid, next, okMsg, undo) {
+  const prev = SH.notes[uid], ref = SH.dbx.doc('requests/' + uid);
+  if (next?.notes.length) SH.notes[uid] = next; else delete SH.notes[uid];
+  render();
+  try {
+    if (next?.notes.length) await ref.set(next); else await ref.delete();
+    if (undo) toast(okMsg, 'เลิกทำ', undo); else toast(okMsg);
+  } catch (e) {
+    if (prev) SH.notes[uid] = prev; else delete SH.notes[uid];
+    render(); toast('บันทึกไม่สำเร็จ ลองอีกครั้ง');
+  }
+}
+function noteChange(el, fn, okMsg, withUndo) {
+  const cur = SH.notes[el.dataset.uid];
+  if (!cur) return;
+  const prev = JSON.parse(JSON.stringify(cur));
+  const next = {...cur, notes:fn(cur.notes)};
+  noteSave(el.dataset.uid, next, okMsg, withUndo ? () => noteSave(el.dataset.uid, prev, 'กู้คืนโน้ตแล้ว') : null);
 }
 /* ---------- เวอร์ชันวางบนเว็บสาธารณะ (GitHub Pages ฯลฯ): ดูอย่างเดียว อ่านข้อมูลจาก data.json ---------- */
 const ST = {state:'loading', at:'', err:''}, ST_PREFS = ['be','theme','showTh','showIntl'];
@@ -1480,6 +1611,230 @@ function staticBanner() {
   if (ST.state === 'error') return box(`<span class="late">โหลดข้อมูลไม่ได้</span> (${esc(ST.err)}) ต้องเปิดผ่านลิงก์เว็บ และมีไฟล์ data.json อยู่ข้างไฟล์นี้`);
   return box(`👁 <b>โหมดดูอย่างเดียว</b> ${ST.at ? 'ข้อมูล ณ วันที่ ' + esc(fmt(ST.at)) + ' · ' : ''}ไม่แสดงเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ · ข้อมูลจะเปลี่ยนเมื่อเจ้าของส่งไฟล์ใหม่`);
 }
+/* ---------- เวอร์ชันมีล็อกอิน (Supabase): admin แก้ไขได้ทุกอย่าง · guest ดูอย่างเดียวและฝากโน้ต ---------- */
+/* ไม่ใช้ไลบรารีภายนอก: คุยกับ Supabase ผ่าน fetch ตรง ๆ (Auth = /auth/v1, ข้อมูล = /rest/v1)
+   สิทธิ์ถูกบังคับที่ฝั่งเซิร์ฟเวอร์ด้วย Row Level Security (ดูไฟล์ setup.sql) ต่อให้แก้โค้ดหน้าเว็บก็ข้ามสิทธิ์ไม่ได้
+   ที่อยู่โปรเจกต์และ anon key อ่านจาก config.json (anon key เปิดเผยได้ตามการออกแบบของ Supabase) */
+const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', err:'', profiles:[], poll:0, rows:[]};
+const SP_STORE = KEY + '.supa';
+const spIn = () => SP.state === 'in';
+const spStore = remember => { try { return remember ? localStorage : sessionStorage; } catch (e) { return null; } };
+function spSaveSession(remember) {
+  const own = spStore(remember), other = spStore(!remember);
+  try { other?.removeItem(SP_STORE); } catch (e) {}
+  try { own?.setItem(SP_STORE, JSON.stringify(SP.session)); } catch (e) {}
+}
+function spLoadSession() {
+  for (const remember of [true, false]) {
+    try { const j = JSON.parse(spStore(remember)?.getItem(SP_STORE) || 'null'); if (j?.access_token && j?.refresh_token) return {...j, remember}; } catch (e) {}
+  }
+  return null;
+}
+function spSetSession(j, remember) {
+  SP.session = {access_token:j.access_token, refresh_token:j.refresh_token, expires_at:j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), user:{id:j.user?.id, email:j.user?.email}, remember};
+  spSaveSession(remember);
+}
+async function spRefresh() {
+  if (!SP.session?.refresh_token) return false;
+  try {
+    const r = await fetch(SP.url + '/auth/v1/token?grant_type=refresh_token', {method:'POST', headers:{apikey:SP.key, 'Content-Type':'application/json'}, body:JSON.stringify({refresh_token:SP.session.refresh_token})});
+    if (!r.ok) return false;
+    const j = await r.json();
+    spSetSession({...j, user:j.user || SP.session.user}, SP.session.remember);
+    return true;
+  } catch (e) { return false; }
+}
+/* เรียก API · โทเค็นใกล้หมดอายุจะต่ออายุให้เอง · ถ้าต่อไม่ได้ให้กลับไปหน้าล็อกอิน */
+async function spFetch(path, {method = 'GET', body, headers = {}, auth = true, retry = true} = {}) {
+  if (auth && SP.session && SP.session.expires_at - 30 < Date.now() / 1000 && retry && !await spRefresh()) { spLogout('หมดเวลาเข้าสู่ระบบ กรุณาล็อกอินใหม่'); throw Object.assign(new Error('expired'), {status:401}); }
+  const h = {apikey:SP.key, 'Content-Type':'application/json', ...headers};
+  if (auth && SP.session) h.Authorization = 'Bearer ' + SP.session.access_token;
+  const r = await fetch(SP.url + path, {method, headers:h, body:body === undefined ? undefined : JSON.stringify(body)});
+  if (r.status === 401 && auth && retry) {
+    if (await spRefresh()) return spFetch(path, {method, body, headers, auth, retry:false});
+    spLogout('หมดเวลาเข้าสู่ระบบ กรุณาล็อกอินใหม่');
+  }
+  if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), {status:r.status});
+  const text = await r.text();
+  return text ? JSON.parse(text) : null;
+}
+const spQ = v => encodeURIComponent(String(v));
+
+/* ---------- ตัวแทนฐานข้อมูลหน้าตาเดียวกับ db ของแพลตฟอร์ม เพื่อใช้ตรรกะเดิมของเวอร์ชันแชร์ได้ทั้งหมด ---------- */
+function spShim() {
+  const listeners = [];
+  const snap = rows => ({docs:rows.map(r => ({id:r.id, data:() => r.data})), metadata:{fromCache:false}});
+  const one = r => ({exists:!!r, data:() => r?.data, metadata:{fromCache:false}});
+  const groupNotes = rows => {
+    const g = {};
+    rows.forEach(r => { (g[r.uid] ||= {id:r.uid, data:{name:r.name || '', notes:[]}}).data.notes.push({...r.data, id:r.id}); });
+    return Object.values(g);
+  };
+  const loadRequests = async uid => {
+    const rows = await spFetch('/rest/v1/requests?select=id,uid,name,data&order=created.asc' + (uid ? '&uid=eq.' + spQ(uid) : ''));
+    SP.rows = uid ? [...SP.rows.filter(r => r.uid !== uid), ...rows] : rows;
+    return groupNotes(rows);
+  };
+  const fetchers = {
+    coll: async k => k === 'private' ? snap(await spFetch('/rest/v1/contact_private?select=id,data'))
+      : k === 'requests' ? snap(await loadRequests())
+      : snap(await spFetch('/rest/v1/items?select=id,data&coll=eq.' + spQ(k))),
+    doc: async path => {
+      const [k, id] = path.split('/');
+      if (k === 'requests') return one((await loadRequests(id))[0]);
+      return one((await spFetch('/rest/v1/items?select=id,data&coll=eq.' + spQ(k) + '&id=eq.' + spQ(id)))[0]);
+    }
+  };
+  const add = (kind, path, next, err) => {
+    const l = {kind, path, next, err, run(first) {
+      fetchers[kind](path).then(next).catch(e => { if (first) err?.(e); });
+    }};
+    listeners.push(l); l.run(true);
+    return () => listeners.splice(listeners.indexOf(l), 1);
+  };
+  const writeItem = async (path, data) => {
+    const [k, id] = path.split('/');
+    if (k === 'private') return spFetch('/rest/v1/contact_private?on_conflict=id', {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:[{id, data}]});
+    return spFetch('/rest/v1/items?on_conflict=coll,id', {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:[{coll:k, id, data}]});
+  };
+  const delItem = async path => {
+    const [k, id] = path.split('/');
+    if (k === 'private') return spFetch('/rest/v1/contact_private?id=eq.' + spQ(id), {method:'DELETE'});
+    return spFetch('/rest/v1/items?coll=eq.' + spQ(k) + '&id=eq.' + spQ(id), {method:'DELETE'});
+  };
+  /* เอกสาร requests/<uid> = รายการโน้ตของคนหนึ่ง: เทียบกับแถวที่มีอยู่ แล้วเพิ่ม/แก้/ลบเฉพาะแถวที่ต่าง */
+  const setNotes = async (uid, data) => {
+    const have = new Map(SP.rows.filter(r => r.uid === uid).map(r => [r.id, r])), want = new Map(data.notes.map(n => [n.id, n]));
+    for (const [id, n] of want) {
+      const {id: _, ...rest} = n;
+      if (!have.has(id)) await spFetch('/rest/v1/requests', {method:'POST', headers:{Prefer:'return=minimal'}, body:[{id, name:data.name || '', data:rest}]});
+      else if (JSON.stringify(have.get(id).data) !== JSON.stringify(rest)) await spFetch('/rest/v1/requests?id=eq.' + spQ(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:{data:rest}});
+    }
+    for (const id of have.keys()) if (!want.has(id)) await spFetch('/rest/v1/requests?id=eq.' + spQ(id), {method:'DELETE'});
+    await loadRequests(uid);
+  };
+  const dbx = {
+    collection: k => ({onSnapshot: (next, err) => add('coll', k, next, err)}),
+    doc: path => ({
+      onSnapshot: (next, err) => add('doc', path, next, err),
+      set: async data => path.startsWith('requests/') ? setNotes(path.split('/')[1], data) : writeItem(path, data),
+      delete: async () => path.startsWith('requests/') ? setNotes(path.split('/')[1], {name:'', notes:[]}) : delItem(path)
+    })
+  };
+  dbx.refresh = () => listeners.slice().forEach(l => l.run(false));
+  return dbx;
+}
+
+/* ---------- เข้าสู่ระบบ / ออกจากระบบ ---------- */
+async function spLoadProfile() {
+  const uid = SP.session.user.id, rows = await spFetch('/rest/v1/profiles?select=role,name,email&id=eq.' + spQ(uid));
+  if (rows?.[0]?.role === 'pending') throw Object.assign(new Error('pending'), {status:403});
+  if (!rows?.[0] || !['admin', 'guest'].includes(rows[0].role)) throw Object.assign(new Error('noprofile'), {status:403});
+  SP.role = rows[0].role;
+  SP.name = String(rows[0].name || (rows[0].email || SP.session.user.email || '').split('@')[0] || '').slice(0, 60);
+}
+async function spLoadProfiles() {
+  if (SP.role !== 'admin') return;
+  try { SP.profiles = await spFetch('/rest/v1/profiles?select=id,email,name,role&order=email.asc'); if (route === 'users') render(); } catch (e) {}
+}
+function spResetData() {
+  clearTimeout(SH.timer); clearInterval(SP.poll);
+  Object.assign(SH, {state:'loading', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, notes:{}, uid:'', me:'',
+    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
+  db = normalize({}); RO = true; ready = false; SP.rows = []; SP.profiles = [];
+}
+function spLogout(msg) {
+  const tok = SP.session?.access_token;
+  if (tok) fetch(SP.url + '/auth/v1/logout', {method:'POST', headers:{apikey:SP.key, Authorization:'Bearer ' + tok}}).catch(() => {});
+  try { localStorage.removeItem(SP_STORE); sessionStorage.removeItem(SP_STORE); } catch (e) {}
+  SP.session = null; SP.state = 'login'; SP.err = msg || ''; SP.role = ''; SP.name = '';
+  if (ed) { ed = null; } if (dlg.open) { dlg.close(); dlg.innerHTML = ''; }
+  spResetData(); route = 'today'; query = '';
+  render();
+}
+async function spStartApp() {
+  SP.state = 'in'; spResetData();
+  SH.timer = setTimeout(() => { if (SH.state === 'loading') { SH.state = 'offline'; render(); } }, 10000);
+  const dbx = spShim();
+  const user = {canEdit: async () => SP.role === 'admin', id: async () => SP.session.user.id, me: async () => ({name:SP.name || 'ผู้เยี่ยมชม'})};
+  await shStart(dbx, user);
+  if (SP.role === 'admin') spLoadProfiles();
+  SP.poll = setInterval(() => { if (document.visibilityState === 'visible') { dbx.refresh(); spLoadProfiles(); } }, 30000);
+  SP.dbx = dbx;
+}
+async function spSignIn(email, password, remember) {
+  SP.err = ''; SP.email = email; SP.state = 'busy'; render();
+  try {
+    const r = await fetch(SP.url + '/auth/v1/token?grant_type=password', {method:'POST', headers:{apikey:SP.key, 'Content-Type':'application/json'}, body:JSON.stringify({email, password})});
+    if (!r.ok) throw new Error(r.status === 400 || r.status === 401 ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : `เข้าสู่ระบบไม่ได้ (${r.status}) ลองอีกครั้ง`);
+    spSetSession(await r.json(), remember);
+    await spLoadProfile();
+    await spStartApp();
+  } catch (e) {
+    spLogout(e.message === 'pending' ? 'บัญชีนี้รอผู้ดูแลอนุมัติ แจ้งผู้ดูแลให้อนุมัติแล้วลองใหม่' : e.message === 'noprofile' ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน ให้ผู้ดูแลตรวจสอบบัญชีของคุณ' : /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง' : e.message);
+  }
+}
+async function initSupa() {
+  RO = true; ready = false;
+  try {
+    const r = await fetch('config.json', {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const c = await r.json();
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c?.url || '') || typeof c?.anonKey !== 'string' || c.anonKey.length < 20) throw new Error('config');
+    SP.url = c.url; SP.key = c.anonKey;
+  } catch (e) { SP.state = 'noconfig'; render(); return; }
+  const saved = spLoadSession();
+  if (!saved) { SP.state = 'login'; render(); return; }
+  SP.session = saved;
+  try { await spLoadProfile(); await spStartApp(); }
+  catch (e) { spLogout(e.message === 'pending' ? 'บัญชีนี้รอผู้ดูแลอนุมัติ' : e.status === 403 || e.message === 'noprofile' ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน' : ''); }
+}
+
+/* ---------- หน้าล็อกอิน / หน้าผู้ใช้งาน ---------- */
+function renderLogin() {
+  document.body.classList.add('nologin');
+  $('#nav').innerHTML = ''; $('#banners').innerHTML = '';
+  const s = SP.state;
+  $('#view').innerHTML = `<div class="login"><h1>สมุดงาน</h1>` + (s === 'noconfig'
+    ? `<div class="banner"><span><span class="late">ยังไม่ได้ตั้งค่าการเชื่อมต่อ</span> ต้องมีไฟล์ config.json (url และ anonKey ของโปรเจกต์ Supabase) อยู่ข้างไฟล์ index.html ดูวิธีในคู่มือ README</span></div>`
+    : s === 'boot' ? '<p class="meta">⏳ กำลังตรวจสอบ…</p>'
+    : `<form id="login" autocomplete="on"><label class="f"><span>อีเมล</span><input type="email" name="email" autocomplete="username" value="${esc(SP.email || '')}" required ${s === 'busy' ? 'disabled' : ''}></label>
+    <label class="f"><span>รหัสผ่าน</span><input type="password" name="password" autocomplete="current-password" required ${s === 'busy' ? 'disabled' : ''}></label>
+    <label class="chk"><input type="checkbox" name="remember"><span>จำการเข้าสู่ระบบในเครื่องนี้ (ไม่ควรติ๊กในเครื่องที่ใช้ร่วมกัน)</span></label>
+    ${SP.err ? `<p class="late" role="alert">${esc(SP.err)}</p>` : ''}
+    <button class="primary" type="submit" ${s === 'busy' ? 'disabled' : ''}>${s === 'busy' ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}</button>
+    <p class="meta">ยังไม่มีบัญชี? ขอให้ผู้ดูแลสร้างให้ ระบบไม่เปิดให้สมัครเอง</p></form>`) + '</div>';
+}
+document.addEventListener('submit', e => {
+  if (!SUPA || e.target.id !== 'login') return;
+  const f = e.target;
+  spSignIn(f.email.value.trim(), f.password.value, f.remember.checked);
+});
+document.addEventListener('visibilitychange', () => { if (SUPA && spIn() && document.visibilityState === 'visible') SP.dbx?.refresh(); });
+
+const usersEnabled = () => SUPA && SH.state === 'ready' && !RO;
+const ROLE_TH = {admin:'ผู้ดูแล', guest:'ผู้เยี่ยมชม', pending:'รออนุมัติ'};
+function viewUsers() {
+  const me = SP.session?.user?.id;
+  const rows = SP.profiles.map(p => `<div class="row"><span aria-hidden="true">👤</span><div class="grow" style="cursor:auto"><strong>${esc(p.name || p.email || '')}</strong>
+    <span class="meta"><span>${esc(p.email || '')}</span></span></div>
+    <select data-urole="${esc(p.id)}" aria-label="สิทธิ์ของ ${esc(p.email || '')}" ${p.id === me ? 'disabled title="เปลี่ยนสิทธิ์ของตัวเองไม่ได้"' : ''}>
+      ${['pending', 'guest', 'admin'].map(r => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${ROLE_TH[r]}</option>`).join('')}</select></div>`);
+  return `<div class="head"><h1>ผู้ใช้งาน</h1></div>${list(rows, 'ยังไม่มีผู้ใช้')}
+  <div class="banner"><span><b>เพิ่มผู้เยี่ยมชมใหม่:</b> เข้า Supabase Dashboard › Authentication › Users › Add user › ใส่อีเมลกับรหัสผ่าน (ติ๊ก Auto Confirm User) แล้วกลับมาที่หน้านี้ บัญชีใหม่จะขึ้นเป็น “รออนุมัติ” เลือก “ผู้เยี่ยมชม” หรือ “ผู้ดูแล” เพื่ออนุมัติ (ใครสมัครเองมาก็ไม่เห็นข้อมูลจนกว่าจะอนุมัติ) ·
+  <b>ปิดบัญชี:</b> ลบผู้ใช้ใน Dashboard เดียวกัน</span></div>`;
+}
+document.addEventListener('change', async e => {
+  const el = e.target, id = el?.dataset?.urole;
+  if (!SUPA || !id || RO) return;
+  const p = SP.profiles.find(x => x.id === id), role = el.value;
+  if (!p || !['admin', 'guest', 'pending'].includes(role)) return;
+  try {
+    await spFetch('/rest/v1/profiles?id=eq.' + spQ(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:{role}});
+    p.role = role;
+    toast(`เปลี่ยนสิทธิ์ของ ${p.name || p.email} เป็น “${ROLE_TH[role]}” แล้ว`);
+  } catch (err) { el.value = p.role; toast('เปลี่ยนสิทธิ์ไม่สำเร็จ ลองอีกครั้ง'); }
+});
 /* ---------- แจ้งในแอป ---------- */
 function toast(text, label, fn) {
   const box = document.createElement('div');
@@ -1499,7 +1854,7 @@ function toast(text, label, fn) {
 }
 
 /* ---------- คัดลอกและดาวน์โหลด ---------- */
-async function copy(text) {
+async function copy(text, msg = 'คัดลอกแล้ว นำไปวางได้เลย') {
   try { await navigator.clipboard.writeText(text); }
   catch (e) {
     const ta = document.createElement('textarea');
@@ -1510,7 +1865,7 @@ async function copy(text) {
     ta.remove();
     if (!ok) return toast('คัดลอกไม่สำเร็จ');
   }
-  toast('คัดลอกแล้ว นำไปวางได้เลย');
+  toast(msg);
 }
 function meetingText(m, names, who) {
   const out = [`สรุปการประชุม: ${m.title}`, `วันที่: ${isDate(m.date) ? fmt(m.date) : '-'}${m.start ? ` เวลา ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}`];
@@ -1531,6 +1886,7 @@ function download(name, text, mime) {
   (dlg.open ? dlg : document.body).append(a);
   a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast(`${name.startsWith('สมุดงาน-สำรอง') ? 'สำรองข้อมูล' : 'ส่งออก'}แล้ว: ไฟล์ ${name} อยู่ในโฟลเดอร์ดาวน์โหลด`);
 }
 /* ไฟล์สำหรับเผยแพร่บนเว็บสาธารณะ: เหมือนไฟล์สำรอง แต่ไม่มีเบอร์โทร/อีเมล/LINE และไม่มีค่าที่เป็นของเครื่องนี้ */
 function publicData() {
@@ -1601,7 +1957,7 @@ function showSettings() {
   <label class="f"><span>แสดงวันสำคัญสากล</span><select data-set="showIntl">${opt('1', s.showIntl ? '1' : '0', 'แสดง')}${opt('0', s.showIntl ? '1' : '0', 'ซ่อน')}</select></label></div>
   <p><button data-act="holidays">จัดการวันหยุด และเพิ่มวันหยุดฉุกเฉิน</button></p>
   ${locked() ? '' : `<h2>สำรองและส่งออก</h2>
-  <p class="meta">${SHARED ? 'ข้อมูลเก็บอยู่ในหน้านี้ คนที่คุณแชร์ให้จะเห็นแบบดูอย่างเดียว (ไม่เห็นเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ) ใช้ไฟล์สำรองเพื่อย้ายข้อมูลเข้าหรือออก' : 'ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น'} ${s.lastExport ? 'สำรองล่าสุด ' + fmt(s.lastExport) : 'ยังไม่เคยสำรอง'}</p>
+  <p class="meta">${SUPA ? 'ข้อมูลเก็บในฐานข้อมูล Supabase ของคุณ เฉพาะผู้ที่ล็อกอินเท่านั้นที่เห็น ใช้ไฟล์สำรองเพื่อเก็บสำเนาไว้เอง หรือนำเข้าข้อมูลจากไฟล์สมุดงาน.html เดิม' : SHARED ? 'ข้อมูลเก็บอยู่ในหน้านี้ คนที่คุณแชร์ให้จะเห็นแบบดูอย่างเดียว (ไม่เห็นเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ) ใช้ไฟล์สำรองเพื่อย้ายข้อมูลเข้าหรือออก' : 'ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น'} ${s.lastExport ? 'สำรองล่าสุด ' + fmt(s.lastExport) : 'ยังไม่เคยสำรอง'}</p>
   <p><button data-act="export-json">สำรองข้อมูล (JSON)</button> <button data-act="export-public" title="ไฟล์ data.json สำหรับเผยแพร่ ไม่มีเบอร์โทร/อีเมล/LINE">ส่งออกเพื่อเผยแพร่ (data.json)</button> <button data-act="import">นำเข้าไฟล์สำรอง</button> <button data-act="export-csv">งานเป็น CSV</button> <button data-act="export-ics">ปฏิทินเป็น .ics</button></p>
   <input type="file" id="file" accept=".json,application/json" hidden>`}
   <h2>การแจ้งเตือน</h2>
@@ -1639,7 +1995,12 @@ const ACT = {
   open: el => openEditor(el.dataset.type, el.dataset.id),
   person: el => showPerson(el.dataset.id),
   close: () => { closeEditor(); render(); },
-  save: () => { if (commit()) { closeEditor(true); render(); toast('บันทึกแล้ว'); } },
+  save: () => {
+    const wasNew = ed.isNew, coll = COLL[ed.type], rec = commit();
+    if (!rec) return;
+    closeEditor(true); render();
+    done(`${wasNew ? 'เพิ่ม' : 'แก้ไข'}${quoted(coll, rec)} เรียบร้อยแล้ว`);
+  },
   delete: () => { const {type, d} = ed; closeEditor(true); remove(COLL[type], d.id); },
   'del-item': el => { ed.d[el.dataset.list].splice(Number(el.dataset.i), 1); redraw(); },
   'add-check': () => { flushOne('newCheck'); refocus('[data-f=newCheck]'); },
@@ -1661,7 +2022,7 @@ const ACT = {
     const a = m.actions.find(x => x.id === actionId);
     const t = NORM.tasks({title:a.text, owner:a.who, due:a.due, received:m.date, meetingId:m.id});
     db.tasks.push(t); a.taskId = t.id;
-    save(); reload(m); render(); toast('สร้างงานแล้ว');
+    save(); reload(m); render(); done(`สร้าง${quoted('tasks', t)} จากเรื่องที่ต้องทำแล้ว`);
   },
   'follow-from-task': () => {
     const t = ed.dirty || ed.isNew ? commit() : byId('tasks', ed.d.id);
@@ -1695,6 +2056,12 @@ const ACT = {
   'export-public': () => exportPublic(),
   'export-csv': () => exportCSV(),
   'export-ics': () => download(`นัดหมาย-${today()}.ics`, buildICS(), 'text/calendar'),
+  logout: () => spLogout(),
+  'note-item': () => { if (ed && canNote()) showNote(ed.type, ed.d.id); },
+  'note-send': () => { if (canNote()) noteSend(); },
+  'note-open': el => { if (!RO) openEditor(el.dataset.type, el.dataset.id); },
+  'note-done': el => { if (!RO) noteChange(el, ns => ns.map(n => n.id === el.dataset.id ? {...n, status:'done'} : n), 'ทำเครื่องหมายโน้ตว่าดำเนินการแล้ว'); },
+  'note-del': el => { if (!RO) noteChange(el, ns => ns.filter(n => n.id !== el.dataset.id), 'ลบโน้ตแล้ว', true); },
   import: () => $('#file').click(),
   'remove-sample': () => { if (dlg.open) closeEditor(true); removeSample(); },
   wipe: () => {
@@ -1739,7 +2106,7 @@ document.addEventListener('change', e => {
   if (el.dataset.set) {
     const key = el.dataset.set;
     db.settings[key] = ['be','showTh','showIntl'].includes(key) ? el.value === '1' : key === 'theme' ? el.value : Number(el.value);
-    save(); render(); return;
+    save(); render(); done('บันทึกการตั้งค่าแล้ว'); return;
   }
   if (el.dataset.filter) {
     const [page, key] = el.dataset.filter.split('.');
@@ -1750,6 +2117,7 @@ document.addEventListener('change', e => {
     if (locked()) { el.checked = !el.checked; return; }
     const t = byId('tasks', el.dataset.done);
     setStatus(t, el.checked ? 'done' : 'todo'); save(); render();
+    done(el.checked ? `ทำเครื่องหมาย${quoted('tasks', t)} ว่าเสร็จแล้ว` : `เปลี่ยน${quoted('tasks', t)} กลับเป็นยังไม่เสร็จ`);
     if (dlg.open && !ed) dlg.dataset.view === 'alerts' ? showAlerts() : dlg.dataset.view === 'summary' ? showMeetingSummary(dlg.dataset.meeting) : showPerson(dlg.dataset.person);
     else if (ed?.type === 'task' && ed.d.id === t.id) { ed.d.status = t.status; drawEditor(); }
     return;
@@ -1760,8 +2128,10 @@ document.addEventListener('submit', e => {
   if (e.target.id !== 'quick' || locked()) return;
   const title = e.target.title.value.trim();
   if (!title) return;
-  db.tasks.push(NORM.tasks({title, due:today(), received:today()}));
+  const t = NORM.tasks({title, due:today(), received:today()});
+  db.tasks.push(t);
   save(); render(); $('#quick input').focus();
+  done(`เพิ่ม${quoted('tasks', t)} แล้ว`);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
@@ -1799,13 +2169,13 @@ document.addEventListener('drop', e => {
   e.preventDefault();
   const cut = data.indexOf(':'), type = data.slice(0, cut), x = byId(COLL[type], data.slice(cut + 1));
   if (!x) return;
-  if (z.dataset.dropStatus) setStatus(x, z.dataset.dropStatus);
+  if (z.dataset.dropStatus) { setStatus(x, z.dataset.dropStatus); done(`ย้าย${quoted(COLL[type], x)} ไปสถานะ “${(type === 'follow' ? FSTATUS : STATUS)[z.dataset.dropStatus] || z.dataset.dropStatus}”`); }
   else {
     const key = type === 'meeting' ? 'date' : type === 'task' ? 'due' : 'nextDate', old = x[key], to = z.dataset.dropDate;
     if (old === to) return render();
     x[key] = to; x.sample = false;
     if (type === 'task') x.repeatDay = 0;
-    toast(`เลื่อนไป ${fmt(to)}${type === 'meeting' && clashes(x).length ? ' (เวลาชนกับประชุมอื่น)' : ''}`, 'เลิกทำ', () => { x[key] = old; save(); render(); });
+    done(`เลื่อน${quoted(COLL[type], x)} ไป ${fmt(to)}${type === 'meeting' && clashes(x).length ? ' (เวลาชนกับประชุมอื่น)' : ''}`, 'เลิกทำ', () => { x[key] = old; save(); render(); });
   }
   save(); render();
 });
@@ -1849,6 +2219,7 @@ tick();
 setInterval(tick, 30000);
 if (SHARED) initShared();
 if (STATIC) initStatic();
+if (SUPA) initSupa();
 </script>
 </body>
 </html>
