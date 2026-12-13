@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="text-scale" content="scale">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>สมุดงาน (ดูอย่างเดียว)</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --bg:#eef1f5; --surface:#fff; --ink:#17202e; --muted:#5b6676; --line:#d7dde6;
+  --accent:#1f4e8c; --on-accent:#fff; --now:#c2410c; --danger:#b3261e; --warn:#8a5a00; --ok:#1d7347;
+  --task:#1f4e8c; --meeting:#7a3e9d; --follow:#0f766e;
+  /* สีประจำวันแบบไทย อาทิตย์-เสาร์ */
+  --d0:#d93a36; --d1:#e9b400; --d2:#e0609b; --d3:#2f9e57; --d4:#ee7d22; --d5:#2f86d6; --d6:#8250b8;
+  --thumb:#7b8798; color-scheme:light;
+  accent-color:var(--accent); scrollbar-color:var(--thumb) var(--bg);
+}
+:root[data-theme=dark]{
+  --bg:#12161d; --surface:#1b212b; --ink:#e7ebf1; --muted:#9aa5b5; --line:#2f3846;
+  --accent:#7fb0f0; --on-accent:#0e1a2b; --now:#ffa057; --danger:#ff8a80; --warn:#f0c060; --ok:#6fd39b;
+  --task:#7fb0f0; --meeting:#cf9ae8; --follow:#5fd0c2; --thumb:#6b7789; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:0.9375rem/1.6 Sarabun,"Leelawadee UI","Noto Sans Thai",Thonburi,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 12px;white-space:nowrap}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+button.danger{color:var(--danger)}
+button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;white-space:normal;text-align:left}
+input,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;max-width:100%}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent);flex:none}
+textarea{width:100%;resize:vertical;min-height:70px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-size:1.5rem;margin:0;line-height:1.35}
+h2{font-size:1.0625rem;margin:22px 0 8px}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:100vh}
+.side{background:var(--surface);border-right:1px solid var(--line);padding:14px 10px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px}
+.brand{font-size:1.25rem;font-weight:700;padding:0 10px 12px}
+.side button{border:0;background:none;text-align:left;padding:8px 10px;display:flex;gap:9px;align-items:center}
+.side button[aria-current=page]{background:var(--bg);font-weight:700;box-shadow:inset 3px 0 0 var(--accent)}
+.badge{margin-left:auto;background:var(--danger);color:var(--surface);border-radius:99px;font-size:0.6875rem;min-width:19px;padding:0 5px;text-align:center;font-weight:700}
+.main{padding:14px 22px 60px;max-width:1180px;width:100%}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.top input{flex:1;min-width:160px}
+.banner{background:var(--surface);border:1px solid var(--warn);border-radius:8px;padding:8px 12px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner span{flex:1;min-width:200px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dayhead{border-top:10px solid var(--day);background:var(--surface);border-radius:4px 4px 10px 10px;padding:14px 18px;margin-bottom:14px}
+.dayhead p{margin:2px 0 0;color:var(--muted)}
+.quick{display:flex;gap:8px}.quick input{flex:1}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:0 22px;align-items:start}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .grow{flex:1;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.row .grow:hover b{text-decoration:underline}
+.row b{font-weight:600}
+.row.done b{text-decoration:line-through;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--muted);font-size:0.8125rem}
+.empty{padding:14px;color:var(--muted);text-align:center;background:var(--surface);border:1px dashed var(--line);border-radius:8px}
+.pill{border:1px solid currentColor;border-radius:4px;padding:0 6px;font-size:0.75rem;line-height:1.6;white-space:nowrap}
+.p0{color:var(--danger);font-weight:700}.p1{color:var(--warn)}.p2,.p3{color:var(--muted)}
+.late{color:var(--danger);font-weight:600}
+.al-late{color:var(--danger);font-weight:700}.al-now{color:var(--now);font-weight:700}.al-soon{color:var(--warn)}
+.chip.lv-late{outline:2px solid var(--danger);outline-offset:-2px}.chip.lv-now{outline:2px solid var(--now);outline-offset:-2px}.chip.lv-soon{outline:1px dashed var(--warn);outline-offset:-1px}
+#bell .badge{display:inline-block;margin-left:6px}
+.banner.alert{border-color:var(--now)}.good{color:var(--ok)}
+.bar{display:inline-block;width:60px;height:6px;background:var(--line);border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:5px}
+.bar i{display:block;height:100%;background:var(--ok)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.filters label{display:flex;gap:5px;align-items:center;font-size:0.8125rem;color:var(--muted)}
+.kanban{display:grid;grid-template-columns:repeat(5,minmax(180px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.kcol{background:var(--line);border-radius:8px;padding:8px;min-height:220px}
+.kcol h3{margin:0 0 8px;font-size:0.875rem}
+.card{background:var(--surface);border-radius:6px;padding:8px 10px;margin-bottom:8px;cursor:grab;overflow-wrap:anywhere;display:block;width:100%;text-align:left;white-space:normal}
+.over{outline:2px dashed var(--accent);outline-offset:-2px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.dow{background:var(--surface);text-align:center;font-weight:700;padding:5px;border-bottom:5px solid var(--day)}
+.cell{background:var(--surface);min-height:108px;padding:4px;cursor:pointer;min-width:0}
+.cal.week .cell{min-height:340px}
+.cell.out{background:var(--bg);color:var(--muted)}
+.num{border:0;background:none;padding:0 6px;min-inline-size:24px;border-radius:99px;font-weight:600}
+.cell.today .num{background:var(--day);color:#fff}
+.chip{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border-radius:3px;padding:1px 5px;margin-top:3px;font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;cursor:grab}
+.cal.week .chip{white-space:normal;overflow-wrap:anywhere}
+.chip.done{opacity:.55;text-decoration:line-through}
+.t-task{--c:var(--task)}.t-meeting{--c:var(--meeting)}.t-follow{--c:var(--follow)}
+.hol{display:block;font-size:0.7188rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere;text-align:left}
+button.hol{width:100%;border:0;background:none;padding:0;white-space:normal;cursor:pointer}
+.h-th{color:var(--danger);font-weight:600}.h-intl{color:var(--muted)}.h-custom{color:var(--now);font-weight:700}
+.cell.off{background:color-mix(in srgb,var(--danger) 8%,var(--surface))}.cell.off.out{background:var(--bg)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:0.8125rem;margin:8px 0}
+.legend span{border-left:4px solid var(--c);padding-left:6px}
+/* โหมดดูอย่างเดียว (หน้าแชร์): ซ่อนทุกปุ่มที่เปลี่ยนข้อมูล */
+body.ro :is([data-act="new"],[data-act="add-on"],[data-act="save"],[data-act="delete"],[data-act="del-item"],[data-act="add-check"],[data-act="add-log"],[data-act="add-name"],[data-act="add-action"],[data-act="to-task"],[data-act="follow-from-task"],[data-act="summary-auto"],[data-act="summary-tasks"],[data-act="import"],[data-act="wipe"],[data-act="remove-sample"],[data-act="export-json"],[data-act="notify"],#quick){display:none!important}
+body.ro :is(input,textarea,select):disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+dialog{width:min(720px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--surface);color:var(--ink)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(10,15,25,.55);overflow:hidden;overscroll-behavior:contain}
+.dh,.df{display:flex;gap:8px;align-items:center;padding:11px 16px;position:sticky;background:var(--surface);z-index:2;flex-wrap:wrap}
+.dh{top:0;border-bottom:1px solid var(--line);justify-content:space-between}
+.dh h2{margin:0}
+.df{bottom:0;border-top:1px solid var(--line)}
+.df .sp{flex:1}
+.db{padding:14px 16px}
+.f{display:block;margin-bottom:11px}
+.f>span{display:block;font-size:0.8125rem;font-weight:600;margin-bottom:2px}
+.f input,.f select{width:100%}
+.f small{color:var(--muted);display:block;min-height:1em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
+.line{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.line>input[type=text]{flex:1;min-width:0}
+.action{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.action>input{width:100%;min-width:0}
+.action>div{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
+.tag{display:inline-flex;gap:4px;align-items:center;background:var(--bg);border-radius:99px;padding:1px 4px 1px 10px;margin:0 5px 5px 0}
+.tag button{border:0;background:none;padding:0 5px}
+.warnbox{color:var(--danger);font-weight:600;margin-bottom:10px}
+pre.report{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;font:inherit}
+.toasts{position:fixed;right:14px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:50;max-width:min(380px,92vw)}
+.toast{background:var(--ink);color:var(--surface);border-radius:8px;padding:9px 13px;display:flex;gap:12px;align-items:center}
+.toast button{background:none;color:inherit;border-color:currentColor}
+@media (max-width:50em){
+  .app{display:block}
+  .side{position:fixed;z-index:20;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:3px;border-right:0;border-top:1px solid var(--line)}
+  .brand{display:none}
+  .side button{flex:1;flex-direction:column;gap:0;padding:3px 0;font-size:0.6562rem;justify-content:center;position:relative;min-width:0}
+  .side button[aria-current=page]{box-shadow:inset 0 3px 0 var(--accent)}
+  .side .badge{position:absolute;top:0;right:2px;min-width:16px;font-size:0.625rem}
+  .main{padding:10px 10px 90px}
+  .cols,.g2,.g3,.action{grid-template-columns:minmax(0,1fr)}
+  .cell{min-height:70px;padding:2px}
+  .cal:not(.week) .hol{font-size:0.5625rem;white-space:nowrap;overflow:hidden;text-overflow:clip}
+  .cal .chip{font-size:0.625rem;padding:0 2px;white-space:nowrap;text-overflow:clip}
+  .cal.week{grid-template-columns:1fr}
+  .cal.week .dow{display:none}
+  .cal.week .cell{min-height:60px}
+  .cal.week .chip{font-size:0.8125rem;padding:2px 6px;white-space:normal}
+  .toasts{bottom:70px}
+}
+/* ไทม์ไลน์: คอลัมน์แรกเป็นชื่อ (ติดซ้ายเวลาเลื่อน) ที่เหลือเป็นวัน */
+.tl-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.tl-ctl .sep{inline-size:1px;block-size:1.4rem;background:var(--line);margin:0 4px}
+.tl-scroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.tl{--name-w:11rem;display:grid;grid-template-columns:var(--name-w) repeat(var(--n),minmax(1.75rem,1fr));min-inline-size:min-content;position:relative}
+.tl-day{text-align:center;padding:2px 0;font-size:.8125rem;line-height:1.25;border-bottom:1px solid var(--line);background:var(--surface);z-index:1;display:flex;flex-direction:column}
+.tl-day small{font-size:.6875rem;color:var(--muted)}
+.tl-day.we,.tl-col.we{background:color-mix(in srgb,var(--muted) 8%,var(--surface))}
+.tl-day.off,.tl-col.off{background:color-mix(in srgb,var(--danger) 12%,var(--surface))}
+.tl-day.today{font-weight:700;color:var(--now)}
+.tl-col{pointer-events:none;position:relative;z-index:0}
+.tl-col.today{background:color-mix(in srgb,var(--now) 9%,var(--surface))}
+.tl-todayline{position:absolute;inset-block:0;inset-inline-start:calc(50% - 1px);inline-size:2px;background:var(--now);z-index:2}
+.tl-rowline{grid-column:1 / -1;border-bottom:1px solid var(--line);pointer-events:none;z-index:0}
+.tl-name{position:sticky;inset-inline-start:0;z-index:3;background:var(--surface);padding:3px 8px;display:flex;flex-direction:column;justify-content:center;min-inline-size:0;border-inline-end:1px solid var(--line);grid-column:1}
+.tl-name b{font-size:.8125rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-name small{font-size:.6875rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-corner{z-index:4;font-size:.75rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.tl-sec{background:var(--bg)}
+.tl-bar,.tl-meet,.tl-late{align-self:center;block-size:1.5rem;min-inline-size:0;z-index:1;border-radius:6px;padding:0 6px;font-size:.75rem;overflow:hidden;display:flex;align-items:center;gap:.25rem;margin-block:2px}
+.tl-bar span,.tl-meet span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-bar.doing{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.tl-bar.waiting{background:color-mix(in srgb,var(--warn) 30%,var(--surface));border-color:var(--warn)}
+.tl-bar.todo{background:var(--surface);border:1.5px dashed var(--accent)}
+.tl-bar.is-late{border-inline-end-width:0;border-start-end-radius:0;border-end-end-radius:0}
+.tl-bar.tl-clip-l{border-start-start-radius:0;border-end-start-radius:0}
+.tl-bar.tl-clip-l::before{content:'◀ ';font-size:.625rem}
+.tl-bar.tl-clip-r{border-start-end-radius:0;border-end-end-radius:0}
+.tl-bar.tl-clip-r::after{content:' ▶';font-size:.625rem}
+.tl-bar.tl-open{border-inline-end:3px dotted var(--on-accent)}
+.tl-bar.todo.tl-open{border-inline-end:3px dotted var(--accent)}
+.tl-late{background:repeating-linear-gradient(135deg,var(--danger) 0 5px,color-mix(in srgb,var(--danger) 70%,var(--ink)) 5px 10px);border:1px solid var(--danger);color:var(--surface);font-weight:600;border-start-start-radius:0;border-end-start-radius:0}
+.tl-late span{overflow:hidden;white-space:nowrap}
+.tl-meet{background:color-mix(in srgb,var(--meeting) 22%,var(--surface));border-color:var(--meeting)}
+.tl-meet.past{opacity:.6}
+.tl-meet.now{background:var(--meeting);color:var(--surface);font-weight:700}
+@media (max-width:50em){.tl{--name-w:7rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="nav" aria-label="เมนูหลัก"></nav>
+  <div class="main">
+    <header class="top">
+      <input id="q" type="search" placeholder="ค้นหาทุกหมวด (กด /)" aria-label="ค้นหาทุกหมวด">
+      <button class="primary" data-act="new" data-type="task">+ งาน</button>
+      <button data-act="new" data-type="meeting">+ ประชุม</button>
+      <button data-act="new" data-type="follow">+ ประสานงาน</button>
+      <button id="bell" data-act="alerts">🔔 แจ้งเตือน</button>
+      <button data-act="settings">ตั้งค่า</button>
+    </header>
+    <div id="banners"></div>
+    <main id="view"></main>
+  </div>
+</div>
+<dialog id="dlg"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript>ต้องเปิดใช้ JavaScript</noscript>
+<script>
+'use strict';
+/* ---------- ค่าคงที่ ---------- */
+const KEY = 'worknote.v1', VERSION = 1;
+/* SHARED: เวอร์ชันที่เผยแพร่ให้คนอื่นดู (เก็บข้อมูลใน db ของแพลตฟอร์ม ไม่ใช่ localStorage) */
+const SHARED = false;
+/* STATIC: เวอร์ชันวางบนเว็บสาธารณะ (เช่น GitHub Pages) อ่านข้อมูลจากไฟล์ data.json ดูอย่างเดียวเสมอ */
+const STATIC = true;
+const HOSTED = SHARED || STATIC;
+let RO = HOSTED, ready = !HOSTED; /* RO = ดูอย่างเดียว, ready = โหลดข้อมูลจริงครบแล้ว */
+const locked = () => HOSTED && (RO || !ready);
+/* ถามยืนยัน: เครื่องตัวเองใช้ confirm() เหมือนเดิม ส่วนหน้าแชร์ใช้กล่องในหน้า (confirm ถูกปิดกั้น) */
+function confirmSync(msg, yes) { if (!SHARED) return confirm(msg); askDialog(msg, yes); return false; }
+const MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const DAYS = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const PRIO = ['ด่วนมาก','สูง','ปกติ','ต่ำ'];
+const STATUS = {todo:'ยังไม่เริ่ม', doing:'กำลังทำ', waiting:'รอคนอื่น', done:'เสร็จ', cancel:'ยกเลิก'};
+const FSTATUS = {them:'รอเขาตอบ', us:'รอเราตอบ', closed:'จบแล้ว'};
+const CHANNELS = ['โทร','อีเมล','LINE','พบตัว','อื่น ๆ'];
+const REPEAT = {'':'ไม่ทำซ้ำ', daily:'ทุกวัน', weekly:'ทุกสัปดาห์', monthly:'ทุกเดือน'};
+const ICON = {task:'📌', meeting:'👥', follow:'📞'};
+const COLL = {task:'tasks', meeting:'meetings', follow:'follows', person:'contacts', holiday:'holidays'};
+
+/* ---------- ตัวช่วย ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const clone = o => JSON.parse(JSON.stringify(o));
+const pad = n => String(n).padStart(2, '0');
+
+/* วันที่ทั้งหมดเป็นข้อความ YYYY-MM-DD ตามเวลาของเครื่อง */
+const ymd = d => `${String(d.getFullYear()).padStart(4,'0')}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pdate = s => { const [y,m,d] = s.split('-').map(Number); const x = new Date(2000, m-1, d); x.setFullYear(y); return x; };
+const today = () => ymd(new Date());
+const nowTime = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const addDays = (s, n) => { const d = pdate(s); d.setDate(d.getDate() + n); return ymd(d); };
+const addMonths = (s, n, day) => { const d = pdate(s), want = day || d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); d.setDate(Math.min(want, new Date(d.getFullYear(), d.getMonth()+1, 0).getDate())); return ymd(d); };
+const diffDays = (a, b) => Math.round((pdate(b) - pdate(a)) / 864e5);
+const weekStart = s => addDays(s, -((pdate(s).getDay() + 6) % 7));
+const yr = y => db.settings.be ? y + 543 : y;
+const fmt = s => { if (!s) return ''; const d = pdate(s); return `${d.getDate()} ${MON[d.getMonth()]} ${yr(d.getFullYear())}`; };
+const fmtLong = s => { const d = pdate(s); return `วัน${DAYS[d.getDay()]}ที่ ${d.getDate()} ${MONTHS[d.getMonth()]} ${yr(d.getFullYear())}`; };
+const rel = s => { const n = diffDays(today(), s); return n === 0 ? 'วันนี้' : n === 1 ? 'พรุ่งนี้' : n === -1 ? 'เมื่อวาน' : fmt(s); };
+
+/* ---------- โครงสร้างข้อมูล ---------- */
+const str = v => typeof v === 'string' ? v : '';
+const arr = v => Array.isArray(v) ? v.filter(x => x != null) : [];
+const objs = v => arr(v).filter(x => typeof x === 'object');
+const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && ymd(pdate(v)) === v;
+const dstr = v => isDate(str(v)) ? v : '';
+const tstr = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(str(v)) ? v : '';
+const pick = (v, list, d) => list.includes(v) ? v : d;
+const logs = v => objs(v).map(l => ({id:str(l.id)||uid(), date:dstr(l.date), time:tstr(l.time), text:str(l.text)}));
+
+const NORM = {
+  tasks: t => ({id:str(t.id)||uid(), title:str(t.title), detail:str(t.detail), project:str(t.project), tags:arr(t.tags).map(String),
+    assigner:str(t.assigner), owner:str(t.owner), received:dstr(t.received), due:dstr(t.due),
+    priority:pick(t.priority,[0,1,2,3],2), status:pick(t.status,Object.keys(STATUS),'todo'),
+    checklist:objs(t.checklist).map(c => ({id:str(c.id)||uid(), text:str(c.text), done:!!c.done})),
+    links:arr(t.links).map(String), log:logs(t.log), repeat:pick(t.repeat,Object.keys(REPEAT),''), repeatDay:Number(t.repeatDay)||0,
+    spawned:!!t.spawned, meetingId:str(t.meetingId), doneAt:dstr(t.doneAt), sample:!!t.sample}),
+  meetings: m => ({id:str(m.id)||uid(), title:str(m.title), date:dstr(m.date)||today(), start:tstr(m.start), end:tstr(m.end), place:str(m.place),
+    attendees:arr(m.attendees).map(String), agenda:str(m.agenda), notes:str(m.notes), decisions:str(m.decisions),
+    actions:objs(m.actions).map(a => ({id:str(a.id)||uid(), text:str(a.text), who:str(a.who), due:dstr(a.due), taskId:str(a.taskId)})), sample:!!m.sample}),
+  follows: f => ({id:str(f.id)||uid(), topic:str(f.topic), contactId:str(f.contactId), dept:str(f.dept), channel:pick(f.channel,CHANNELS,'โทร'),
+    taskId:str(f.taskId), status:pick(f.status,Object.keys(FSTATUS),'them'), nextDate:dstr(f.nextDate), since:dstr(f.since)||today(),
+    closedAt:dstr(f.closedAt), log:logs(f.log), sample:!!f.sample}),
+  contacts: c => ({id:str(c.id)||uid(), name:str(c.name), role:str(c.role), dept:str(c.dept), phone:str(c.phone), email:str(c.email), line:str(c.line), sample:!!c.sample}),
+  holidays: h => { const from = dstr(h.from) || today(), to = dstr(h.to);
+    return {id:str(h.id)||uid(), name:str(h.name), from, to:to >= from ? to : from, type:pick(h.type,Object.keys(HOL_TYPE),'emergency'), repeat:pick(h.repeat,['','yearly'],''), note:str(h.note)}; }
+};
+function normalize(raw) {
+  const s = raw.settings || {};
+  const out = {version:VERSION, settings:{be:s.be !== false, theme:pick(s.theme,['auto','light','dark'],'auto'), notify:!!s.notify,
+    showTh:s.showTh !== false, showIntl:s.showIntl !== false,
+    remindDays:pick(s.remindDays,[0,1,2,3,5,7],3), meetMin:pick(s.meetMin,[5,15,30,60],15),
+    lastExport:dstr(s.lastExport), firstUse:dstr(s.firstUse)||today()}};
+  for (const k in NORM) out[k] = objs(raw[k]).map(NORM[k]);
+  return out;
+}
+
+/* ---------- บันทึก/โหลด ---------- */
+let db, saveError = '', foundNothing = false;
+function load() {
+  if (HOSTED) { db = normalize({}); return; } /* ข้อมูลจริงมาจาก initShared() / initStatic() */
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { saveError = 'เบราว์เซอร์นี้ไม่ให้บันทึกข้อมูล ปิดหน้าแล้วข้อมูลจะหาย'; }
+  if (raw) {
+    try { db = normalize(JSON.parse(raw)); return; }
+    catch (e) {
+      try { localStorage.setItem(KEY + '.broken.' + Date.now(), raw); } catch (_) {}
+      saveError = 'อ่านข้อมูลเดิมไม่ได้ เก็บสำเนาไว้ในเบราว์เซอร์แล้ว ให้ Import ไฟล์สำรองล่าสุด';
+    }
+    db = normalize({});
+    return;
+  }
+  foundNothing = true;
+  db = sampleData(); // ยังไม่เขียนลงเครื่องจนกว่าผู้ใช้จะแก้ไข กันข้อมูลตัวอย่างไปทับของจริง
+}
+function save() {
+  if (SHARED) return sharedSave();
+  if (STATIC) return staticSave();
+  try { localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch (e) { saveError = 'บันทึกไม่สำเร็จ (พื้นที่เต็มหรือถูกปิดกั้น) ให้ Export ข้อมูลเก็บไว้ทันที'; renderBanners(); }
+}
+
+/* ---------- การค้นข้อมูล ---------- */
+const byId = (coll, id) => db[coll].find(x => x.id === id);
+const pname = id => byId('contacts', id)?.name || '';
+function personId(name, extra = {}) {
+  name = str(name).trim();
+  if (!name) return '';
+  const hit = db.contacts.find(c => c.name.trim().toLowerCase() === name.toLowerCase());
+  if (hit) return hit.id;
+  const c = NORM.contacts({name, ...extra});
+  db.contacts.push(c);
+  return c.id;
+}
+const isOpen = t => t.status !== 'done' && t.status !== 'cancel';
+const isLate = t => isOpen(t) && t.due && t.due < today();
+const progress = t => t.checklist.length ? Math.round(t.checklist.filter(c => c.done).length / t.checklist.length * 100) : (t.status === 'done' ? 100 : 0);
+const endTime = m => m.end && m.end > m.start ? m.end : (Number(m.start.slice(0,2)) >= 23 ? '23:59' : pad(Number(m.start.slice(0,2)) + 1) + m.start.slice(2));
+const clashes = m => !m.start ? [] : db.meetings.filter(o => o.id !== m.id && o.date === m.date && o.start && o.start < endTime(m) && m.start < endTime(o));
+const sortTasks = list => list.sort((a,b) => (!isOpen(a) - !isOpen(b)) || (a.due||'9999').localeCompare(b.due||'9999') || a.priority - b.priority);
+const sortMeet = list => list.sort((a,b) => (a.date + a.start).localeCompare(b.date + b.start));
+
+/* ---------- เรื่องที่ต้องเตือน ---------- */
+const level = d => { if (!d) return ''; const n = diffDays(today(), d); return n < 0 ? 'late' : n === 0 ? 'now' : n <= db.settings.remindDays ? 'soon' : ''; };
+/* ประชุมที่จบไปแล้วไม่ต้องเตือน */
+const meetLevel = m => { const v = level(m.date); return v === 'late' || (v === 'now' && m.start && endTime(m) <= nowTime()) ? '' : v; };
+function alerts() {
+  const out = [];
+  const add = (lv, type, rec, date, title) => { if (lv) out.push({lv, type, rec, date, title}); };
+  db.tasks.filter(isOpen).forEach(t => add(level(t.due), 'task', t, t.due, t.title));
+  db.follows.filter(f => f.status !== 'closed').forEach(f => add(level(f.nextDate), 'follow', f, f.nextDate, f.topic));
+  db.meetings.forEach(m => {
+    add(meetLevel(m), 'meeting', m, m.date, m.title);
+    /* Action Item ที่ยังไม่ได้สร้างเป็นงาน (ไม่มีสถานะเสร็จ จึงไม่เตือนย้อนหลัง) */
+    m.actions.filter(a => !byId('tasks', a.taskId) && level(a.due) !== 'late').forEach(a => add(level(a.due), 'action', {...a, meeting:m}, a.due, a.text));
+  });
+  return out.sort((a,b) => a.date.localeCompare(b.date));
+}
+const LEVELS = {late:'เลยกำหนด', now:'วันนี้', soon:'ใกล้ถึง'};
+const countText = list => Object.entries(LEVELS).map(([k,n]) => { const c = list.filter(a => a.lv === k).length; return c ? `${n} ${c}` : ''; }).filter(Boolean).join(', ');
+
+function setStatus(t, status) {
+  if (t.status === status) return;
+  t.log.push({id:uid(), date:today(), time:nowTime(), text:`เปลี่ยนสถานะ: ${STATUS[t.status]} เป็น ${STATUS[status]}`});
+  t.status = status;
+  t.doneAt = status === 'done' ? today() : '';
+  t.sample = false;
+  spawnNext(t);
+}
+/* งานทำซ้ำ: เสร็จแล้วสร้างรอบถัดไปครั้งเดียว */
+function spawnNext(t) {
+  if (t.status !== 'done' || !t.repeat || t.spawned) return;
+  const base = t.due || today();
+  const day = t.repeatDay || pdate(base).getDate();
+  const step = d => t.repeat === 'daily' ? addDays(d,1) : t.repeat === 'weekly' ? addDays(d,7) : addMonths(d,1,day);
+  let due = step(base);
+  while (due < today()) due = step(due);
+  t.spawned = true;
+  db.tasks.push(NORM.tasks({...clone(t), id:uid(), status:'todo', due, repeatDay:day, received:today(), doneAt:'', spawned:false, log:[], meetingId:'',
+    checklist:t.checklist.map(c => ({text:c.text, done:false}))}));
+  toast(`สร้างงานรอบถัดไป กำหนด ${fmt(due)}`);
+}
+
+/* ---------- ข้อมูลตัวอย่าง ---------- */
+function sampleData() {
+  const t = today(), s = true;
+  return normalize({
+    contacts:[
+      {id:'s-c1', name:'คุณสมหญิง (ตัวอย่าง)', role:'หัวหน้าฝ่าย', dept:'บริหาร', phone:'081-000-0000', sample:s},
+      {id:'s-c2', name:'คุณวิชัย (ตัวอย่าง)', role:'เจ้าหน้าที่จัดซื้อ', dept:'จัดซื้อ', email:'wichai@example.com', line:'wichai.ex', sample:s}],
+    tasks:[
+      {id:'s-t1', title:'จัดทำรายงานประจำเดือน (ตัวอย่าง)', project:'งานประจำ', assigner:'s-c1', received:addDays(t,-5), due:t, priority:1, status:'doing', repeat:'monthly',
+        checklist:[{text:'รวบรวมตัวเลข', done:true},{text:'ทำกราฟ'},{text:'ส่งหัวหน้าตรวจ'}], sample:s},
+      {id:'s-t2', title:'ขอใบเสนอราคาครุภัณฑ์ (ตัวอย่าง)', project:'จัดซื้อ', assigner:'s-c1', received:addDays(t,-7), due:addDays(t,-1), priority:0, status:'waiting', sample:s},
+      {id:'s-t3', title:'ปรับปรุงทะเบียนเอกสาร (ตัวอย่าง)', project:'งานประจำ', due:addDays(t,4), tags:['เอกสาร'], sample:s}],
+    follows:[
+      {id:'s-f1', topic:'ติดตามใบเสนอราคา (ตัวอย่าง)', contactId:'s-c2', dept:'จัดซื้อ', channel:'LINE', taskId:'s-t2', status:'them', since:addDays(t,-3), nextDate:t,
+        log:[{date:addDays(t,-3), time:'10:15', text:'ส่งรายการให้แล้ว รอราคาจากผู้ขาย'}], sample:s}],
+    meetings:[
+      {id:'s-m1', title:'ประชุมทีมประจำสัปดาห์ (ตัวอย่าง)', date:t, start:'09:00', end:'10:00', place:'ห้องประชุม 1', attendees:['s-c1','s-c2'],
+        agenda:'1. ความคืบหน้างาน\n2. ปัญหาที่พบ', notes:'', decisions:'',
+        actions:[{text:'สรุปงบประมาณคงเหลือ', who:'s-c2', due:addDays(t,3)}], sample:s}]
+  });
+}
+function removeSample() {
+  const used = new Set();
+  db.tasks.filter(x => !x.sample).forEach(x => used.add(x.assigner).add(x.owner));
+  db.follows.filter(x => !x.sample).forEach(x => used.add(x.contactId));
+  db.meetings.filter(x => !x.sample).forEach(x => { x.attendees.forEach(i => used.add(i)); x.actions.forEach(a => used.add(a.who)); });
+  for (const k of ['tasks','meetings','follows']) db[k] = db[k].filter(x => !x.sample);
+  db.contacts = db.contacts.filter(c => !c.sample || used.has(c.id));
+  save(); render(); toast('ลบข้อมูลตัวอย่างแล้ว');
+}
+/* ---------- วันหยุด ---------- */
+const HOL_TYPE = {emergency:'วันหยุดฉุกเฉิน', company:'วันหยุดบริษัท', personal:'วันหยุดส่วนตัว'};
+const HOL_ICON = {th:'🏖️', intl:'🌍', emergency:'🚨', company:'🏢', personal:'🌴'};
+
+/* วันหยุดไทยที่ตรงวันเดิมทุกปี [เดือน-วัน, ชื่อ, หมายเหตุ] ใช้กับปีที่ยังไม่มีตารางด้านล่าง */
+const TH_FIXED = [
+  ['01-01','วันขึ้นปีใหม่'], ['04-06','วันจักรี'], ['04-13','วันสงกรานต์'], ['04-14','วันสงกรานต์'], ['04-15','วันสงกรานต์'],
+  ['05-01','วันแรงงานแห่งชาติ','ธนาคาร/เอกชน'], ['05-04','วันฉัตรมงคล'], ['06-03','วันเฉลิมพระชนมพรรษาสมเด็จพระราชินี'],
+  ['07-28','วันเฉลิมพระชนมพรรษาพระมหากษัตริย์'], ['08-12','วันแม่แห่งชาติ'], ['10-13','วันนวมินทรมหาราช'], ['10-23','วันปิยมหาราช'],
+  ['12-05','วันพ่อแห่งชาติ'], ['12-10','วันรัฐธรรมนูญ'], ['12-31','วันสิ้นปี']
+];
+/* ปีที่มีวันพุทธและวันชดเชยครบ (ค.ศ.) ตรวจกับประกาศ ครม. และ ธปท. */
+const TH_YEARS = {
+  2026: [
+    ['01-01','วันขึ้นปีใหม่'], ['01-02','วันหยุดราชการเพิ่มเป็นกรณีพิเศษ'], ['03-03','วันมาฆบูชา'], ['04-06','วันจักรี'],
+    ['04-13','วันสงกรานต์'], ['04-14','วันสงกรานต์'], ['04-15','วันสงกรานต์'], ['05-01','วันแรงงานแห่งชาติ','ธนาคาร/เอกชน'],
+    ['05-04','วันฉัตรมงคล'], ['05-13','วันพืชมงคล','เฉพาะส่วนราชการ'], ['05-31','วันวิสาขบูชา'], ['06-01','ชดเชยวันวิสาขบูชา'],
+    ['06-03','วันเฉลิมพระชนมพรรษาสมเด็จพระราชินี'], ['07-28','วันเฉลิมพระชนมพรรษาพระมหากษัตริย์'], ['07-29','วันอาสาฬหบูชา'],
+    ['07-30','วันเข้าพรรษา'], ['08-12','วันแม่แห่งชาติ'], ['10-13','วันนวมินทรมหาราช'], ['10-16','วันหยุดพิเศษเฉพาะกรุงเทพฯ','ประชุม IMF-World Bank'],
+    ['10-23','วันปิยมหาราช'], ['12-05','วันพ่อแห่งชาติ'], ['12-07','ชดเชยวันพ่อแห่งชาติ'], ['12-10','วันรัฐธรรมนูญ'], ['12-31','วันสิ้นปี']
+  ],
+  2027: [
+    ['01-01','วันขึ้นปีใหม่'], ['02-21','วันมาฆบูชา','ตรงวันอาทิตย์'], ['02-22','ชดเชยวันมาฆบูชา'], ['04-06','วันจักรี'],
+    ['04-13','วันสงกรานต์'], ['04-14','วันสงกรานต์'], ['04-15','วันสงกรานต์'], ['05-01','วันแรงงานแห่งชาติ','ธนาคาร/เอกชน ตรงวันเสาร์'],
+    ['05-03','ชดเชยวันแรงงานแห่งชาติ','ธนาคาร/เอกชน'], ['05-04','วันฉัตรมงคล'], ['05-20','วันวิสาขบูชา'],
+    ['06-03','วันเฉลิมพระชนมพรรษาสมเด็จพระราชินี'], ['07-18','วันอาสาฬหบูชา','ตรงวันอาทิตย์'], ['07-19','ชดเชยวันอาสาฬหบูชา (ตรงกับวันเข้าพรรษา)'],
+    ['07-28','วันเฉลิมพระชนมพรรษาพระมหากษัตริย์'], ['08-12','วันแม่แห่งชาติ'], ['10-13','วันนวมินทรมหาราช'],
+    ['10-23','วันปิยมหาราช','ตรงวันเสาร์'], ['10-25','ชดเชยวันปิยมหาราช'], ['12-05','วันพ่อแห่งชาติ','ตรงวันอาทิตย์'],
+    ['12-06','ชดเชยวันพ่อแห่งชาติ'], ['12-10','วันรัฐธรรมนูญ'], ['12-31','วันสิ้นปี']
+  ]
+};
+const TH_NOTE = {
+  2026: 'ปี 2569: ตามประกาศวันหยุดราชการและวันหยุดธนาคาร',
+  2027: 'ปี 2570: ใช้ประกาศวันหยุดของ ธปท. ที่ลงราชกิจจานุเบกษาแล้ว (ตรงกับวันหยุดราชการเป็นส่วนใหญ่) ส่วน ครม. ยังไม่ประกาศวันหยุดราชการ ถ้ามีประกาศเพิ่มหรือเปลี่ยน ให้เพิ่มวันหยุดเอง'
+};
+const CNY = {2026:'02-17', 2027:'02-06', 2028:'01-26', 2029:'02-13', 2030:'02-03'};
+
+function easter(y) { /* วิธีคำนวณแบบเกรกอเรียน */
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25),
+    g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+    l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), t = h + l - 7 * m + 114;
+  return `${y}-${pad(Math.floor(t / 31))}-${pad(t % 31 + 1)}`;
+}
+const nthDow = (y, m, dow, n) => ymd(new Date(y, m - 1, 1 + (dow - new Date(y, m - 1, 1).getDay() + 7) % 7 + 7 * (n - 1)));
+
+const builtCache = {};
+function builtIn(y) {
+  if (builtCache[y]) return builtCache[y];
+  const map = {}, put = (d, h) => (map[d] ||= []).push(h);
+  (TH_YEARS[y] || TH_FIXED).forEach(([md, name, note]) => put(`${y}-${md}`, {kind:'th', name, note:note || '', off:true}));
+  const intl = (d, name) => put(d, {kind:'intl', name, note:'', off:false});
+  const e = easter(y);
+  intl(`${y}-02-14`, 'วันวาเลนไทน์'); intl(`${y}-03-08`, 'วันสตรีสากล'); intl(addDays(e, -2), 'Good Friday (วันศุกร์ประเสริฐ)'); intl(e, 'วันอีสเตอร์');
+  intl(`${y}-10-31`, 'วันฮาโลวีน'); intl(nthDow(y, 11, 4, 4), 'Thanksgiving (สหรัฐฯ)'); intl(`${y}-12-24`, 'คริสต์มาสอีฟ'); intl(`${y}-12-25`, 'วันคริสต์มาส');
+  if (CNY[y]) intl(`${y}-${CNY[y]}`, 'วันตรุษจีน');
+  return builtCache[y] = map;
+}
+/* วันหยุดที่ผู้ใช้เพิ่มเอง: ช่วงวัน และซ้ำทุกปีได้ */
+function customOn(ds) {
+  const y = ds.slice(0, 4), md = ds.slice(5);
+  return db.holidays.filter(h => h.repeat === 'yearly' ? y >= h.from.slice(0, 4) && md >= h.from.slice(5) && md <= h.to.slice(5) : ds >= h.from && ds <= h.to)
+    .map(h => ({kind:'custom', type:h.type, name:h.name, note:h.note, off:true, id:h.id}));
+}
+function holidaysOn(ds) {
+  const out = customOn(ds);
+  (builtIn(Number(ds.slice(0, 4)))[ds] || []).forEach(h => { if (h.kind === 'th' ? db.settings.showTh : db.settings.showIntl) out.push(h); });
+  return out;
+}
+const offHoliday = ds => holidaysOn(ds).find(h => h.off) || null;
+function nextOff(from, max = 400) {
+  for (let i = 1; i <= max; i++) { const d = addDays(from, i), h = offHoliday(d); if (h) return {date:d, h}; }
+  return null;
+}
+const holIcon = h => HOL_ICON[h.kind === 'custom' ? h.type : h.kind];
+const dateHint = v => {
+  if (!isDate(v)) return '';
+  const off = holidaysOn(v).filter(h => h.off);
+  return fmtLong(v) + (off.length ? ' ⚠ ตรงกับวันหยุด: ' + off.map(h => h.name).join(', ') : '');
+};
+
+/* ---------- หน้าจอวันหยุด ---------- */
+const holChip = h => h.id
+  ? `<button class="hol h-custom" data-act="open" data-type="holiday" data-id="${esc(h.id)}" title="${esc(HOL_TYPE[h.type])}: ${esc(h.name)}">${holIcon(h)} ${esc(h.name)}</button>`
+  : `<span class="hol h-${h.kind}" title="${esc(h.name)}${h.note ? ' (' + esc(h.note) + ')' : ''}">${holIcon(h)} ${esc(h.name)}</span>`;
+
+function holidayLine(t) {
+  const out = holidaysOn(t).map(h => `<p class="${h.off ? 'al-now' : ''}">${holIcon(h)} วันนี้: <b>${esc(h.name)}</b>${h.off ? ' (วันหยุด)' : ' (วันสำคัญ ไม่ใช่วันหยุด)'}</p>`);
+  const nx = nextOff(t);
+  if (nx) out.push(`<p>วันหยุดถัดไป: ${esc(nx.h.name)} ${fmt(nx.date)} (อีก ${diffDays(t, nx.date)} วัน)</p>`);
+  return out.join('');
+}
+const customRec = c => ({from:c.from, to:c.to, h:{kind:'custom', type:c.type, name:c.name, note:c.note, off:true, id:c.id, repeat:c.repeat}});
+function holidayRows(y) {
+  const rows = [], map = builtIn(y);
+  for (const ds in map) map[ds].forEach(h => { if (h.kind === 'th' ? db.settings.showTh : db.settings.showIntl) rows.push({from:ds, to:ds, h}); });
+  db.holidays.forEach(c => {
+    const r = customRec(c);
+    if (c.repeat === 'yearly') { if (y < Number(c.from.slice(0, 4))) return; r.from = y + c.from.slice(4); r.to = y + c.to.slice(4); }
+    else if (c.from.slice(0, 4) > String(y) || c.to.slice(0, 4) < String(y)) return;
+    rows.push(r);
+  });
+  return rows.sort((a, b) => a.from.localeCompare(b.from) || (b.h.kind === 'custom') - (a.h.kind === 'custom'));
+}
+function holRow({from, to, h}) {
+  const when = from === to ? `${DAYS[pdate(from).getDay()]} ${fmt(from)}` : `${fmt(from)} – ${fmt(to)} (${diffDays(from, to) + 1} วัน)`;
+  const label = h.kind === 'custom' ? HOL_TYPE[h.type] + (h.repeat === 'yearly' ? ' ซ้ำทุกปี' : '') : h.kind === 'th' ? 'วันหยุด' : 'วันสำคัญสากล (ไม่ใช่วันหยุด)';
+  const body = `<b>${holIcon(h)} ${esc(h.name)}</b><span class="meta"><span>${when}</span><span class="pill h-${h.kind}">${label}</span>${h.note ? `<span>${esc(h.note)}</span>` : ''}</span>`;
+  return h.id ? `<div class="row"><button class="grow" data-act="open" data-type="holiday" data-id="${esc(h.id)}">${body}</button></div>`
+    : `<div class="row" data-date="${from}"><div class="grow" style="cursor:auto">${body}</div></div>`;
+}
+function viewHolidays() {
+  const s = db.settings, sel = (k, on) => `<select data-set="${k}"><option value="1" ${on ? 'selected' : ''}>แสดง</option><option value="0" ${on ? '' : 'selected'}>ซ่อน</option></select>`;
+  const note = TH_NOTE[holYear] || 'ปีนี้ยังไม่มีข้อมูลวันพุทธและวันชดเชย จึงแสดงเฉพาะวันที่ตรงวันเดิมทุกปี ถ้ามีประกาศ ให้เพิ่มวันหยุดเอง';
+  return `<div class="head"><h1>วันหยุด</h1><button class="primary" data-act="new" data-type="holiday">+ วันหยุดฉุกเฉิน</button></div>
+  <div class="filters"><button data-act="hol-year" data-n="-1" aria-label="ปีก่อนหน้า">‹</button><b>${yr(holYear)}</b><button data-act="hol-year" data-n="1" aria-label="ปีถัดไป">›</button>
+  <button data-act="hol-year" data-n="0">ปีนี้</button><label>วันหยุดไทย ${sel('showTh', s.showTh)}</label><label>วันสำคัญสากล ${sel('showIntl', s.showIntl)}</label></div>
+  <p class="meta">${esc(note)}</p>
+  ${db.holidays.length ? '' : '<p class="meta">ยังไม่มีวันหยุดที่เพิ่มเอง ใช้ปุ่ม “+ วันหยุดฉุกเฉิน” เมื่อมีประกาศหยุดกะทันหัน เช่น น้ำท่วม ปิดสำนักงาน หรือหยุดตามประกาศของบริษัท</p>'}
+  ${list(holidayRows(holYear).map(holRow), 'ปีนี้ไม่มีวันหยุดตามตัวกรอง')}`;
+}
+
+/* ---------- สรุปอัตโนมัติ: ประชุมและงานมอบหมาย (สร้างข้อความจากข้อมูลในเครื่อง ไม่ใช้บริการภายนอก) ---------- */
+const BULLET = /^\s*(?:[-•*·–]|\d+[.)])\s*/;
+const plain = s => String(s || '').replace(BULLET, '').trim();
+const lines = s => String(s || '').split('\n').map(plain).filter(Boolean);
+const clip = (s, n = 140) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+
+function parseAction(s, base) {
+  let text = s, whoName = '', due = '';
+  const at = text.indexOf('@');
+  if (at >= 0) {
+    const rest = text.slice(at + 1);
+    const hit = db.contacts.map(c => c.name.trim()).filter(n => n && rest.toLowerCase().startsWith(n.toLowerCase())).sort((a, b) => b.length - a.length)[0];
+    whoName = hit || (rest.match(/^\S+/) || [''])[0];
+    text = text.slice(0, at) + ' ' + rest.slice(whoName.length);
+  }
+  const build = (y, m, d) => { const v = `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`; return isDate(v) ? v : ''; };
+  const fixY = y => y > 2400 ? y - 543 : y < 100 ? y + 2000 : y;
+  let m;
+  if ((m = text.match(/(?<![\d,.\-])(\d{4})-(\d{2})-(\d{2})(?![\d])/))) { due = build(fixY(+m[1]), +m[2], +m[3]); }
+  else if ((m = text.match(/(?:ส่ง\s*)?(?<![\d,.\/])(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?![\d\/])/))) {
+    const y = m[3] ? fixY(+m[3]) : +base.slice(0, 4);
+    due = build(y, +m[2], +m[1]);
+    if (due && !m[3] && due < addDays(base, -30)) due = build(y + 1, +m[2], +m[1]);
+  }
+  else if ((m = text.match(/พรุ่งนี้|วันนี้|สัปดาห์หน้า|อาทิตย์หน้า/))) due = addDays(base, m[0] === 'พรุ่งนี้' ? 1 : m[0] === 'วันนี้' ? 0 : 7);
+  if (m && due) text = text.replace(m[0], ' ');
+  else if (m) due = '';
+  return {text:text.replace(/\s+/g, ' ').replace(/[\s,;:]+$/, '').trim(), whoName, due};
+}
+
+/* อ่านเนื้อหาที่จดไว้ทีละบรรทัด: "มติ:" หรือ "ตกลง:" = มติ, "ทำ:" "งาน:" "action:" "todo:" = งานที่ต้องทำ (ใส่ @ชื่อ และวันส่งได้), บรรทัดอื่น = ประเด็น */
+function parseNotes(text, base) {
+  const out = {decisions:[], actions:[], points:[]};
+  base = isDate(base) ? base : today();
+  for (const line of lines(text)) {
+    let m;
+    if ((m = line.match(/^(?:มติ|ตกลง)\s*[:：]\s*(.+)$/))) out.decisions.push(m[1].trim());
+    else if ((m = line.match(/^(?:ทำ|งาน|action|todo)\s*[:：]\s*(.+)$/i))) { const a = parseAction(m[1], base); if (a.text) out.actions.push(a); }
+    else out.points.push(line);
+  }
+  return out;
+}
+
+const personByName = n => db.contacts.find(c => c.name.trim().toLowerCase() === String(n).trim().toLowerCase())?.id || '';
+const actWho = a => a.who || byId('tasks', a.taskId)?.owner || '';
+const actDue = a => a.due || byId('tasks', a.taskId)?.due || '';
+const sameText = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/* รวมสิ่งที่กรอกในช่องกับสิ่งที่อ่านได้จากเนื้อหา โดยไม่ซ้ำกัน (ยังไม่เขียนลงข้อมูล) */
+function meetingParts(m) {
+  const p = parseNotes(m.notes, m.date);
+  const decisions = lines(m.decisions);
+  p.decisions.forEach(d => { if (!decisions.some(x => sameText(x, d))) decisions.push(d); });
+  const actions = m.actions.filter(a => a.text.trim()).map(a => ({text:a.text.trim(), who:actWho(a), whoName:'', due:actDue(a), taskId:a.taskId, stored:true}));
+  p.actions.forEach(a => { if (!actions.some(x => sameText(x.text, a.text))) actions.push({text:a.text, who:personByName(a.whoName), whoName:a.whoName, due:a.due, taskId:'', stored:false}); });
+  actions.forEach(a => a.owner = pname(a.who) || a.whoName);
+  return {decisions, actions, points:p.points};
+}
+const pendingActions = m => meetingParts(m).actions.filter(a => !byId('tasks', a.taskId));
+
+function meetingSummary(m) {
+  const {decisions, actions, points} = meetingParts(m), names = m.attendees.map(pname).filter(Boolean);
+  const noWho = actions.filter(a => !a.owner).length, noDue = actions.filter(a => !a.due).length;
+  const warn = [noWho && `ยังไม่ระบุผู้รับผิดชอบ ${noWho} ข้อ`, noDue && `ยังไม่ระบุวันส่ง ${noDue} ข้อ`].filter(Boolean).join(', ');
+  const head = [`สรุปการประชุม: ${m.title}`, `วันที่: ${isDate(m.date) ? fmt(m.date) : '-'}${m.start ? ` เวลา ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}`];
+  if (m.place) head.push('สถานที่: ' + m.place);
+  if (names.length) head.push(`ผู้เข้าร่วม (${names.length}): ${names.join(', ')}`);
+  if (m.agenda.trim()) head.push('วาระ: ' + lines(m.agenda).join('; '));
+  const blocks = [head.join('\n'), `ภาพรวม: มติ ${decisions.length} ข้อ, งานต้องทำ ${actions.length} ข้อ${warn ? ` (${warn})` : ''}`];
+  if (points.length) blocks.push('ประเด็นสำคัญ\n' + points.slice(0, 5).map(p => '• ' + clip(p)).join('\n') + (points.length > 5 ? `\n(และอีก ${points.length - 5} ประเด็น ดูในบันทึกเต็ม)` : ''));
+  if (decisions.length) blocks.push('มติที่ประชุม\n' + decisions.map((d, i) => `${i + 1}. ${d}`).join('\n'));
+  if (actions.length) {
+    blocks.push('งานที่ต้องทำ');
+    const owners = [...new Set(actions.map(a => a.owner).filter(Boolean))];
+    [...owners, ''].forEach(o => {
+      const g = actions.filter(a => a.owner === o).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+      if (g.length) blocks.push((o || 'ยังไม่ระบุผู้รับผิดชอบ') + '\n' + g.map((a, i) => `  ${i + 1}. ${a.text}${a.due ? ` (ส่ง ${fmt(a.due)})` : ''}`).join('\n'));
+    });
+  }
+  return blocks.join('\n\n');
+}
+
+/* เอาสิ่งที่อ่านได้จากเนื้อหาเข้าเป็นมติและ Action Item จริงของการประชุม แล้วสร้างงานให้ทุกข้อที่ยังไม่มีงาน */
+function absorbMeeting(m) {
+  const p = parseNotes(m.notes, m.date), have = lines(m.decisions);
+  const add = p.decisions.filter(d => !have.some(x => sameText(x, d)));
+  if (add.length) m.decisions = [...(m.decisions.trim() ? [m.decisions.trim()] : []), ...add].join('\n');
+  p.actions.forEach(a => {
+    if (m.actions.some(x => sameText(x.text, a.text))) return;
+    m.actions.push({id:uid(), text:a.text, who:a.whoName ? personId(a.whoName) : '', due:a.due, taskId:''});
+  });
+}
+function tasksFromMeeting(m) {
+  absorbMeeting(m);
+  let n = 0;
+  m.actions.forEach(a => {
+    if (!a.text.trim() || byId('tasks', a.taskId)) return;
+    const t = NORM.tasks({title:a.text.trim(), owner:a.who, due:a.due, received:m.date, meetingId:m.id});
+    db.tasks.push(t); a.taskId = t.id; n++;
+  });
+  m.sample = false;
+  save();
+  return n;
+}
+
+/* ---------- สรุปงานมอบหมายรายคน ---------- */
+const NO_OWNER = 'ตัวเอง (ไม่ระบุผู้ทำ)';
+function assignGroups() {
+  const map = new Map(), t0 = today();
+  const put = (id, item) => { id = pname(id) ? id : ''; if (!map.has(id)) map.set(id, {key:id, name:pname(id) || NO_OWNER, items:[], late:0}); const g = map.get(id); g.items.push(item); if (item.late) g.late++; };
+  db.tasks.filter(isOpen).forEach(t => put(t.owner, {kind:'task', title:t.title, due:t.due, late:isLate(t), from:pname(t.assigner), meeting:''}));
+  db.meetings.forEach(m => m.actions.filter(a => a.text.trim() && !byId('tasks', a.taskId)).forEach(a =>
+    put(a.who, {kind:'action', title:a.text.trim(), due:a.due, late:!!a.due && a.due < t0, from:'', meeting:m.title})));
+  const gs = [...map.values()];
+  gs.forEach(g => g.items.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || a.title.localeCompare(b.title)));
+  return gs.sort((a, b) => !a.key - !b.key || !a.late - !b.late || b.items.length - a.items.length || a.name.localeCompare(b.name));
+}
+function assignLine(it) {
+  const when = !it.due ? '' : it.late ? ` — เลยกำหนด ${diffDays(it.due, today())} วัน (ส่ง ${fmt(it.due)})` : it.due === today() ? ' — ส่งวันนี้' : ` — ส่ง ${fmt(it.due)}`;
+  return `${it.title}${when}${it.from ? ` · มอบโดย ${it.from}` : ''}${it.meeting ? ` · จากประชุม ${it.meeting}` : ''}`;
+}
+const lateNote = g => g.late ? ` (เลยกำหนด ${g.late})` : '';
+function assignBlock(g) { return `■ ${g.name} — ค้าง ${g.items.length} งาน${lateNote(g)}\n` + g.items.map(assignLine).map(l => '  • ' + l).join('\n'); }
+function assignText() {
+  const gs = assignGroups(), all = gs.reduce((n, g) => n + g.items.length, 0), late = gs.reduce((n, g) => n + g.late, 0);
+  if (!gs.length) return `สรุปงานมอบหมาย ณ ${fmt(today())}\n\nไม่มีงานค้าง`;
+  return `สรุปงานมอบหมาย ณ ${fmt(today())}\nค้างทั้งหมด ${all} งาน เลยกำหนด ${late} งาน\n\n` + gs.map(assignBlock).join('\n\n');
+}
+function assignPersonText(g) {
+  const hello = g.key ? `เรียนคุณ${g.name}` : 'งานของฉัน';
+  return `${hello}\nงานที่ค้างอยู่ ณ ${fmt(today())} มี ${g.items.length} รายการ${lateNote(g)}:\n` + g.items.map((it, i) => `${i + 1}. ${assignLine(it)}`).join('\n')
+    + (g.key ? '\nรบกวนแจ้งความคืบหน้าด้วย ขอบคุณ' : '');
+}
+
+/* ---------- ไทม์ไลน์ของงานและประชุม ---------- */
+let tlStart = addDays(weekStart(today()), -7), tlSpan = 28, tlMode = 'open';
+const TL_DOW = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+const TL_SPANS = [[14, '2 สัปดาห์'], [28, '4 สัปดาห์'], [56, '8 สัปดาห์']];
+const TL_MODES = [['open', 'ยังไม่จบทั้งหมด'], ['doing', 'เฉพาะกำลังทำ']];
+const toMin = hm => { const m = /^(\d{1,2}):(\d{2})$/.exec(hm || ''); return m ? +m[1] * 60 + +m[2] : null; };
+
+/* รายการที่ต้องวาดในช่วง [start, start+span) คอลัมน์นับจาก 1 และรวมปลายทั้งสองข้าง
+   งานคือแถบจาก "วันที่รับ" ถึง "กำหนดส่ง" (ไม่มีกำหนด = ยืดถึงวันนี้) ถ้าเลยกำหนดจะมีช่วงสีแดงต่อจากกำหนดถึงวันนี้ */
+function timelineItems(start, span, mode) {
+  const last = addDays(start, span - 1), t0 = today(), col = d => diffDays(start, d) + 1, out = [];
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  db.tasks.filter(t => mode === 'doing' ? t.status === 'doing' || t.status === 'waiting' : isOpen(t)).forEach(t => {
+    const from = t.received || t.due || t0, to = t.due ? (t.due >= from ? t.due : from) : (t0 > from ? t0 : from);
+    const late = isLate(t), lateStart = late ? addDays(to, 1) : '';
+    const showBar = from <= last && to >= start, showLate = late && lateStart <= last && t0 >= start;
+    if (!showBar && !showLate) return;
+    out.push({kind:'task', id:t.id, title:t.title, who:pname(t.owner), status:t.status, late, openEnd:!t.due, from, to, due:t.due, sort:to,
+      c1:showBar ? Math.max(1, col(from)) : null, c2:showBar ? Math.min(span, col(to)) : null,
+      clipL:from < start, clipR:to > last,
+      lateC1:showLate ? Math.max(1, col(lateStart)) : null, lateC2:showLate ? Math.min(span, col(t0)) : null});
+  });
+  out.sort((a, b) => a.sort.localeCompare(b.sort) || a.title.localeCompare(b.title));
+  db.meetings.filter(m => m.date >= start && m.date <= last).sort((a, b) => a.date.localeCompare(b.date) || (a.start || '').localeCompare(b.start || '')).forEach(m => {
+    const s = toMin(m.start), e = toMin(m.end) ?? (s === null ? null : s + 60), isToday = m.date === t0;
+    out.push({kind:'meeting', id:m.id, title:m.title, date:m.date, time:m.start, c1:col(m.date), c2:col(m.date),
+      past:m.date < t0 || (isToday && e !== null && nowMin >= e), ongoing:isToday && s !== null && nowMin >= s && nowMin < e});
+  });
+  return out;
+}
+
+const tlLabel = it => it.kind === 'meeting'
+  ? `ประชุม ${it.title} วันที่ ${fmt(it.date)}${it.time ? ' เวลา ' + it.time : ''}${it.ongoing ? ' กำลังประชุม' : ''}`
+  : `${it.title} ${STATUS[it.status]}${it.who ? ' ผู้ทำ ' + it.who : ''} รับ ${it.from ? fmt(it.from) : '-'}${it.due ? ' กำหนด ' + fmt(it.due) : ' ไม่มีกำหนด'}${it.late ? ' เลยกำหนดแล้ว' : ''}`;
+
+function viewTimeline() {
+  const items = timelineItems(tlStart, tlSpan, tlMode), tasks = items.filter(i => i.kind === 'task'), meets = items.filter(i => i.kind === 'meeting');
+  const days = Array.from({length:tlSpan}, (_, i) => addDays(tlStart, i)), t0 = today();
+  const btn = (act, attrs, label, on) => `<button data-act="${act}" ${attrs} ${on === undefined ? '' : `aria-pressed="${on}" class="${on ? 'on' : ''}"`}>${label}</button>`;
+  const controls = `<div class="tl-ctl">
+    ${btn('tl-shift', 'data-n="-1" aria-label="ย้อนไป 1 สัปดาห์"', '‹')} ${btn('tl-today', '', 'วันนี้')} ${btn('tl-shift', 'data-n="1" aria-label="ไปข้างหน้า 1 สัปดาห์"', '›')}
+    <span class="sep"></span>${TL_MODES.map(([k, n]) => btn('tl-mode', `data-mode="${k}"`, n, tlMode === k)).join(' ')}
+    <span class="sep"></span>${TL_SPANS.map(([k, n]) => btn('tl-span', `data-span="${k}"`, n, tlSpan === k)).join(' ')}</div>`;
+  const head = `<div class="head"><h1>ไทม์ไลน์</h1><div><button data-act="go" data-to="calendar">กลับปฏิทิน</button></div></div>${controls}`;
+  if (!items.length) return head + empty(`ไม่มีงานหรือประชุมในช่วงนี้${tlMode === 'doing' ? ' (ลองเลือก “ยังไม่จบทั้งหมด”)' : ''}`);
+
+  let r = 1, html = '';
+  const cols = days.map((d, i) => {
+    const hol = offHoliday(d), dow = pdate(d).getDay(), cls = [d === t0 ? 'today' : '', hol ? 'off' : '', dow === 0 || dow === 6 ? 'we' : ''].join(' ');
+    return {d, cls, hol, dow, i};
+  });
+  html += cols.map(c => `<div class="tl-day ${c.cls}" data-date="${c.d}" style="grid-column:${c.i + 2};grid-row:1" ${c.hol ? `title="${esc(c.hol.name)}"` : ''}>
+    <small>${c.d.slice(8) === '01' || c.i === 0 ? MON[+c.d.slice(5, 7) - 1] : TL_DOW[c.dow]}</small>${+c.d.slice(8)}</div>`).join('');
+  html += `<div class="tl-name tl-corner" style="grid-column:1;grid-row:1">${tasks.length} งาน · ${meets.length} ประชุม</div>`;
+  const total = tasks.length + meets.length + (tasks.length && meets.length ? 1 : 0);
+  html += cols.map(c => `<i class="tl-col ${c.cls}" style="grid-column:${c.i + 2};grid-row:2 / ${total + 2}">${c.d === t0 ? '<b class="tl-todayline"></b>' : ''}</i>`).join('');
+  const line = row => `<i class="tl-rowline" style="grid-row:${row}"></i>`;
+  const place = it => `grid-column:${it.c1 + 1} / ${it.c2 + 2};grid-row:${r}`;
+  const act = it => `data-act="open" data-type="${it.kind}" data-id="${esc(it.id)}" aria-label="${esc(tlLabel(it))}" title="${esc(tlLabel(it))}"`;
+  tasks.forEach(it => {
+    r++;
+    html += line(r) + `<div class="tl-name" data-id="${esc(it.id)}" style="grid-row:${r}"><b>${esc(it.title)}</b>${it.who ? `<small>${esc(it.who)}</small>` : ''}</div>`;
+    if (it.c1 !== null) html += `<button class="tl-bar ${it.status} ${it.openEnd ? 'tl-open' : ''} ${it.clipL ? 'tl-clip-l' : ''} ${it.clipR ? 'tl-clip-r' : ''} ${it.late ? 'is-late' : ''}" ${act(it)} style="${place(it)}"><span>${esc(it.title)}</span></button>`;
+    if (it.lateC1 !== null) {
+      const g = `style="grid-column:${it.lateC1 + 1} / ${it.lateC2 + 2};grid-row:${r}"`;
+      html += it.c1 !== null ? `<span class="tl-late" data-id="${esc(it.id)}" ${g}><span>เลยกำหนด</span></span>` : `<button class="tl-late" ${act(it)} ${g}><span>เลยกำหนด</span></button>`;
+    }
+  });
+  if (tasks.length && meets.length) { r++; html += line(r) + `<div class="tl-name tl-sec" style="grid-row:${r}"><b>ประชุม</b></div>`; }
+  meets.forEach(it => {
+    r++;
+    const end = Math.min(tlSpan, it.c1 + 4);
+    html += line(r) + `<div class="tl-name" data-id="${esc(it.id)}" style="grid-row:${r}"><b>${esc(it.title)}</b><small>${fmt(it.date)}${it.time ? ' ' + esc(it.time) : ''}</small></div>
+      <button class="tl-meet ${it.past ? 'past' : ''} ${it.ongoing ? 'now' : ''}" ${act(it)} style="grid-column:${it.c1 + 1} / ${end + 2};grid-row:${r}"><span>${it.ongoing ? '● ' : '◆ '}${it.time ? esc(it.time) + ' ' : ''}${esc(it.title)}</span></button>`;
+  });
+  return head + `<p class="meta">แถบสีเข้ม = กำลังทำ, แถบเส้นประ = ยังไม่เริ่ม, แถบสีแดงต่อท้าย = เลยกำหนดถึงวันนี้, ◆ = ประชุม, ● = กำลังประชุมอยู่ตอนนี้ กดที่แถบเพื่อเปิดดูหรือแก้ไข</p>
+  <div class="tl-scroll" tabindex="0" role="region" aria-label="ไทม์ไลน์งานและประชุม"><div class="tl" style="--n:${tlSpan};grid-template-rows:auto repeat(${total}, minmax(2rem, auto))">${html}</div></div>`;
+}
+/* ---------- สถานะหน้าจอ ---------- */
+let holYear = new Date().getFullYear(), route = 'today', query = '', taskMode = 'list', calMode = 'month', calDate = today(), reportWeek = weekStart(today()), reportTab = 'week';
+const filters = {tasks:{status:'open'}, follows:{status:'open'}, meetings:{}};
+const PAGES = [['today','☀️','วันนี้'],['tasks','📌','งาน'],['follows','📞','ประสานงาน'],['meetings','👥','ประชุม'],['calendar','📅','ปฏิทิน'],['contacts','📇','ผู้ติดต่อ'],['report','📝','สรุปสัปดาห์']];
+
+function render() {
+  document.documentElement.dataset.theme = db.settings.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : db.settings.theme;
+  renderNav(); renderBanners();
+  const view = $('#view');
+  if (query) view.innerHTML = viewSearch();
+  else view.innerHTML = ({today:viewToday, tasks:viewTasks, follows:viewFollows, meetings:viewMeetings, calendar:viewCalendar, contacts:viewContacts, report:viewReport, holidays:viewHolidays, timeline:viewTimeline})[route]();
+  if (HOSTED) lockUI();
+}
+function renderNav() {
+  const all = alerts(), count = fn => all.filter(fn).length;
+  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task'), follows: count(a => a.type === 'follow'),
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), calendar: count(a => a.type !== 'action')};
+  $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
+  document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
+  $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + PAGES.map(([k,i,n]) =>
+    `<button data-act="go" data-to="${k}" ${(route === k || (k === 'calendar' && (route === 'holidays' || route === 'timeline'))) && !query ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${n}${badge[k] ? `<span class="badge">${badge[k]}</span>` : ''}</button>`).join('');
+}
+function renderBanners() {
+  if (!db) return;
+  let h = SHARED ? sharedBanner() : STATIC ? staticBanner() : '';
+  const due = alerts();
+  if (due.length) h += `<div class="banner alert"><span>⏰ <b>${countText(due)}</b></span><button data-act="alerts">ดูทั้งหมด</button></div>`;
+  if (saveError) h += `<div class="banner"><span class="late">${esc(saveError)}</span><button data-act="export-json">Export ข้อมูล</button></div>`;
+  if (['tasks','meetings','follows'].some(k => db[k].some(x => x.sample)))
+    h += `<div class="banner"><span>ตอนนี้มีข้อมูลตัวอย่างให้ลองใช้${foundNothing ? ' (ถ้าเคยบันทึกงานไว้แล้ว อย่าเพิ่งแก้อะไร ให้กด F5 อีกครั้ง)' : ''}</span><button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button></div>`;
+  const hasReal = Object.keys(NORM).some(k => db[k].some(x => !x.sample));
+  const age = diffDays(db.settings.lastExport || db.settings.firstUse, today());
+  if (hasReal && age > 7)
+    h += `<div class="banner"><span>${db.settings.lastExport ? `สำรองข้อมูลครั้งล่าสุดเมื่อ ${age} วันก่อน` : 'ยังไม่เคยสำรองข้อมูล'}</span><button data-act="export-json">สำรองตอนนี้</button></div>`;
+  $('#banners').innerHTML = h;
+}
+
+/* ---------- แถวรายการ ---------- */
+const empty = (text, type) => `<div class="empty">${text}${type ? ` <button data-act="new" data-type="${type}">เพิ่มรายการแรก</button>` : ''}</div>`;
+const list = (rows, text, type) => rows.length ? `<div class="list">${rows.join('')}</div>` : empty(text, type);
+
+const pill = (lv, text) => lv ? `<span class="pill al-${lv}">⏰ ${text}</span>` : '';
+const dueText = (d, nowText, soonWord = 'เหลือ') => { const n = diffDays(today(), d); return n < 0 ? `เลยมา ${-n} วัน` : n === 0 ? nowText : `${soonWord} ${n} วัน`; };
+const taskPill = t => isOpen(t) && t.due ? pill(level(t.due), dueText(t.due, 'ครบกำหนดวันนี้')) : '';
+const followPill = f => f.status !== 'closed' && f.nextDate ? pill(level(f.nextDate), dueText(f.nextDate, 'ติดตามวันนี้')) : '';
+const meetPill = m => pill(meetLevel(m), dueText(m.date, 'ประชุมวันนี้', 'อีก'));
+function actionRow(a) {
+  return `<div class="row"><span aria-hidden="true">✅</span><button class="grow" data-act="open" data-type="meeting" data-id="${esc(a.meeting.id)}"><b>${esc(a.text)}</b>
+  <span class="meta">${pill(level(a.due), dueText(a.due, 'ครบกำหนดวันนี้'))}<span>Action Item จาก ${esc(a.meeting.title)}</span>${pname(a.who) ? `<span>ผู้ทำ ${esc(pname(a.who))}</span>` : ''}</span></button></div>`;
+}
+function taskRow(t) {
+  return `<div class="row ${t.status === 'done' ? 'done' : ''}">
+  <input type="checkbox" data-done="${esc(t.id)}" ${t.status === 'done' ? 'checked' : ''} aria-label="ทำเสร็จ: ${esc(t.title)}">
+  <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
+  <span class="meta">${taskPill(t)}<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>
+  ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : ''}
+  ${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}
+  ${t.project ? `<span>โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.assigner) ? `<span>จาก ${esc(pname(t.assigner))}</span>` : ''}
+  ${pname(t.owner) ? `<span>ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}${t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : ''}${t.tags.map(x => `<span>#${esc(x)}</span>`).join('')}</span></button></div>`;
+}
+function followRow(f) {
+  const waited = Math.max(0, diffDays(f.since, today()));
+  return `<div class="row ${f.status === 'closed' ? 'done' : ''}"><span aria-hidden="true">${ICON.follow}</span>
+  <button class="grow" data-act="open" data-type="follow" data-id="${esc(f.id)}"><b>${esc(f.topic)}</b>
+  <span class="meta">${followPill(f)}<span class="pill">${FSTATUS[f.status]}</span>${pname(f.contactId) ? `<span>${esc(pname(f.contactId))}</span>` : ''}${f.dept ? `<span>${esc(f.dept)}</span>` : ''}<span>${f.channel}</span>
+  ${f.status !== 'closed' ? `<span class="${waited >= 3 ? 'late' : ''}">รอมาแล้ว ${waited} วัน</span>` : ''}
+  ${f.status !== 'closed' && f.nextDate ? `<span class="${f.nextDate < today() ? 'late' : ''}">ติดตาม ${rel(f.nextDate)}</span>` : ''}</span></button></div>`;
+}
+function meetRow(m) {
+  const c = clashes(m);
+  return `<div class="row"><span aria-hidden="true">${ICON.meeting}</span>
+  <button class="grow" data-act="open" data-type="meeting" data-id="${esc(m.id)}"><b>${esc(m.title)}</b>
+  <span class="meta">${meetPill(m)}<span>${rel(m.date)}${m.start ? ` ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}</span>${m.place ? `<span>${esc(m.place)}</span>` : ''}
+  ${m.attendees.length ? `<span>ผู้เข้าร่วม ${m.attendees.length} คน</span>` : ''}${m.actions.length ? `<span>Action ${m.actions.length} ข้อ</span>` : ''}
+  ${c.length ? `<span class="late">เวลาชนกับ ${esc(c.map(x => x.title).join(', '))}</span>` : ''}</span></button>
+  <button data-act="summary-meeting" data-id="${esc(m.id)}">✨ สรุปอัตโนมัติ</button> <button data-act="copy-meeting" data-id="${esc(m.id)}">คัดลอกบันทึกเต็ม</button></div>`;
+}
+
+/* ---------- วันนี้ ---------- */
+function viewToday() {
+  const t = today(), open = db.tasks.filter(isOpen);
+  const late = sortTasks(open.filter(isLate)), now = sortTasks(open.filter(x => x.due === t)),
+    soon = sortTasks(open.filter(x => x.due > t && x.due <= addDays(t,7))),
+    meets = sortMeet(db.meetings.filter(m => m.date === t)),
+    follows = db.follows.filter(f => f.status !== 'closed' && f.nextDate && f.nextDate <= t).sort((a,b) => a.nextDate.localeCompare(b.nextDate));
+  return `<div class="dayhead" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>
+    <p>งานเลยกำหนด ${late.length}, ครบกำหนดวันนี้ ${now.length}, ประชุม ${meets.length}, ต้องติดตาม ${follows.length}</p>${holidayLine(t)}</div>
+  <form class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button class="primary">เพิ่มงาน</button></form>
+  <div class="cols"><section>
+    ${late.length ? `<h2 class="late">เลยกำหนด</h2>${list(late.map(taskRow))}` : ''}
+    <h2>ครบกำหนดวันนี้</h2>${list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด')}
+    <h2>ภายใน 7 วัน</h2>${list(soon.map(taskRow), 'ไม่มีงานใน 7 วันข้างหน้า')}
+  </section><section>
+    <h2>ประชุมวันนี้</h2>${list(meets.map(meetRow), 'วันนี้ไม่มีประชุม')}
+    <h2>ถึงวันต้องติดตาม</h2>${list(follows.map(followRow), 'ไม่มีเรื่องค้างติดตาม')}
+  </section></div>`;
+}
+
+/* ---------- ตัวกรอง ---------- */
+const select = (page, key, label, options) => `<label>${label}<select data-filter="${page}.${key}">${options.map(([v,n]) => `<option value="${esc(v)}" ${String(filters[page][key] ?? '') === String(v) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+const dateFilter = (page, key, label) => `<label>${label}<input type="date" data-filter="${page}.${key}" value="${esc(filters[page][key] || '')}"></label>`;
+const people = page => select(page, 'person', 'คน', [['','ทุกคน'], ...db.contacts.map(c => [c.id, c.name])]);
+const inRange = (d, f) => (!f.from || (d && d >= f.from)) && (!f.to || (d && d <= f.to));
+const filterBar = (page, html) => `<div class="filters">${html}<button data-act="clear-filter" data-page="${page}">ล้างตัวกรอง</button></div>`;
+
+function filteredTasks(ignoreStatus) {
+  const f = filters.tasks;
+  return db.tasks.filter(t => (ignoreStatus || !f.status || (f.status === 'open' ? isOpen(t) : t.status === f.status))
+    && (!f.priority || t.priority === Number(f.priority)) && (!f.project || t.project === f.project)
+    && (!f.person || t.assigner === f.person || t.owner === f.person) && inRange(t.due, f));
+}
+function taskResults() {
+  if (taskMode === 'kanban') {
+    const items = sortTasks(filteredTasks(true));
+    return `<div class="kanban">${Object.entries(STATUS).map(([k,n]) => {
+      const col = items.filter(t => t.status === k);
+      return `<div class="kcol" data-drop-status="${k}"><h3>${n} (${col.length})</h3>${col.map(t =>
+        `<button class="card" draggable="true" data-drag="task:${esc(t.id)}" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
+        <span class="meta">${taskPill(t)}<span class="pill p${t.priority}">${PRIO[t.priority]}</span>${t.due ? `<span class="${isLate(t) ? 'late' : ''}">${rel(t.due)}</span>` : ''}${t.checklist.length ? `<span>${progress(t)}%</span>` : ''}</span></button>`).join('')}</div>`;
+    }).join('')}</div>`;
+  }
+  return list(sortTasks(filteredTasks()).map(taskRow), db.tasks.length ? 'ไม่มีงานตรงกับตัวกรอง' : 'ยังไม่มีงาน', db.tasks.length ? '' : 'task');
+}
+function viewTasks() {
+  const projects = [...new Set(db.tasks.map(t => t.project).filter(Boolean))].sort();
+  return `<div class="head"><h1>งานที่ได้รับมอบหมาย</h1><div>
+    <button data-act="go" data-to="timeline">ไทม์ไลน์</button>
+    <button class="${taskMode === 'list' ? 'on' : ''}" data-act="task-mode" data-mode="list">รายการ</button>
+    <button class="${taskMode === 'kanban' ? 'on' : ''}" data-act="task-mode" data-mode="kanban">Kanban</button></div></div>
+  ${filterBar('tasks', (taskMode === 'list' ? select('tasks','status','สถานะ', [['open','ที่ยังไม่จบ'],['','ทั้งหมด'], ...Object.entries(STATUS)]) : '')
+    + select('tasks','priority','ความสำคัญ', [['','ทั้งหมด'], ...PRIO.map((n,i) => [i,n])])
+    + select('tasks','project','โปรเจกต์', [['','ทั้งหมด'], ...projects.map(p => [p,p])]) + people('tasks')
+    + dateFilter('tasks','from','กำหนดตั้งแต่') + dateFilter('tasks','to','ถึง'))}
+  <div id="results">${taskResults()}</div>`;
+}
+function followResults() {
+  const f = filters.follows;
+  const items = db.follows.filter(x => (!f.status || (f.status === 'open' ? x.status !== 'closed' : x.status === f.status))
+    && (!f.person || x.contactId === f.person) && inRange(x.nextDate, f))
+    .sort((a,b) => (a.nextDate||'9999').localeCompare(b.nextDate||'9999'));
+  return list(items.map(followRow), db.follows.length ? 'ไม่มีเรื่องตรงกับตัวกรอง' : 'ยังไม่มีเรื่องประสานงาน', db.follows.length ? '' : 'follow');
+}
+function viewFollows() {
+  return `<div class="head"><h1>การประสานงาน</h1><button class="primary" data-act="new" data-type="follow">+ เรื่องใหม่</button></div>
+  ${filterBar('follows', select('follows','status','สถานะ', [['open','ที่ยังไม่จบ'],['','ทั้งหมด'], ...Object.entries(FSTATUS)]) + people('follows') + dateFilter('follows','from','ติดตามตั้งแต่') + dateFilter('follows','to','ถึง'))}
+  <div id="results">${followResults()}</div>`;
+}
+function meetingResults() {
+  const f = filters.meetings;
+  const items = sortMeet(db.meetings.filter(m => (!f.person || m.attendees.includes(f.person) || m.actions.some(a => a.who === f.person)) && inRange(m.date, f)));
+  if (!items.length) return empty(db.meetings.length ? 'ไม่มีประชุมตรงกับตัวกรอง' : 'ยังไม่มีบันทึกประชุม', db.meetings.length ? '' : 'meeting');
+  const next = items.filter(m => m.date >= today()), past = items.filter(m => m.date < today()).reverse();
+  return `<h2>กำลังจะถึง</h2>${list(next.map(meetRow), 'ไม่มีประชุมที่กำลังจะถึง')}<h2>ที่ผ่านมา</h2>${list(past.map(meetRow), 'ไม่มีประชุมที่ผ่านมา')}`;
+}
+function viewMeetings() {
+  return `<div class="head"><h1>บันทึกการประชุม</h1><button class="primary" data-act="new" data-type="meeting">+ ประชุมใหม่</button></div>
+  ${filterBar('meetings', people('meetings') + dateFilter('meetings','from','ตั้งแต่') + dateFilter('meetings','to','ถึง'))}
+  <div id="results">${meetingResults()}</div>`;
+}
+const RESULTS = {tasks:taskResults, follows:followResults, meetings:meetingResults};
+
+/* ---------- ปฏิทิน ---------- */
+function calItems() {
+  const map = {};
+  const put = (d, x) => d && (map[d] ||= []).push(x);
+  db.meetings.forEach(m => put(m.date, {type:'meeting', id:m.id, time:m.start, label:(m.start ? m.start + ' ' : '') + m.title, lv:meetLevel(m), clash:clashes(m).length > 0}));
+  db.tasks.filter(t => t.status !== 'cancel').forEach(t => put(t.due, {type:'task', id:t.id, time:'', label:t.title, lv:isOpen(t) ? level(t.due) : '', done:t.status === 'done'}));
+  db.follows.filter(f => f.status !== 'closed').forEach(f => put(f.nextDate, {type:'follow', id:f.id, time:'', label:f.topic, lv:level(f.nextDate)}));
+  for (const d in map) map[d].sort((a,b) => (a.time||'99').localeCompare(b.time||'99'));
+  return map;
+}
+const chip = x => `<button class="chip t-${x.type} ${x.done ? 'done' : ''} ${x.lv ? 'lv-' + x.lv : ''}" draggable="true" data-drag="${x.type}:${esc(x.id)}" data-act="open" data-type="${x.type}" data-id="${esc(x.id)}" title="${x.lv ? LEVELS[x.lv] + ': ' : ''}${esc(x.label)}">${x.lv ? '⏰' : ''}${x.clash ? '⚠️' : ICON[x.type]} ${esc(x.label)}</button>`;
+
+function viewCalendar() {
+  const items = calItems(), d = pdate(calDate), t = today();
+  let title, body;
+  if (calMode === 'day') {
+    title = fmtLong(calDate);
+    const day = items[calDate] || [];
+    const row = {task:x => taskRow(byId('tasks', x.id)), meeting:x => meetRow(byId('meetings', x.id)), follow:x => followRow(byId('follows', x.id))};
+    const hs = holidaysOn(calDate).map(h => `<p class="h-${h.kind}">${holIcon(h)} <b>${esc(h.name)}</b> (${h.off ? 'วันหยุด' : 'วันสำคัญ ไม่ใช่วันหยุด'}${h.note ? ', ' + esc(h.note) : ''})</p>`).join('');
+    body = `${hs}<div style="border-top:8px solid var(--d${d.getDay()})">${list(day.map(x => row[x.type](x)), 'วันนี้ยังว่าง')}</div>
+      <p><button data-act="new" data-type="meeting" data-date="${calDate}">+ ประชุม</button> <button data-act="new" data-type="task" data-date="${calDate}">+ งาน</button> <button data-act="new" data-type="follow" data-date="${calDate}">+ ติดตาม</button></p>`;
+  } else {
+    const week = calMode === 'week';
+    const first = weekStart(week ? calDate : calDate.slice(0,8) + '01');
+    const n = week ? 7 : Math.ceil((diffDays(first, addMonths(calDate.slice(0,8) + '01', 1)) ) / 7) * 7;
+    title = week ? `${fmt(first)} – ${fmt(addDays(first,6))}` : `${MONTHS[d.getMonth()]} ${yr(d.getFullYear())}`;
+    let cells = [1,2,3,4,5,6,0].map(i => `<div class="dow" style="--day:var(--d${i})">${['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][i]}</div>`).join('');
+    for (let i = 0; i < n; i++) {
+      const ds = addDays(first, i), x = pdate(ds), day = items[ds] || [], max = week ? 99 : 3, hs = holidaysOn(ds);
+      cells += `<div class="cell ${!week && x.getMonth() !== d.getMonth() ? 'out' : ''} ${ds === t ? 'today' : ''} ${hs.some(h => h.off) ? 'off' : ''}" style="--day:var(--d${x.getDay()})" data-drop-date="${ds}" data-act="add-on" data-date="${ds}">
+        <button class="num" data-act="cal-day" data-date="${ds}" aria-label="${fmtLong(ds)}">${x.getDate()}${week ? ' ' + MON[x.getMonth()] : ''}</button>${hs.map(holChip).join('')}
+        ${day.slice(0,max).map(chip).join('')}${day.length > max ? `<button class="link" data-act="cal-day" data-date="${ds}">อีก ${day.length - max}</button>` : ''}</div>`;
+    }
+    body = `<div class="cal ${week ? 'week' : ''}">${cells}</div>`;
+  }
+  return `<div class="head"><h1>${title}</h1><div>
+    <button data-act="go" data-to="timeline">ไทม์ไลน์</button> <button data-act="go" data-to="holidays">วันหยุด</button> <button data-act="cal-move" data-n="-1" aria-label="ก่อนหน้า">‹</button> <button data-act="cal-today">วันนี้</button> <button data-act="cal-move" data-n="1" aria-label="ถัดไป">›</button>
+    ${[['month','เดือน'],['week','สัปดาห์'],['day','วัน']].map(([k,l]) => `<button class="${calMode === k ? 'on' : ''}" data-act="cal-mode" data-mode="${k}">${l}</button>`).join(' ')}</div></div>
+  ${body}
+  <div class="legend"><span class="t-task">📌 กำหนดส่งงาน</span><span class="t-meeting">👥 ประชุม (⚠️ เวลาชน)</span><span class="t-follow">📞 วันติดตาม</span><span style="--c:var(--danger)">⏰ กรอบแดง เลยกำหนด</span><span style="--c:var(--now)">กรอบส้ม วันนี้</span><span style="--c:var(--warn)">เส้นประ ใกล้ถึง</span><span style="--c:var(--danger)">🏖️ วันหยุดราชการ/ธนาคาร</span><span style="--c:var(--now)">🚨 วันหยุดที่เพิ่มเอง</span><span style="--c:var(--muted)">🌍 วันสำคัญสากล</span></div>`;
+}
+
+/* ---------- ผู้ติดต่อ ---------- */
+function viewContacts() {
+  const rows = [...db.contacts].sort((a,b) => a.name.localeCompare(b.name,'th')).map(personRow);
+  return `<div class="head"><h1>รายชื่อผู้ติดต่อ</h1><button class="primary" data-act="new" data-type="person">+ เพิ่มคน</button></div>${list(rows, 'ยังไม่มีรายชื่อ', 'person')}`;
+}
+function personRow(c) {
+  return `<div class="row"><span aria-hidden="true">📇</span><button class="grow" data-act="person" data-id="${esc(c.id)}"><b>${esc(c.name)}</b>
+  <span class="meta">${[c.role, c.dept, c.phone && 'โทร ' + c.phone, c.email, c.line && 'LINE ' + c.line].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</span></button></div>`;
+}
+
+/* ---------- ค้นหา ---------- */
+function viewSearch() {
+  const q = query.toLowerCase();
+  const has = (...v) => v.join('\n').toLowerCase().includes(q);
+  const tasks = db.tasks.filter(t => has(t.title, t.detail, t.project, ...t.tags, pname(t.assigner), pname(t.owner), ...t.checklist.map(c => c.text), ...t.log.map(l => l.text), ...t.links));
+  const meets = db.meetings.filter(m => has(m.title, m.place, m.agenda, m.notes, m.decisions, ...m.attendees.map(pname), ...m.actions.map(a => a.text + ' ' + pname(a.who))));
+  const follows = db.follows.filter(f => has(f.topic, f.dept, f.channel, pname(f.contactId), ...f.log.map(l => l.text)));
+  const contacts = db.contacts.filter(c => has(c.name, c.role, c.dept, c.phone, c.email, c.line));
+  const hols = db.holidays.filter(h => has(h.name, h.note, HOL_TYPE[h.type]));
+  const sec = (n, l, fn) => l.length ? `<h2>${n} (${l.length})</h2>${list(l.map(fn))}` : '';
+  const out = sec('งาน', sortTasks(tasks), taskRow) + sec('ประชุม', sortMeet(meets), meetRow) + sec('ประสานงาน', follows, followRow) + sec('ผู้ติดต่อ', contacts, personRow) + sec('วันหยุดที่เพิ่มเอง', hols, h => holRow(customRec(h)));
+  return `<h1>ผลค้นหา “${esc(query)}”</h1>${out || empty('ไม่พบรายการ ลองใช้คำที่สั้นลง')}`;
+}
+
+/* ---------- สรุปรายสัปดาห์ ---------- */
+function reportText() {
+  const a = reportWeek, b = addDays(a,6), na = addDays(a,7), nb = addDays(a,13);
+  const within = (d, x, y) => d >= x && d <= y;
+  const who = t => pname(t.owner) ? ` (ผู้ทำ: ${pname(t.owner)})` : '';
+  const sec = (title, lines) => `${title}\n${lines.length ? lines.map(l => '• ' + l).join('\n') : '• ไม่มี'}\n`;
+  const done = db.tasks.filter(t => t.status === 'done' && within(t.doneAt, a, b)).map(t => t.title + who(t));
+  const doing = sortTasks(db.tasks.filter(t => t.status === 'doing' && !isLate(t))).map(t => `${t.title}${t.checklist.length ? ` ${progress(t)}%` : ''}${t.due ? ` กำหนด ${fmt(t.due)}` : ''}${who(t)}`);
+  const stuck = [
+    ...sortTasks(db.tasks.filter(t => isOpen(t) && (t.status === 'waiting' || isLate(t)))).map(t => `${t.title} (${isLate(t) ? 'เลยกำหนด ' + fmt(t.due) : 'รอคนอื่น'})${who(t)}`),
+    ...db.follows.filter(f => f.status === 'them').map(f => `${f.topic} รอ ${pname(f.contactId) || f.dept || 'คำตอบ'} มา ${Math.max(0, diffDays(f.since, today()))} วัน`)];
+  const plan = [
+    ...sortTasks(db.tasks.filter(t => isOpen(t) && within(t.due, na, nb))).map(t => `${t.title} กำหนด ${fmt(t.due)}${who(t)}`),
+    ...sortMeet(db.meetings.filter(m => within(m.date, na, nb))).map(m => `ประชุม ${m.title} ${fmt(m.date)} ${m.start}`.trim())];
+  return `สรุปงานสัปดาห์ ${fmt(a)} – ${fmt(b)}\n\n${sec('ทำเสร็จแล้ว', done)}\n${sec('กำลังทำ', doing)}\n${sec('ติดปัญหา / รอ', stuck)}\n${sec('แผนสัปดาห์ถัดไป', plan)}`;
+}
+function viewAssign() {
+  const gs = assignGroups();
+  return `<div class="head"><h1>สรุปงานมอบหมาย</h1><div>${reportTabs()} <button class="primary" data-act="copy-assign">คัดลอกทั้งหมด</button></div></div>
+  <p class="meta">รวมงานที่ยังไม่เสร็จและ Action Item จากประชุมที่ยังไม่ได้สร้างเป็นงาน จัดตามผู้ทำ งานที่ไม่ระบุผู้ทำนับเป็นของตัวเอง</p>
+  ${gs.length ? gs.map(g => `<section class="assign-group" data-owner="${esc(g.key)}"><div class="head"><h2>${esc(g.name)} — ค้าง ${g.items.length} งาน${g.late ? ` <span class="late">(เลยกำหนด ${g.late})</span>` : ''}</h2>
+    <button data-act="copy-person-work" data-key="${esc(g.key)}">คัดลอกข้อความส่ง${g.key ? 'คุณ' + esc(g.name) : ''}</button></div>
+    <pre class="report">${esc(assignPersonText(g))}</pre></section>`).join('') : empty('ไม่มีงานค้าง')}`;
+}
+const reportTabs = () => [['week','รายสัปดาห์'],['assign','งานมอบหมาย']].map(([k, n]) => `<button data-act="report-tab" data-tab="${k}" ${reportTab === k ? 'class="primary" aria-pressed="true"' : 'aria-pressed="false"'}>${n}</button>`).join(' ');
+function viewReport() {
+  if (reportTab === 'assign') return viewAssign();
+  return `<div class="head"><h1>สรุปรายสัปดาห์</h1><div>${reportTabs()}
+    <button data-act="report-move" data-n="-7">‹ สัปดาห์ก่อน</button> <button data-act="report-move" data-n="0">สัปดาห์นี้</button> <button data-act="report-move" data-n="7">สัปดาห์ถัดไป ›</button>
+    <button class="primary" data-act="copy-report">คัดลอกส่งหัวหน้า</button></div></div>
+  ${reportWeek !== weekStart(today()) ? '<p class="meta">หัวข้อ “กำลังทำ” และ “ติดปัญหา / รอ” แสดงสถานะ ณ ตอนนี้</p>' : ''}
+  <pre class="report">${esc(reportText())}</pre>`;
+}
+/* ---------- หน้าต่างแก้ไข ---------- */
+const dlg = $('#dlg');
+let ed = null; // {type, d: ร่างที่กำลังแก้, isNew, dirty}
+/* ตั้งชื่อหน้าต่างจากหัวข้อ (h2) ทุกครั้งที่เนื้อหาเปลี่ยน ให้โปรแกรมอ่านหน้าจอบอกได้ว่าเป็นหน้าต่างอะไร */
+new MutationObserver(() => { const h = dlg.querySelector('.dh h2'); if (h) { h.id = 'dlg-title'; dlg.setAttribute('aria-labelledby', 'dlg-title'); }
+  if (locked()) lockDialog(); }).observe(dlg, {childList:true});
+/* ดูอย่างเดียว: ช่องกรอกในหน้าต่างแก้ไขใช้อ่านได้อย่างเดียว ปุ่มบันทึก/ลบซ่อนด้วย CSS */
+function lockDialog() {
+  dlg.querySelectorAll(ed ? 'input,select,textarea' : '[data-done]').forEach(x => { x.disabled = true; });
+  dlg.querySelectorAll('[data-done]').forEach(x => { x.disabled = true; });
+}
+
+function openEditor(type, id, preset = {}) {
+  if (ed?.dirty && !confirmSync('มีข้อมูลที่ยังไม่บันทึก ทิ้งหรือไม่', () => { ed.dirty = false; openEditor(type, id, preset); })) return;
+  const coll = COLL[type], found = id && byId(coll, id);
+  if (id && !found) return;
+  if (locked() && !found) return; /* ดูอย่างเดียว: เปิดดูของเดิมได้ แต่สร้างใหม่ไม่ได้ */
+  const d = found ? clone(found) : NORM[coll](preset);
+  if (type === 'task') {
+    if (!found) d.received = today();
+    Object.assign(d, {assignerName:pname(d.assigner), ownerName:pname(d.owner), tagText:d.tags.join(', '), linkText:d.links.join('\n'), newCheck:'', newLog:''});
+  }
+  if (type === 'follow') Object.assign(d, {contactName:pname(d.contactId), newLog:{date:today(), time:nowTime(), text:''}});
+  if (type === 'meeting') {
+    d.names = d.attendees.map(pname).filter(Boolean);
+    d.actions.forEach(a => a.whoName = pname(a.who));
+    d.newName = ''; d.newAction = '';
+  }
+  ed = {type, d, isNew:!found, dirty:false};
+  drawEditor();
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  if (!found) dlg.querySelector('[data-autofocus]')?.focus();
+}
+function closeEditor(force) {
+  if (!force && ed?.dirty && !confirmSync('ปิดโดยไม่บันทึกการแก้ไข?', () => { closeEditor(true); render(); })) return;
+  ed = null; dlg.close(); dlg.innerHTML = '';
+}
+
+const field = (label, path, value, type = 'text', extra = '') =>
+  `<label class="f"><span>${label}</span><input type="${type}" data-f="${path}" value="${esc(value)}" ${extra}>${type === 'date' ? `<small>${esc(dateHint(value))}</small>` : ''}</label>`;
+const area = (label, path, value, rows = 3, ph = '') => `<label class="f"><span>${label}</span><textarea data-f="${path}" rows="${rows}" placeholder="${ph}">${esc(value)}</textarea></label>`;
+const choose = (label, path, value, options) => `<label class="f"><span>${label}</span><select data-f="${path}">${options.map(([v,n]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+const person = (label, path, value, ph = 'พิมพ์หรือเลือกชื่อ') => field(label, path, value, 'text', `list="people" placeholder="${ph}" autocomplete="off"`);
+const logList = log => log.length ? `<div class="list" style="margin-bottom:8px">${log.map((l,i) => `<div class="row"><div class="grow" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${esc(l.text)}</div><button data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).join('')}</div>` : '';
+
+const FORMS = {
+  task(d) {
+    const m = d.meetingId && byId('meetings', d.meetingId);
+    const related = db.follows.filter(f => f.taskId === d.id);
+    const safe = d.linkText.split('\n').map(s => s.trim()).filter(s => /^(https?:\/\/|mailto:)/i.test(s));
+    return field('ชื่องาน', 'title', d.title, 'text', 'data-autofocus')
+    + (m ? `<p>จากประชุม <button class="link" data-act="open" data-type="meeting" data-id="${esc(m.id)}">${esc(m.title)}</button></p>` : '')
+    + area('รายละเอียด', 'detail', d.detail)
+    + `<div class="g3">${choose('สถานะ','status',d.status,Object.entries(STATUS))}${choose('ความสำคัญ','priority',d.priority,PRIO.map((n,i) => [i,n]))}${choose('ทำซ้ำ','repeat',d.repeat,Object.entries(REPEAT))}</div>`
+    + `<div class="g2">${person('ผู้มอบหมาย','assignerName',d.assignerName)}${person('ผู้รับผิดชอบ','ownerName',d.ownerName,'เว้นว่าง = ฉันเอง')}
+       ${field('วันที่รับงาน','received',d.received,'date')}${field('กำหนดส่ง','due',d.due,'date')}
+       ${field('โปรเจกต์','project',d.project,'text','list="projects"')}${field('แท็ก (คั่นด้วยจุลภาค)','tagText',d.tagText)}</div>`
+    + `<h2>งานย่อย ${d.checklist.length ? progress(d) + '%' : ''}</h2>`
+    + d.checklist.map((c,i) => `<div class="line"><input type="checkbox" data-f="checklist.${i}.done" ${c.done ? 'checked' : ''} aria-label="เสร็จ"><input type="text" data-f="checklist.${i}.text" value="${esc(c.text)}" aria-label="งานย่อย"><button data-act="del-item" data-list="checklist" data-i="${i}" aria-label="ลบงานย่อย">✕</button></div>`).join('')
+    + `<div class="line"><input type="text" data-f="newCheck" data-enter="add-check" value="${esc(d.newCheck)}" placeholder="พิมพ์งานย่อยแล้วกด Enter"><button data-act="add-check">เพิ่ม</button></div>`
+    + area('ลิงก์เอกสาร (บรรทัดละ 1 ลิงก์)', 'linkText', d.linkText, 2, 'https://')
+    + (safe.length ? `<p>${safe.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์: ${esc(u.slice(0,60))}</a>`).join('<br>')}</p>` : '')
+    + `<h2>ประวัติอัปเดต</h2>${logList(d.log)}<div class="line"><input type="text" data-f="newLog" data-enter="add-log" value="${esc(d.newLog)}" placeholder="อัปเดตความคืบหน้า"><button data-act="add-log">บันทึก</button></div>`
+    + (ed.isNew ? '' : `<h2>การประสานงานของงานนี้</h2>${list(related.map(followRow), 'ยังไม่มี')}<p><button data-act="follow-from-task">+ เรื่องประสานงานสำหรับงานนี้</button></p>`);
+  },
+  follow(d) {
+    return field('เรื่องที่ประสาน', 'topic', d.topic, 'text', 'data-autofocus')
+    + `<div class="g2">${person('ประสานกับใคร','contactName',d.contactName)}${field('หน่วยงาน','dept',d.dept)}
+      ${choose('ช่องทาง','channel',d.channel,CHANNELS.map(c => [c,c]))}${choose('สถานะ','status',d.status,Object.entries(FSTATUS))}
+      ${field('วันติดตามครั้งถัดไป','nextDate',d.nextDate,'date')}${field('เริ่มรอตั้งแต่','since',d.since,'date')}</div>`
+    + choose('ผูกกับงาน','taskId',d.taskId,[['','ไม่ผูกกับงาน'], ...db.tasks.filter(t => isOpen(t) || t.id === d.taskId).map(t => [t.id, t.title])])
+    + (byId('tasks', d.taskId) ? `<p><button class="link" data-act="open" data-type="task" data-id="${esc(d.taskId)}">เปิดงานที่ผูกไว้</button></p>` : '')
+    + `<h2>บันทึกการคุย</h2>${logList(d.log)}
+      <div class="g2">${field('วันที่คุย','newLog.date',d.newLog.date,'date')}${field('เวลา','newLog.time',d.newLog.time,'time')}</div>
+      ${area('คุยอะไร ได้ผลอย่างไร','newLog.text',d.newLog.text,2)}<button data-act="add-log">เพิ่มบันทึกการคุย</button>`;
+  },
+  meeting(d) {
+    return field('หัวข้อประชุม', 'title', d.title, 'text', 'data-autofocus')
+    + `<div class="g3">${field('วันที่','date',d.date,'date')}${field('เริ่ม','start',d.start,'time')}${field('สิ้นสุด','end',d.end,'time')}</div>`
+    + `<div class="warnbox" id="clash" role="alert">${clashText(d)}</div>`
+    + field('สถานที่หรือลิงก์ประชุม','place',d.place)
+    + `<div class="f"><span>ผู้เข้าร่วม</span><div>${d.names.map((n,i) => `<span class="tag">${esc(n)}<button data-act="del-item" data-list="names" data-i="${i}" aria-label="เอา ${esc(n)} ออก">✕</button></span>`).join('')}</div>
+      <div class="line"><input type="text" data-f="newName" data-enter="add-name" value="${esc(d.newName)}" list="people" placeholder="พิมพ์หรือเลือกชื่อ แล้วกด Enter" aria-label="เพิ่มผู้เข้าร่วม"><button data-act="add-name">เพิ่ม</button></div></div>`
+    + area('วาระ','agenda',d.agenda) + area('เนื้อหาที่คุย','notes',d.notes,6) + area('มติที่ประชุม','decisions',d.decisions)
+    + '<h2>Action Items</h2>'
+    + d.actions.map((a,i) => `<div class="action">
+      <input type="text" data-f="actions.${i}.text" value="${esc(a.text)}" placeholder="ทำอะไร" aria-label="ทำอะไร">
+      <input type="text" data-f="actions.${i}.whoName" value="${esc(a.whoName)}" list="people" placeholder="ใครรับผิดชอบ" aria-label="ใครรับผิดชอบ">
+      <input type="date" data-f="actions.${i}.due" value="${esc(a.due)}" aria-label="ส่งเมื่อไร">
+      <div>${byId('tasks', a.taskId) ? `<button data-act="open" data-type="task" data-id="${esc(a.taskId)}">เปิดงานที่สร้างแล้ว</button>` : `<button data-act="to-task" data-i="${i}">สร้างเป็นงาน</button>`}
+      <button class="danger" data-act="del-item" data-list="actions" data-i="${i}">ลบข้อนี้</button></div></div>`).join('')
+    + `<div class="line"><input type="text" data-f="newAction" data-enter="add-action" value="${esc(d.newAction)}" placeholder="พิมพ์ Action Item แล้วกด Enter"><button data-act="add-action">เพิ่ม</button></div>`;
+  },
+  holiday(d) {
+    return field('ชื่อวันหยุด', 'name', d.name, 'text', 'data-autofocus placeholder="เช่น น้ำท่วม ปิดสำนักงาน ประกาศหยุดพิเศษ"')
+    + `<div class="g2">${field('หยุดตั้งแต่วันที่', 'from', d.from, 'date')}${field('ถึงวันที่ (เว้นว่าง = วันเดียว)', 'to', d.to === d.from ? '' : d.to, 'date')}
+      ${choose('ประเภท', 'type', d.type, Object.entries(HOL_TYPE))}${choose('ทำซ้ำ', 'repeat', d.repeat, [['', 'ไม่ซ้ำ (ครั้งเดียว)'], ['yearly', 'ซ้ำทุกปี (วันที่เดิม)']])}</div>`
+    + area('หมายเหตุ', 'note', d.note, 2);
+  },
+  person(d) {
+    return field('ชื่อ','name',d.name,'text','data-autofocus') + `<div class="g2">${field('ตำแหน่ง','role',d.role)}${field('หน่วยงาน','dept',d.dept)}
+      ${field('เบอร์โทร','phone',d.phone,'tel')}${field('อีเมล','email',d.email,'email')}${field('LINE ID','line',d.line)}</div>`;
+  }
+};
+const TITLES = {holiday:'วันหยุด', task:'งาน', follow:'การประสานงาน', meeting:'บันทึกการประชุม', person:'ผู้ติดต่อ'};
+const clashText = d => { const c = isDate(d.date) ? clashes(d) : [], off = isDate(d.date) ? holidaysOn(d.date).filter(h => h.off) : [];
+  return (off.length ? '⚠️ ตรงกับวันหยุด: ' + esc(off.map(h => h.name).join(', ')) + (c.length ? '<br>' : '') : '') + (c.length ? '⚠️ เวลาชนกับ ' + esc(c.map(x => `${x.title} (${x.start}–${endTime(x)})`).join(', ')) : ''); };
+
+function datalists() {
+  return `<datalist id="people">${db.contacts.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
+  <datalist id="projects">${[...new Set(db.tasks.map(t => t.project).filter(Boolean))].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`;
+}
+function drawEditor() {
+  const top = dlg.scrollTop;
+  dlg.dataset.view = 'editor';
+  dlg.innerHTML = `<div class="dh"><h2>${ed.isNew ? 'เพิ่ม' : 'แก้ไข'}${TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db">${FORMS[ed.type](ed.d)}${datalists()}</div>
+  <div class="df">${ed.isNew ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
+  <span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="save">บันทึก</button></div>`;
+  dlg.scrollTop = top;
+}
+
+/* ผู้ใช้ไทยอาจพิมพ์ปีเป็น พ.ศ. ในช่องวันที่ */
+const fixYear = s => isDate(s) && Number(s.slice(0,4)) > 2400 ? addMonths(s, -543 * 12) : s;
+
+function onEdit(el) {
+  if (!ed || !el.dataset.f) return;
+  const path = el.dataset.f.split('.');
+  let o = ed.d;
+  while (path.length > 1) o = o[path.shift()];
+  const key = path[0];
+  o[key] = el.type === 'checkbox' ? el.checked : key === 'priority' ? Number(el.value) : el.value;
+  ed.dirty = true;
+  if (el.type === 'date') {
+    o[key] = fixYear(el.value);
+    const hint = el.parentElement.querySelector('small');
+    if (hint) hint.textContent = dateHint(o[key]);
+  }
+  if (ed.type === 'meeting' && ['date','start','end'].includes(key)) $('#clash').innerHTML = clashText(ed.d);
+}
+
+/* เก็บข้อความที่พิมพ์ค้างไว้ในช่อง "เพิ่ม" ก่อนบันทึก */
+function flush(type, d) {
+  if (type === 'task') {
+    if (d.newCheck.trim()) d.checklist.push({id:uid(), text:d.newCheck.trim(), done:false});
+    if (d.newLog.trim()) d.log.push({id:uid(), date:today(), time:nowTime(), text:d.newLog.trim()});
+    d.newCheck = d.newLog = '';
+  }
+  if (type === 'follow' && d.newLog.text.trim()) {
+    d.log.push({id:uid(), ...d.newLog, text:d.newLog.text.trim()});
+    d.newLog = {date:today(), time:nowTime(), text:''};
+  }
+  if (type === 'meeting') {
+    const n = d.newName.trim();
+    if (n && !d.names.includes(n)) d.names.push(n);
+    if (d.newAction.trim()) d.actions.push({id:uid(), text:d.newAction.trim(), who:'', whoName:'', due:'', taskId:''});
+    d.newName = d.newAction = '';
+  }
+}
+
+/* บันทึกร่างลงฐานข้อมูล คืนค่า record หรือ null ถ้าข้อมูลไม่ครบ */
+function commit() {
+  const {type, d} = ed, coll = COLL[type];
+  const nameKey = type === 'task' || type === 'meeting' ? 'title' : type === 'follow' ? 'topic' : 'name';
+  d[nameKey] = d[nameKey].trim();
+  if (!d[nameKey]) { toast('กรอก' + {title: type === 'task' ? 'ชื่องาน' : 'หัวข้อประชุม', topic:'เรื่องที่ประสาน', name: type === 'holiday' ? 'ชื่อวันหยุด' : 'ชื่อ'}[nameKey] + 'ก่อนบันทึก'); dlg.querySelector('[data-autofocus]').focus(); return null; }
+  if (type === 'person' && db.contacts.some(c => c.id !== d.id && c.name.trim().toLowerCase() === d.name.toLowerCase())) { toast('มีชื่อนี้อยู่แล้ว'); return null; }
+  if (type === 'holiday') {
+    if (!isDate(d.from)) { toast('เลือกวันที่เริ่มหยุดก่อนบันทึก'); return null; }
+    if (d.to && !isDate(d.to)) { toast('วันที่สิ้นสุดไม่ถูกต้อง'); return null; }
+    if (d.to && d.to < d.from) { toast('วันสิ้นสุดต้องไม่ก่อนวันเริ่ม'); return null; }
+    if (d.repeat === 'yearly' && d.to && d.to.slice(0, 4) !== d.from.slice(0, 4)) { toast('ซ้ำทุกปีใช้ได้เฉพาะช่วงที่อยู่ในปีเดียวกัน'); return null; }
+  }
+  if (type === 'meeting' && !isDate(d.date)) { toast('เลือกวันที่ประชุมก่อนบันทึก'); return null; }
+  flush(type, d);
+  const old = byId(coll, d.id);
+  if (type === 'task') {
+    d.assigner = personId(d.assignerName); d.owner = personId(d.ownerName);
+    d.tags = d.tagText.split(',').map(s => s.trim()).filter(Boolean);
+    d.links = d.linkText.split('\n').map(s => s.trim()).filter(Boolean);
+    d.checklist = d.checklist.filter(c => c.text.trim());
+    if (old?.due !== d.due) d.repeatDay = 0;
+  }
+  if (type === 'follow') {
+    d.contactId = personId(d.contactName, {dept:d.dept});
+    if (old && old.status !== d.status && old.since === d.since) d.since = today();
+    d.closedAt = d.status === 'closed' ? (old?.closedAt || today()) : '';
+  }
+  if (type === 'meeting') {
+    d.attendees = [...new Set(d.names.map(n => personId(n)).filter(Boolean))];
+    d.actions = d.actions.filter(a => a.text.trim());
+    d.actions.forEach(a => a.who = personId(a.whoName));
+  }
+  const rec = NORM[coll](d);
+  rec.sample = false;
+  const newStatus = rec.status;
+  if (type === 'task') rec.status = old ? old.status : newStatus;
+  if (old) db[coll][db[coll].indexOf(old)] = rec; else db[coll].push(rec);
+  if (type === 'task') {
+    setStatus(rec, newStatus);
+    if (!old && rec.status === 'done') { rec.doneAt = today(); spawnNext(rec); }
+  }
+  save();
+  ed.dirty = false; ed.isNew = false;
+  return rec;
+}
+function reload(rec) { const type = ed.type; ed = null; openEditor(type, rec.id); }
+
+function remove(coll, id) {
+  const i = db[coll].findIndex(x => x.id === id);
+  if (i < 0) return;
+  const [gone] = db[coll].splice(i, 1);
+  save(); render();
+  toast('ลบแล้ว', 'เลิกทำ', () => { if (!byId(coll, gone.id)) db[coll].splice(i, 0, gone); save(); render(); });
+}
+
+function showAlerts() {
+  ed = null;
+  dlg.dataset.view = 'alerts';
+  const all = alerts();
+  const row = a => ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow})[a.type](a.rec);
+  const groups = Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
+  dlg.innerHTML = `<div class="dh"><h2>🔔 การแจ้งเตือน</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db">${groups || empty('ไม่มีเรื่องใกล้ครบกำหนด')}</div>
+  <div class="df"><span class="meta">เตือนล่วงหน้า ${db.settings.remindDays} วัน</span><span class="sp"></span><button data-act="settings">ตั้งค่าการเตือน</button></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function showMeetingSummary(id) {
+  const m = byId('meetings', id);
+  if (!m) return;
+  const n = pendingActions(m).length;
+  ed = null;
+  dlg.dataset.view = 'summary'; dlg.dataset.meeting = id;
+  dlg.innerHTML = `<div class="dh"><h2>✨ สรุปอัตโนมัติ</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db"><p class="meta">สร้างจากช่องที่กรอกไว้ และบรรทัดในเนื้อหาที่ขึ้นต้นด้วย <b>มติ:</b> หรือ <b>ทำ:</b> (ใส่ @ชื่อ และวันส่ง เช่น ส่ง 20/12 หรือ พรุ่งนี้ ได้)</p>
+  <pre class="report">${esc(meetingSummary(m))}</pre></div>
+  <div class="df">${n ? `<button data-act="summary-tasks">สร้างเป็นงานทุกข้อ (${n})</button>` : ''}<button data-act="summary-edit">แก้ไขการประชุม</button>
+  <span class="sp"></span><button data-act="close">ปิด</button><button class="primary" data-act="copy-summary">คัดลอกสรุป</button></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function showPerson(id) {
+  const c = byId('contacts', id);
+  if (!c) return;
+  const tasks = sortTasks(db.tasks.filter(t => t.assigner === id || t.owner === id));
+  const meets = sortMeet(db.meetings.filter(m => m.attendees.includes(id) || m.actions.some(a => a.who === id))).reverse();
+  const follows = db.follows.filter(f => f.contactId === id);
+  ed = null;
+  dlg.dataset.person = id;
+  dlg.dataset.view = 'person';
+  dlg.innerHTML = `<div class="dh"><h2>${esc(c.name)}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db">${list([personRow(c)])}<h2>งานที่เกี่ยวข้อง (${tasks.length})</h2>${list(tasks.map(taskRow), 'ยังไม่มี')}
+  <h2>ประชุม (${meets.length})</h2>${list(meets.map(meetRow), 'ยังไม่มี')}<h2>การประสานงาน (${follows.length})</h2>${list(follows.map(followRow), 'ยังไม่มี')}</div>
+  <div class="df"><span class="sp"></span><button class="primary" data-act="open" data-type="person" data-id="${esc(id)}">แก้ไขข้อมูล</button></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+/* ---------- เวอร์ชันแชร์ (เผยแพร่เป็น artifact): เก็บข้อมูลใน db ของ claude.ai ---------- */
+/* เจ้าของหน้า = แก้ไขได้ คนอื่น = ดูอย่างเดียว · แต่ละรายการเป็นเอกสารของตัวเอง (tasks/<id> ฯลฯ)
+   เบอร์โทร/อีเมล/LINE ของผู้ติดต่ออยู่ใน private/<id> ซึ่งฐานข้อมูลไม่ให้ใครนอกจากเจ้าของอ่าน */
+const SH = {state:'loading', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, timer:0, busy:0, stale:false, pendingRender:false,
+  queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
+const SH_COLLS = ['tasks','meetings','follows','contacts','holidays'], SH_PRIV = ['phone','email','line'], SH_LOCAL = ['be','theme','showTh','showIntl'];
+let shC = 0;
+const nextC = () => (shC = Math.max(shC + 1, Date.now())); /* ลำดับการสร้าง ใช้เรียงรายการให้คงที่ */
+const shSig = items => JSON.stringify([...items].sort((a, b) => a.id < b.id ? -1 : 1));
+const shKey = (k, id) => k + '/' + id;
+
+/* แยกรายการเป็น เอกสารสาธารณะ + เอกสารส่วนตัว (เฉพาะผู้ติดต่อ) */
+function shSplit(k, item) {
+  const {id, sample, ...pub} = item;
+  let priv = null;
+  if (k === 'contacts') {
+    priv = {};
+    SH_PRIV.forEach(f => { priv[f] = pub[f]; delete pub[f]; });
+    if (!SH_PRIV.some(f => priv[f])) priv = null;
+  }
+  const key = shKey(k, id);
+  if (SH.created[key] === undefined) SH.created[key] = nextC();
+  pub._c = SH.created[key];
+  return {pub, priv};
+}
+function shBuild(k) {
+  const items = (SH.raw[k] || []).map(r => {
+    const {_c, ...rest} = r.data;
+    SH.created[shKey(k, r.id)] = Number(_c) || 0;
+    return NORM[k]({...rest, ...(k === 'contacts' ? SH.priv[r.id] : null), id:r.id});
+  });
+  return items.sort((a, b) => (SH.created[shKey(k, a.id)] - SH.created[shKey(k, b.id)]) || (a.id < b.id ? -1 : 1));
+}
+const shSettings = () => normalize({settings:{...SH.rawSettings, ...SH.local, notify:false}}).settings;
+/* ให้ db ในหน้าตรงกับที่เก็บอยู่ และจำว่าที่เก็บมีอะไร (ไว้เทียบหาส่วนที่เปลี่ยนตอนบันทึก) */
+function shApply(keys) {
+  let changed = false;
+  for (const k of keys) {
+    if (k === 'settings') {
+      const st = shSettings();
+      if (JSON.stringify(st) !== JSON.stringify(db.settings)) { db.settings = st; changed = true; }
+      SH.last.settings = JSON.stringify(st);
+      continue;
+    }
+    const items = shBuild(k);
+    if (shSig(items) !== shSig(db[k])) { db[k] = items; changed = true; }
+    SH.last[k] = {};
+    items.forEach(it => {
+      const {pub, priv} = shSplit(k, it);
+      SH.last[k][it.id] = JSON.stringify(pub);
+      if (k === 'contacts') SH.last.private[it.id] = priv ? JSON.stringify(priv) : '';
+    });
+  }
+  return changed;
+}
+function shRefresh(keys) {
+  if (!RO && SH.busy) { SH.stale = true; return; } /* กำลังเขียนอยู่ รอให้เสร็จก่อน กันภาพเก่าทับงานที่เพิ่งแก้ */
+  let changed = shApply(keys);
+  if (shMaybeReady()) changed = true;
+  if (changed) shRender();
+}
+function shMaybeReady() {
+  if (SH.state === 'ready') return false;
+  if (![...SH_COLLS, ...(RO ? [] : ['private']), 'settings'].every(k => SH.got[k])) return false; /* ต้องได้คำตอบจริง ไม่ใช่แคช */
+  clearTimeout(SH.timer);
+  SH.state = 'ready'; ready = true;
+  return true;
+}
+function shRender() {
+  const a = document.activeElement;
+  if (a && a.matches?.('input,textarea,select') && $('#view')?.contains(a)) { SH.pendingRender = true; return; } /* ไม่แย่งจอตอนกำลังพิมพ์ */
+  render();
+}
+document.addEventListener('focusout', () => setTimeout(() => {
+  const a = document.activeElement;
+  if (SH.pendingRender && !(a && a.matches?.('input,textarea,select') && $('#view')?.contains(a))) { SH.pendingRender = false; render(); }
+}, 0));
+
+function shOnColl(k, snap) {
+  if (!snap.metadata.fromCache) SH.got[k] = true;
+  if (k === 'private') { SH.priv = {}; snap.docs.forEach(d => { SH.priv[d.id] = {...d.data()}; }); }
+  else SH.raw[k] = snap.docs.map(d => ({id:d.id, data:{...d.data()}}));
+  shRefresh(k === 'private' ? ['contacts'] : [k]);
+}
+function shOnSettings(snap) {
+  if (!snap.metadata.fromCache) SH.got.settings = true;
+  SH.rawSettings = snap.exists ? {...snap.data()} : {};
+  shRefresh(['settings']);
+}
+function shFail() { if (SH.state !== 'offline') { SH.state = 'offline'; ready = false; clearTimeout(SH.timer); render(); } }
+
+async function initShared() {
+  RO = true; ready = false;
+  SH.timer = setTimeout(() => { if (SH.state === 'loading') { SH.state = 'offline'; render(); } }, 10000);
+  let dbx = null, user = null;
+  try { if (typeof claude !== 'undefined') { dbx = await claude.use('db'); user = await claude.use('user'); } } catch (e) {}
+  if (!dbx) { clearTimeout(SH.timer); SH.state = 'signedout'; render(); return; }
+  try { RO = !(user && await user.isOwner()); } catch (e) { RO = true; }
+  SH.dbx = dbx;
+  render();
+  try {
+    for (const k of [...SH_COLLS, ...(RO ? [] : ['private'])]) dbx.collection(k).onSnapshot(s => shOnColl(k, s), shFail);
+    dbx.doc('meta/settings').onSnapshot(shOnSettings, shFail);
+  } catch (e) { shFail(); }
+}
+
+/* ---------- บันทึก: เทียบกับที่เก็บอยู่ แล้วเขียนเฉพาะรายการที่เปลี่ยน ทีละรายการ ---------- */
+function sharedSave() {
+  if (RO) { SH.local = {}; SH_LOCAL.forEach(f => { SH.local[f] = db.settings[f]; }); return; } /* คนดูปรับธีม/ปีได้เฉพาะในหน้าตัวเอง */
+  if (SH.state !== 'ready' || !SH.dbx) return;
+  const ops = [];
+  for (const k of SH_COLLS) {
+    const seen = new Set();
+    for (const item of db[k]) {
+      seen.add(item.id);
+      const {pub, priv} = shSplit(k, item), js = JSON.stringify(pub);
+      if (SH.last[k][item.id] !== js) { ops.push({op:'set', path:`${k}/${item.id}`, data:pub, k, id:item.id}); SH.last[k][item.id] = js; }
+      if (k === 'contacts') {
+        const pj = priv ? JSON.stringify(priv) : '';
+        if ((SH.last.private[item.id] || '') !== pj) {
+          ops.push(pj ? {op:'set', path:`private/${item.id}`, data:priv, k:'private', id:item.id} : {op:'delete', path:`private/${item.id}`, k:'private', id:item.id});
+          SH.last.private[item.id] = pj;
+        }
+      }
+    }
+    for (const id of Object.keys(SH.last[k])) {
+      if (seen.has(id)) continue;
+      ops.push({op:'delete', path:`${k}/${id}`, k, id}); delete SH.last[k][id];
+      if (k === 'contacts') { if (SH.last.private[id]) ops.push({op:'delete', path:`private/${id}`, k:'private', id}); delete SH.last.private[id]; }
+    }
+  }
+  const st = {...db.settings, notify:false}, sj = JSON.stringify(st);
+  if (sj !== SH.last.settings) { ops.push({op:'set', path:'meta/settings', data:st, k:'settings'}); SH.last.settings = sj; }
+  if (!ops.length) return;
+  SH.busy++;
+  SH.queue = SH.queue.then(() => shRun(ops)).finally(() => {
+    SH.busy--;
+    if (!SH.busy) setTimeout(() => { if (!SH.busy && SH.stale) { SH.stale = false; shRefresh([...SH_COLLS, 'settings']); } }, 1000);
+  });
+}
+async function shRun(ops) {
+  let failed = 0;
+  for (const o of ops) {
+    try {
+      const ref = SH.dbx.doc(o.path);
+      if (o.op === 'set') await ref.set(o.data); else await ref.delete();
+    } catch (e) {
+      failed++;
+      /* ลืมสถานะของรายการนี้ เพื่อให้การบันทึกครั้งถัดไปลองส่งใหม่ */
+      const mark = o.op === 'set' ? undefined : 'x';
+      if (o.k === 'settings') SH.last.settings = '';
+      else if (o.k === 'private') { if (mark) SH.last.private[o.id] = mark; else delete SH.last.private[o.id]; }
+      else if (mark) SH.last[o.k][o.id] = mark; else delete SH.last[o.k][o.id];
+    }
+  }
+  if (failed) toast(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`);
+}
+
+/* ---------- ดาวน์โหลดผ่านความสามารถ downloads ---------- */
+async function sharedDownload(name, text) {
+  let d = null;
+  try { if (typeof claude !== 'undefined') d = await claude.use('downloads'); } catch (e) {}
+  if (!d) return toast('หน้านี้ดาวน์โหลดไฟล์ไม่ได้ ลองเปิดจาก claude.ai ในบัญชีของเจ้าของ');
+  try { await d.save({filename:name, data:text}); toast('บันทึกไฟล์แล้ว'); }
+  catch (e) { if (e?.code !== 'declined') toast('บันทึกไฟล์ไม่สำเร็จ (' + (e?.code || 'ผิดพลาด') + ')'); }
+}
+
+/* ---------- กล่องยืนยันในหน้า (แทน confirm() ที่ถูกปิดกั้นในหน้าแชร์) ---------- */
+function askDialog(msg, yes, no) {
+  let d = $('#cfm');
+  if (!d) { d = document.createElement('dialog'); d.id = 'cfm'; d.style.width = 'min(26rem,92vw)'; d.setAttribute('aria-label', 'ยืนยัน'); document.body.append(d); }
+  d.innerHTML = `<div class="db"><p>${esc(msg).replace(/\n/g, '<br>')}</p></div><div class="df"><span class="sp"></span><button data-no>ไม่ทำ</button><button class="primary" data-yes>ตกลง</button></div>`;
+  d.onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    d.onclose = null; d.close();
+    (b.hasAttribute('data-yes') ? yes : no)?.();
+  };
+  d.onclose = () => no?.();
+  d.showModal();
+  d.querySelector('[data-no]').focus();
+}
+
+/* ---------- ป้ายบอกสถานะ และล็อกหน้าจอเมื่อดูอย่างเดียว ---------- */
+function sharedBanner() {
+  const box = html => `<div class="banner"><span>${html}</span></div>`;
+  if (SH.state === 'signedout') return box('เข้าสู่ระบบ claude.ai แล้วเปิดหน้านี้จากลิงก์ที่เจ้าของแชร์ให้ จึงจะเห็นข้อมูล (โหมดดูอย่างเดียว)');
+  if (SH.state === 'loading') return box('⏳ กำลังโหลดข้อมูล…');
+  if (SH.state === 'offline') return box('<span class="late">เชื่อมต่อฐานข้อมูลไม่ได้ในตอนนี้</span> ข้อมูลที่เห็นอาจเก่า และจะไม่บันทึกการแก้ไข ลองเปิดหน้านี้ใหม่');
+  if (RO) return box('👁 <b>โหมดดูอย่างเดียว</b> เจ้าของเป็นคนอัปเดตข้อมูล · เจ้าของหน้านี้อาจเห็นว่าใครเปิดดูและเมื่อไร · ไม่แสดงเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ');
+  if (!['tasks','meetings','follows','contacts'].some(k => db[k].length))
+    return box('ยังไม่มีข้อมูลในหน้านี้ ถ้ามีข้อมูลอยู่ในไฟล์ สมุดงาน.html เดิม: ในไฟล์เดิมกด ตั้งค่า › สำรองข้อมูล (JSON) แล้วมาที่นี่กด ตั้งค่า › นำเข้าไฟล์สำรอง');
+  return '';
+}
+function lockUI() {
+  document.body.classList.toggle('ro', locked());
+  if (!locked()) return;
+  document.querySelectorAll('[draggable]').forEach(e => e.removeAttribute('draggable'));
+  document.querySelectorAll('input[data-done]').forEach(e => { e.disabled = true; });
+}
+/* ---------- เวอร์ชันวางบนเว็บสาธารณะ (GitHub Pages ฯลฯ): ดูอย่างเดียว อ่านข้อมูลจาก data.json ---------- */
+const ST = {state:'loading', at:'', err:''}, ST_PREFS = ['be','theme','showTh','showIntl'];
+/* ผู้ดูปรับธีม/ปีในเครื่องตัวเองได้ แต่ไม่แตะข้อมูลงาน */
+function staticSave() {
+  try { const o = {}; ST_PREFS.forEach(k => { o[k] = db.settings[k]; }); localStorage.setItem(KEY + '.view', JSON.stringify(o)); } catch (e) {}
+}
+async function initStatic() {
+  try {
+    const r = await fetch('data.json', {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const raw = await r.json();
+    if (!raw || raw.version !== VERSION || !['tasks','meetings','follows','contacts'].every(k => Array.isArray(raw[k]))) throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+    /* เผื่อเจ้าของอัปโหลดไฟล์สำรองเต็มขึ้นมา: ไม่แสดงช่องทางติดต่อส่วนตัวเด็ดขาด */
+    raw.contacts = raw.contacts.map(c => { const {phone, email, line, ...rest} = c || {}; return rest; });
+    db = normalize(raw);
+    let prefs = {};
+    try { prefs = JSON.parse(localStorage.getItem(KEY + '.view') || '{}'); } catch (e) {}
+    ST_PREFS.forEach(k => { if (k in prefs) db.settings[k] = prefs[k]; });
+    db.settings = normalize({settings:db.settings}).settings;
+    ST.at = dstr(raw.exportedAt); ST.state = 'ready'; ready = true;
+  } catch (e) { ST.state = 'error'; ST.err = String(e?.message || e).slice(0, 80); }
+  render();
+}
+function staticBanner() {
+  const box = html => `<div class="banner"><span>${html}</span></div>`;
+  if (ST.state === 'loading') return box('⏳ กำลังโหลดข้อมูล…');
+  if (ST.state === 'error') return box(`<span class="late">โหลดข้อมูลไม่ได้</span> (${esc(ST.err)}) ต้องเปิดผ่านลิงก์เว็บ และมีไฟล์ data.json อยู่ข้างไฟล์นี้`);
+  return box(`👁 <b>โหมดดูอย่างเดียว</b> ${ST.at ? 'ข้อมูล ณ วันที่ ' + esc(fmt(ST.at)) + ' · ' : ''}ไม่แสดงเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ · ข้อมูลจะเปลี่ยนเมื่อเจ้าของส่งไฟล์ใหม่`);
+}
+/* ---------- แจ้งในแอป ---------- */
+function toast(text, label, fn) {
+  const box = document.createElement('div');
+  box.className = 'toast';
+  box.innerHTML = `<span>${esc(text)}</span>`;
+  if (label) {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = e => { e.stopPropagation(); fn(); box.remove(); };
+    box.append(b);
+  }
+  let host = $('#toasts');
+  if (dlg.open) { host = $('.toasts', dlg) || dlg.appendChild(Object.assign(document.createElement('div'), {className:'toasts', ariaLive:'polite'})); }
+  host.append(box);
+  while (host.children.length > 3) host.firstElementChild.remove();
+  setTimeout(() => box.remove(), label ? 8000 : 4000);
+}
+
+/* ---------- คัดลอกและดาวน์โหลด ---------- */
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    (dlg.open ? dlg : document.body).append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (!ok) return toast('คัดลอกไม่สำเร็จ');
+  }
+  toast('คัดลอกแล้ว นำไปวางได้เลย');
+}
+function meetingText(m, names, who) {
+  const out = [`สรุปการประชุม: ${m.title}`, `วันที่: ${isDate(m.date) ? fmt(m.date) : '-'}${m.start ? ` เวลา ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}`];
+  if (m.place) out.push('สถานที่: ' + m.place);
+  if (names.length) out.push('ผู้เข้าร่วม: ' + names.join(', '));
+  if (m.agenda) out.push('', 'วาระ', m.agenda);
+  if (m.notes) out.push('', 'เนื้อหาที่คุย', m.notes);
+  if (m.decisions) out.push('', 'มติที่ประชุม', m.decisions);
+  const acts = m.actions.filter(a => a.text.trim());
+  if (acts.length) out.push('', 'Action Items', ...acts.map((a,i) => `${i+1}. ${a.text}${who(a) ? ' — ' + who(a) : ''}${a.due ? ` (ส่ง ${fmt(a.due)})` : ''}`));
+  return out.join('\n');
+}
+function download(name, text, mime) {
+  if (SHARED) return sharedDownload(name, text);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type:mime + ';charset=utf-8'}));
+  a.download = name;
+  (dlg.open ? dlg : document.body).append(a);
+  a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+/* ไฟล์สำหรับเผยแพร่บนเว็บสาธารณะ: เหมือนไฟล์สำรอง แต่ไม่มีเบอร์โทร/อีเมล/LINE และไม่มีค่าที่เป็นของเครื่องนี้ */
+function publicData() {
+  const s = db.settings, keep = {};
+  ['be','theme','showTh','showIntl','remindDays','meetMin'].forEach(k => { keep[k] = s[k]; });
+  const strip = ({phone, email, line, sample, ...rest}) => rest;
+  return {version:VERSION, exportedAt:today(), settings:keep, tasks:db.tasks.map(({sample, ...t}) => t), meetings:db.meetings.map(({sample, ...m}) => m),
+    follows:db.follows.map(({sample, ...f}) => f), contacts:db.contacts.map(strip), holidays:db.holidays};
+}
+function exportPublic() { download('data.json', JSON.stringify(publicData(), null, 1), 'application/json'); }
+function exportJSON() {
+  db.settings.lastExport = today(); save();
+  download(`สมุดงาน-สำรอง-${today()}.json`, JSON.stringify(db, null, 1), 'application/json');
+  renderBanners();
+}
+const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g,'""') + '"'; };
+function exportCSV() {
+  const rows = [['ชื่องาน','รายละเอียด','โปรเจกต์','แท็ก','ผู้มอบหมาย','ผู้รับผิดชอบ','วันที่รับ (ค.ศ.)','กำหนดส่ง (ค.ศ.)','ความสำคัญ','สถานะ','ความคืบหน้า %'],
+    ...db.tasks.map(t => [t.title, t.detail, t.project, t.tags.join(', '), pname(t.assigner), pname(t.owner), t.received, t.due, PRIO[t.priority], STATUS[t.status], progress(t)])];
+  download(`งาน-${today()}.csv`, '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), 'text/csv');
+}
+const icsText = s => String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1');
+const icsFold = line => { /* มาตรฐานจำกัดบรรทัดละ 75 ไบต์ */
+  const enc = new TextEncoder(); let out = '', n = 0;
+  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out += '\r\n '; n = 1; } out += ch; n += b; }
+  return out;
+};
+function buildICS() {
+  const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''); // DTSTAMP ต้องเป็น UTC
+  const ymd8 = d => d.replace(/-/g,'');
+  const ev = (uidv, lines) => ['BEGIN:VEVENT', `UID:${uidv}@worknote`, `DTSTAMP:${stamp}`, ...lines, 'END:VEVENT'];
+  const out = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//worknote//TH','CALSCALE:GREGORIAN'];
+  const alarm = (trigger, text) => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(text), 'TRIGGER:' + trigger, 'END:VALARM'];
+  const days = db.settings.remindDays; // รายการทั้งวันเตือนตอน 09:00
+  const dayTrigger = days === 0 ? 'PT9H' : days === 1 ? '-PT15H' : `-P${days - 1}DT15H`;
+  const allDay = (id, date, title) => out.push(...ev(id, [`DTSTART;VALUE=DATE:${ymd8(date)}`, `DTEND;VALUE=DATE:${ymd8(addDays(date,1))}`, 'SUMMARY:' + icsText(title), ...alarm(dayTrigger, title)]));
+  db.meetings.forEach(m => out.push(...ev(m.id, [
+    ...(m.start ? [`DTSTART:${ymd8(m.date)}T${m.start.replace(':','')}00`, `DTEND:${ymd8(m.date)}T${endTime(m).replace(':','')}00`]
+      : [`DTSTART;VALUE=DATE:${ymd8(m.date)}`, `DTEND;VALUE=DATE:${ymd8(addDays(m.date,1))}`]),
+    'SUMMARY:' + icsText(m.title), 'LOCATION:' + icsText(m.place), 'DESCRIPTION:' + icsText(m.agenda), ...alarm(m.start ? `-PT${db.settings.meetMin}M` : dayTrigger, m.title)])));
+  db.follows.filter(f => f.status !== 'closed' && f.nextDate).forEach(f => allDay(f.id, f.nextDate, 'ติดตาม: ' + f.topic + (pname(f.contactId) ? ' กับ ' + pname(f.contactId) : '')));
+  db.tasks.filter(t => isOpen(t) && t.due).forEach(t => allDay(t.id, t.due, 'กำหนดส่ง: ' + t.title));
+  db.holidays.forEach(h => out.push(...ev(h.id, [`DTSTART;VALUE=DATE:${ymd8(h.from)}`, `DTEND;VALUE=DATE:${ymd8(addDays(h.to, 1))}`, 'SUMMARY:' + icsText('หยุด: ' + h.name),
+    'DESCRIPTION:' + icsText(HOL_TYPE[h.type] + (h.note ? ' - ' + h.note : '')), ...(h.repeat === 'yearly' ? ['RRULE:FREQ=YEARLY'] : [])])));
+  out.push('END:VCALENDAR');
+  return out.map(icsFold).join('\r\n') + '\r\n';
+}
+async function importJSON(file) {
+  let data;
+  try {
+    const raw = JSON.parse(await file.text());
+    if (raw.version !== VERSION || !['tasks','meetings','follows','contacts'].every(k => Array.isArray(raw[k]))) throw 0;
+    data = normalize(raw);
+  } catch (e) { return toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดงาน'); }
+  const apply = () => { db = data; save(); closeEditor(true); render(); toast('นำเข้าข้อมูลแล้ว'); };
+  if (confirmSync(`ข้อมูลปัจจุบันจะถูกแทนที่ทั้งหมด\nไฟล์นี้มี งาน ${data.tasks.length}, ประชุม ${data.meetings.length}, ประสานงาน ${data.follows.length}, ผู้ติดต่อ ${data.contacts.length}, วันหยุดที่เพิ่มเอง ${data.holidays.length}\nดำเนินการต่อหรือไม่`, apply)) apply();
+}
+
+/* ---------- ตั้งค่า ---------- */
+function showSettings() {
+  ed = null;
+  const s = db.settings;
+  const opt = (v, cur, n) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${n}</option>`;
+  dlg.innerHTML = `<div class="dh"><h2>ตั้งค่า</h2><button data-act="close" aria-label="ปิด">✕</button></div><div class="db">
+  <div class="g2"><label class="f"><span>การแสดงปี</span><select data-set="be">${opt('1', s.be ? '1' : '0', 'พ.ศ.')}${opt('0', s.be ? '1' : '0', 'ค.ศ.')}</select></label>
+  <label class="f"><span>ธีม</span><select data-set="theme">${opt('auto', s.theme, 'ตามเครื่อง')}${opt('light', s.theme, 'สว่าง')}${opt('dark', s.theme, 'มืด')}</select></label></div>
+  <div class="g2"><label class="f"><span>แสดงวันหยุดไทย (ราชการ/ธนาคาร)</span><select data-set="showTh">${opt('1', s.showTh ? '1' : '0', 'แสดง')}${opt('0', s.showTh ? '1' : '0', 'ซ่อน')}</select></label>
+  <label class="f"><span>แสดงวันสำคัญสากล</span><select data-set="showIntl">${opt('1', s.showIntl ? '1' : '0', 'แสดง')}${opt('0', s.showIntl ? '1' : '0', 'ซ่อน')}</select></label></div>
+  <p><button data-act="holidays">จัดการวันหยุด และเพิ่มวันหยุดฉุกเฉิน</button></p>
+  ${locked() ? '' : `<h2>สำรองและส่งออก</h2>
+  <p class="meta">${SHARED ? 'ข้อมูลเก็บอยู่ในหน้านี้ คนที่คุณแชร์ให้จะเห็นแบบดูอย่างเดียว (ไม่เห็นเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ) ใช้ไฟล์สำรองเพื่อย้ายข้อมูลเข้าหรือออก' : 'ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น'} ${s.lastExport ? 'สำรองล่าสุด ' + fmt(s.lastExport) : 'ยังไม่เคยสำรอง'}</p>
+  <p><button data-act="export-json">สำรองข้อมูล (JSON)</button> <button data-act="export-public" title="ไฟล์ data.json สำหรับเผยแพร่ ไม่มีเบอร์โทร/อีเมล/LINE">ส่งออกเพื่อเผยแพร่ (data.json)</button> <button data-act="import">นำเข้าไฟล์สำรอง</button> <button data-act="export-csv">งานเป็น CSV</button> <button data-act="export-ics">ปฏิทินเป็น .ics</button></p>
+  <input type="file" id="file" accept=".json,application/json" hidden>`}
+  <h2>การแจ้งเตือน</h2>
+  <div class="g2"><label class="f"><span>เตือนใกล้ครบกำหนดล่วงหน้า</span><select data-set="remindDays">${[0,1,2,3,5,7].map(n => opt(n, s.remindDays, n ? n + ' วัน' : 'เฉพาะวันครบกำหนด')).join('')}</select></label>
+  <label class="f"><span>เตือนก่อนเริ่มประชุม</span><select data-set="meetMin">${[5,15,30,60].map(n => opt(n, s.meetMin, n + ' นาที')).join('')}</select></label></div>
+  ${HOSTED ? '' : `<p class="meta">การเตือนของเบราว์เซอร์ใช้ได้เฉพาะตอนที่เปิดหน้านี้อยู่ ถ้าต้องการให้เตือนตอนปิดหน้า ให้ส่งออก .ics ไปใส่ในแอปปฏิทิน</p>
+  <p><button data-act="notify">เปิดการแจ้งเตือนของเบราว์เซอร์</button></p>`}
+  <h2>คีย์ลัด</h2><p>N เพิ่มงาน, M เพิ่มประชุม, / ค้นหา, Esc ปิดหน้าต่าง</p>
+  ${locked() ? '' : `<h2>ล้างข้อมูล</h2><p>${HOSTED ? '' : '<button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button> '}<button class="danger" data-act="wipe">ลบข้อมูลทั้งหมด</button></p>`}</div>`;
+  if (!dlg.open) dlg.showModal();
+}
+function showAddChooser(date) {
+  ed = null;
+  dlg.innerHTML = `<div class="dh"><h2>${fmtLong(date)}</h2><button data-act="close" aria-label="ปิด">✕</button></div><div class="db">
+  <p>จะเพิ่มอะไรในวันนี้</p><p><button class="primary" data-act="new" data-type="meeting" data-date="${date}">👥 ประชุม</button>
+  <button data-act="new" data-type="task" data-date="${date}">📌 งานครบกำหนด</button> <button data-act="new" data-type="follow" data-date="${date}">📞 วันติดตาม</button>
+  <button data-act="new" data-type="holiday" data-date="${date}">🚨 วันหยุดฉุกเฉิน</button></p></div>`;
+  dlg.showModal();
+}
+
+/* ---------- คำสั่งจากปุ่ม ---------- */
+function go(to) { route = to; query = ''; $('#q').value = ''; render(); scrollTo(0,0); }
+const redraw = () => { ed.dirty = true; drawEditor(); };
+const refocus = sel => dlg.querySelector(sel)?.focus();
+const ACT = {
+  go: el => go(el.dataset.to),
+  'tl-mode': el => { tlMode = el.dataset.mode; render(); },
+  'tl-span': el => { tlSpan = +el.dataset.span; render(); },
+  'tl-shift': el => { tlStart = addDays(tlStart, 7 * +el.dataset.n); render(); },
+  'tl-today': () => { tlStart = addDays(weekStart(today()), -7); render(); },
+  new: el => {
+    const {type, date} = el.dataset;
+    openEditor(type, null, date ? {[{meeting:'date', task:'due', follow:'nextDate', holiday:'from'}[type]]: date} : {});
+  },
+  open: el => openEditor(el.dataset.type, el.dataset.id),
+  person: el => showPerson(el.dataset.id),
+  close: () => { closeEditor(); render(); },
+  save: () => { if (commit()) { closeEditor(true); render(); toast('บันทึกแล้ว'); } },
+  delete: () => { const {type, d} = ed; closeEditor(true); remove(COLL[type], d.id); },
+  'del-item': el => { ed.d[el.dataset.list].splice(Number(el.dataset.i), 1); redraw(); },
+  'add-check': () => { flushOne('newCheck'); refocus('[data-f=newCheck]'); },
+  'add-log': () => {
+    if (ed.type === 'follow') { const d = ed.d; if (!d.newLog.text.trim()) return refocus('[data-f="newLog.text"]'); flush('follow', d); redraw(); }
+    else { flushOne('newLog'); refocus('[data-f=newLog]'); }
+  },
+  'add-name': () => { const n = ed.d.newName.trim(); if (n && !ed.d.names.includes(n)) ed.d.names.push(n); ed.d.newName = ''; redraw(); refocus('[data-f=newName]'); },
+  'add-action': () => {
+    const text = ed.d.newAction.trim();
+    if (text) ed.d.actions.push({id:uid(), text, who:'', whoName:'', due:'', taskId:''});
+    ed.d.newAction = ''; redraw(); refocus('[data-f=newAction]');
+  },
+  'to-task': el => {
+    const i = Number(el.dataset.i), actionId = ed.d.actions[i].id;
+    if (!ed.d.actions[i].text.trim()) return toast('ใส่ว่าต้องทำอะไรก่อน');
+    const m = commit();
+    if (!m) return;
+    const a = m.actions.find(x => x.id === actionId);
+    const t = NORM.tasks({title:a.text, owner:a.who, due:a.due, received:m.date, meetingId:m.id});
+    db.tasks.push(t); a.taskId = t.id;
+    save(); reload(m); render(); toast('สร้างงานแล้ว');
+  },
+  'follow-from-task': () => {
+    const t = ed.dirty || ed.isNew ? commit() : byId('tasks', ed.d.id);
+    if (!t) return;
+    ed = null; openEditor('follow', null, {taskId:t.id, topic:t.title});
+  },
+  'copy-draft': () => { flush('meeting', ed.d); drawEditor(); copy(meetingText(ed.d, ed.d.names, a => a.whoName)); },
+  'copy-meeting': el => { const m = byId('meetings', el.dataset.id); copy(meetingText(m, m.attendees.map(pname).filter(Boolean), a => pname(a.who))); },
+  'task-mode': el => { taskMode = el.dataset.mode; render(); },
+  'clear-filter': el => { const p = el.dataset.page; filters[p] = p === 'meetings' ? {} : {status:'open'}; render(); },
+  'cal-mode': el => { calMode = el.dataset.mode; render(); },
+  'cal-today': () => { calDate = today(); render(); },
+  'cal-move': el => { const n = Number(el.dataset.n); calDate = calMode === 'month' ? addMonths(calDate.slice(0,8) + '01', n) : addDays(calDate, calMode === 'week' ? 7*n : n); render(); },
+  'cal-day': el => { calDate = el.dataset.date; calMode = 'day'; render(); },
+  'add-on': el => showAddChooser(el.dataset.date),
+  'report-move': el => { const n = Number(el.dataset.n); reportWeek = n ? addDays(reportWeek, n) : weekStart(today()); render(); },
+  'copy-report': () => copy(reportText()),
+  'report-tab': el => { reportTab = el.dataset.tab; render(); },
+  'copy-assign': () => copy(assignText()),
+  'copy-person-work': el => { const g = assignGroups().find(x => x.key === el.dataset.key); if (g) copy(assignPersonText(g)); },
+  'summary-meeting': el => showMeetingSummary(el.dataset.id),
+  'summary-auto': () => { const m = commit(); if (m) { render(); showMeetingSummary(m.id); } },
+  'summary-edit': () => openEditor('meeting', dlg.dataset.meeting),
+  'copy-summary': () => { const m = byId('meetings', dlg.dataset.meeting); if (m) copy(meetingSummary(m)); },
+  'summary-tasks': () => { const m = byId('meetings', dlg.dataset.meeting); if (!m) return; const n = tasksFromMeeting(m); showMeetingSummary(m.id); render(); toast(n ? `สร้างงาน ${n} รายการแล้ว` : 'ไม่มีข้อที่ต้องสร้างเพิ่ม'); },
+  settings: () => showSettings(),
+  alerts: () => showAlerts(),
+  holidays: () => { if (dlg.open) closeEditor(true); go('holidays'); },
+  'hol-year': el => { const n = Number(el.dataset.n); holYear = n ? holYear + n : new Date().getFullYear(); render(); },
+  'export-json': () => exportJSON(),
+  'export-public': () => exportPublic(),
+  'export-csv': () => exportCSV(),
+  'export-ics': () => download(`นัดหมาย-${today()}.ics`, buildICS(), 'text/calendar'),
+  import: () => $('#file').click(),
+  'remove-sample': () => { if (dlg.open) closeEditor(true); removeSample(); },
+  wipe: () => {
+    const doWipe = () => { db = normalize({settings:db.settings}); save(); closeEditor(true); render(); toast('ลบข้อมูลทั้งหมดแล้ว'); };
+    if (confirmSync('ลบข้อมูลทั้งหมดในสมุดงาน? ย้อนกลับไม่ได้ ควรสำรองข้อมูลก่อน', doWipe)) doWipe();
+  },
+  notify: async () => {
+    if (!('Notification' in window)) return toast('เบราว์เซอร์นี้ไม่รองรับ');
+    const r = await Notification.requestPermission();
+    db.settings.notify = r === 'granted'; save();
+    notifyDue();
+    toast(r === 'granted' ? 'เปิดการแจ้งเตือนแล้ว' : 'เบราว์เซอร์ไม่อนุญาต แอปยังเตือนในหน้านี้ตามปกติ');
+  }
+};
+function flushOne(key) {
+  const d = ed.d, text = d[key].trim();
+  if (!text) return;
+  if (key === 'newCheck') d.checklist.push({id:uid(), text, done:false});
+  else d.log.push({id:uid(), date:today(), time:nowTime(), text});
+  d[key] = ''; redraw();
+}
+
+/* ---------- เหตุการณ์ ---------- */
+/* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
+const MUTATING = new Set(['new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
+  'summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify']);
+document.addEventListener('click', e => {
+  if (e.target.matches('input,select,textarea,a')) return;
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  e.preventDefault();
+  if (locked() && MUTATING.has(el.dataset.act)) return; /* หน้าแชร์: ผู้ดูแก้ไม่ได้ */
+  ACT[el.dataset.act](el);
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { query = e.target.value.trim(); render(); return; }
+  onEdit(e.target);
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'file') { if (el.files[0]) importJSON(el.files[0]); el.value = ''; return; }
+  if (el.dataset.set) {
+    const key = el.dataset.set;
+    db.settings[key] = ['be','showTh','showIntl'].includes(key) ? el.value === '1' : key === 'theme' ? el.value : Number(el.value);
+    save(); render(); return;
+  }
+  if (el.dataset.filter) {
+    const [page, key] = el.dataset.filter.split('.');
+    filters[page][key] = el.type === 'date' ? fixYear(el.value) : el.value;
+    $('#results').innerHTML = RESULTS[page](); return;
+  }
+  if (el.dataset.done) {
+    if (locked()) { el.checked = !el.checked; return; }
+    const t = byId('tasks', el.dataset.done);
+    setStatus(t, el.checked ? 'done' : 'todo'); save(); render();
+    if (dlg.open && !ed) dlg.dataset.view === 'alerts' ? showAlerts() : dlg.dataset.view === 'summary' ? showMeetingSummary(dlg.dataset.meeting) : showPerson(dlg.dataset.person);
+    else if (ed?.type === 'task' && ed.d.id === t.id) { ed.d.status = t.status; drawEditor(); }
+    return;
+  }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id !== 'quick' || locked()) return;
+  const title = e.target.title.value.trim();
+  if (!title) return;
+  db.tasks.push(NORM.tasks({title, due:today(), received:today()}));
+  save(); render(); $('#quick input').focus();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('#cfm')?.open) return;
+    if (dlg.open) { e.preventDefault(); closeEditor(); if (!dlg.open) render(); }
+    else if (query) go(route);
+    return;
+  }
+  if (e.key === 'Enter' && e.target.matches('input')) {
+    if (e.target.dataset.enter) { e.preventDefault(); ACT[e.target.dataset.enter](); }
+    return;
+  }
+  if (dlg.open || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,select')) return;
+  /* ใช้ e.code เพื่อให้คีย์ลัดทำงานแม้แป้นพิมพ์เป็นภาษาไทย */
+  if (e.code === 'KeyN') { e.preventDefault(); openEditor('task'); }
+  else if (e.code === 'KeyM') { e.preventDefault(); openEditor('meeting'); }
+  else if (e.code === 'Slash') { e.preventDefault(); $('#q').focus(); }
+});
+
+/* ลากและวาง: การ์ด Kanban และรายการในปฏิทิน */
+const dropZone = e => e.target.closest?.('[data-drop-date],[data-drop-status]');
+document.addEventListener('dragstart', e => {
+  const el = e.target.closest?.('[data-drag]');
+  if (el && locked()) return e.preventDefault();
+  if (el) e.dataTransfer.setData('text/x-worknote', el.dataset.drag);
+});
+document.addEventListener('dragover', e => {
+  const z = dropZone(e);
+  if (z && e.dataTransfer.types.includes('text/x-worknote')) { e.preventDefault(); z.classList.add('over'); }
+});
+document.addEventListener('dragleave', e => { const z = dropZone(e); if (z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
+document.addEventListener('drop', e => {
+  const z = dropZone(e), data = e.dataTransfer.getData('text/x-worknote');
+  if (!z || !data || locked()) return;
+  e.preventDefault();
+  const cut = data.indexOf(':'), type = data.slice(0, cut), x = byId(COLL[type], data.slice(cut + 1));
+  if (!x) return;
+  if (z.dataset.dropStatus) setStatus(x, z.dataset.dropStatus);
+  else {
+    const key = type === 'meeting' ? 'date' : type === 'task' ? 'due' : 'nextDate', old = x[key], to = z.dataset.dropDate;
+    if (old === to) return render();
+    x[key] = to; x.sample = false;
+    if (type === 'task') x.repeatDay = 0;
+    toast(`เลื่อนไป ${fmt(to)}${type === 'meeting' && clashes(x).length ? ' (เวลาชนกับประชุมอื่น)' : ''}`, 'เลิกทำ', () => { x[key] = old; save(); render(); });
+  }
+  save(); render();
+});
+
+/* ---------- เตือนตามเวลา ---------- */
+const reminded = new Set();
+let shownDay = today(), shownAlerts = '';
+const alertSig = () => alerts().map(a => a.type + a.rec.id + a.lv).join();
+/* สรุปผ่านเบราว์เซอร์วันละครั้ง ไม่ซ้ำเมื่อรีเฟรช */
+function notifyDue() {
+  if (HOSTED || !db.settings.notify || window.Notification?.permission !== 'granted') return;
+  const key = KEY + '.notified';
+  try { if (localStorage.getItem(key) === today()) return; localStorage.setItem(key, today()); } catch (e) { return; }
+  const due = alerts();
+  if (!due.length) return;
+  try { new Notification('สมุดงาน', {body: countText(due) + ': ' + due.slice(0,3).map(a => a.title).join(', ') + (due.length > 3 ? ' และอื่น ๆ' : '')}); } catch (e) {}
+}
+function tick() {
+  const t = today(), now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  if (t !== shownDay) { shownDay = t; shownAlerts = alertSig(); render(); }
+  else if (shownAlerts !== alertSig()) { shownAlerts = alertSig(); renderNav(); renderBanners(); }
+  notifyDue();
+  if (HOSTED && RO) return; /* คนดูไม่ต้องเห็นเตือนประชุมของเจ้าของ */
+  db.meetings.filter(m => m.date === t && m.start).forEach(m => {
+    const left = Number(m.start.slice(0,2)) * 60 + Number(m.start.slice(3)) - mins, key = m.id + m.date + m.start;
+    if (left < 0 || left > db.settings.meetMin || reminded.has(key)) return;
+    reminded.add(key);
+    const msg = left ? `อีก ${left} นาที: ${m.title}` : `ถึงเวลาประชุม: ${m.title}`;
+    toast(msg, 'เปิด', () => openEditor('meeting', m.id));
+    if (db.settings.notify && window.Notification?.permission === 'granted') { try { new Notification('สมุดงาน', {body:msg}); } catch (e) {} }
+  });
+}
+
+/* ---------- เริ่มทำงาน ---------- */
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { db = normalize(JSON.parse(e.newValue)); render(); } catch (_) {} } });
+window.addEventListener('beforeunload', e => { if (ed?.dirty) { e.preventDefault(); e.returnValue = ''; } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => render());
+load();
+render();
+tick();
+setInterval(tick, 30000);
+if (SHARED) initShared();
+if (STATIC) initStatic();
+</script>
+</body>
+</html>

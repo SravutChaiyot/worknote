@@ -1,0 +1,172 @@
+{
+ "version": 1,
+ "exportedAt": "2026-12-13",
+ "settings": {
+  "be": true,
+  "theme": "auto",
+  "showTh": true,
+  "showIntl": true,
+  "remindDays": 3,
+  "meetMin": 15
+ },
+ "tasks": [
+  {
+   "id": "mxjvov9buvf7eo",
+   "assigner": "mxjvo1m1966asn",
+   "checklist": [],
+   "detail": "พัฒนา Local AI สำหรับโรงพยาบาล",
+   "doneAt": "",
+   "due": "",
+   "links": [],
+   "log": [],
+   "meetingId": "",
+   "owner": "",
+   "priority": 2,
+   "project": "Local AI",
+   "received": "2026-12-01",
+   "repeat": "",
+   "repeatDay": 0,
+   "spawned": false,
+   "status": "doing",
+   "tags": [],
+   "title": "Local AI"
+  },
+  {
+   "id": "mxjvqbbqifxm70",
+   "assigner": "mxjvo1m1966asn",
+   "checklist": [],
+   "detail": "ติดตั้ง Add-on AI ใบเตย ใน HOSxP",
+   "doneAt": "2026-12-12",
+   "due": "2026-12-11",
+   "links": [],
+   "log": [],
+   "meetingId": "",
+   "owner": "",
+   "priority": 2,
+   "project": "",
+   "received": "2026-12-11",
+   "repeat": "",
+   "repeatDay": 0,
+   "spawned": false,
+   "status": "done",
+   "tags": [],
+   "title": "ติดตั้ง Add-on AI ใบเตย ใน HOSxP"
+  },
+  {
+   "id": "mxjwgb9ko1zseo",
+   "assigner": "",
+   "checklist": [],
+   "detail": "",
+   "doneAt": "",
+   "due": "2026-12-25",
+   "links": [],
+   "log": [],
+   "meetingId": "mxjvhv68is58yt",
+   "owner": "mxjvmojrauoqrt",
+   "priority": 2,
+   "project": "",
+   "received": "2026-12-11",
+   "repeat": "",
+   "repeatDay": 0,
+   "spawned": false,
+   "status": "todo",
+   "tags": [],
+   "title": "ประสานงาน: ติดต่อ พี่แนน (ฝ่ายกายภาพ)"
+  },
+  {
+   "id": "mxjwgb9lchu0jv",
+   "assigner": "",
+   "checklist": [],
+   "detail": "",
+   "doneAt": "",
+   "due": "2026-12-25",
+   "links": [],
+   "log": [],
+   "meetingId": "mxjvhv68is58yt",
+   "owner": "mxjvmojrauoqrt",
+   "priority": 2,
+   "project": "",
+   "received": "2026-12-11",
+   "repeat": "",
+   "repeatDay": 0,
+   "spawned": false,
+   "status": "todo",
+   "tags": [],
+   "title": "ดึงข้อมูลเปรียบเทียบรายรับ-รายจ่าย และค่าใช้จ่ายจริงจากระบบ HOSxP และ KPHIS"
+  },
+  {
+   "id": "mxjwgb9lmpq89h",
+   "assigner": "",
+   "checklist": [],
+   "detail": "",
+   "doneAt": "",
+   "due": "2026-12-25",
+   "links": [],
+   "log": [],
+   "meetingId": "mxjvhv68is58yt",
+   "owner": "mxjvmojrauoqrt",
+   "priority": 2,
+   "project": "",
+   "received": "2026-12-11",
+   "repeat": "",
+   "repeatDay": 0,
+   "spawned": false,
+   "status": "todo",
+   "tags": [],
+   "title": "สรุปผล: วิเคราะห์ภาพรวมกองทุนที่ขาดทุน เพื่อนำเสนอในที่ประชุมครั้งถัดไป"
+  }
+ ],
+ "meetings": [
+  {
+   "id": "mxjvhv68is58yt",
+   "actions": [
+    {
+     "due": "2026-12-14",
+     "id": "mxjvl6dv5jo33y",
+     "taskId": "mxjwgb9ko1zseo",
+     "text": "ประสานงาน: ติดต่อ พี่แนน (ฝ่ายกายภาพ)",
+     "who": "mxjvmojrauoqrt"
+    },
+    {
+     "due": "2026-12-14",
+     "id": "mxjvlwdpqsmeoh",
+     "taskId": "mxjwgb9lchu0jv",
+     "text": "ดึงข้อมูลเปรียบเทียบรายรับ-รายจ่าย และค่าใช้จ่ายจริงจากระบบ HOSxP และ KPHIS",
+     "who": "mxjvmojrauoqrt"
+    },
+    {
+     "due": "2026-12-14",
+     "id": "mxjvm8txunmxj9",
+     "taskId": "mxjwgb9lmpq89h",
+     "text": "สรุปผล: วิเคราะห์ภาพรวมกองทุนที่ขาดทุน เพื่อนำเสนอในที่ประชุมครั้งถัดไป",
+     "who": "mxjvmojrauoqrt"
+    }
+   ],
+   "agenda": "",
+   "attendees": [],
+   "date": "2026-12-11",
+   "decisions": "",
+   "end": "17:00",
+   "notes": "การประชุม & มอบหมายงาน\nเป้าหมาย:\nตรวจสอบสถานะการเงินของแต่ละกองทุนในโรงพยาบาล (เช่น บัตรทอง ฯลฯ) เพื่อดูว่ากองทุนไหนมีผลขาดทุน\nแนวทางดำเนินงาน:\n1. ประสานงาน: ติดต่อ พี่แนน (ฝ่ายกายภาพ) เพื่อรวบรวมข้อมูลการให้บริการและการเบิกจ่ายแยกตามรายกองทุน\n2. แหล่งข้อมูล: ดึงข้อมูลเปรียบเทียบรายรับ-รายจ่าย และค่าใช้จ่ายจริงจากระบบ HOSxP และ KPHIS\n3. สรุปผล: วิเคราะห์ภาพรวมกองทุนที่ขาดทุน เพื่อนำเสนอในที่ประชุมครั้งถัดไป\nรบกวนพี่แนนและทีมที่เกี่ยวข้องอัปเดตความคืบหน้าในกลุ่มนี้ได้เลยนะครับ 🙏\n",
+   "place": "ห้องประชุม",
+   "start": "16:30",
+   "title": "ตรวจสอบสถานะการเงินของแต่ละกองทุนในโรงพยาบาล"
+  }
+ ],
+ "follows": [],
+ "contacts": [
+  {
+   "id": "mxjvmojrauoqrt",
+   "dept": "",
+   "name": "ฉันเอง",
+   "role": ""
+  },
+  {
+   "id": "mxjvo1m1966asn",
+   "dept": "",
+   "name": "ผอ.",
+   "role": ""
+  }
+ ],
+ "holidays": []
+}
