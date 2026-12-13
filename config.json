@@ -1,5 +1,5 @@
 {
   "url": "https://gjmuwarypyxbacmwdloa.supabase.co",
   "anonKey": "คีย์ sb_publishable_... ของคุณ",
-  "guest": { "email": "viewer@example.com", "password": "1234" }
+  "guest": { "email": "viewer@example.com", "password": "123456" }
 }
