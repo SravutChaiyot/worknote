@@ -236,6 +236,10 @@ pre.report{white-space:pre-wrap;padding:16px 18px;font:inherit}
 .toasts{pointer-events:none}.toast{pointer-events:auto}
 dialog .toasts{top:14px;bottom:auto;right:auto;left:50%;transform:translateX(-50%);width:min(400px,94vw)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.toast{animation:none}.spin{animation-duration:1.6s}}
+.chk{display:inline-flex;align-items:center;gap:.5rem;margin-right:.9rem;cursor:pointer}
+fieldset.leads{border:1px solid var(--line,#8884);border-radius:var(--r-s,12px);padding:.5rem .9rem;margin:.4rem 0 1rem}
+fieldset.leads[disabled]{opacity:.5}
+fieldset.leads legend{padding:0 .4rem;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -321,6 +325,8 @@ const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && ymd(pdate(v)) === v;
 const dstr = v => isDate(str(v)) ? v : '';
 const tstr = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(str(v)) ? v : '';
 const pick = (v, list, d) => list.includes(v) ? v : d;
+/* แจ้งเตือนทาง LINE (ใช้ในเวอร์ชัน Supabase): ชั่วโมงที่ส่งสรุป และช่วงนาทีก่อนประชุมที่เลือกได้ */
+const LINE_HOURS = [6,7,8,9,10,11,12,13,14,15,16,17,18], LINE_LEADS = [5,10,15,30,60,120];
 const logs = v => objs(v).map(l => ({id:str(l.id)||uid(), date:dstr(l.date), time:tstr(l.time), text:str(l.text)}));
 
 const NORM = {
@@ -345,6 +351,9 @@ function normalize(raw) {
   const out = {version:VERSION, settings:{be:s.be !== false, theme:pick(s.theme,['auto','light','dark'],'auto'), notify:!!s.notify,
     showTh:s.showTh !== false, showIntl:s.showIntl !== false,
     remindDays:pick(s.remindDays,[0,1,2,3,5,7],3), meetMin:pick(s.meetMin,[5,15,30,60],15),
+    lineNote:s.lineNote !== false, lineDigest:s.lineDigest !== false, lineMeet:s.lineMeet !== false,
+    lineHour:pick(Number(s.lineHour),LINE_HOURS,8), lineDays:pick(Number(s.lineDays),[0,1,2,3,5,7],3),
+    lineLeads:Array.isArray(s.lineLeads) ? LINE_LEADS.filter(n => s.lineLeads.map(Number).includes(n)) : [15],
     lastExport:dstr(s.lastExport), firstUse:dstr(s.firstUse)||today()}};
   for (const k in NORM) out[k] = objs(raw[k]).map(NORM[k]);
   return out;
@@ -2041,6 +2050,21 @@ async function importJSON(file) {
 }
 
 /* ---------- ตั้งค่า ---------- */
+/* แจ้งเตือนทาง LINE (ผู้ดูแลเท่านั้น): ค่าเก็บในตั้งค่าของฐานข้อมูล แล้วตัวส่งฝั่งฐานข้อมูลอ่านไปใช้ (ดู line-notify.sql) */
+function lineSettings(s, opt) {
+  const leadName = n => n >= 60 ? n / 60 + ' ชั่วโมง' : n + ' นาที';
+  const sw = (k, label) => `<label class="chk"><input type="checkbox" data-set="${k}" ${s[k] ? 'checked' : ''}> ${label}</label>`;
+  return `<h2>แจ้งเตือนทาง LINE</h2>
+  <p class="meta">ส่งข้อความเข้า LINE ของผู้ดูแล ใช้ได้หลังตั้งค่าตามคู่มือ (ไฟล์ line-notify.sql) ข้อความผ่านเซิร์ฟเวอร์ของ LINE จึงไม่ควรใส่ข้อมูลผู้ป่วยในชื่องานหรือโน้ต</p>
+  <p>${sw('lineNote', 'มีโน้ตใหม่จากผู้เยี่ยมชม (ส่งทันที)')}</p>
+  <p>${sw('lineMeet', 'ประชุมใกล้เริ่ม')}</p>
+  <fieldset class="leads" ${s.lineMeet ? '' : 'disabled'}><legend>เตือนก่อนเริ่มประชุม (เลือกได้หลายช่วง)</legend>
+  ${LINE_LEADS.map(n => `<label class="chk"><input type="checkbox" data-lead="${n}" ${s.lineLeads.includes(n) ? 'checked' : ''}> ${leadName(n)}</label>`).join(' ')}</fieldset>
+  <p>${sw('lineDigest', 'สรุปงานและประชุมที่ใกล้ถึงกำหนด วันละครั้ง')}</p>
+  <div class="g2"><label class="f"><span>ส่งสรุปเวลา</span><select data-set="lineHour" ${s.lineDigest ? '' : 'disabled'}>${LINE_HOURS.map(h => opt(h, s.lineHour, String(h).padStart(2, '0') + ':00 น.')).join('')}</select></label>
+  <label class="f"><span>งานที่ใกล้ถึงกำหนดภายใน</span><select data-set="lineDays" ${s.lineDigest ? '' : 'disabled'}>${[0,1,2,3,5,7].map(n => opt(n, s.lineDays, n ? n + ' วัน' : 'เฉพาะวันครบกำหนด')).join('')}</select></label></div>
+  <p class="meta">เวลาเป็นเวลาไทย ระบบตรวจทุก 5 นาที จึงอาจคลาดเคลื่อนได้ไม่เกินประมาณ 5 นาที แผนฟรีของ LINE ส่งได้ราว 300 ข้อความต่อเดือน</p>`;
+}
 function showSettings() {
   ed = null;
   const s = db.settings;
@@ -2058,6 +2082,7 @@ function showSettings() {
   <h2>การแจ้งเตือน</h2>
   <div class="g2"><label class="f"><span>เตือนใกล้ครบกำหนดล่วงหน้า</span><select data-set="remindDays">${[0,1,2,3,5,7].map(n => opt(n, s.remindDays, n ? n + ' วัน' : 'เฉพาะวันครบกำหนด')).join('')}</select></label>
   <label class="f"><span>เตือนก่อนเริ่มประชุม</span><select data-set="meetMin">${[5,15,30,60].map(n => opt(n, s.meetMin, n + ' นาที')).join('')}</select></label></div>
+  ${SUPA && !locked() ? lineSettings(s, opt) : ''}
   ${HOSTED ? '' : `<p class="meta">การเตือนของเบราว์เซอร์ใช้ได้เฉพาะตอนที่เปิดหน้านี้อยู่ ถ้าต้องการให้เตือนตอนปิดหน้า ให้ส่งออก .ics ไปใส่ในแอปปฏิทิน</p>
   <p><button data-act="notify">เปิดการแจ้งเตือนของเบราว์เซอร์</button></p>`}
   <h2>คีย์ลัด</h2><p>N เพิ่มงาน, M เพิ่มประชุม, / ค้นหา, Esc ปิดหน้าต่าง</p>
@@ -2208,8 +2233,14 @@ document.addEventListener('change', e => {
   if (el.id === 'file') { if (el.files[0]) importJSON(el.files[0]); el.value = ''; return; }
   if (el.dataset.set) {
     const key = el.dataset.set;
-    db.settings[key] = ['be','showTh','showIntl'].includes(key) ? el.value === '1' : key === 'theme' ? el.value : Number(el.value);
-    save(); render(); done('บันทึกการตั้งค่าแล้ว'); return;
+    db.settings[key] = el.type === 'checkbox' ? el.checked : ['be','showTh','showIntl'].includes(key) ? el.value === '1' : key === 'theme' ? el.value : Number(el.value);
+    save(); render(); done('บันทึกการตั้งค่าแล้ว');
+    if (key.startsWith('line') && dlg.open && !ed) { const y = dlg.querySelector('.db')?.scrollTop || 0; showSettings(); dlg.querySelector('.db').scrollTop = y; } /* ปรับช่องที่เกี่ยวข้องให้ปิด/เปิดตามสวิตช์ */
+    return;
+  }
+  if (el.dataset.lead) {
+    db.settings.lineLeads = [...dlg.querySelectorAll('[data-lead]')].filter(c => c.checked).map(c => Number(c.dataset.lead));
+    save(); done('บันทึกการตั้งค่าแล้ว'); return;
   }
   if (el.dataset.filter) {
     const [page, key] = el.dataset.filter.split('.');
