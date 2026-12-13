@@ -105,6 +105,10 @@ body.nologin .app{display:block}
 .login .chk{display:flex;gap:8px;align-items:flex-start;margin-bottom:12px}
 .login .chk input{margin-top:3px;flex:none}
 .login input[type=email],.login input[type=password]{width:100%}
+.login .guestbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.login .guestbox button{width:100%}
+.login .tips{margin:10px 0 0;padding-left:1.1em}
+.login .tips li{margin-bottom:4px}
 body.ro :is(input,textarea,select):disabled{opacity:1;color:var(--ink);-webkit-text-fill-color:var(--ink)}
 dialog{width:min(720px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:12px;padding:0;background:var(--surface);color:var(--ink)}
 dialog:modal{overscroll-behavior:contain}
@@ -1476,6 +1480,7 @@ function sharedBanner() {
   if (SH.state === 'loading') return box('⏳ กำลังโหลดข้อมูล…');
   if (SH.state === 'offline') return box('<span class="late">เชื่อมต่อฐานข้อมูลไม่ได้ในตอนนี้</span> ข้อมูลที่เห็นอาจเก่า และจะไม่บันทึกการแก้ไข ลองเปิดหน้านี้ใหม่');
   const who = SH.me && SH.me !== 'ผู้เยี่ยมชม' ? ' · ' + esc(SH.me) : '';
+  if (RO && isViewer()) return box(`<button data-act="logout" style="float:right">ออกจากระบบ</button>👁 <b>ผู้เยี่ยมชม</b> · <b>โหมดดูอย่างเดียว</b> แก้ข้อมูลและฝากโน้ตไม่ได้ ถ้าต้องการฝากโน้ตขอแก้ไข ให้ขอบัญชีส่วนตัวจากผู้ดูแล`);
   if (RO) return box(`${SUPA ? '<button data-act="logout" style="float:right">ออกจากระบบ</button>' : ''}👁 <b>ผู้เยี่ยมชม</b>${who} · <b>โหมดดูอย่างเดียว</b> แก้ข้อมูลไม่ได้ ถ้าอยากให้แก้อะไร เปิดรายการแล้วกด “ฝากโน้ตขอแก้ไข” เพื่อบอกผู้ดูแล${SHARED ? ' · เจ้าของหน้านี้อาจเห็นว่าใครเปิดดู' : ''}`);
   const base = `🔑 <b>ผู้ดูแล</b>${who} · แก้ไขได้ทุกอย่าง${SUPA ? '<button data-act="logout">ออกจากระบบ</button>' : ''}`;
   if (!['tasks','meetings','follows','contacts'].some(k => db[k].length))
@@ -1493,8 +1498,9 @@ function lockUI() {
    หน้า GitHub Pages: ไม่มีเซิร์ฟเวอร์ จึงคัดลอกข้อความให้ไปส่งให้ผู้ดูแลเอง */
 const NOTE_TYPES = {task:['tasks','งาน'], meeting:['meetings','ประชุม'], follow:['follows','เรื่องประสานงาน']};
 let noteCtx = null;
-const notesEnabled = () => DBMODE && SH.state === 'ready';
-const canNote = () => HOSTED && RO && ready && (STATIC || SH.state === 'ready');
+const isViewer = () => SUPA && SP.role === 'viewer'; /* บัญชีกลาง “ดูอย่างเดียว”: ฝากโน้ตไม่ได้ (กันสแปมผ่านบัญชีที่ทุกคนใช้ร่วมกัน) */
+const notesEnabled = () => DBMODE && SH.state === 'ready' && !isViewer();
+const canNote = () => HOSTED && RO && ready && (STATIC || SH.state === 'ready') && !isViewer();
 const NOTE_MAX = 100;
 
 function noteList() {
@@ -1615,7 +1621,7 @@ function staticBanner() {
 /* ไม่ใช้ไลบรารีภายนอก: คุยกับ Supabase ผ่าน fetch ตรง ๆ (Auth = /auth/v1, ข้อมูล = /rest/v1)
    สิทธิ์ถูกบังคับที่ฝั่งเซิร์ฟเวอร์ด้วย Row Level Security (ดูไฟล์ setup.sql) ต่อให้แก้โค้ดหน้าเว็บก็ข้ามสิทธิ์ไม่ได้
    ที่อยู่โปรเจกต์และ anon key อ่านจาก config.json (anon key เปิดเผยได้ตามการออกแบบของ Supabase) */
-const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', err:'', profiles:[], poll:0, rows:[]};
+const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', err:'', profiles:[], poll:0, rows:[], guest:null};
 const SP_STORE = KEY + '.supa';
 const spIn = () => SP.state === 'in';
 const spStore = remember => { try { return remember ? localStorage : sessionStorage; } catch (e) { return null; } };
@@ -1729,7 +1735,7 @@ function spShim() {
 async function spLoadProfile() {
   const uid = SP.session.user.id, rows = await spFetch('/rest/v1/profiles?select=role,name,email&id=eq.' + spQ(uid));
   if (rows?.[0]?.role === 'pending') throw Object.assign(new Error('pending'), {status:403});
-  if (!rows?.[0] || !['admin', 'guest'].includes(rows[0].role)) throw Object.assign(new Error('noprofile'), {status:403});
+  if (!rows?.[0] || !['admin', 'guest', 'viewer'].includes(rows[0].role)) throw Object.assign(new Error('noprofile'), {status:403});
   SP.role = rows[0].role;
   SP.name = String(rows[0].name || (rows[0].email || SP.session.user.email || '').split('@')[0] || '').slice(0, 60);
 }
@@ -1756,14 +1762,14 @@ async function spStartApp() {
   SP.state = 'in'; spResetData();
   SH.timer = setTimeout(() => { if (SH.state === 'loading') { SH.state = 'offline'; render(); } }, 10000);
   const dbx = spShim();
-  const user = {canEdit: async () => SP.role === 'admin', id: async () => SP.session.user.id, me: async () => ({name:SP.name || 'ผู้เยี่ยมชม'})};
+  const user = {canEdit: async () => SP.role === 'admin', id: async () => SP.session.user.id, me: async () => ({name:SP.role === 'viewer' ? 'ผู้เยี่ยมชม' : SP.name || 'ผู้เยี่ยมชม'})};
   await shStart(dbx, user);
   if (SP.role === 'admin') spLoadProfiles();
   SP.poll = setInterval(() => { if (document.visibilityState === 'visible') { dbx.refresh(); spLoadProfiles(); } }, 30000);
   SP.dbx = dbx;
 }
-async function spSignIn(email, password, remember) {
-  SP.err = ''; SP.email = email; SP.state = 'busy'; render();
+async function spSignIn(email, password, remember, asGuest) {
+  SP.err = ''; if (!asGuest) SP.email = email; SP.state = 'busy'; render();
   try {
     const r = await fetch(SP.url + '/auth/v1/token?grant_type=password', {method:'POST', headers:{apikey:SP.key, 'Content-Type':'application/json'}, body:JSON.stringify({email, password})});
     if (!r.ok) throw new Error(r.status === 400 || r.status === 401 ? 'อีเมลหรือรหัสผ่านไม่ถูกต้อง' : `เข้าสู่ระบบไม่ได้ (${r.status}) ลองอีกครั้ง`);
@@ -1771,7 +1777,10 @@ async function spSignIn(email, password, remember) {
     await spLoadProfile();
     await spStartApp();
   } catch (e) {
-    spLogout(e.message === 'pending' ? 'บัญชีนี้รอผู้ดูแลอนุมัติ แจ้งผู้ดูแลให้อนุมัติแล้วลองใหม่' : e.message === 'noprofile' ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน ให้ผู้ดูแลตรวจสอบบัญชีของคุณ' : /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง' : e.message);
+    const bad = 'อีเมลหรือรหัสผ่านไม่ถูกต้อง';
+    spLogout(asGuest && (e.message === 'pending' || e.message === 'noprofile') ? 'โหมดเข้าดูอย่างเดียวยังไม่เปิดใช้งาน แจ้งผู้ดูแลให้ตั้งค่าบัญชีผู้เยี่ยมชม'
+      : asGuest && e.message === bad ? 'ปุ่มเข้าดูอย่างเดียวใช้ไม่ได้ในตอนนี้ (บัญชีผู้เยี่ยมชมถูกปิดหรือเปลี่ยนรหัสผ่านแล้ว) แจ้งผู้ดูแล หรือเข้าสู่ระบบด้วยบัญชีของคุณ'
+      : e.message === 'pending' ? 'บัญชีนี้รอผู้ดูแลอนุมัติ แจ้งผู้ดูแลให้อนุมัติแล้วลองใหม่' : e.message === 'noprofile' ? 'บัญชีนี้ยังไม่ได้รับสิทธิ์ใช้งาน ให้ผู้ดูแลตรวจสอบบัญชีของคุณ' : /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง' : e.message);
   }
 }
 async function initSupa() {
@@ -1782,6 +1791,9 @@ async function initSupa() {
     const c = await r.json();
     if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c?.url || '') || typeof c?.anonKey !== 'string' || c.anonKey.length < 20) throw new Error('config');
     SP.url = c.url; SP.key = c.anonKey;
+    /* ปุ่ม "เข้าดูอย่างเดียว" ใช้บัญชีกลางที่ผู้ดูแลใส่ไว้ใน config.json (guest.email / guest.password) · ไม่มีหรือรูปแบบผิด = ไม่แสดงปุ่ม */
+    const g = c.guest;
+    SP.guest = g && typeof g.email === 'string' && /^[^\s@]+@[^\s@]+$/.test(g.email) && g.email.length <= 120 && typeof g.password === 'string' && g.password.length >= 6 && g.password.length <= 72 ? {email:g.email, password:g.password} : null;
   } catch (e) { SP.state = 'noconfig'; render(); return; }
   const saved = spLoadSession();
   if (!saved) { SP.state = 'login'; render(); return; }
@@ -1803,7 +1815,10 @@ function renderLogin() {
     <label class="chk"><input type="checkbox" name="remember"><span>จำการเข้าสู่ระบบในเครื่องนี้ (ไม่ควรติ๊กในเครื่องที่ใช้ร่วมกัน)</span></label>
     ${SP.err ? `<p class="late" role="alert">${esc(SP.err)}</p>` : ''}
     <button class="primary" type="submit" ${s === 'busy' ? 'disabled' : ''}>${s === 'busy' ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ'}</button>
-    <p class="meta">ยังไม่มีบัญชี? ขอให้ผู้ดูแลสร้างให้ ระบบไม่เปิดให้สมัครเอง</p></form>`) + '</div>';
+    <p class="meta">ยังไม่มีบัญชี? ขอให้ผู้ดูแลสร้างให้ ระบบไม่เปิดให้สมัครเอง</p></form>
+    ${SP.guest ? `<div class="guestbox"><button type="button" data-act="guest-login" ${s === 'busy' ? 'disabled' : ''}>👁 เข้าดูอย่างเดียว (ไม่ต้องมีบัญชี)</button>
+    <ul class="meta tips"><li>ดูงาน ประชุม ปฏิทิน และไทม์ไลน์ได้ทั้งหมด แต่ไม่เห็นเบอร์โทร อีเมล และ LINE ของผู้ติดต่อ</li>
+    <li>แก้ไขข้อมูลหรือฝากโน้ตไม่ได้ ถ้าต้องการฝากโน้ตขอแก้ไข ให้ขอบัญชีส่วนตัวจากผู้ดูแล แล้วเข้าสู่ระบบด้านบน</li></ul></div>` : ''}`) + '</div>';
 }
 document.addEventListener('submit', e => {
   if (!SUPA || e.target.id !== 'login') return;
@@ -1813,22 +1828,23 @@ document.addEventListener('submit', e => {
 document.addEventListener('visibilitychange', () => { if (SUPA && spIn() && document.visibilityState === 'visible') SP.dbx?.refresh(); });
 
 const usersEnabled = () => SUPA && SH.state === 'ready' && !RO;
-const ROLE_TH = {admin:'ผู้ดูแล', guest:'ผู้เยี่ยมชม', pending:'รออนุมัติ'};
+const ROLE_TH = {admin:'ผู้ดูแล', guest:'ผู้เยี่ยมชม (ฝากโน้ตได้)', viewer:'ดูอย่างเดียว (บัญชีกลาง)', pending:'รออนุมัติ'};
 function viewUsers() {
   const me = SP.session?.user?.id;
   const rows = SP.profiles.map(p => `<div class="row"><span aria-hidden="true">👤</span><div class="grow" style="cursor:auto"><strong>${esc(p.name || p.email || '')}</strong>
     <span class="meta"><span>${esc(p.email || '')}</span></span></div>
     <select data-urole="${esc(p.id)}" aria-label="สิทธิ์ของ ${esc(p.email || '')}" ${p.id === me ? 'disabled title="เปลี่ยนสิทธิ์ของตัวเองไม่ได้"' : ''}>
-      ${['pending', 'guest', 'admin'].map(r => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${ROLE_TH[r]}</option>`).join('')}</select></div>`);
+      ${['pending', 'guest', 'viewer', 'admin'].map(r => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${ROLE_TH[r]}</option>`).join('')}</select></div>`);
   return `<div class="head"><h1>ผู้ใช้งาน</h1></div>${list(rows, 'ยังไม่มีผู้ใช้')}
-  <div class="banner"><span><b>เพิ่มผู้เยี่ยมชมใหม่:</b> เข้า Supabase Dashboard › Authentication › Users › Add user › ใส่อีเมลกับรหัสผ่าน (ติ๊ก Auto Confirm User) แล้วกลับมาที่หน้านี้ บัญชีใหม่จะขึ้นเป็น “รออนุมัติ” เลือก “ผู้เยี่ยมชม” หรือ “ผู้ดูแล” เพื่ออนุมัติ (ใครสมัครเองมาก็ไม่เห็นข้อมูลจนกว่าจะอนุมัติ) ·
-  <b>ปิดบัญชี:</b> ลบผู้ใช้ใน Dashboard เดียวกัน</span></div>`;
+  <div class="banner"><span><b>1) บัญชีส่วนตัวรายคน:</b> เข้า Supabase Dashboard › Authentication › Users › Add user › ใส่อีเมลกับรหัสผ่าน (ติ๊ก Auto Confirm User) แล้วกลับมาที่หน้านี้ บัญชีใหม่จะขึ้นเป็น “รออนุมัติ” เลือก “ผู้เยี่ยมชม (ฝากโน้ตได้)” หรือ “ผู้ดูแล” เพื่ออนุมัติ (ใครสมัครเองมาก็ไม่เห็นข้อมูลจนกว่าจะอนุมัติ)<br>
+  <b>2) บัญชีกลางสำหรับปุ่ม “เข้าดูอย่างเดียว”:</b> สร้างผู้ใช้อีกหนึ่งบัญชีด้วยวิธีเดียวกัน (รหัสผ่านที่ไม่ใช้ซ้ำที่อื่น) แล้วเลือก “ดูอย่างเดียว (บัญชีกลาง)” จากนั้นใส่อีเมลกับรหัสผ่านนั้นในไฟล์ config.json ช่อง guest ปุ่มจะขึ้นที่หน้าล็อกอิน ใครมีลิงก์ก็กดเข้าดูได้ (แก้ไขและฝากโน้ตไม่ได้) · ตัดสิทธิ์ทันที: เปลี่ยนบัญชีนี้เป็น “รออนุมัติ” · ปิดปุ่มถาวร: ลบช่อง guest ออกจาก config.json<br>
+  <b>ปิดบัญชีรายคน:</b> ลบผู้ใช้ใน Dashboard เดียวกัน</span></div>`;
 }
 document.addEventListener('change', async e => {
   const el = e.target, id = el?.dataset?.urole;
   if (!SUPA || !id || RO) return;
   const p = SP.profiles.find(x => x.id === id), role = el.value;
-  if (!p || !['admin', 'guest', 'pending'].includes(role)) return;
+  if (!p || !['admin', 'guest', 'viewer', 'pending'].includes(role)) return;
   try {
     await spFetch('/rest/v1/profiles?id=eq.' + spQ(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:{role}});
     p.role = role;
@@ -2057,6 +2073,7 @@ const ACT = {
   'export-csv': () => exportCSV(),
   'export-ics': () => download(`นัดหมาย-${today()}.ics`, buildICS(), 'text/calendar'),
   logout: () => spLogout(),
+  'guest-login': () => { if (SUPA && SP.guest && SP.state === 'login') spSignIn(SP.guest.email, SP.guest.password, false, true); },
   'note-item': () => { if (ed && canNote()) showNote(ed.type, ed.d.id); },
   'note-send': () => { if (canNote()) noteSend(); },
   'note-open': el => { if (!RO) openEditor(el.dataset.type, el.dataset.id); },
