@@ -1034,15 +1034,16 @@ const HELP_COMMON = [
   ['ธีมสีและปี', 'ที่ “ตั้งค่า” เลือกโหมดสว่าง มืด หรือตามเครื่อง และเลือกแสดงปี พ.ศ. หรือ ค.ศ.'],
   ['ความเป็นส่วนตัว', 'ห้ามใส่ข้อมูลผู้ป่วยหรือข้อมูลที่ระบุตัวบุคคลในแอป ข้อความที่ส่งผ่าน LINE ไปผ่านเซิร์ฟเวอร์ของ LINE']
 ];
-const helpHidden = () => { try { return JSON.parse(localStorage.getItem(KEY + '.help') || '[]'); } catch (e) { return []; } };
-const helpSet = (page, hide) => {
-  try { const s = new Set(helpHidden()); hide ? s.add(page) : s.delete(page); localStorage.setItem(KEY + '.help', JSON.stringify([...s])); } catch (e) {}
+/* กล่องอธิบายปิดไว้เป็นค่าเริ่มต้น ผู้ใช้กดเปิดเองเมื่ออยากดู (จำไว้ว่าเปิดหน้าไหน) */
+const helpOpened = () => { try { return JSON.parse(localStorage.getItem(KEY + '.helpopen') || '[]'); } catch (e) { return []; } };
+const helpSet = (page, open) => {
+  try { const s = new Set(helpOpened()); open ? s.add(page) : s.delete(page); localStorage.setItem(KEY + '.helpopen', JSON.stringify([...s])); } catch (e) {}
 };
 const helpBody = h => `<p>${esc(h.what)}</p><ol>${h.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${h.tips.length ? `<ul class="tips">${h.tips.map(x => `<li>💡 ${esc(x)}</li>`).join('')}</ul>` : ''}`;
 function pageHelp(page) {
   const h = HELP[page];
   if (!h) return '';
-  return `<details class="phelp" data-help="${page}" ${helpHidden().includes(page) ? '' : 'open'}><summary>ℹ️ หน้านี้ใช้ทำอะไร</summary>${helpBody(h)}<p class="more"><button class="link" data-act="go" data-to="help">ดูวิธีใช้งานทั้งหมด</button></p></details>`;
+  return `<details class="phelp" data-help="${page}" ${helpOpened().includes(page) ? 'open' : ''}><summary>ℹ️ หน้านี้ใช้ทำอะไร</summary>${helpBody(h)}<p class="more"><button class="link" data-act="go" data-to="help">ดูวิธีใช้งานทั้งหมด</button></p></details>`;
 }
 function viewHelp() {
   const pages = HELP_ORDER.filter(k => HELP[k] && (k !== 'notes' || notesEnabled()) && (k !== 'users' || SUPA));
@@ -1055,7 +1056,7 @@ function viewHelp() {
 /* จำว่าผู้ใช้พับกล่องอธิบายหน้าไหนไว้ (เหตุการณ์ toggle ไม่ลอยขึ้น จึงดักตอน capture) */
 document.addEventListener('toggle', e => {
   const el = e.target;
-  if (el.matches?.('details.phelp[data-help]')) helpSet(el.dataset.help, !el.open);
+  if (el.matches?.('details.phelp[data-help]')) helpSet(el.dataset.help, el.open);
 }, true);
 /* ---------- สถานะหน้าจอ ---------- */
 let holYear = new Date().getFullYear(), route = 'today', query = '', taskMode = 'list', calMode = 'month', calDate = today(), reportWeek = weekStart(today()), reportTab = 'week';
