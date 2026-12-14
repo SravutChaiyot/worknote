@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#f2f4f8; --surface:#fff; --ink:#141a26; --muted:#5d6878; --line:#e3e7ee;
-  --accent:#2457c5; --on-accent:#fff;
+  --accent:#2457c5; --on-accent:#fff; --ch1:#257de0; --ch2:#f47230; --ch3:#00b894;
   --r:18px; --r-s:12px; --shadow:0 1px 2px rgba(16,24,40,.05),0 10px 28px -14px rgba(16,24,40,.16); --now:#c2410c; --danger:#b3261e; --warn:#8a5a00; --ok:#1d7347;
   --task:#1f4e8c; --meeting:#7a3e9d; --follow:#0f766e;
   /* สีประจำวันแบบไทย อาทิตย์-เสาร์ */
@@ -20,6 +20,7 @@
   accent-color:var(--accent); scrollbar-color:var(--thumb) var(--bg);
 }
 :root[data-theme=dark]{
+  --ch1:#338ced; --ch2:#e76624; --ch3:#00a888;
   --bg:#0d1118; --surface:#161c26; --ink:#e8ecf3; --muted:#9aa6b8; --line:#272f3c;
   --accent:#86b1ff; --on-accent:#0c1830; --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 12px 28px -14px rgba(0,0,0,.6); --now:#ffa057; --danger:#ff8a80; --warn:#f0c060; --ok:#6fd39b;
   --task:#7fb0f0; --meeting:#cf9ae8; --follow:#5fd0c2; --thumb:#6b7789; color-scheme:dark;
@@ -122,8 +123,72 @@ button.hol{width:100%;border:0;background:none;padding:0;white-space:normal;curs
 .cell.off{background:color-mix(in srgb,var(--danger) 8%,var(--surface))}.cell.off.out{background:var(--bg)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:0.8125rem;margin:8px 0}
 .legend span{border-left:4px solid var(--c);padding-left:6px}
+
+
+/* ปรับความสำคัญ/สถานะจากแถวงาน */
+.qbar{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+select.qsel{font-size:0.8125rem;min-height:32px;padding:3px 26px 3px 10px;border-radius:99px;cursor:pointer;border:1px solid var(--line);background-color:var(--surface);color:var(--ink)}
+select.qsel:hover{border-color:var(--accent)}
+select.qsel.p0{color:var(--danger);border-color:currentColor;font-weight:700}
+select.qsel.p1{color:var(--warn);border-color:currentColor;font-weight:600}
+select.qsel option{color:var(--ink);background:var(--surface);font-weight:400}
+.row .qbar{margin-left:auto}
+
+.chipw{display:flex;gap:2px;align-items:stretch;min-width:0}
+.chipw>.chip{flex:1;min-width:0}
+.cpp{padding:0 5px;font-size:0.75rem;border-radius:6px;min-height:20px;display:none}
+.cal.week .cpp,.chipw:hover .cpp,.chipw:focus-within .cpp{display:inline-block}
+@media (max-width:50em){.cal:not(.week) .cpp{display:none!important}}
+/* เลื่อนกำหนด */
+.row .pp{align-self:flex-start;font-size:0.8125rem;padding:4px 10px}
+.bulk{margin:0 0 6px}
+.quickdates{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.quickdates button{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:6px 12px}
+.quickdates button small{color:var(--muted);font-size:0.75rem}
+.pp-list{margin:4px 0 0;padding-left:1.2rem;color:var(--muted)}
+/* คำอธิบายหน้า */
+.phelp{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 16px;margin:0 0 14px}
+.phelp>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:2px 0}
+.phelp p{margin:8px 0}
+.phelp ol,.phelp ul{margin:6px 0;padding-left:1.4rem}
+.phelp li{margin:3px 0}
+.phelp ul.tips{list-style:none;padding-left:0;color:var(--muted)}
+.phelp .more{margin:6px 0 2px}
+.helpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:12px;margin:12px 0}
+.helpgrid .phelp{margin:0;grid-column:auto}
+dl.common{margin:0}dl.common dt{font-weight:700;margin-top:10px}dl.common dt:first-child{margin-top:0}dl.common dd{margin:2px 0 0;color:var(--muted)}
+.lead{max-width:44rem}
+/* สถิติ */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.tile.w6{grid-column:span 6}
+.tile.stat small{color:var(--muted);font-size:0.75rem}
+.clegend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0;font-size:0.8125rem}
+.clegend span{display:inline-flex;align-items:center;gap:6px}
+.clegend i{inline-size:10px;block-size:10px;border-radius:3px;display:inline-block}
+svg.chart{width:100%;min-width:35rem;height:auto;display:block}
+.cscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+svg.chart .grid{stroke:var(--line);stroke-width:1}
+svg.chart .axis{fill:var(--muted);font-size:0.6875rem;font-family:inherit}
+svg.chart .axis.now{fill:var(--ink);font-weight:700}
+svg.chart .hit:hover,svg.chart .hit:focus-visible{fill:color-mix(in srgb,var(--ink) 6%,transparent)}
+ul.hbars{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+ul.hbars li{display:grid;grid-template-columns:minmax(5rem,10rem) minmax(0,1fr) 2.5rem;gap:10px;align-items:center;border-radius:6px}
+ul.hbars li:hover,ul.hbars li:focus-visible{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+ul.hbars .nm{overflow-wrap:anywhere;font-size:0.875rem}
+ul.hbars .tr{background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:0 4px 4px 0;block-size:14px;overflow:hidden}
+ul.hbars .tr i{display:block;block-size:100%;background:var(--ch1);border-radius:0 4px 4px 0}
+ul.hbars b{text-align:right;font-variant-numeric:tabular-nums}
+details.tbl{margin-top:8px}
+details.tbl summary{cursor:pointer;color:var(--muted);font-size:0.8125rem}
+details.tbl table{width:100%;border-collapse:collapse;font-size:0.8125rem;margin-top:6px}
+details.tbl caption{text-align:left;color:var(--muted);padding:2px 0}
+details.tbl th,details.tbl td{border-top:1px solid var(--line);padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums}
+details.tbl th[scope=row],details.tbl thead th:first-child{text-align:left}
+#tip{position:fixed;z-index:60;background:var(--ink);color:var(--surface);font-size:0.8125rem;padding:5px 10px;border-radius:8px;pointer-events:none;max-width:min(22rem,calc(100vw - 16px));box-shadow:0 6px 18px -6px rgba(0,0,0,.5)}
+#tip[hidden]{display:none}
+@media (max-width:50em){.tile.w6{grid-column:span 12}ul.hbars li{grid-template-columns:minmax(4rem,7rem) minmax(0,1fr) 2rem}}
 /* โหมดดูอย่างเดียว (หน้าแชร์): ซ่อนทุกปุ่มที่เปลี่ยนข้อมูล */
-body.ro :is([data-act="new"],[data-act="save"],[data-act="delete"],[data-act="del-item"],[data-act="add-check"],[data-act="add-log"],[data-act="add-name"],[data-act="add-action"],[data-act="to-task"],[data-act="follow-from-task"],[data-act="summary-auto"],[data-act="summary-tasks"],[data-act="import"],[data-act="wipe"],[data-act="remove-sample"],[data-act="export-json"],[data-act="notify"],#quick){display:none!important}
+body.ro :is([data-act="postpone"],[data-act="postpone-late"],[data-act="postpone-ed"],[data-act="new"],[data-act="save"],[data-act="delete"],[data-act="del-item"],[data-act="add-check"],[data-act="add-log"],[data-act="add-name"],[data-act="add-action"],[data-act="to-task"],[data-act="follow-from-task"],[data-act="summary-auto"],[data-act="summary-tasks"],[data-act="import"],[data-act="wipe"],[data-act="remove-sample"],[data-act="export-json"],[data-act="notify"],#quick){display:none!important}
 body.nologin .side,body.nologin .top{display:none}
 body.nologin .app{display:block}
 body.nologin .main{max-width:none;min-height:100vh;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -320,7 +385,7 @@ const rel = s => { const n = diffDays(today(), s); return n === 0 ? 'วัน�
 /* ---------- โครงสร้างข้อมูล ---------- */
 const str = v => typeof v === 'string' ? v : '';
 const arr = v => Array.isArray(v) ? v.filter(x => x != null) : [];
-const objs = v => arr(v).filter(x => typeof x === 'object');
+const objs = v => arr(v).filter(x => x && typeof x === 'object');
 const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v) && ymd(pdate(v)) === v;
 const dstr = v => isDate(str(v)) ? v : '';
 const tstr = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(str(v)) ? v : '';
@@ -329,19 +394,20 @@ const pick = (v, list, d) => list.includes(v) ? v : d;
 const LINE_HOURS = [6,7,8,9,10,11,12,13,14,15,16,17,18], LINE_LEADS = [5,10,15,30,60,120];
 const logs = v => objs(v).map(l => ({id:str(l.id)||uid(), date:dstr(l.date), time:tstr(l.time), text:str(l.text)}));
 
+const moves = v => objs(v).map(m => ({id:str(m.id)||uid(), at:dstr(m.at), from:dstr(m.from), to:dstr(m.to), reason:str(m.reason)}));
 const NORM = {
   tasks: t => ({id:str(t.id)||uid(), title:str(t.title), detail:str(t.detail), project:str(t.project), tags:arr(t.tags).map(String),
     assigner:str(t.assigner), owner:str(t.owner), received:dstr(t.received), due:dstr(t.due),
     priority:pick(t.priority,[0,1,2,3],2), status:pick(t.status,Object.keys(STATUS),'todo'),
     checklist:objs(t.checklist).map(c => ({id:str(c.id)||uid(), text:str(c.text), done:!!c.done})),
     links:arr(t.links).map(String), log:logs(t.log), repeat:pick(t.repeat,Object.keys(REPEAT),''), repeatDay:Number(t.repeatDay)||0,
-    spawned:!!t.spawned, meetingId:str(t.meetingId), doneAt:dstr(t.doneAt), sample:!!t.sample}),
+    spawned:!!t.spawned, meetingId:str(t.meetingId), doneAt:dstr(t.doneAt), moves:moves(t.moves), sample:!!t.sample}),
   meetings: m => ({id:str(m.id)||uid(), title:str(m.title), date:dstr(m.date)||today(), start:tstr(m.start), end:tstr(m.end), place:str(m.place),
     attendees:arr(m.attendees).map(String), agenda:str(m.agenda), notes:str(m.notes), decisions:str(m.decisions),
-    actions:objs(m.actions).map(a => ({id:str(a.id)||uid(), text:str(a.text), who:str(a.who), due:dstr(a.due), taskId:str(a.taskId)})), sample:!!m.sample}),
+    actions:objs(m.actions).map(a => ({id:str(a.id)||uid(), text:str(a.text), who:str(a.who), due:dstr(a.due), taskId:str(a.taskId)})), moves:moves(m.moves), sample:!!m.sample}),
   follows: f => ({id:str(f.id)||uid(), topic:str(f.topic), contactId:str(f.contactId), dept:str(f.dept), channel:pick(f.channel,CHANNELS,'โทร'),
     taskId:str(f.taskId), status:pick(f.status,Object.keys(FSTATUS),'them'), nextDate:dstr(f.nextDate), since:dstr(f.since)||today(),
-    closedAt:dstr(f.closedAt), log:logs(f.log), sample:!!f.sample}),
+    closedAt:dstr(f.closedAt), log:logs(f.log), moves:moves(f.moves), sample:!!f.sample}),
   contacts: c => ({id:str(c.id)||uid(), name:str(c.name), role:str(c.role), dept:str(c.dept), phone:str(c.phone), email:str(c.email), line:str(c.line), sample:!!c.sample}),
   holidays: h => { const from = dstr(h.from) || today(), to = dstr(h.to);
     return {id:str(h.id)||uid(), name:str(h.name), from, to:to >= from ? to : from, type:pick(h.type,Object.keys(HOL_TYPE),'emergency'), repeat:pick(h.repeat,['','yearly'],''), note:str(h.note)}; }
@@ -808,10 +874,193 @@ function viewTimeline() {
   return head + `<p class="meta">แถบสีเข้ม = กำลังทำ, แถบเส้นประ = ยังไม่เริ่ม, แถบสีแดงต่อท้าย = เลยกำหนดถึงวันนี้, ◆ = ประชุม, ● = กำลังประชุมอยู่ตอนนี้ กดที่แถบเพื่อเปิดดูหรือแก้ไข</p>
   <div class="tl-scroll" tabindex="0" role="region" aria-label="ไทม์ไลน์งานและประชุม"><div class="tl" style="--n:${tlSpan};grid-template-rows:auto repeat(${total}, minmax(2rem, auto))">${html}</div></div>`;
 }
+/* ---------- เลื่อนกำหนด: งาน (กำหนดส่ง) · ประชุม (วันประชุม) · ประสานงาน (วันติดตามถัดไป) ----------
+   ทุกครั้งที่เลื่อนจะจดไว้ใน moves {at: วันที่ทำ, from, to, reason} ใช้ทำประวัติและสถิติ */
+const MOVE_KEY = {tasks:'due', meetings:'date', follows:'nextDate'};
+const MOVE_LABEL = {tasks:'กำหนดส่ง', meetings:'วันประชุม', follows:'วันติดตาม'};
+const MOVE_REASONS = ['รอข้อมูลจากหน่วยงานอื่น', 'ติดงานเร่งด่วนอื่น', 'ผู้เกี่ยวข้องไม่ว่าง', 'เลื่อนตามคำสั่งผู้บังคับบัญชา', 'ต้องการเวลาเพิ่ม'];
+/* เลื่อนได้เฉพาะรายการที่ยังไม่จบ: งานที่ยังไม่เสร็จ · ประชุมที่ยังไม่ผ่านไป · เรื่องประสานที่ยังไม่ปิด */
+const canPostpone = (coll, r) => coll === 'tasks' ? isOpen(r) : coll === 'follows' ? r.status !== 'closed' : r.date >= today();
+
+/* เปลี่ยนวันที่ของ record หนึ่งรายการและจดประวัติ (ยังไม่บันทึกลงฐานข้อมูล) คืนค่า false ถ้าวันที่ไม่เปลี่ยน */
+function applyPostpone(coll, rec, to, reason, times) {
+  const key = MOVE_KEY[coll], from = rec[key];
+  if (!isDate(to) || to === from) return false;
+  rec.moves.push({id:uid(), at:today(), from, to, reason:str(reason)});
+  rec[key] = to;
+  rec.sample = false;
+  const text = `เลื่อน${MOVE_LABEL[coll]} ${from ? fmt(from) : 'ที่ยังไม่ระบุ'} เป็น ${fmt(to)}${reason ? ` (เหตุผล: ${reason})` : ''}`;
+  if (coll === 'tasks') { rec.log.push({id:uid(), date:today(), time:nowTime(), text}); rec.repeatDay = 0; }
+  if (coll === 'follows') rec.log.push({id:uid(), date:today(), time:nowTime(), text});
+  if (coll === 'meetings' && times && tstr(times.start)) { rec.start = times.start; rec.end = tstr(times.end) && times.end > times.start ? times.end : ''; }
+  return true;
+}
+/* เลื่อนหลายรายการพร้อมกัน แจ้งผลและเลิกทำได้ btn = ปุ่มที่กด (แสดง spinner ระหว่างรอฐานข้อมูล) */
+function postponeItems(items, to, reason, times, btn) {
+  const snaps = [];
+  for (const it of items) {
+    const rec = byId(it.coll, it.id);
+    if (!rec || !canPostpone(it.coll, rec)) continue;
+    const snap = clone(rec);
+    if (applyPostpone(it.coll, rec, to, reason, items.length === 1 ? times : null)) snaps.push({coll:it.coll, snap});
+  }
+  if (!snaps.length) { toast('วันที่เหมือนเดิม จึงไม่มีอะไรเปลี่ยน'); return false; }
+  const restore = () => { for (const s of snaps) { const i = db[s.coll].findIndex(x => x.id === s.snap.id); if (i >= 0) db[s.coll][i] = NORM[s.coll](s.snap); } };
+  const first = byId(snaps[0].coll, snaps[0].snap.id);
+  const clash = snaps.length === 1 && snaps[0].coll === 'meetings' && clashes(first).length ? ' (เวลาชนกับประชุมอื่น)' : '';
+  const msg = `เลื่อน${snaps.length === 1 ? quoted(snaps[0].coll, first) : ' ' + snaps.length + ' รายการ'} ไป ${fmt(to)} แล้ว${clash}`;
+  save(); render();
+  const undo = () => { restore(); save(); render(); done('เลิกเลื่อนแล้ว'); };
+  const b = btn && pendingBatch();
+  if (!b) { if (dlg.open) closeEditor(true); done(msg, 'เลิกทำ', undo); return true; }
+  spin(btn, b, 'กำลังเลื่อน…').then(failed => {
+    if (failed) { restore(); render(); return; } /* เขียนไม่สำเร็จ: คืนค่าเดิม คงหน้าต่างไว้ให้ลองใหม่ */
+    closeEditor(true); render(); toast(msg, 'เลิกทำ', undo, 'ok');
+  });
+  return true;
+}
+
+/* ---------- หน้าต่างเลื่อนกำหนด ---------- */
+let pp = null; /* {items, to, reason, start, end} */
+function showPostpone(items) {
+  items = items.filter(it => { const r = byId(it.coll, it.id); return r && canPostpone(it.coll, r); });
+  if (!items.length) return toast('ไม่มีรายการที่เลื่อนได้');
+  const t = today(), one = items.length === 1 ? {coll:items[0].coll, rec:byId(items[0].coll, items[0].id)} : null;
+  const cur = one ? one.rec[MOVE_KEY[one.coll]] : '';
+  const base = cur && cur > t ? cur : t;
+  const seen = new Set([cur]);
+  const quick = [['พรุ่งนี้', addDays(t, 1)], ['จันทร์หน้า', addDays(weekStart(t), 7)], ['อีก 1 สัปดาห์', addDays(base, 7)], ['อีก 2 สัปดาห์', addDays(base, 14)], ['อีก 1 เดือน', addMonths(base, 1)]]
+    .filter(([, d]) => !seen.has(d) && seen.add(d));
+  ed = null;
+  pp = {items, to:'', reason:'', start:one?.coll === 'meetings' ? one.rec.start : '', end:one?.coll === 'meetings' ? one.rec.end : ''};
+  const name = (coll, r) => esc(r[KIND[coll][1]] || '(ไม่มีชื่อ)');
+  const head = one
+    ? `<p><b>${name(one.coll, one.rec)}</b><br><span class="meta"><span>${MOVE_LABEL[one.coll]}เดิม: ${cur ? fmt(cur) : 'ยังไม่ระบุ'}${one.coll === 'meetings' && one.rec.start ? ' ' + one.rec.start + (one.rec.end ? '–' + one.rec.end : '') + ' น.' : ''}</span>${one.rec.moves.length ? `<span>เคยเลื่อนมาแล้ว ${one.rec.moves.length} ครั้ง</span>` : ''}</span></p>`
+    : `<p><b>เลื่อน ${items.length} รายการ</b> ไปวันเดียวกัน</p><ul class="pp-list">${items.slice(0, 6).map(it => `<li>${name(it.coll, byId(it.coll, it.id))}</li>`).join('')}${items.length > 6 ? `<li>และอีก ${items.length - 6} รายการ</li>` : ''}</ul>`;
+  const history = one && one.rec.moves.length ? `<h2>ประวัติการเลื่อน</h2>${moveList(one.rec.moves)}` : '';
+  dlg.dataset.view = 'postpone';
+  dlg.innerHTML = `<div class="dh"><h2>📅 เลื่อนกำหนด</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db">${head}
+  <div class="quickdates" role="group" aria-label="เลือกวันที่เร็ว">${quick.map(([n, d]) => `<button data-act="pp-pick" data-d="${d}">${n}<small>${fmt(d)}</small></button>`).join('')}</div>
+  <label class="f"><span>เลื่อนไปวันที่</span><input type="date" data-pp="to" value="" data-autofocus><small id="pp-hint"></small></label>
+  ${one?.coll === 'meetings' ? `<div class="g2"><label class="f"><span>เวลาเริ่มใหม่ (เว้นว่าง = เวลาเดิม)</span><input type="time" data-pp="start" value="${esc(pp.start)}"></label><label class="f"><span>เวลาสิ้นสุดใหม่</span><input type="time" data-pp="end" value="${esc(pp.end)}"></label></div>` : ''}
+  <label class="f"><span>เหตุผล (ไม่บังคับ แต่ช่วยให้ดูสถิติได้ว่าเลื่อนเพราะอะไร)</span><input type="text" data-pp="reason" list="pp-reasons" maxlength="120" autocomplete="off" placeholder="เช่น รอข้อมูลจากหน่วยงานอื่น"><datalist id="pp-reasons">${MOVE_REASONS.map(r => `<option value="${esc(r)}">`).join('')}</datalist></label>
+  ${history}</div>
+  <div class="df"><span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="pp-save">เลื่อน</button></div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  dlg.querySelector('[data-pp=to]')?.focus();
+}
+function ppInput(el) {
+  if (!pp) return;
+  const k = el.dataset.pp;
+  if (k === 'to') { pp.to = fixYear(el.value); const h = $('#pp-hint', dlg); if (h) h.textContent = dateHint(pp.to); }
+  else pp[k] = el.value;
+}
+const moveList = moves => `<div class="list">${[...moves].reverse().map(m => `<div class="row"><div class="grow" style="cursor:auto"><span class="meta">เมื่อ ${fmt(m.at)}</span>${m.from ? fmt(m.from) : 'ไม่ระบุ'} → <b>${fmt(m.to)}</b>${m.reason ? `<span class="meta">เหตุผล: ${esc(m.reason)}</span>` : ''}</div></div>`).join('')}</div>`;
+/* ปุ่มเลื่อนและประวัติการเลื่อนท้ายหน้าต่างแก้ไข (เฉพาะงาน ประชุม ประสานงานที่บันทึกแล้ว) */
+const EDIT_COLL = {task:'tasks', meeting:'meetings', follow:'follows'};
+function postponeBlock(e) {
+  const coll = EDIT_COLL[e.type];
+  if (!coll) return '';
+  const rec = byId(coll, e.d.id), mv = e.d.moves || [];
+  const btn = rec && canPostpone(coll, rec) && !locked() ? `<p><button data-act="postpone-ed">📅 เลื่อน${MOVE_LABEL[coll]}…</button></p>` : '';
+  if (!btn && !mv.length) return '';
+  return `<h2>เลื่อนกำหนด${mv.length ? ` (เลื่อนมาแล้ว ${mv.length} ครั้ง)` : ''}</h2>${btn}${mv.length ? moveList(mv) : ''}`;
+}
+
+const ACT_PP = {
+  postpone: el => showPostpone([{coll:el.dataset.coll, id:el.dataset.id}]),
+  'postpone-late': () => showPostpone(db.tasks.filter(isLate).map(t => ({coll:'tasks', id:t.id}))),
+  'postpone-ed': () => {
+    if (!ed) return;
+    if (ed.dirty) return toast('บันทึกการแก้ไขก่อน แล้วค่อยเลื่อนกำหนด');
+    showPostpone([{coll:COLL[ed.type], id:ed.d.id}]);
+  },
+  'pp-pick': el => { if (!pp) return; pp.to = el.dataset.d; const i = $('[data-pp=to]', dlg); i.value = pp.to; $('#pp-hint', dlg).textContent = dateHint(pp.to); },
+  'pp-save': el => {
+    if (!pp) return;
+    if (!isDate(pp.to)) { toast('เลือกวันที่ที่จะเลื่อนไปก่อน'); return $('[data-pp=to]', dlg).focus(); }
+    postponeItems(pp.items, pp.to, pp.reason.trim(), {start:pp.start, end:pp.end}, el);
+  }
+};
+/* ---------- คำอธิบายและวิธีใช้งานของแต่ละหน้า ----------
+   pageHelp(key)  = กล่องพับเก็บได้ด้านบนของแต่ละหน้า (จำไว้ว่าผู้ใช้พับหน้าไหนแล้ว)
+   viewHelp()     = หน้า "วิธีใช้งาน" รวมทุกหมวด */
+const HELP = {
+  today: {icon:'☀️', name:'วันนี้', what:'ดูว่าวันนี้ต้องทำอะไรบ้างในที่เดียว: งานที่เลยกำหนด ครบกำหนดวันนี้ ใกล้ถึงใน 7 วัน ประชุมวันนี้ และเรื่องประสานงานที่ถึงวันต้องตามต่อ',
+    steps:['เพิ่มงานด่วนได้ทันทีที่ช่องด้านบน พิมพ์ชื่อแล้วกด Enter (ตั้งกำหนดส่งเป็นวันนี้ให้เอง)', 'ติ๊กช่องหน้างานเพื่อทำเครื่องหมายว่าเสร็จ กดชื่องานเพื่อดูหรือแก้ไข', 'เปลี่ยน “ความสำคัญ” และ “สถานะ” ได้จากแถวงานเลย (กดช่องเลือกที่ท้ายแถว) ไม่ต้องเปิดรายละเอียด และกด “เลิกทำ” ได้ถ้าเลือกผิด', 'งานเลยกำหนดกด “📅 เลื่อนทั้งหมด” เพื่อเลื่อนทุกงานไปวันเดียวกันได้ครั้งเดียว หรือกด “เลื่อน” ที่แต่ละงาน', 'ตัวเลข 4 ช่องด้านบนสรุปจำนวนให้เห็นทันที'],
+    tips:['ปุ่มลัด: กด N เพิ่มงานใหม่ · กด M เพิ่มประชุมใหม่ · กด / เพื่อค้นหา']},
+  tasks: {icon:'📌', name:'งาน', what:'รายการงานที่ได้รับมอบหมายทั้งหมด จะดูเป็นรายการหรือบอร์ด Kanban ก็ได้ พร้อมตัวกรองตามสถานะ ความสำคัญ โปรเจกต์ และคน',
+    steps:['กด “+ งาน” (หรือกดปุ่ม N) กรอกชื่องาน ผู้มอบหมาย กำหนดส่ง ความสำคัญ รายการงานย่อยและลิงก์ที่เกี่ยวข้อง', 'ที่ท้ายแถวมีช่องเลือก “ความสำคัญ” และ “สถานะ” กดเปลี่ยนได้ทันที', 'สลับ “รายการ / Kanban” ที่มุมขวาบน ในบอร์ดลากการ์ดไปคอลัมน์อื่นเพื่อเปลี่ยนสถานะ', 'ตั้ง “ทำซ้ำ” (ทุกวัน ทุกสัปดาห์ ทุกเดือน) เมื่อเสร็จแล้วระบบสร้างงานรอบถัดไปให้เอง', 'ปุ่ม “📅 เลื่อน” ที่ท้ายแถวใช้เลื่อนกำหนดส่ง ระบบจดประวัติและเหตุผลไว้ให้'],
+    tips:['ปุ่ม “ไทม์ไลน์” แสดงงานและประชุมเป็นแถบเวลา', 'ใส่ “โปรเจกต์” ให้งาน แล้วกรองดูเฉพาะโปรเจกต์ได้จากตัวกรองด้านบน']},
+  follows: {icon:'📞', name:'ประสานงาน', what:'ติดตามเรื่องที่ต้องประสานกับคนหรือหน่วยงานอื่น และไม่ให้เรื่องที่รอการตอบกลับตกหล่น',
+    steps:['กด “+ เรื่องใหม่” ระบุเรื่อง ผู้ติดต่อ ช่องทาง (โทร ไลน์ อีเมล ฯลฯ) และวันที่จะตามต่อ', 'สถานะ “รอเขาตอบ” = เราส่งเรื่องไปแล้ว · “รอเราตอบ” = ถึงตาเรา · “จบแล้ว” = ปิดเรื่อง', 'จดบันทึกการคุยแต่ละครั้งในช่องบันทึกของเรื่องนั้น เพื่อดูย้อนหลังได้', 'ถึงวันตามแล้วเขายังไม่ตอบ กด “📅 เลื่อน” เพื่อนัดวันตามครั้งถัดไป'],
+    tips:['เรื่องที่รอนานจะขึ้นสีเตือน และสรุปไว้ในหน้า “สถิติ”', 'ในหน้าต่างแก้ไขของงาน มีปุ่มสร้างเรื่องประสานงานต่อจากงานนั้นได้']},
+  meetings: {icon:'👥', name:'ประชุม', what:'นัดประชุม บันทึกวาระ มติ และ Action items ของแต่ละการประชุม',
+    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
+    tips:['ประชุมที่ผ่านไปแล้วจะไม่มีปุ่มเลื่อน เพราะถือว่าจัดไปแล้ว']},
+  calendar: {icon:'📅', name:'ปฏิทิน', what:'ดูงาน ประชุม และเรื่องที่ต้องตามทั้งหมดในมุมมองเดือนหรือสัปดาห์ พร้อมวันหยุดไทยและสากล',
+    steps:['กดวันที่ในปฏิทิน แล้วเลือก “+ งาน” หรือ “+ ประชุม” เพื่อเพิ่มในวันนั้น', 'ลากรายการไปวางวันอื่นเพื่อเลื่อนกำหนดได้ทันที (กด “เลิกทำ” ถ้าลากผิด) หรือกดปุ่ม 📅 ข้างรายการ (มุมมองสัปดาห์แสดงตลอด มุมมองเดือนแสดงเมื่อเอาเมาส์ชี้) แล้วเลือกวันใหม่', 'บนมือถือกดเลขวันที่เข้ามุมมองวัน แล้วกด “📅 เลื่อน” ที่รายการ', 'ปุ่ม “วันหยุด” ใช้ดูและเพิ่มวันหยุดฉุกเฉินของหน่วยงาน เช่น ปิดทำการ'],
+    tips:['วันหยุดแสดงเป็นสีแดงอ่อน ถ้าตั้งกำหนดส่งตรงวันหยุดจะมีคำเตือน']},
+  contacts: {icon:'📇', name:'ผู้ติดต่อ', what:'สมุดรายชื่อคนและหน่วยงานที่ต้องประสานด้วย',
+    steps:['กด “+ เพิ่มคน” ใส่ชื่อ ตำแหน่ง หน่วยงาน เบอร์โทร อีเมล และ LINE', 'กดชื่อเพื่อดูว่าคนนี้เกี่ยวข้องกับงาน ประชุม และเรื่องประสานอะไรบ้าง', 'พิมพ์ชื่อในช่อง “ผู้มอบหมาย” หรือ “ผู้ติดต่อ” ของฟอร์มอื่น ระบบเสนอชื่อที่มีอยู่ให้เลือก และเพิ่มคนใหม่ให้อัตโนมัติ'],
+    tips:['เบอร์โทร อีเมล และ LINE เป็นข้อมูลส่วนบุคคล จะไม่แสดงให้ผู้ดูอย่างเดียวเห็น']},
+  stats: {icon:'📊', name:'สถิติ', what:'ภาพรวมการทำงานเป็นตัวเลขและกราฟ: งานเข้า-งานเสร็จรายสัปดาห์ งานตรงเวลากี่ %, ภาระงานแยกตามคน, งานที่ถูกเลื่อน และเรื่องที่รอนาน',
+    steps:['เลือกช่วงเวลา 4 / 8 / 12 สัปดาห์ที่มุมขวาบน ตัวเลขและกราฟเปลี่ยนตามช่วงที่เลือก', 'เอาเมาส์ชี้ (หรือกดที่) แท่งกราฟเพื่อดูตัวเลขจริง', 'ใต้กราฟทุกอัน กด “ดูเป็นตาราง” เพื่อดูตัวเลขเดียวกันเป็นตาราง'],
+    tips:['“ตรงเวลา” นับงานที่เสร็จภายในหรือก่อนกำหนดส่ง จากงานที่มีกำหนดส่ง', 'การเลื่อนนับเมื่อใช้ปุ่มเลื่อน หรือแก้วันที่ให้ช้าลงในฟอร์ม']},
+  report: {icon:'📝', name:'สรุปสัปดาห์', what:'สร้างรายงานประจำสัปดาห์ (งานที่เสร็จ งานที่กำลังทำ ประชุม เรื่องประสาน) สำหรับส่งหัวหน้าหรือเก็บเป็นบันทึก',
+    steps:['เลือกสัปดาห์ด้วยปุ่ม “‹ สัปดาห์ก่อน / สัปดาห์นี้ / สัปดาห์ถัดไป ›”', 'กด “คัดลอกส่งหัวหน้า” แล้ววางในอีเมลหรือไลน์ได้เลย', 'แท็บ “งานมอบหมาย” สรุปงานแยกตามผู้มอบหมาย'],
+    tips:['รายงานสร้างจากข้อมูลจริง งานที่เสร็จนับตามวันที่กดว่าเสร็จ']},
+  holidays: {icon:'🎌', name:'วันหยุด', what:'รายการวันหยุดราชการและวันสำคัญของไทยและสากล และวันหยุดพิเศษที่เพิ่มเอง',
+    steps:['กด “+ วันหยุดฉุกเฉิน” เพิ่มวันปิดทำการหรือวันหยุดของหน่วยงาน ตั้งให้ซ้ำทุกปีได้', 'เปิด/ปิดการแสดงวันหยุดไทยหรือสากลได้ที่ปุ่ม “ตั้งค่า”'],
+    tips:['ข้อมูลวันหยุดฝังอยู่ในแอป ใช้งานได้แม้ไม่มีอินเทอร์เน็ต']},
+  timeline: {icon:'🗓️', name:'ไทม์ไลน์', what:'แสดงงานและประชุมที่กำลังดำเนินการเป็นแถบตามเวลา เห็นว่าอะไรซ้อนกันและอะไรใกล้ถึงกำหนด',
+    steps:['เลือก “ยังไม่จบทั้งหมด” หรือ “เฉพาะกำลังทำ” และเลือกความยาวช่วงเวลาที่ดู', 'ใช้ ‹ › เลื่อนไปทีละสัปดาห์ และกด “วันนี้” เพื่อกลับมาที่ปัจจุบัน', 'กดแถบเพื่อเปิดดูหรือแก้ไขรายการ'],
+    tips:['เส้นแนวตั้งคือวันนี้']},
+  notes: {icon:'💬', name:'โน้ตที่ฝากไว้', what:'ข้อความที่ผู้ดูฝากขอให้ผู้ดูแลแก้ไขหรือเพิ่มเติม',
+    steps:['ผู้เยี่ยมชมกด “💬 ฝากโน้ตขอแก้ไข” ในหน้าต่างของรายการนั้น', 'ผู้ดูแลอ่านที่หน้านี้ แล้วแก้ในแอปตามที่ขอ'],
+    tips:['ถ้าตั้ง LINE ไว้ ผู้ดูแลจะได้รับแจ้งเตือนเมื่อมีโน้ตใหม่']},
+  users: {icon:'👤', name:'ผู้ใช้', what:'จัดการบัญชีผู้ใช้ กำหนดสิทธิ์ว่าใครแก้ไขได้ ใครดูอย่างเดียว',
+    steps:['บัญชีใหม่จะรออนุมัติ ผู้ดูแลเลือกสิทธิ์ให้: ผู้ดูแล / ผู้เยี่ยมชม (ฝากโน้ตได้) / ดูอย่างเดียว (บัญชีกลาง)', 'บัญชีสิทธิ์ “ดูอย่างเดียว” ไม่ฝากโน้ตและไม่เห็นข้อมูลติดต่อ'],
+    tips:['ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ']}
+};
+const HELP_ORDER = ['today','tasks','follows','meetings','calendar','contacts','stats','report','holidays','timeline','notes','users'];
+const HELP_COMMON = [
+  ['เลื่อนกำหนด', 'ทั้งงาน ประชุม และเรื่องประสานงานมีปุ่ม “📅 เลื่อน” เลือกวันใหม่จากปุ่มลัด (พรุ่งนี้ จันทร์หน้า +1 สัปดาห์ +1 เดือน) หรือเลือกวันเอง ใส่เหตุผลหรือเว้นว่างก็ได้ กด “เลิกทำ” ที่แจ้งเตือนถ้าเลื่อนผิด'],
+  ['แจ้งเตือน', 'แถบเตือนด้านบนและตัวเลขที่เมนูบอกงานใกล้ครบกำหนด ปรับจำนวนวันและเวลาเตือนประชุมได้ที่ “ตั้งค่า” ถ้าต่อ LINE ไว้ ระบบส่งสรุปตอนเช้าและเตือนก่อนประชุมให้ด้วย'],
+  ['ค้นหา', 'ช่องค้นหา (กด / เพื่อไปที่ช่อง) ค้นได้ทั้งงาน ประชุม เรื่องประสานงาน ผู้ติดต่อ และวันหยุด กด Esc เพื่อล้างคำค้น'],
+  ['สำรองข้อมูล', 'ที่ “ตั้งค่า” กด “สำรองข้อมูล (JSON)” เก็บไฟล์ไว้เป็นข้อมูลสำรอง และ “นำเข้าไฟล์สำรอง” เพื่อกู้คืน ควรสำรองเป็นระยะ'],
+  ['ธีมสีและปี', 'ที่ “ตั้งค่า” เลือกโหมดสว่าง มืด หรือตามเครื่อง และเลือกแสดงปี พ.ศ. หรือ ค.ศ.'],
+  ['ความเป็นส่วนตัว', 'ห้ามใส่ข้อมูลผู้ป่วยหรือข้อมูลที่ระบุตัวบุคคลในแอป ข้อความที่ส่งผ่าน LINE ไปผ่านเซิร์ฟเวอร์ของ LINE']
+];
+const helpHidden = () => { try { return JSON.parse(localStorage.getItem(KEY + '.help') || '[]'); } catch (e) { return []; } };
+const helpSet = (page, hide) => {
+  try { const s = new Set(helpHidden()); hide ? s.add(page) : s.delete(page); localStorage.setItem(KEY + '.help', JSON.stringify([...s])); } catch (e) {}
+};
+const helpBody = h => `<p>${esc(h.what)}</p><ol>${h.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${h.tips.length ? `<ul class="tips">${h.tips.map(x => `<li>💡 ${esc(x)}</li>`).join('')}</ul>` : ''}`;
+function pageHelp(page) {
+  const h = HELP[page];
+  if (!h) return '';
+  return `<details class="phelp" data-help="${page}" ${helpHidden().includes(page) ? '' : 'open'}><summary>ℹ️ หน้านี้ใช้ทำอะไร</summary>${helpBody(h)}<p class="more"><button class="link" data-act="go" data-to="help">ดูวิธีใช้งานทั้งหมด</button></p></details>`;
+}
+function viewHelp() {
+  const pages = HELP_ORDER.filter(k => HELP[k] && (k !== 'notes' || notesEnabled()) && (k !== 'users' || SUPA));
+  return `<div class="head"><h1>วิธีใช้งาน</h1></div>
+  <p class="lead">สมุดงานช่วยจดและติดตามงานที่รับมอบหมาย ประชุม และเรื่องที่ต้องประสานกับคนอื่น ให้อยู่ในที่เดียว กดหัวข้อด้านล่างเพื่อดูวิธีใช้ของแต่ละหน้า</p>
+  <div class="helpgrid">${pages.map(k => `<details class="tile phelp" ${k === 'today' ? 'open' : ''}><summary><span aria-hidden="true">${HELP[k].icon}</span> ${esc(HELP[k].name)}</summary>${helpBody(HELP[k])}${PAGES.some(p => p[0] === k) || k === 'holidays' || k === 'timeline' ? `<p class="more"><button data-act="go" data-to="${k}">ไปที่หน้า${esc(HELP[k].name)}</button></p>` : ''}</details>`).join('')}</div>
+  <h2>ใช้ได้ทุกหน้า</h2>
+  <div class="tile"><dl class="common">${HELP_COMMON.map(([t, d]) => `<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}</dl></div>`;
+}
+/* จำว่าผู้ใช้พับกล่องอธิบายหน้าไหนไว้ (เหตุการณ์ toggle ไม่ลอยขึ้น จึงดักตอน capture) */
+document.addEventListener('toggle', e => {
+  const el = e.target;
+  if (el.matches?.('details.phelp[data-help]')) helpSet(el.dataset.help, !el.open);
+}, true);
 /* ---------- สถานะหน้าจอ ---------- */
 let holYear = new Date().getFullYear(), route = 'today', query = '', taskMode = 'list', calMode = 'month', calDate = today(), reportWeek = weekStart(today()), reportTab = 'week';
 const filters = {tasks:{status:'open'}, follows:{status:'open'}, meetings:{}};
-const PAGES = [['today','☀️','วันนี้'],['tasks','📌','งาน'],['follows','📞','ประสานงาน'],['meetings','👥','ประชุม'],['calendar','📅','ปฏิทิน'],['contacts','📇','ผู้ติดต่อ'],['report','📝','สรุปสัปดาห์']];
+const PAGES = [['today','☀️','วันนี้'],['tasks','📌','งาน'],['follows','📞','ประสานงาน'],['meetings','👥','ประชุม'],['calendar','📅','ปฏิทิน'],['contacts','📇','ผู้ติดต่อ'],['stats','📊','สถิติ'],['report','📝','สรุปสัปดาห์']];
 
 function render() {
   document.documentElement.dataset.theme = db.settings.theme === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : db.settings.theme;
@@ -819,7 +1068,9 @@ function render() {
   renderNav(); renderBanners();
   const view = $('#view');
   if (query) view.innerHTML = viewSearch();
-  else view.innerHTML = ({today:viewToday, tasks:viewTasks, follows:viewFollows, meetings:viewMeetings, calendar:viewCalendar, contacts:viewContacts, report:viewReport, holidays:viewHolidays, timeline:viewTimeline, notes:viewNotes, users:viewUsers})[route]();
+  else view.innerHTML = ({today:viewToday, tasks:viewTasks, follows:viewFollows, meetings:viewMeetings, calendar:viewCalendar, contacts:viewContacts, report:viewReport, holidays:viewHolidays, timeline:viewTimeline, notes:viewNotes, users:viewUsers, stats:viewStats, help:viewHelp})[route]();
+  if (!query && route !== 'help') view.insertAdjacentHTML('afterbegin', pageHelp(route));
+  view.querySelectorAll('.cscroll').forEach(e => { e.scrollLeft = e.scrollWidth; }); /* มือถือ: กราฟกว้างกว่าจอ ให้เห็นสัปดาห์ล่าสุดทางขวาก่อน */
   if (HOSTED) lockUI();
 }
 function renderNav() {
@@ -828,7 +1079,7 @@ function renderNav() {
     meetings: count(a => a.type === 'meeting' || a.type === 'action'), calendar: count(a => a.type !== 'action'), notes: RO ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
-  $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : [])].map(([k,i,n]) =>
+  $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : []), ['help','❓','วิธีใช้งาน']].map(([k,i,n]) =>
     `<button data-act="go" data-to="${k}" ${(route === k || (k === 'calendar' && (route === 'holidays' || route === 'timeline'))) && !query ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${n}${badge[k] ? `<span class="badge">${badge[k]}</span>` : ''}</button>`).join('');
 }
 function renderBanners() {
@@ -859,15 +1110,20 @@ function actionRow(a) {
   return `<div class="row"><span aria-hidden="true">✅</span><button class="grow" data-act="open" data-type="meeting" data-id="${esc(a.meeting.id)}"><b>${esc(a.text)}</b>
   <span class="meta">${pill(level(a.due), dueText(a.due, 'ครบกำหนดวันนี้'))}<span>Action Item จาก ${esc(a.meeting.title)}</span>${pname(a.who) ? `<span>ผู้ทำ ${esc(pname(a.who))}</span>` : ''}</span></button></div>`;
 }
+/* ปุ่มเลื่อนกำหนดท้ายแถว (แสดงเฉพาะรายการที่ยังเลื่อนได้ ผู้ดูอย่างเดียวจะถูกซ่อนด้วย CSS) */
+const ppBtn = (coll, r) => canPostpone(coll, r) ? `<button class="pp" data-act="postpone" data-coll="${coll}" data-id="${esc(r.id)}" title="เลื่อน${MOVE_LABEL[coll]}" aria-label="เลื่อน${MOVE_LABEL[coll]}: ${esc(r[KIND[coll][1]])}">📅 เลื่อน</button>` : '';
+/* เปลี่ยนความสำคัญและสถานะได้จากแถวเลย ไม่ต้องเปิดหน้ารายละเอียด (select ธรรมดา กดง่ายบนมือถือ) */
+const quickSel = (kind, t, label, opts, cur, cls = '') => `<select class="qsel ${cls}" data-quick="${kind}" data-id="${esc(t.id)}" aria-label="${label}: ${esc(t.title)}">${opts.map(([v, n]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+const quickBar = t => locked() ? '' : `<span class="qbar">${quickSel('prio', t, 'ความสำคัญ', PRIO.map((n, i) => [i, n]), t.priority, 'p' + t.priority)}${quickSel('status', t, 'สถานะ', Object.entries(STATUS), t.status)}</span>`;
 function taskRow(t) {
   return `<div class="row ${t.status === 'done' ? 'done' : ''}">
   <input type="checkbox" data-done="${esc(t.id)}" ${t.status === 'done' ? 'checked' : ''} aria-label="ทำเสร็จ: ${esc(t.title)}">
   <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
-  <span class="meta">${taskPill(t)}<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>
-  ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : ''}
+  <span class="meta">${taskPill(t)}${locked() ? `<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>` : ''}
+  ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : ''}${t.moves.length ? `<span title="เลื่อนมาแล้ว">เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}
   ${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}
   ${t.project ? `<span>โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.assigner) ? `<span>จาก ${esc(pname(t.assigner))}</span>` : ''}
-  ${pname(t.owner) ? `<span>ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}${t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : ''}${t.tags.map(x => `<span>#${esc(x)}</span>`).join('')}</span></button></div>`;
+  ${pname(t.owner) ? `<span>ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}${t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : ''}${t.tags.map(x => `<span>#${esc(x)}</span>`).join('')}</span></button>${quickBar(t)}${ppBtn('tasks', t)}</div>`;
 }
 function followRow(f) {
   const waited = Math.max(0, diffDays(f.since, today()));
@@ -875,7 +1131,7 @@ function followRow(f) {
   <button class="grow" data-act="open" data-type="follow" data-id="${esc(f.id)}"><b>${esc(f.topic)}</b>
   <span class="meta">${followPill(f)}<span class="pill">${FSTATUS[f.status]}</span>${pname(f.contactId) ? `<span>${esc(pname(f.contactId))}</span>` : ''}${f.dept ? `<span>${esc(f.dept)}</span>` : ''}<span>${f.channel}</span>
   ${f.status !== 'closed' ? `<span class="${waited >= 3 ? 'late' : ''}">รอมาแล้ว ${waited} วัน</span>` : ''}
-  ${f.status !== 'closed' && f.nextDate ? `<span class="${f.nextDate < today() ? 'late' : ''}">ติดตาม ${rel(f.nextDate)}</span>` : ''}</span></button></div>`;
+  ${f.status !== 'closed' && f.nextDate ? `<span class="${f.nextDate < today() ? 'late' : ''}">ติดตาม ${rel(f.nextDate)}</span>` : ''}${f.moves.length ? `<span>เลื่อนแล้ว ${f.moves.length} ครั้ง</span>` : ''}</span></button>${ppBtn('follows', f)}</div>`;
 }
 function meetRow(m) {
   const c = clashes(m);
@@ -883,8 +1139,8 @@ function meetRow(m) {
   <button class="grow" data-act="open" data-type="meeting" data-id="${esc(m.id)}"><b>${esc(m.title)}</b>
   <span class="meta">${meetPill(m)}<span>${rel(m.date)}${m.start ? ` ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}</span>${m.place ? `<span>${esc(m.place)}</span>` : ''}
   ${m.attendees.length ? `<span>ผู้เข้าร่วม ${m.attendees.length} คน</span>` : ''}${m.actions.length ? `<span>Action ${m.actions.length} ข้อ</span>` : ''}
-  ${c.length ? `<span class="late">เวลาชนกับ ${esc(c.map(x => x.title).join(', '))}</span>` : ''}</span></button>
-  <button data-act="summary-meeting" data-id="${esc(m.id)}">✨ สรุปอัตโนมัติ</button> <button data-act="copy-meeting" data-id="${esc(m.id)}">คัดลอกบันทึกเต็ม</button></div>`;
+  ${m.moves.length ? `<span>เลื่อนแล้ว ${m.moves.length} ครั้ง</span>` : ''}${c.length ? `<span class="late">เวลาชนกับ ${esc(c.map(x => x.title).join(', '))}</span>` : ''}</span></button>
+  ${ppBtn('meetings', m)} <button data-act="summary-meeting" data-id="${esc(m.id)}">✨ สรุปอัตโนมัติ</button> <button data-act="copy-meeting" data-id="${esc(m.id)}">คัดลอกบันทึกเต็ม</button></div>`;
 }
 
 /* ---------- วันนี้ ---------- */
@@ -900,7 +1156,7 @@ function viewToday() {
   <div class="tile dayhead hero" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>${holidayLine(t)}
     <form class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button class="primary">เพิ่มงาน</button></form></div>
   ${stat(late.length, 'งานเลยกำหนด', late.length ? 'bad' : '')}${stat(now.length, 'ครบกำหนดวันนี้')}${stat(meets.length, 'ประชุมวันนี้')}${stat(follows.length, 'ต้องติดตาม')}
-  ${late.length ? tile('เลยกำหนด', late.length, list(late.map(taskRow)), 'danger', 'late') : ''}
+  ${late.length ? tile('เลยกำหนด', late.length, `<p class="bulk"><button data-act="postpone-late">📅 เลื่อนทั้งหมด ${late.length} งาน…</button></p>` + list(late.map(taskRow)), 'danger', 'late') : ''}
   ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
   ${tile('ประชุมวันนี้', meets.length, list(meets.map(meetRow), 'วันนี้ไม่มีประชุม'), 'w5')}
   ${tile('ภายใน 7 วัน', soon.length, list(soon.map(taskRow), 'ไม่มีงานใน 7 วันข้างหน้า'), 'w7')}
@@ -981,7 +1237,11 @@ function calItems() {
   for (const d in map) map[d].sort((a,b) => (a.time||'99').localeCompare(b.time||'99'));
   return map;
 }
-const chip = x => `<button class="chip t-${x.type} ${x.done ? 'done' : ''} ${x.lv ? 'lv-' + x.lv : ''}" draggable="true" data-drag="${x.type}:${esc(x.id)}" data-act="open" data-type="${x.type}" data-id="${esc(x.id)}" title="${x.lv ? LEVELS[x.lv] + ': ' : ''}${esc(x.label)}">${x.lv ? '⏰' : ''}${x.clash ? '⚠️' : ICON[x.type]} ${esc(x.label)}</button>`;
+const chipBtn = x => `<button class="chip t-${x.type} ${x.done ? 'done' : ''} ${x.lv ? 'lv-' + x.lv : ''}" draggable="true" data-drag="${x.type}:${esc(x.id)}" data-act="open" data-type="${x.type}" data-id="${esc(x.id)}" title="${x.lv ? LEVELS[x.lv] + ': ' : ''}${esc(x.label)}">${x.lv ? '⏰' : ''}${x.clash ? '⚠️' : ICON[x.type]} ${esc(x.label)}</button>`;
+/* ชิปในปฏิทิน + ปุ่ม 📅 เลื่อนกำหนด (สัปดาห์แสดงตลอด เดือนแสดงเมื่อชี้/โฟกัส; มือถือใช้ปุ่มในมุมมองวัน) */
+const CAL_COLL = {task:'tasks', meeting:'meetings', follow:'follows'};
+const chip = x => { const coll = CAL_COLL[x.type], rec = coll && byId(coll, x.id), can = rec && canPostpone(coll, rec);
+  return can ? `<span class="chipw">${chipBtn(x)}<button class="cpp" data-act="postpone" data-coll="${coll}" data-id="${esc(x.id)}" aria-label="เลื่อน${MOVE_LABEL[coll]}: ${esc(x.label)}" title="เลื่อน">📅</button></span>` : chipBtn(x); };
 
 function viewCalendar() {
   const items = calItems(), d = pdate(calDate), t = today();
@@ -1071,6 +1331,118 @@ function viewReport() {
   ${reportWeek !== weekStart(today()) ? '<p class="meta">หัวข้อ “กำลังทำ” และ “ติดปัญหา / รอ” แสดงสถานะ ณ ตอนนี้</p>' : ''}
   <pre class="report">${esc(reportText())}</pre>`;
 }
+/* ---------- หน้าสถิติ: ตัวเลขสรุปและกราฟ (SVG/HTML ล้วน ไม่ใช้ไลบรารี) ----------
+   สีกราฟใช้ตัวแปร --ch1..--ch3 (ชุดสีจากคู่มือ dataviz ตรวจกับพื้นสว่าง/มืดแล้ว) */
+let statWeeks = 8;
+const STAT_RANGES = [4, 8, 12];
+const shortDate = s => { const d = pdate(s); return `${d.getDate()}/${d.getMonth() + 1}`; };
+const hoursOf = m => m.start ? Math.max(0, (Number(endTime(m).slice(0, 2)) * 60 + Number(endTime(m).slice(3)) - Number(m.start.slice(0, 2)) * 60 - Number(m.start.slice(3))) / 60) : 0;
+const nf = n => (Math.round(n * 10) / 10).toLocaleString('en-US');
+
+/* คำนวณทุกตัวเลขในหน้าสถิติจากข้อมูลปัจจุบัน (แยกจากการวาด เพื่อทดสอบได้) */
+function computeStats(weeks, from = today()) {
+  const t = from, thisWeek = weekStart(t), first = addDays(thisWeek, -(weeks - 1) * 7), last = addDays(thisWeek, 6);
+  const starts = Array.from({length:weeks}, (_, i) => addDays(first, i * 7));
+  const idx = d => d && d >= first && d <= last ? Math.floor(diffDays(first, d) / 7) : -1;
+  const zero = () => starts.map(() => 0);
+  const rec = zero(), fin = zero(), mv = zero(), mc = zero(), mh = zero();
+  let onTime = 0, withDue = 0;
+  for (const x of db.tasks) {
+    const r = idx(x.received); if (r >= 0) rec[r]++;
+    const d = x.status === 'done' ? idx(x.doneAt) : -1;
+    if (d >= 0) { fin[d]++; if (x.due) { withDue++; if (x.doneAt <= x.due) onTime++; } }
+  }
+  for (const coll of ['tasks', 'meetings', 'follows']) for (const x of db[coll]) for (const m of x.moves) { const i = idx(m.at); if (i >= 0) mv[i]++; }
+  for (const m of db.meetings) { const i = idx(m.date); if (i >= 0) { mc[i]++; mh[i] += hoursOf(m); } }
+  const open = db.tasks.filter(isOpen);
+  const count = (list, keyFn) => { const o = new Map(); for (const x of list) { const k = keyFn(x); o.set(k, (o.get(k) || 0) + 1); } return [...o].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'th')); };
+  const byStatus = ['todo', 'doing', 'waiting'].map(k => [STATUS[k], open.filter(x => x.status === k).length]);
+  const byPrio = PRIO.map((n, i) => [n, open.filter(x => x.priority === i).length]);
+  const byOwner = count(open, x => pname(x.owner) || 'ไม่ระบุ');
+  const byProject = count(open, x => x.project || 'ไม่ระบุโปรเจกต์');
+  const moved = [...db.tasks.map(x => ({coll:'tasks', x})), ...db.meetings.map(x => ({coll:'meetings', x})), ...db.follows.map(x => ({coll:'follows', x}))]
+    .filter(o => o.x.moves.length >= 1).sort((a, b) => b.x.moves.length - a.x.moves.length || a.x.id.localeCompare(b.x.id)).slice(0, 5);
+  const waiting = db.follows.filter(f => f.status === 'them').map(f => ({f, days:Math.max(0, diffDays(f.since, t))})).sort((a, b) => b.days - a.days).slice(0, 5);
+  const sum = a => a.reduce((p, c) => p + c, 0);
+  return {weeks, starts, rec, fin, mv, mc, mh, byStatus, byPrio, byOwner, byProject, moved, waiting,
+    kpi:{open:open.length, late:open.filter(isLate).length, done:sum(fin), received:sum(rec), onTimePct:withDue ? Math.round(onTime / withDue * 100) : null, withDue,
+      moves:sum(mv), meetings:sum(mc), hours:sum(mh), follows:db.follows.filter(f => f.status !== 'closed').length, longest:waiting[0]?.days ?? 0}};
+}
+
+/* ---------- ตัวช่วยวาด ---------- */
+const tipAttr = txt => `data-tip="${esc(txt)}" tabindex="0"`;
+const legend = items => `<p class="clegend" aria-label="คำอธิบายสี">${items.map(([n, v]) => `<span><i style="background:var(--ch${v})"></i>${esc(n)}</span>`).join('')}</p>`;
+const dataTable = (cap, head, rows) => `<details class="tbl"><summary>ดูเป็นตาราง</summary><table><caption>${esc(cap)}</caption><thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+/* กราฟแท่งแนวตั้งรายสัปดาห์ (1–2 ชุด) */
+function colChart(st, series, unit) {
+  const W = 560, H = 210, L = 34, R = 8, T = 10, B = 26, n = st.starts.length, pw = W - L - R, ph = H - T - B;
+  const max = Math.max(1, ...series.flatMap(s => s.values)), top = max <= 4 ? 4 : Math.ceil(max / 4) * 4, step = pw / n;
+  const bw = Math.min(24, (step - 8) / series.length - 2), group = bw * series.length + 2 * (series.length - 1);
+  const y = v => T + ph - v / top * ph;
+  let g = '';
+  for (let i = 0; i <= 4; i++) { const v = top / 4 * i, yy = y(v); g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="grid"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end" class="axis">${nf(v)}</text>`; }
+  st.starts.forEach((ws, i) => {
+    const cx = L + step * i + step / 2, x0 = cx - group / 2;
+    series.forEach((s, k) => {
+      const v = s.values[i], h = v / top * ph, x = x0 + k * (bw + 2);
+      if (h > 0) g += `<path d="M${x},${T + ph} v${-Math.max(0, h - 4)} a4,4 0 0 1 4,-4 h${bw - 8} a4,4 0 0 1 4,4 v${Math.max(0, h - 4)} z" fill="var(--ch${s.c})"/>`;
+    });
+    if (n <= 8 || i % 2 === 0 || i === n - 1) g += `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="axis${ws === weekStart(today()) ? ' now' : ''}">${shortDate(ws)}</text>`;
+    const tip = `สัปดาห์ ${fmt(ws)} – ${fmt(addDays(ws, 6))}: ` + series.map(s => `${s.name} ${nf(s.values[i])}${unit || ''}`).join(' · ') + (series[0].extra ? ' · ' + series[0].extra(i) : '');
+    g += `<rect x="${L + step * i}" y="${T}" width="${step}" height="${ph + B - 6}" fill="transparent" class="hit" ${tipAttr(tip)} aria-label="${esc(tip)}"/>`;
+  });
+  return `<div class="cscroll"><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="กราฟแท่งรายสัปดาห์: ${esc(series.map(s => s.name).join(' และ '))}">${g}</svg></div>`;
+}
+/* แท่งแนวนอน: ป้ายชื่อซ้าย ตัวเลขขวา (เป็น HTML จึงตัดคำและอ่านด้วยโปรแกรมอ่านหน้าจอได้) */
+function hbars(rows, unit = ' งาน', emptyText = 'ยังไม่มีข้อมูล') {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  if (!rows.some(r => r[1] > 0)) return `<p class="empty">${emptyText}</p>`;
+  return `<ul class="hbars">${rows.map(([n, v]) => `<li ${tipAttr(`${n}: ${nf(v)}${unit}`)}><span class="nm">${esc(n)}</span><span class="tr"><i style="width:${v / max * 100}%"></i></span><b>${nf(v)}</b></li>`).join('')}</ul>`;
+}
+const chartCard = (cls, title, sub, body) => `<section class="tile ${cls}"><h2><span>${esc(title)}</span></h2>${sub ? `<p class="meta">${esc(sub)}</p>` : ''}${body}</section>`;
+
+function viewStats() {
+  const st = computeStats(statWeeks), k = st.kpi, wk = st.starts;
+  const span = `${fmt(wk[0])} – ${fmt(addDays(wk[wk.length - 1], 6))}`;
+  const kpi = (n, label, cls = '', hint = '') => `<div class="tile stat ${cls}"><b>${n}</b><span>${label}</span>${hint ? `<small>${hint}</small>` : ''}</div>`;
+  const wkRows = (fn) => wk.map((w, i) => [`${shortDate(w)}`, ...fn(i)]);
+  return `<div class="head"><h1>สถิติ</h1><div class="seg" role="group" aria-label="ช่วงเวลา">${STAT_RANGES.map(n => `<button data-act="stats-range" data-n="${n}" aria-pressed="${n === statWeeks}" class="${n === statWeeks ? 'on' : ''}">${n} สัปดาห์</button>`).join('')}</div></div>
+  <p class="meta">ช่วง ${span} (สัปดาห์เริ่มวันจันทร์)</p>
+  <div class="bento">
+  ${kpi(k.open, 'งานที่ยังไม่จบ')}${kpi(k.late, 'เลยกำหนดตอนนี้', k.late ? 'bad' : '')}${kpi(k.done, 'งานที่เสร็จในช่วงนี้', '', `รับเข้า ${k.received} งาน`)}
+  ${kpi(k.onTimePct === null ? '–' : k.onTimePct + '%', 'เสร็จตรงเวลา', '', k.withDue ? `จาก ${k.withDue} งานที่มีกำหนดส่ง` : 'ยังไม่มีงานที่เสร็จและมีกำหนดส่ง')}
+  ${kpi(k.moves, 'ครั้งที่เลื่อนกำหนด', k.moves ? '' : '')}${kpi(k.meetings, 'ประชุมในช่วงนี้', '', `รวม ${nf(k.hours)} ชั่วโมง`)}${kpi(k.follows, 'เรื่องประสานที่ยังเปิด')}${kpi(k.longest, 'วันที่รอเขาตอบนานสุด')}
+  ${chartCard('w7', 'งานเข้า และ งานเสร็จ รายสัปดาห์', 'นับจากวันที่รับงาน และวันที่กดว่าเสร็จ', legend([['รับงาน', 1], ['งานเสร็จ', 2]]) + colChart(st, [{name:'รับงาน', values:st.rec, c:1}, {name:'งานเสร็จ', values:st.fin, c:2}], ' งาน') + dataTable('งานเข้าและงานเสร็จรายสัปดาห์', ['สัปดาห์เริ่ม', 'รับงาน', 'งานเสร็จ'], wkRows(i => [st.rec[i], st.fin[i]])))}
+  ${chartCard('w5', 'งานที่ยังไม่จบ แยกตามสถานะ', `รวม ${k.open} งาน`, hbars(st.byStatus) + dataTable('งานที่ยังไม่จบตามสถานะ', ['สถานะ', 'จำนวน'], st.byStatus))}
+  ${chartCard('w5', 'ภาระงานแยกตามผู้รับผิดชอบ', 'เฉพาะงานที่ยังไม่จบ', hbars(st.byOwner.slice(0, 8)) + (st.byOwner.length > 8 ? `<p class="meta">และอีก ${st.byOwner.length - 8} รายการ (ดูทั้งหมดในตาราง)</p>` : '') + dataTable('ภาระงานตามผู้รับผิดชอบ', ['ผู้รับผิดชอบ', 'งานที่ยังไม่จบ'], st.byOwner))}
+  ${chartCard('w7', 'การเลื่อนกำหนด รายสัปดาห์', 'นับตามวันที่กดเลื่อน (งาน ประชุม และประสานงานรวมกัน)', legend([['ครั้งที่เลื่อน', 1]]) + colChart(st, [{name:'ครั้งที่เลื่อน', values:st.mv, c:1}], ' ครั้ง') + dataTable('การเลื่อนกำหนดรายสัปดาห์', ['สัปดาห์เริ่ม', 'ครั้งที่เลื่อน'], wkRows(i => [st.mv[i]])))}
+  ${chartCard('w5', 'ความสำคัญของงานที่ค้าง', '', hbars(st.byPrio) + dataTable('งานที่ยังไม่จบตามความสำคัญ', ['ความสำคัญ', 'จำนวน'], st.byPrio))}
+  ${chartCard('w7', 'ประชุมรายสัปดาห์', 'จำนวนครั้ง (ชี้ที่แท่งเพื่อดูชั่วโมง)', legend([['ประชุม', 1]]) + colChart(st, [{name:'ประชุม', values:st.mc, c:1, extra:i => `รวม ${nf(st.mh[i])} ชั่วโมง`}], ' ครั้ง') + dataTable('ประชุมรายสัปดาห์', ['สัปดาห์เริ่ม', 'จำนวนครั้ง', 'ชั่วโมงรวม'], wkRows(i => [st.mc[i], nf(st.mh[i])])))}
+  ${chartCard('w5', 'งานที่ค้างแยกตามโปรเจกต์', '', hbars(st.byProject.slice(0, 8)) + dataTable('งานที่ยังไม่จบตามโปรเจกต์', ['โปรเจกต์', 'จำนวน'], st.byProject))}
+  ${chartCard('w6', 'ถูกเลื่อนบ่อยที่สุด', 'ทุกครั้งที่เลื่อน ไม่จำกัดช่วงเวลา', st.moved.length ? `<div class="list">${st.moved.map(o => `<div class="row"><span aria-hidden="true">${ICON[{tasks:'task', meetings:'meeting', follows:'follow'}[o.coll]]}</span><button class="grow" data-act="open" data-type="${{tasks:'task', meetings:'meeting', follows:'follow'}[o.coll]}" data-id="${esc(o.x.id)}"><b>${esc(o.x[KIND[o.coll][1]])}</b><span class="meta"><span>เลื่อน ${o.x.moves.length} ครั้ง</span><span>${KIND[o.coll][0]}</span><span>ล่าสุด ${fmt(o.x.moves[o.x.moves.length - 1].at)}</span></span></button></div>`).join('')}</div>` : '<p class="empty">ยังไม่มีรายการที่ถูกเลื่อน</p>')}
+  ${chartCard('w6', 'รอเขาตอบนานที่สุด', 'เรื่องประสานงานสถานะ “รอเขาตอบ”', st.waiting.length ? `<div class="list">${st.waiting.map(o => `<div class="row"><span aria-hidden="true">${ICON.follow}</span><button class="grow" data-act="open" data-type="follow" data-id="${esc(o.f.id)}"><b>${esc(o.f.topic)}</b><span class="meta"><span class="${o.days >= 3 ? 'late' : ''}">รอมาแล้ว ${o.days} วัน</span>${pname(o.f.contactId) ? `<span>${esc(pname(o.f.contactId))}</span>` : ''}</span></button></div>`).join('')}</div>` : '<p class="empty">ไม่มีเรื่องที่รอการตอบ</p>')}
+  </div>`;
+}
+
+/* ---------- ป้ายค่าเมื่อชี้/โฟกัส (ใช้ร่วมทุกกราฟ) ---------- */
+let tipEl = null, tipAt = 0;
+function showTip(el) {
+  const txt = el.dataset.tip;
+  if (!txt) return;
+  if (!tipEl) { tipEl = document.createElement('div'); tipEl.id = 'tip'; tipEl.setAttribute('role', 'tooltip'); document.body.append(tipEl); }
+  tipEl.textContent = txt; tipEl.hidden = false; tipAt = Date.now();
+  const r = el.getBoundingClientRect(), tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+  tipEl.style.left = Math.max(8, Math.min(innerWidth - tw - 8, r.left + r.width / 2 - tw / 2)) + 'px';
+  tipEl.style.top = (r.top - th - 8 < 8 ? r.bottom + 8 : r.top - th - 8) + 'px';
+}
+const hideTip = () => { if (tipEl) tipEl.hidden = true; };
+document.addEventListener('pointerover', e => { const el = e.target.closest?.('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('pointerout', e => { if (e.target.closest?.('[data-tip]')) hideTip(); });
+document.addEventListener('focusin', e => { const el = e.target.closest?.('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('focusout', e => { if (e.target.closest?.('[data-tip]')) hideTip(); });
+document.addEventListener('scroll', () => { if (Date.now() - tipAt > 300) hideTip(); }, true); /* เลื่อนหน้าแล้วป้ายลอยค้างไม่ได้ แต่การเลื่อนอัตโนมัติตอนโฟกัสไม่ต้องซ่อน */
+
+const ACT_ST = {'stats-range': el => { statWeeks = Number(el.dataset.n) || 8; render(); }};
 /* ---------- หน้าต่างแก้ไข ---------- */
 const dlg = $('#dlg');
 let ed = null; // {type, d: ร่างที่กำลังแก้, isNew, dirty}
@@ -1188,7 +1560,7 @@ function drawEditor() {
   const top = dlg.scrollTop;
   dlg.dataset.view = 'editor';
   dlg.innerHTML = `<div class="dh"><h2>${ed.isNew ? 'เพิ่ม' : 'แก้ไข'}${TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
-  <div class="db">${FORMS[ed.type](ed.d)}${datalists()}</div>
+  <div class="db">${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${datalists()}</div>
   <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : locked() ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
   <span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="save">บันทึก</button></div>`;
   dlg.scrollTop = top;
@@ -1265,6 +1637,10 @@ function commit() {
     d.actions = d.actions.filter(a => a.text.trim());
     d.actions.forEach(a => a.who = personId(a.whoName));
   }
+  /* แก้วันที่ในแบบฟอร์มให้ช้าลง = นับเป็นการเลื่อน (เก็บประวัติให้เหมือนปุ่มเลื่อน) */
+  const mk = MOVE_KEY[coll];
+  if (mk && old && old[mk] && isDate(d[mk]) && d[mk] > old[mk] && canPostpone(coll, old))
+    d.moves = [...moves(d.moves), {id:uid(), at:today(), from:old[mk], to:d[mk], reason:'แก้วันที่ในแบบฟอร์ม'}];
   const rec = NORM[coll](d);
   rec.sample = false;
   const newStatus = rec.status;
@@ -2103,6 +2479,7 @@ function go(to) { route = to; query = ''; $('#q').value = ''; render(); scrollTo
 const redraw = () => { ed.dirty = true; drawEditor(); };
 const refocus = sel => dlg.querySelector(sel)?.focus();
 const ACT = {
+  ...ACT_PP, ...ACT_ST,
   go: el => go(el.dataset.to),
   'tl-mode': el => { tlMode = el.dataset.mode; render(); },
   'tl-span': el => { tlSpan = +el.dataset.span; render(); },
@@ -2211,7 +2588,7 @@ function flushOne(key) {
 /* ---------- เหตุการณ์ ---------- */
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
 const MUTATING = new Set(['new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
-  'summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify']);
+  'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify']);
 document.addEventListener('click', e => {
   if (e.target.matches('input,select,textarea,a')) return;
   const el = e.target.closest('[data-act]');
@@ -2226,6 +2603,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { query = e.target.value.trim(); render(); return; }
+  if (e.target.dataset.pp) return ppInput(e.target);
   onEdit(e.target);
 });
 document.addEventListener('change', e => {
@@ -2236,6 +2614,19 @@ document.addEventListener('change', e => {
     db.settings[key] = el.type === 'checkbox' ? el.checked : ['be','showTh','showIntl'].includes(key) ? el.value === '1' : key === 'theme' ? el.value : Number(el.value);
     save(); render(); done('บันทึกการตั้งค่าแล้ว');
     if (key.startsWith('line') && dlg.open && !ed) { const y = dlg.querySelector('.db')?.scrollTop || 0; showSettings(); dlg.querySelector('.db').scrollTop = y; } /* ปรับช่องที่เกี่ยวข้องให้ปิด/เปิดตามสวิตช์ */
+    return;
+  }
+  if (el.dataset.quick) {
+    const t = byId('tasks', el.dataset.id);
+    if (!t || locked()) { render(); return; }
+    const kind = el.dataset.quick, snap = clone(t);
+    if (kind === 'prio') { t.priority = pick(Number(el.value), [0,1,2,3], t.priority); t.sample = false; }
+    else setStatus(t, pick(el.value, Object.keys(STATUS), t.status));
+    if (JSON.stringify(snap) === JSON.stringify(t)) return;
+    save(); render();
+    done(kind === 'prio' ? `เปลี่ยนความสำคัญของ${quoted('tasks', t)} เป็น “${PRIO[t.priority]}”` : `เปลี่ยนสถานะของ${quoted('tasks', t)} เป็น “${STATUS[t.status]}”`, 'เลิกทำ', () => {
+      const i = db.tasks.findIndex(x => x.id === t.id); if (i >= 0) db.tasks[i] = NORM.tasks(snap); save(); render();
+    });
     return;
   }
   if (el.dataset.lead) {
@@ -2308,6 +2699,7 @@ document.addEventListener('drop', e => {
   else {
     const key = type === 'meeting' ? 'date' : type === 'task' ? 'due' : 'nextDate', old = x[key], to = z.dataset.dropDate;
     if (old === to) return render();
+    if (canPostpone(COLL[type], x)) { postponeItems([{coll:COLL[type], id:x.id}], to, 'ลากในปฏิทิน', null, null); return; } /* จดประวัติการเลื่อนและเลิกทำได้เหมือนปุ่มเลื่อน */
     x[key] = to; x.sample = false;
     if (type === 'task') x.repeatDay = 0;
     done(`เลื่อน${quoted(COLL[type], x)} ไป ${fmt(to)}${type === 'meeting' && clashes(x).length ? ' (เวลาชนกับประชุมอื่น)' : ''}`, 'เลิกทำ', () => { x[key] = old; save(); render(); });
