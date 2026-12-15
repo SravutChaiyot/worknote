@@ -311,6 +311,10 @@ label.chk input{width:1.1rem;height:1.1rem;flex:none}
 
 /* รายงานรับรอง: กระดาษ A4 บนหน้าจอ และชุดสไตล์สำหรับพิมพ์ */
 .res{color:var(--ink)}.res.none{color:var(--accent)}
+body.team [data-act="new"][data-type="holiday"]{display:none}
+label.scope{display:inline-flex;gap:6px;align-items:center;margin-inline-start:12px;font-weight:500}label.scope select{max-inline-size:16rem}
+.urow .f{margin:0}
+.cert-ctl h3{margin:10px 0 4px;font-size:.95em}
 .cert-ctl{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:10px 0 14px;box-shadow:var(--shadow)}
 .cert-ctl details{margin-top:8px}.cert-ctl summary{cursor:pointer;font-weight:600}
 .cert-doc{background:#fff;color:#000;max-inline-size:210mm;margin-inline:auto;padding:14mm 12mm;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);font-size:11pt;line-height:1.5}
@@ -326,7 +330,8 @@ label.chk input{width:1.1rem;height:1.1rem;flex:none}
 .ct .sub{font-size:9pt;color:#333}.ct-none{padding:4pt 0;color:#333}.ct-note{font-size:9pt;color:#333;margin-top:3pt}
 .ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:18pt;break-inside:avoid}
 .ct-sign .sg{margin-top:5pt}.ct-sign .gap{block-size:16pt}
-.box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt}
+.box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt;line-height:.8em;text-align:center;font-size:inherit}
+.box.on{font-weight:700}
 .ct-foot{margin-top:14pt;font-size:9pt;color:#444;text-align:end}
 #printroot{display:none}
 @media print{
@@ -935,7 +940,7 @@ const MOVE_KEY = {tasks:'due', meetings:'date', follows:'nextDate', trainings:'d
 const MOVE_LABEL = {tasks:'กำหนดส่ง', meetings:'วันประชุม', follows:'วันติดตาม', trainings:'วันอบรม'};
 const MOVE_REASONS = ['รอข้อมูลจากหน่วยงานอื่น', 'ติดงานเร่งด่วนอื่น', 'ผู้เกี่ยวข้องไม่ว่าง', 'เลื่อนตามคำสั่งผู้บังคับบัญชา', 'ต้องการเวลาเพิ่ม'];
 /* เลื่อนได้เฉพาะรายการที่ยังไม่จบ: งานที่ยังไม่เสร็จ · ประชุมที่ยังไม่ผ่านไป · เรื่องประสานที่ยังไม่ปิด */
-const canPostpone = (coll, r) => coll === 'tasks' ? isOpen(r) : coll === 'follows' ? r.status !== 'closed' : coll === 'trainings' ? (r.status === 'plan' || r.status === 'reg') && r.date >= today() : r.date >= today();
+const canPostpone = (coll, r) => canEditItem(coll, r) && (coll === 'tasks' ? isOpen(r) : coll === 'follows' ? r.status !== 'closed' : coll === 'trainings' ? (r.status === 'plan' || r.status === 'reg') && r.date >= today() : r.date >= today());
 /* ประชุมและอบรมมีเวลาเริ่ม/สิ้นสุด จึงเปลี่ยนเวลาพร้อมเลื่อนวันได้ */
 const timed = coll => coll === 'meetings' || coll === 'trainings';
 
@@ -1075,7 +1080,7 @@ const HELP = {
     steps:['เลือกช่วงเวลา 4 / 8 / 12 สัปดาห์ที่มุมขวาบน ตัวเลขและกราฟเปลี่ยนตามช่วงที่เลือก', 'เอาเมาส์ชี้ (หรือกดที่) แท่งกราฟเพื่อดูตัวเลขจริง', 'ใต้กราฟทุกอัน กด “ดูเป็นตาราง” เพื่อดูตัวเลขเดียวกันเป็นตาราง'],
     tips:['“ตรงเวลา” นับงานที่เสร็จภายในหรือก่อนกำหนดส่ง จากงานที่มีกำหนดส่ง', 'การเลื่อนนับเมื่อใช้ปุ่มเลื่อน หรือแก้วันที่ให้ช้าลงในฟอร์ม']},
   report: {icon:'📝', name:'สรุป / รายงาน', what:'สร้างรายงานสำหรับส่งหัวหน้า: สรุปรายสัปดาห์ (คัดลอกเป็นข้อความ) และ “รายงานรับรอง” ที่พิมพ์เป็นกระดาษ A4 พร้อมช่องลงชื่อผู้บังคับบัญชา',
-    steps:['เลือกสัปดาห์ด้วยปุ่ม “‹ สัปดาห์ก่อน / สัปดาห์นี้ / สัปดาห์ถัดไป ›”', 'กด “คัดลอกส่งหัวหน้า” แล้ววางในอีเมลหรือไลน์ได้เลย', 'แท็บ “งานมอบหมาย” สรุปงานแยกตามผู้มอบหมาย', 'แท็บ “รายงานรับรอง (พิมพ์)” เลือกช่วงเวลา (สัปดาห์ เดือน ไตรมาส ปีงบประมาณ หรือกำหนดเอง) และติ๊กหัวข้อที่จะใส่ แล้วกด “พิมพ์ / บันทึกเป็น PDF”', 'ก่อนพิมพ์ ให้เปิดงานที่เสร็จแล้วหรืออบรมที่เข้าร่วมแล้วเขียน “ผลที่ได้” ไว้ (หน้านี้จะบอกว่ารายการไหนยังไม่ได้เขียน) ใส่ชื่อผู้ลงนามได้ในหัวข้อ “ชื่อผู้ลงนาม” หรือเว้นว่างไว้เซ็นด้วยมือ'],
+    steps:['เลือกสัปดาห์ด้วยปุ่ม “‹ สัปดาห์ก่อน / สัปดาห์นี้ / สัปดาห์ถัดไป ›”', 'กด “คัดลอกส่งหัวหน้า” แล้ววางในอีเมลหรือไลน์ได้เลย', 'แท็บ “งานมอบหมาย” สรุปงานแยกตามผู้มอบหมาย', 'แท็บ “รายงานรับรอง (พิมพ์)” เลือกช่วงเวลา (สัปดาห์ เดือน ไตรมาส ปีงบประมาณ หรือกำหนดเอง) และติ๊กหัวข้อที่จะใส่ แล้วกด “พิมพ์ / บันทึกเป็น PDF”', 'ก่อนพิมพ์ ให้เปิดงานที่เสร็จแล้วหรืออบรมที่เข้าร่วมแล้วเขียน “ผลที่ได้” ไว้ (หน้านี้จะบอกว่ารายการไหนยังไม่ได้เขียน) ใส่ชื่อผู้ลงนามได้ในหัวข้อ “ชื่อผู้ลงนาม” หรือเว้นว่างไว้เซ็นด้วยมือ', 'ถ้าใช้ระบบหัวหน้า/ลูกทีม: กด “ส่งให้หัวหน้า” ในกล่อง “การรับรองในระบบ” หัวหน้าจะเห็นและกดรับรอง/ไม่รับรองได้ แล้วพิมพ์เอกสารที่มีเครื่องหมายรับรอง'],
     tips:['รายงานสร้างจากข้อมูลจริง งานที่เสร็จนับตามวันที่กดว่าเสร็จ', 'ในหน้าต่างพิมพ์ เลือกปลายทาง “บันทึกเป็น PDF” ถ้าต้องการไฟล์ และอย่าลืมติ๊ก “กราฟิกพื้นหลัง” ถ้าอยากได้หัวตารางสีเทา']},
   holidays: {icon:'🎌', name:'วันหยุด', what:'รายการวันหยุดราชการและวันสำคัญของไทยและสากล และวันหยุดพิเศษที่เพิ่มเอง',
     steps:['กด “+ วันหยุดฉุกเฉิน” เพิ่มวันปิดทำการหรือวันหยุดของหน่วยงาน ตั้งให้ซ้ำทุกปีได้', 'เปิด/ปิดการแสดงวันหยุดไทยหรือสากลได้ที่ปุ่ม “ตั้งค่า”'],
@@ -1087,8 +1092,8 @@ const HELP = {
     steps:['ผู้เยี่ยมชมกด “💬 ฝากโน้ตขอแก้ไข” ในหน้าต่างของรายการนั้น', 'ผู้ดูแลอ่านที่หน้านี้ แล้วแก้ในแอปตามที่ขอ'],
     tips:['ถ้าตั้ง LINE ไว้ ผู้ดูแลจะได้รับแจ้งเตือนเมื่อมีโน้ตใหม่']},
   users: {icon:'👤', name:'ผู้ใช้', what:'จัดการบัญชีผู้ใช้ กำหนดสิทธิ์ว่าใครแก้ไขได้ ใครดูอย่างเดียว',
-    steps:['บัญชีใหม่จะรออนุมัติ ผู้ดูแลเลือกสิทธิ์ให้: ผู้ดูแล / ผู้เยี่ยมชม (ฝากโน้ตได้) / ดูอย่างเดียว (บัญชีกลาง)', 'บัญชีสิทธิ์ “ดูอย่างเดียว” ไม่ฝากโน้ตและไม่เห็นข้อมูลติดต่อ'],
-    tips:['ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ']}
+    steps:['บัญชีใหม่จะรออนุมัติ ผู้ดูแลเลือกสิทธิ์ให้: ผู้ดูแล / หัวหน้างาน / ลูกทีม / ผู้เยี่ยมชม (ฝากโน้ตได้) / ดูอย่างเดียว (บัญชีกลาง)', 'ลูกทีมแต่ละคน: เลือก “หัวหน้า” ของเขา (หัวหน้า 1 คนมีลูกทีมได้หลายคน แต่ละทีมเห็นเฉพาะข้อมูลทีมตัวเอง)', 'ช่อง “หน้าที่” ใส่ตำแหน่งหรือหน้าที่ของแต่ละคน ระบบนำไปเติมในรายงานให้', 'ช่อง “LINE User ID” ใส่เมื่ออยากให้คนนั้นได้แจ้งเตือน LINE ของตัวเอง (ต้องรัน line-notify.sql ฉบับใหม่)', 'บัญชีสิทธิ์ “ดูอย่างเดียว” ไม่ฝากโน้ตและไม่เห็นข้อมูลติดต่อ'],
+    tips:['ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ', 'ผู้ดูแลสลับดูข้อมูลของแต่ละทีมได้จากแถบด้านบน', 'ลูกทีมที่ยังไม่มีหัวหน้าจะยังไม่เห็นข้อมูลของทีม']}
 };
 const HELP_ORDER = ['today','tasks','follows','meetings','training','calendar','contacts','stats','report','holidays','timeline','notes','users'];
 const HELP_COMMON = [
@@ -1142,7 +1147,7 @@ function render() {
 function renderNav() {
   const all = alerts(), count = fn => all.filter(fn).length;
   const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task'), follows: count(a => a.type === 'follow'),
-    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), calendar: count(a => a.type !== 'action'), notes: RO ? 0 : openNotes()};
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), calendar: count(a => a.type !== 'action'), notes: RO || teamUser() ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
   $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : []), ['help','❓','วิธีใช้งาน']].map(([k,i,n]) =>
@@ -1158,7 +1163,7 @@ function renderBanners() {
     h += `<div class="banner"><span>ตอนนี้มีข้อมูลตัวอย่างให้ลองใช้${foundNothing ? ' (ถ้าเคยบันทึกงานไว้แล้ว อย่าเพิ่งแก้อะไร ให้กด F5 อีกครั้ง)' : ''}</span><button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button></div>`;
   const hasReal = Object.keys(NORM).some(k => db[k].some(x => !x.sample));
   const age = diffDays(db.settings.lastExport || db.settings.firstUse, today());
-  if (hasReal && age > 7)
+  if (hasReal && age > 7 && !teamUser())
     h += `<div class="banner"><span>${db.settings.lastExport ? `สำรองข้อมูลครั้งล่าสุดเมื่อ ${age} วันก่อน` : 'ยังไม่เคยสำรองข้อมูล'}</span><button data-act="export-json">สำรองตอนนี้</button></div>`;
   $('#banners').innerHTML = h;
 }
@@ -1180,12 +1185,12 @@ function actionRow(a) {
 const ppBtn = (coll, r) => canPostpone(coll, r) ? `<button class="pp" data-act="postpone" data-coll="${coll}" data-id="${esc(r.id)}" title="เลื่อน${MOVE_LABEL[coll]}" aria-label="เลื่อน${MOVE_LABEL[coll]}: ${esc(r[KIND[coll][1]])}">📅 เลื่อน</button>` : '';
 /* เปลี่ยนความสำคัญและสถานะได้จากแถวเลย ไม่ต้องเปิดหน้ารายละเอียด (select ธรรมดา กดง่ายบนมือถือ) */
 const quickSel = (kind, t, label, opts, cur, cls = '') => `<select class="qsel ${cls}" data-quick="${kind}" data-id="${esc(t.id)}" aria-label="${label}: ${esc(t.title)}">${opts.map(([v, n]) => `<option value="${v}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
-const quickBar = t => locked() ? '' : `<span class="qbar">${quickSel('prio', t, 'ความสำคัญ', PRIO.map((n, i) => [i, n]), t.priority, 'p' + t.priority)}${quickSel('status', t, 'สถานะ', Object.entries(STATUS), t.status)}</span>`;
+const quickBar = t => locked() || !canEditItem('tasks', t) ? '' : `<span class="qbar">${quickSel('prio', t, 'ความสำคัญ', PRIO.map((n, i) => [i, n]), t.priority, 'p' + t.priority)}${quickSel('status', t, 'สถานะ', Object.entries(STATUS), t.status)}</span>`;
 function taskRow(t) {
   return `<div class="row ${t.status === 'done' ? 'done' : ''}">
-  <input type="checkbox" data-done="${esc(t.id)}" ${t.status === 'done' ? 'checked' : ''} aria-label="ทำเสร็จ: ${esc(t.title)}">
+  <input type="checkbox" data-done="${esc(t.id)}" ${t.status === 'done' ? 'checked' : ''} ${canEditItem('tasks', t) ? '' : 'disabled'} aria-label="ทำเสร็จ: ${esc(t.title)}">
   <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
-  <span class="meta">${taskPill(t)}${locked() ? `<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>` : ''}
+  <span class="meta">${taskPill(t)}${assigneePill(t)}${locked() ? `<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>` : ''}
   ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : ''}${t.moves.length ? `<span title="เลื่อนมาแล้ว">เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}
   ${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}
   ${t.project ? `<span>โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.assigner) ? `<span>จาก ${esc(pname(t.assigner))}</span>` : ''}
@@ -1252,7 +1257,7 @@ function taskResults() {
     return `<div class="kanban">${Object.entries(STATUS).map(([k,n]) => {
       const col = items.filter(t => t.status === k);
       return `<div class="kcol" data-drop-status="${k}"><h3>${n} (${col.length})</h3>${col.map(t =>
-        `<button class="card" draggable="true" data-drag="task:${esc(t.id)}" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
+        `<button class="card" ${canEditItem('tasks', t) ? `draggable="true" data-drag="task:${esc(t.id)}"` : ''} data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
         <span class="meta">${taskPill(t)}<span class="pill p${t.priority}">${PRIO[t.priority]}</span>${t.due ? `<span class="${isLate(t) ? 'late' : ''}">${rel(t.due)}</span>` : ''}${t.checklist.length ? `<span>${progress(t)}%</span>` : ''}</span></button>`).join('')}</div>`;
     }).join('')}</div>`;
   }
@@ -1543,7 +1548,7 @@ function trainRow(t) {
   ${t.hours ? `<span>${t.hours} ชม.</span>` : ''}${t.points ? `<span>${t.points} คะแนน</span>` : ''}
   ${t.status === 'done' ? `<span class="${t.cert ? '' : 'late'}">${t.cert ? '📜 ได้ใบรับรองแล้ว' : '📜 รอใบรับรอง'}</span>${t.result ? `<span class="res">ผลที่ได้: ${esc(clip(t.result, 80))}</span>` : `<span class="res none">＋ ใส่ผลที่ได้ (ใช้ในรายงาน)</span>`}` : ''}
   ${t.status === 'plan' && t.regDeadline ? `<span>ปิดรับสมัคร ${rel(t.regDeadline)}</span>` : ''}${t.moves.length ? `<span>เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}</span></button>
-  ${locked() ? '' : `<span class="qbar">${quickSel('tstatus', t, 'สถานะ', Object.entries(TSTATUS), t.status)}</span>`}${ppBtn('trainings', t)}</div>`;
+  ${locked() || !canEditItem('trainings', t) ? '' : `<span class="qbar">${quickSel('tstatus', t, 'สถานะ', Object.entries(TSTATUS), t.status)}</span>`}${ppBtn('trainings', t)}</div>`;
 }
 
 /* สรุปชั่วโมง/คะแนน นับเฉพาะอบรมที่เข้าร่วมแล้ว ในปีที่เลือก (ว่าง = ทุกปี) */
@@ -1578,11 +1583,25 @@ function viewTraining() {
   <div id="results">${trainResults()}</div>`;
 }
 /* ---------- รายงานรับรอง: สรุปงานเสร็จ/ไม่เสร็จ ประชุม อบรม พร้อมผลที่ได้ พิมพ์เสนอหัวหน้ารับรอง ---------- */
-const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true}, tmp:{}};
+const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true}, tmp:{}, certId:'', note:''};
 const CERT_PRESETS = [['week','สัปดาห์นี้'],['month','เดือนนี้'],['lastmonth','เดือนก่อน'],['quarter','ไตรมาสนี้'],['fy','ปีงบประมาณนี้ (ต.ค.–ก.ย.)'],['year','ปีนี้ (ม.ค.–ธ.ค.)'],['custom','เลือกวันที่เอง']];
 const CERT_META = ['repOrg','repName','repPos','bossName','bossPos'];
 /* ชื่อผู้ลงนาม: ปกติเก็บในการตั้งค่า แต่โหมดดูอย่างเดียวบันทึกไม่ได้ จึงเก็บชั่วคราวในหน้านี้ */
-const certMeta = () => Object.fromEntries(CERT_META.map(k => [k, k in cert.tmp ? cert.tmp[k] : db.settings[k] || '']));
+function certMeta() {
+  const m = Object.fromEntries(CERT_META.map(k => [k, k in cert.tmp ? cert.tmp[k] : db.settings[k] || '']));
+  const w = certWho(), p = w && accOf(w);
+  if (p) { /* รายงานของคนในทีม: ใช้ชื่อ หน้าที่ และหัวหน้าจากบัญชี (ดูรายงานของคนอื่น จะไม่เอาชื่อที่ตั้งไว้ของตัวเองมาใส่) */
+    const own = w === myId();
+    if (!own || !m.repName) m.repName = p.name || '';
+    if (!own || !m.repPos) m.repPos = p.duty || '';
+    const b = accOf(p.boss);
+    if (b && (!own || !m.bossName)) { m.bossName = b.name || ''; m.bossPos = b.duty || ''; }
+    else if (!own) { m.bossName = ''; m.bossPos = ''; }
+  }
+  const c = cert.certId && byId('certs', cert.certId);
+  if (c && c.status !== 'pending') { m.bossName = c.approver || m.bossName; m.bossPos = c.approverPos || m.bossPos; }
+  return m;
+}
 const lastDay = (y, m) => ymd(new Date(y, m + 1, 0));
 function certPeriod() {
   const t = today(), d = pdate(t), y = d.getFullYear(), m = d.getMonth(), mm = n => `${y}-${pad(n + 1)}-01`;
@@ -1600,12 +1619,13 @@ const certPeriodOf = () => { const p = certPeriod(); return {from:p.from, to:p.t
 const certWithin = (d, a, b) => d && d >= a && d <= b;
 function certData() {
   const {from, to} = certPeriod();
-  const done = db.tasks.filter(t => t.status === 'done' && certWithin(t.doneAt, from, to)).sort((a, b) => a.doneAt.localeCompare(b.doneAt));
+  const w = certWho(), mineT = t => !w || t.assignee === w, mineX = x => !w || x.by === w;
+  const done = db.tasks.filter(t => mineT(t) && t.status === 'done' && certWithin(t.doneAt, from, to)).sort((a, b) => a.doneAt.localeCompare(b.doneAt));
   /* ยังไม่เสร็จ = งานที่ยังเปิดอยู่ ณ วันนี้ ซึ่งรับมาก่อนสิ้นสุดช่วงรายงาน และกำหนดส่งไม่เกินสิ้นสุดช่วง (หรือไม่มีกำหนดส่ง) */
-  const open = sortTasks(db.tasks.filter(t => isOpen(t) && (!t.received || t.received <= to) && (!t.due || t.due <= to)));
-  const meets = sortMeet(db.meetings.filter(m => certWithin(m.date, from, to)));
-  const trains = sortTrain(db.trainings.filter(x => x.date <= to && trainLast(x) >= from));
-  const cancelled = db.tasks.filter(t => t.status === 'cancel' && certWithin(t.received, from, to)).length;
+  const open = sortTasks(db.tasks.filter(t => mineT(t) && isOpen(t) && (!t.received || t.received <= to) && (!t.due || t.due <= to)));
+  const meets = sortMeet(db.meetings.filter(m => mineX(m) && certWithin(m.date, from, to)));
+  const trains = sortTrain(db.trainings.filter(x => mineX(x) && x.date <= to && trainLast(x) >= from));
+  const cancelled = db.tasks.filter(t => mineT(t) && t.status === 'cancel' && certWithin(t.received, from, to)).length;
   return {from, to, done, open, meets, trains, cancelled};
 }
 const nl = s => s && s.trim() ? esc(s.trim()).replace(/\n/g, '<br>') : '—';
@@ -1616,7 +1636,7 @@ function certTable(head, rows) {
 }
 const dots = (s, w = 14) => s && s.trim() ? `<span class="dots">${esc(s.trim())}</span>` : `<span class="dots" style="min-width:${w}rem">&nbsp;</span>`;
 function certDoc() {
-  const D = certData(), M = certMeta(), inc = cert.inc;
+  const D = certData(), M = certMeta(), inc = cert.inc, C = cert.certId ? byId('certs', cert.certId) : null, ap = C && C.status !== 'pending' ? C : null;
   const hrs = sumOf(D.trains.filter(x => x.status === 'done').map(x => x.hours));
   const late = D.open.filter(isLate).length, attended = D.trains.filter(x => x.status === 'done').length;
   const sums = [inc.done ? `งานที่ทำเสร็จ ${D.done.length} เรื่อง` : '', inc.open ? `งานที่ยังไม่เสร็จ ${D.open.length} เรื่อง${late ? ` (เลยกำหนด ${late})` : ''}` : '',
@@ -1647,8 +1667,8 @@ function certDoc() {
     ${parts.join('') || '<p class="ct-none">ไม่ได้เลือกหัวข้อที่จะแสดง</p>'}
     <section class="ct-sign">
       <div><p>ขอรับรองว่าข้อมูลข้างต้นเป็นความจริง</p>${blank}<p class="sg">ลงชื่อ ${dots('', 11)} ผู้รายงาน</p><p class="sg">( ${dots(M.repName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(M.repPos, 10)}</p><p class="sg">วันที่ ${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}</p></div>
-      <div><p>ความเห็นของผู้บังคับบัญชา</p><p class="sg"><span class="box"></span> รับรอง &nbsp; <span class="box"></span> ไม่รับรอง / ให้แก้ไข</p><p class="sg">${dots('', 17)}</p><p class="sg">${dots('', 17)}</p>
-        <p class="sg">ลงชื่อ ${dots('', 11)} ผู้บังคับบัญชา</p><p class="sg">( ${dots(M.bossName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(M.bossPos, 10)}</p><p class="sg">วันที่ ${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}</p></div>
+      <div><p>ความเห็นของผู้บังคับบัญชา</p><p class="sg"><span class="box on">${ap?.status === 'ok' ? '✓' : ''}</span> รับรอง &nbsp; <span class="box on">${ap?.status === 'no' ? '✓' : ''}</span> ไม่รับรอง / ให้แก้ไข</p><p class="sg">${dots(ap?.comment || '', 17)}</p><p class="sg">${ap ? '&nbsp;' : dots('', 17)}</p>
+        <p class="sg">ลงชื่อ ${ap ? '<span class="dots">รับรองในระบบแล้ว</span>' : dots('', 11)} ผู้บังคับบัญชา</p><p class="sg">( ${dots(M.bossName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(M.bossPos, 10)}</p><p class="sg">วันที่ ${ap?.at ? dots(fmt(ap.at), 8) : `${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}`}</p></div>
     </section>
     <p class="ct-foot">พิมพ์จากสมุดงาน เมื่อ ${fmt(today())}</p>
   </article>`;
@@ -1673,6 +1693,7 @@ function viewCert() {
       <p class="meta">${locked() ? 'โหมดดูอย่างเดียว: ชื่อที่กรอกใช้เฉพาะในหน้านี้ ปิดหน้าแล้วหาย' : 'ชื่อจะถูกบันทึกในการตั้งค่า ไม่ต้องกรอกซ้ำทุกครั้ง'}</p></details>
     ${miss.length && (inc.done || inc.train) ? `<div class="warnbox" role="status" style="font-weight:500">ยังไม่ได้เขียน “ผลที่ได้” ${miss.length} รายการ (ในรายงานจะขึ้นเป็น —): ${miss.slice(0, 8).map(([t, r]) => `<button class="link" data-act="open" data-type="${t}" data-id="${esc(r.id)}">${esc(clip(r.title, 30))}</button>`).join(' · ')}${miss.length > 8 ? ' …' : ''}</div>` : ''}
   </section>
+  ${certPanel()}
   ${certDoc()}`;
 }
 /* พิมพ์: คัดลอกเอกสารไปไว้ใน #printroot ซึ่งเป็นสิ่งเดียวที่แสดงตอนพิมพ์ (CSS @media print) ทำให้ไม่ติดเมนูหรือปุ่ม */
@@ -1689,7 +1710,7 @@ const dlg = $('#dlg');
 let ed = null; // {type, d: ร่างที่กำลังแก้, isNew, dirty}
 /* ตั้งชื่อหน้าต่างจากหัวข้อ (h2) ทุกครั้งที่เนื้อหาเปลี่ยน ให้โปรแกรมอ่านหน้าจอบอกได้ว่าเป็นหน้าต่างอะไร */
 new MutationObserver(() => { const h = dlg.querySelector('.dh h2'); if (h) { h.id = 'dlg-title'; dlg.setAttribute('aria-labelledby', 'dlg-title'); }
-  if (locked()) lockDialog(); }).observe(dlg, {childList:true});
+  if (dlgLocked()) lockDialog(); }).observe(dlg, {childList:true});
 /* ดูอย่างเดียว: ช่องกรอกในหน้าต่างแก้ไขใช้อ่านได้อย่างเดียว ปุ่มบันทึก/ลบซ่อนด้วย CSS */
 function lockDialog() {
   dlg.querySelectorAll(ed ? 'input,select,textarea' : '[data-done]').forEach(x => { x.disabled = true; });
@@ -1740,8 +1761,10 @@ const FORMS = {
     + area('รายละเอียด', 'detail', d.detail)
     + area('ผลที่ได้ (กรอกเมื่อทำเสร็จ ใช้ในรายงาน)', 'result', d.result, 2, 'เช่น ส่งรายงานให้ผู้อำนวยการแล้ว อนุมัติเรียบร้อย')
     + `<div class="g3">${choose('สถานะ','status',d.status,Object.entries(STATUS))}${choose('ความสำคัญ','priority',d.priority,PRIO.map((n,i) => [i,n]))}${choose('ทำซ้ำ','repeat',d.repeat,Object.entries(REPEAT))}</div>`
+    + assigneeField(d)
     + `<div class="g2">${person('ผู้มอบหมาย','assignerName',d.assignerName)}${person('ผู้รับผิดชอบ','ownerName',d.ownerName,'เว้นว่าง = ฉันเอง')}
        ${field('วันที่รับงาน','received',d.received,'date')}${field('กำหนดส่ง','due',d.due,'date')}
+       ${field('วันที่เสร็จ (ใช้เมื่อสถานะเป็นเสร็จแล้ว)','doneAt',d.doneAt,'date')}
        ${field('โปรเจกต์','project',d.project,'text','list="projects"')}${field('แท็ก (คั่นด้วยจุลภาค)','tagText',d.tagText)}</div>`
     + `<h2>งานย่อย ${d.checklist.length ? progress(d) + '%' : ''}</h2>`
     + d.checklist.map((c,i) => `<div class="line"><input type="checkbox" data-f="checklist.${i}.done" ${c.done ? 'checked' : ''} aria-label="เสร็จ"><input type="text" data-f="checklist.${i}.text" value="${esc(c.text)}" aria-label="งานย่อย"><button data-act="del-item" data-list="checklist" data-i="${i}" aria-label="ลบงานย่อย">✕</button></div>`).join('')
@@ -1801,7 +1824,7 @@ const FORMS = {
   },
   person(d) {
     return field('ชื่อ','name',d.name,'text','data-autofocus') + `<div class="g2">${field('ตำแหน่ง','role',d.role)}${field('หน่วยงาน','dept',d.dept)}
-      ${field('เบอร์โทร','phone',d.phone,'tel')}${field('อีเมล','email',d.email,'email')}${field('LINE ID','line',d.line)}</div>`;
+      ${teamUser() ? '' : field('เบอร์โทร','phone',d.phone,'tel') + field('อีเมล','email',d.email,'email') + field('LINE ID','line',d.line)}</div>`;
   }
 };
 const TITLES = {training:'อบรม', holiday:'วันหยุด', task:'งาน', follow:'การประสานงาน', meeting:'บันทึกการประชุม', person:'ผู้ติดต่อ'};
@@ -1817,8 +1840,8 @@ function drawEditor() {
   dlg.dataset.view = 'editor';
   dlg.innerHTML = `<div class="dh"><h2>${ed.isNew ? 'เพิ่ม' : 'แก้ไข'}${TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db">${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${datalists()}</div>
-  <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : locked() ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
-  <span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="save">บันทึก</button></div>`;
+  <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : dlgLocked() || !canDeleteItem(COLL[ed.type], ed.d) ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
+  <span class="sp"></span><button data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : '<button class="primary" data-act="save">บันทึก</button>'}</div>`;
   dlg.scrollTop = top;
 }
 
@@ -1880,6 +1903,11 @@ function commit() {
     if (d.endDate && d.endDate < d.date) { toast('วันสุดท้ายต้องไม่ก่อนวันเริ่ม'); return null; }
     if (d.regDeadline && !isDate(d.regDeadline)) { toast('วันปิดรับสมัครไม่ถูกต้อง'); return null; }
   }
+  if (type === 'task' && d.status === 'done' && d.doneAt) {
+    if (!isDate(d.doneAt)) { toast('วันที่เสร็จไม่ถูกต้อง'); return null; }
+    if (d.doneAt > today()) { toast('วันที่เสร็จต้องไม่เกินวันนี้'); return null; }
+    if (isDate(d.received) && d.doneAt < d.received) { toast('วันที่เสร็จต้องไม่ก่อนวันที่รับงาน'); return null; }
+  }
   flush(type, d);
   const old = byId(coll, d.id);
   if (type === 'task') {
@@ -1911,6 +1939,12 @@ function commit() {
   if (type === 'task') {
     setStatus(rec, newStatus);
     if (!old && rec.status === 'done') { rec.doneAt = today(); spawnNext(rec); }
+    /* ผู้ใช้กำหนดวันที่เสร็จเอง (เช่น ลืมกดเสร็จ ย้อนบันทึกวันที่จริง) · ไม่ใช้กับงานที่ยังไม่เสร็จ · ลบช่องวันที่ = ใช้วันนี้ */
+    if (rec.status === 'done') {
+      const want = isDate(d.doneAt) && d.doneAt <= today() ? d.doneAt : (isDate(rec.doneAt) ? rec.doneAt : isDate(old?.doneAt) ? old.doneAt : today());
+      if (old && old.status === 'done' && old.doneAt && old.doneAt !== want) rec.log.push({id:uid(), date:today(), time:nowTime(), text:`แก้วันที่เสร็จ: ${fmt(old.doneAt)} เป็น ${fmt(want)}`});
+      rec.doneAt = want;
+    }
   }
   save();
   ed.dirty = false; ed.isNew = false;
@@ -1975,8 +2009,8 @@ function showPerson(id) {
 /* ---------- เวอร์ชันแชร์ (เผยแพร่เป็น artifact): เก็บข้อมูลใน db ของ claude.ai ---------- */
 /* เจ้าของหน้า = แก้ไขได้ คนอื่น = ดูอย่างเดียว · แต่ละรายการเป็นเอกสารของตัวเอง (tasks/<id> ฯลฯ)
    เบอร์โทร/อีเมล/LINE ของผู้ติดต่ออยู่ใน private/<id> ซึ่งฐานข้อมูลไม่ให้ใครนอกจากเจ้าของอ่าน */
-const SH = {state:'loading', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, timer:0, busy:0, stale:false, pendingRender:false,
-  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
+const SH = {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, timer:0, busy:0, stale:false, pendingRender:false,
+  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
 const SH_COLLS = ['tasks','meetings','follows','trainings','contacts','holidays'], SH_PRIV = ['phone','email','line'], SH_LOCAL = ['be','theme','showTh','showIntl'];
 let shC = 0;
 const nextC = () => (shC = Math.max(shC + 1, Date.now())); /* ลำดับการสร้าง ใช้เรียงรายการให้คงที่ */
@@ -1992,13 +2026,14 @@ function shSplit(k, item) {
     SH_PRIV.forEach(f => { priv[f] = pub[f]; delete pub[f]; });
     if (!SH_PRIV.some(f => priv[f])) priv = null;
   }
+  if (SUPA && !teamUser() && !RO && SH.scope && k !== 'holidays' && k !== 'certs' && !pub.team) pub.team = SH.scope; /* ผู้ดูแลที่กำลังดูทีมหนึ่ง: ของใหม่เข้าทีมนั้น */
   const key = shKey(k, id);
   if (SH.created[key] === undefined) SH.created[key] = nextC();
   pub._c = SH.created[key];
   return {pub, priv};
 }
 function shBuild(k) {
-  const items = (SH.raw[k] || []).map(r => {
+  const items = (SH.raw[k] || []).filter(r => shInScope(k, r.data)).map(r => {
     const {_c, ...rest} = r.data;
     SH.created[shKey(k, r.id)] = Number(_c) || 0;
     return NORM[k]({...rest, ...(k === 'contacts' ? SH.priv[r.id] : null), id:r.id});
@@ -2035,7 +2070,7 @@ function shRefresh(keys) {
 }
 function shMaybeReady() {
   if (SH.state === 'ready') return false;
-  if (![...SH_COLLS, ...(RO ? [] : ['private']), 'settings'].every(k => SH.got[k])) return false; /* ต้องได้คำตอบจริง ไม่ใช่แคช */
+  if (![...shColls(), ...(RO || teamUser() ? [] : ['private']), 'settings'].every(k => SH.got[k])) return false; /* ต้องได้คำตอบจริง ไม่ใช่แคช */
   clearTimeout(SH.timer);
   SH.state = 'ready'; ready = true;
   return true;
@@ -2080,12 +2115,13 @@ async function shStart(dbx, user) {
   SH.dbx = dbx;
   render();
   try {
-    for (const k of [...SH_COLLS, ...(RO ? [] : ['private'])]) dbx.collection(k).onSnapshot(s => shOnColl(k, s), shFail);
+    if (teamUser()) teamLocalLoad();
+    for (const k of [...shColls(), ...(RO || teamUser() ? [] : ['private'])]) dbx.collection(k).onSnapshot(s => shOnColl(k, s), shFail);
     dbx.doc('meta/settings').onSnapshot(shOnSettings, shFail);
   } catch (e) { shFail(); }
   /* โน้ตขอแก้ไข: ผู้ดูแลเห็นทุกคน ผู้เยี่ยมชมเห็นเฉพาะของตัวเอง (อ่านไม่ได้ก็ไม่เป็นไร ไม่กระทบการดูข้อมูล) */
   try {
-    if (!RO) dbx.collection('requests').onSnapshot(s => { SH.notes = {}; s.docs.forEach(d => { SH.notes[d.id] = {...d.data()}; }); shRender(); }, () => {});
+    if (!RO && !teamUser()) dbx.collection('requests').onSnapshot(s => { SH.notes = {}; s.docs.forEach(d => { SH.notes[d.id] = {...d.data()}; }); shRender(); }, () => {});
     else if (SH.uid) dbx.doc('requests/' + SH.uid).onSnapshot(s => { SH.notes = s.exists ? {[SH.uid]: {...s.data()}} : {}; shRender(); }, () => {});
   } catch (e) {}
 }
@@ -2096,13 +2132,15 @@ function sharedSave() {
   if (RO) { SH.local = {}; SH_LOCAL.forEach(f => { SH.local[f] = db.settings[f]; }); return; } /* คนดูปรับธีม/ปีได้เฉพาะในหน้าตัวเอง */
   if (SH.state !== 'ready' || !SH.dbx) return;
   const ops = [];
-  for (const k of SH_COLLS) {
+  teamStamp();
+  for (const k of shColls()) {
+    if (k === 'holidays' && teamUser()) continue; /* วันหยุดกลางแก้ได้เฉพาะผู้ดูแล */
     const seen = new Set();
     for (const item of db[k]) {
       seen.add(item.id);
       const {pub, priv} = shSplit(k, item), js = JSON.stringify(pub);
       if (SH.last[k][item.id] !== js) { ops.push({op:'set', path:`${k}/${item.id}`, data:pub, k, id:item.id}); SH.last[k][item.id] = js; }
-      if (k === 'contacts') {
+      if (k === 'contacts' && !teamUser()) { /* เบอร์โทร/อีเมล/LINE เก็บได้เฉพาะผู้ดูแล */
         const pj = priv ? JSON.stringify(priv) : '';
         if ((SH.last.private[item.id] || '') !== pj) {
           ops.push(pj ? {op:'set', path:`private/${item.id}`, data:priv, k:'private', id:item.id} : {op:'delete', path:`private/${item.id}`, k:'private', id:item.id});
@@ -2113,18 +2151,19 @@ function sharedSave() {
     for (const id of Object.keys(SH.last[k])) {
       if (seen.has(id)) continue;
       ops.push({op:'delete', path:`${k}/${id}`, k, id}); delete SH.last[k][id];
-      if (k === 'contacts') { if (SH.last.private[id]) ops.push({op:'delete', path:`private/${id}`, k:'private', id}); delete SH.last.private[id]; }
+      if (k === 'contacts' && !teamUser()) { if (SH.last.private[id]) ops.push({op:'delete', path:`private/${id}`, k:'private', id}); delete SH.last.private[id]; }
     }
   }
   const st = {...db.settings, notify:false}, sj = JSON.stringify(st);
-  if (sj !== SH.last.settings) { ops.push({op:'set', path:'meta/settings', data:st, k:'settings'}); SH.last.settings = sj; }
+  if (teamUser()) { teamLocalSave(); SH.last.settings = sj; } /* หัวหน้า/ลูกทีม: การตั้งค่าเก็บในเครื่องนี้ */
+  else if (sj !== SH.last.settings) { ops.push({op:'set', path:'meta/settings', data:st, k:'settings'}); SH.last.settings = sj; }
   if (!ops.length) return;
   SH.busy++;
   const run = SH.queue.then(() => shRun(ops));
   SH.lastBatch = run;
   SH.queue = run.finally(() => {
     SH.busy--;
-    if (!SH.busy) setTimeout(() => { if (!SH.busy && SH.stale) { SH.stale = false; shRefresh([...SH_COLLS, 'settings']); } }, 1000);
+    if (!SH.busy) setTimeout(() => { if (!SH.busy && SH.stale) { SH.stale = false; shRefresh([...shColls(), 'settings']); } }, 1000);
   });
 }
 async function shRun(ops) {
@@ -2142,7 +2181,7 @@ async function shRun(ops) {
       else if (mark) SH.last[o.k][o.id] = mark; else delete SH.last[o.k][o.id];
     }
   }
-  if (failed) fail(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`);
+  if (failed) { fail(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`); if (teamUser()) setTimeout(() => SH.dbx?.refresh?.(), 300); } /* ลูกทีมแก้ของคนอื่นไม่ได้: ดึงข้อมูลจริงกลับมาแทนที่ที่แก้ค้างในหน้า */
   return failed;
 }
 
@@ -2180,13 +2219,15 @@ function sharedBanner() {
   const who = SH.me && SH.me !== 'ผู้เยี่ยมชม' ? ' · ' + esc(SH.me) : '';
   if (RO && isViewer()) return box(`<button data-act="logout" style="float:right">ออกจากระบบ</button>👁 <b>ผู้เยี่ยมชม</b> · <b>โหมดดูอย่างเดียว</b> แก้ข้อมูลและฝากโน้ตไม่ได้ ถ้าต้องการฝากโน้ตขอแก้ไข ให้ขอบัญชีส่วนตัวจากผู้ดูแล`);
   if (RO) return box(`${SUPA ? '<button data-act="logout" style="float:right">ออกจากระบบ</button>' : ''}👁 <b>ผู้เยี่ยมชม</b>${who} · <b>โหมดดูอย่างเดียว</b> แก้ข้อมูลไม่ได้ ถ้าอยากให้แก้อะไร เปิดรายการแล้วกด “ฝากโน้ตขอแก้ไข” เพื่อบอกผู้ดูแล${SHARED ? ' · เจ้าของหน้านี้อาจเห็นว่าใครเปิดดู' : ''}`);
-  const base = `🔑 <b>ผู้ดูแล</b>${who} · แก้ไขได้ทุกอย่าง${SUPA ? '<button data-act="logout">ออกจากระบบ</button>' : ''}`;
+  if (teamUser()) return teamBanner();
+  const base = `🔑 <b>ผู้ดูแล</b>${who} · แก้ไขได้ทุกอย่าง${SUPA ? '<button data-act="logout">ออกจากระบบ</button>' : ''}${scopeBox()}`;
   if (!['tasks','meetings','follows','contacts'].some(k => db[k].length))
     return box(base + '<br>ยังไม่มีข้อมูลในหน้านี้ ถ้ามีข้อมูลอยู่ในไฟล์ สมุดงาน.html เดิม: ในไฟล์เดิมกด ตั้งค่า › สำรองข้อมูล (JSON) แล้วมาที่นี่กด ตั้งค่า › นำเข้าไฟล์สำรอง');
   return box(base);
 }
 function lockUI() {
   document.body.classList.toggle('ro', locked());
+  document.body.classList.toggle('team', teamUser());
   if (!locked()) return;
   document.querySelectorAll('[draggable]').forEach(e => e.removeAttribute('draggable'));
   document.querySelectorAll('input[data-done]').forEach(e => { e.disabled = true; });
@@ -2197,7 +2238,7 @@ function lockUI() {
 const NOTE_TYPES = {task:['tasks','งาน'], meeting:['meetings','ประชุม'], follow:['follows','เรื่องประสานงาน'], training:['trainings','อบรม']};
 let noteCtx = null;
 const isViewer = () => SUPA && SP.role === 'viewer'; /* บัญชีกลาง “ดูอย่างเดียว”: ฝากโน้ตไม่ได้ (กันสแปมผ่านบัญชีที่ทุกคนใช้ร่วมกัน) */
-const notesEnabled = () => DBMODE && SH.state === 'ready' && !isViewer();
+const notesEnabled = () => DBMODE && SH.state === 'ready' && !isViewer() && !teamUser();
 const canNote = () => HOSTED && RO && ready && (STATIC || SH.state === 'ready') && !isViewer();
 const NOTE_MAX = 100;
 
@@ -2319,7 +2360,7 @@ function staticBanner() {
 /* ไม่ใช้ไลบรารีภายนอก: คุยกับ Supabase ผ่าน fetch ตรง ๆ (Auth = /auth/v1, ข้อมูล = /rest/v1)
    สิทธิ์ถูกบังคับที่ฝั่งเซิร์ฟเวอร์ด้วย Row Level Security (ดูไฟล์ setup.sql) ต่อให้แก้โค้ดหน้าเว็บก็ข้ามสิทธิ์ไม่ได้
    ที่อยู่โปรเจกต์และ anon key อ่านจาก config.json (anon key เปิดเผยได้ตามการออกแบบของ Supabase) */
-const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', err:'', profiles:[], poll:0, rows:[], guest:null, cfgErr:'', viaGuest:false};
+const SP = {state:'boot', url:'', key:'', session:null, role:'', name:'', duty:'', boss:'', roster:[], err:'', profiles:[], poll:0, rows:[], guest:null, cfgErr:'', viaGuest:false};
 const SP_STORE = KEY + '.supa';
 const spIn = () => SP.state === 'in';
 const spStore = remember => { try { return remember ? localStorage : sessionStorage; } catch (e) { return null; } };
@@ -2431,27 +2472,36 @@ function spShim() {
 
 /* ---------- เข้าสู่ระบบ / ออกจากระบบ ---------- */
 async function spLoadProfile() {
-  const uid = SP.session.user.id, rows = await spFetch('/rest/v1/profiles?select=role,name,email&id=eq.' + spQ(uid));
+  const uid = SP.session.user.id;
+  let rows;
+  try { rows = await spFetch('/rest/v1/profiles?select=role,name,email,duty,boss&id=eq.' + spQ(uid)); }
+  catch (e) { rows = await spFetch('/rest/v1/profiles?select=role,name,email&id=eq.' + spQ(uid)); } /* ยังไม่ได้รัน upgrade-team.sql */
   if (rows?.[0]?.role === 'pending') throw Object.assign(new Error('pending'), {status:403});
-  if (!rows?.[0] || !['admin', 'guest', 'viewer'].includes(rows[0].role)) throw Object.assign(new Error('noprofile'), {status:403});
-  SP.role = rows[0].role;
+  if (!rows?.[0] || !['admin', 'guest', 'viewer', 'supervisor', 'member'].includes(rows[0].role)) throw Object.assign(new Error('noprofile'), {status:403});
+  SP.role = rows[0].role; SP.duty = String(rows[0].duty || '').slice(0, 200); SP.boss = uuidv(rows[0].boss);
   SP.name = String(rows[0].name || (rows[0].email || SP.session.user.email || '').split('@')[0] || '').slice(0, 60);
 }
 async function spLoadProfiles() {
   if (SP.role !== 'admin') return;
-  try { SP.profiles = await spFetch('/rest/v1/profiles?select=id,email,name,role&order=email.asc'); if (route === 'users') render(); } catch (e) {}
+  let rows = null;
+  try { rows = await spFetch('/rest/v1/profiles?select=id,email,name,role,duty,boss,line_id&order=email.asc'); }
+  catch (e) {
+    try { rows = await spFetch('/rest/v1/profiles?select=id,email,name,role,duty,boss&order=email.asc'); }
+    catch (e2) { try { rows = await spFetch('/rest/v1/profiles?select=id,email,name,role&order=email.asc'); } catch (e3) {} }
+  }
+  if (rows) { SP.profiles = rows; if (route === 'users') render(); }
 }
 function spResetData() {
   clearTimeout(SH.timer); clearInterval(SP.poll);
-  Object.assign(SH, {state:'loading', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, notes:{}, uid:'', me:'',
-    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
-  db = normalize({}); RO = true; ready = false; SP.rows = []; SP.profiles = [];
+  Object.assign(SH, {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, notes:{}, uid:'', me:'',
+    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
+  db = normalize({}); RO = true; ready = false; SP.rows = []; SP.profiles = []; SP.roster = [];
 }
 function spLogout(msg) {
   const tok = SP.session?.access_token;
   if (tok) fetch(SP.url + '/auth/v1/logout', {method:'POST', headers:{apikey:SP.key, Authorization:'Bearer ' + tok}}).catch(() => {});
   try { localStorage.removeItem(SP_STORE); sessionStorage.removeItem(SP_STORE); } catch (e) {}
-  SP.session = null; SP.state = 'login'; SP.err = msg || ''; SP.role = ''; SP.name = '';
+  SP.session = null; SP.state = 'login'; SP.err = msg || ''; SP.role = ''; SP.name = ''; SP.duty = ''; SP.boss = '';
   if (ed) { ed = null; } if (dlg.open) { dlg.close(); dlg.innerHTML = ''; }
   spResetData(); route = 'today'; query = '';
   render();
@@ -2460,10 +2510,11 @@ async function spStartApp() {
   SP.state = 'in'; spResetData();
   SH.timer = setTimeout(() => { if (SH.state === 'loading') { SH.state = 'offline'; render(); } }, 10000);
   const dbx = spShim();
-  const user = {canEdit: async () => SP.role === 'admin', id: async () => SP.session.user.id, me: async () => ({name:SP.role === 'viewer' ? 'ผู้เยี่ยมชม' : SP.name || 'ผู้เยี่ยมชม'})};
+  await spLoadRoster();
+  const user = {canEdit: async () => SP.role === 'admin' || TEAM_ROLES.includes(SP.role), id: async () => SP.session.user.id, me: async () => ({name:SP.role === 'viewer' ? 'ผู้เยี่ยมชม' : SP.name || 'ผู้เยี่ยมชม'})};
   await shStart(dbx, user);
   if (SP.role === 'admin') spLoadProfiles();
-  SP.poll = setInterval(() => { if (document.visibilityState === 'visible') { dbx.refresh(); spLoadProfiles(); } }, 30000);
+  SP.poll = setInterval(() => { if (document.visibilityState === 'visible') { dbx.refresh(); spLoadProfiles(); spLoadRoster(); } }, 30000);
   SP.dbx = dbx;
 }
 async function spSignIn(email, password, remember, asGuest) {
@@ -2528,31 +2579,241 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('visibilitychange', () => { if (SUPA && spIn() && document.visibilityState === 'visible') SP.dbx?.refresh(); });
 
-const usersEnabled = () => SUPA && SH.state === 'ready' && !RO;
-const ROLE_TH = {admin:'ผู้ดูแล', guest:'ผู้เยี่ยมชม (ฝากโน้ตได้)', viewer:'ดูอย่างเดียว (บัญชีกลาง)', pending:'รออนุมัติ'};
+const usersEnabled = () => SUPA && SH.state === 'ready' && !RO && SP.role === 'admin';
+const ROLE_TH = {admin:'ผู้ดูแล', supervisor:'หัวหน้างาน', member:'ลูกทีม', guest:'ผู้เยี่ยมชม (ฝากโน้ตได้)', viewer:'ดูอย่างเดียว (บัญชีกลาง)', pending:'รออนุมัติ'};
+const ROLE_ORDER = ['pending', 'guest', 'viewer', 'member', 'supervisor', 'admin'];
 function viewUsers() {
-  const me = SP.session?.user?.id;
-  const rows = SP.profiles.map(p => `<div class="row"><span aria-hidden="true">👤</span><div class="grow" style="cursor:auto"><strong>${esc(p.name || p.email || '')}</strong>
-    <span class="meta"><span>${esc(p.email || '')}</span></span></div>
+  const me = SP.session?.user?.id, sups = SP.profiles.filter(p => p.role === 'supervisor');
+  const teamReady = SP.profiles.some(p => 'duty' in p || 'boss' in p), lineReady = SP.profiles.some(p => 'line_id' in p);
+  const rows = SP.profiles.map(p => {
+    const members = p.role === 'supervisor' ? SP.profiles.filter(m => m.role === 'member' && m.boss === p.id).length : 0;
+    return `<div class="row urow"><span aria-hidden="true">${p.role === 'supervisor' ? '🧑‍💼' : '👤'}</span><div class="grow" style="cursor:auto"><strong>${esc(p.name || p.email || '')}</strong>
+    <span class="meta"><span>${esc(p.email || '')}</span>${members ? `<span>ลูกทีม ${members} คน</span>` : ''}${p.role === 'member' && !p.boss ? '<span class="late">ยังไม่เลือกหัวหน้า</span>' : ''}</span>
+    ${teamReady && ['member', 'supervisor', 'admin'].includes(p.role) ? `<div class="g2" style="margin-top:6px">
+      ${p.role === 'member' ? `<label class="f"><span>หัวหน้า</span><select data-uboss="${esc(p.id)}"><option value="">— ยังไม่เลือก —</option>${sups.map(h => `<option value="${esc(h.id)}" ${p.boss === h.id ? 'selected' : ''}>${esc(h.name || h.email || '')}</option>`).join('')}</select></label>` : ''}
+      <label class="f"><span>หน้าที่</span><input type="text" data-uduty="${esc(p.id)}" value="${esc(p.duty || '')}" maxlength="200" placeholder="เช่น หัวหน้ากลุ่มงานการเงิน / เจ้าหน้าที่บัญชี" autocomplete="off"></label></div>` : ''}
+    ${lineReady && ['member', 'supervisor'].includes(p.role) ? `<label class="f" style="margin-top:6px"><span>LINE User ID สำหรับแจ้งเตือนรายคน ${p.line_id ? '✓' : '(ยังไม่ใส่ = ไม่ส่ง LINE ให้คนนี้)'}</span><input type="text" data-uline="${esc(p.id)}" value="${esc(p.line_id || '')}" maxlength="40" placeholder="U + ตัวเลข/ตัวอักษร a-f รวม 33 ตัว" autocomplete="off" spellcheck="false"></label>` : ''}</div>
     <select data-urole="${esc(p.id)}" aria-label="สิทธิ์ของ ${esc(p.email || '')}" ${p.id === me ? 'disabled title="เปลี่ยนสิทธิ์ของตัวเองไม่ได้"' : ''}>
-      ${['pending', 'guest', 'viewer', 'admin'].map(r => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${ROLE_TH[r]}</option>`).join('')}</select></div>`);
+      ${ROLE_ORDER.map(r => `<option value="${r}" ${p.role === r ? 'selected' : ''}>${ROLE_TH[r]}</option>`).join('')}</select></div>`;
+  });
   return `<div class="head"><h1>ผู้ใช้งาน</h1></div>${list(rows, 'ยังไม่มีผู้ใช้')}
-  <div class="banner"><span><b>1) บัญชีส่วนตัวรายคน:</b> เข้า Supabase Dashboard › Authentication › Users › Add user › ใส่อีเมลกับรหัสผ่าน (ติ๊ก Auto Confirm User) แล้วกลับมาที่หน้านี้ บัญชีใหม่จะขึ้นเป็น “รออนุมัติ” เลือก “ผู้เยี่ยมชม (ฝากโน้ตได้)” หรือ “ผู้ดูแล” เพื่ออนุมัติ (ใครสมัครเองมาก็ไม่เห็นข้อมูลจนกว่าจะอนุมัติ)<br>
-  <b>2) บัญชีกลางสำหรับปุ่ม “เข้าดูอย่างเดียว”:</b> สร้างผู้ใช้อีกหนึ่งบัญชีด้วยวิธีเดียวกัน (รหัสผ่านที่ไม่ใช้ซ้ำที่อื่น) แล้วเลือก “ดูอย่างเดียว (บัญชีกลาง)” จากนั้นใส่อีเมลกับรหัสผ่านนั้นในไฟล์ config.json ช่อง guest ปุ่มจะขึ้นที่หน้าล็อกอิน ใครมีลิงก์ก็กดเข้าดูได้ (แก้ไขและฝากโน้ตไม่ได้) · ตัดสิทธิ์ทันที: เปลี่ยนบัญชีนี้เป็น “รออนุมัติ” · ปิดปุ่มถาวร: ลบช่อง guest ออกจาก config.json<br>
+  ${teamReady ? '' : '<div class="banner"><span class="late">ยังไม่ได้เปิดระบบหัวหน้างาน/ลูกทีม</span><span>รันไฟล์ upgrade-team.sql ใน Supabase SQL Editor หนึ่งครั้ง จึงจะเลือกหัวหน้าและใส่หน้าที่ได้</span></div>'}
+  <div class="banner"><span><b>สิทธิ์ของแต่ละบทบาท</b><br>${['admin', 'supervisor', 'member', 'guest', 'viewer'].map(r => `• <b>${ROLE_TH[r]}</b>: ${esc(ROLE_DUTY[r])}`).join('<br>')}<br>
+  <b>ทีม:</b> หัวหน้า 1 คนมีลูกทีมได้หลายคน เลือกหัวหน้าให้ลูกทีมแต่ละคนด้านบน · แต่ละทีมเห็นเฉพาะข้อมูลของทีมตัวเอง ผู้ดูแลสลับดูแต่ละทีมได้จากแถบด้านบน</span></div>
+  <div class="banner"><span><b>1) บัญชีส่วนตัวรายคน:</b> เข้า Supabase Dashboard › Authentication › Users › Add user › ใส่อีเมลกับรหัสผ่าน (ติ๊ก Auto Confirm User) แล้วกลับมาตั้งบทบาทที่หน้านี้
+  <b>2) บัญชีกลางสำหรับปุ่ม “เข้าดูอย่างเดียว”:</b> สร้างผู้ใช้อีกหนึ่งบัญชีด้วยวิธีเดียวกัน ตั้งบทบาท “ดูอย่างเดียว (บัญชีกลาง)” แล้วใส่อีเมลกับรหัสผ่านใน config.json
   <b>ปิดบัญชีรายคน:</b> ลบผู้ใช้ใน Dashboard เดียวกัน</span></div>`;
 }
 document.addEventListener('change', async e => {
-  const el = e.target, id = el?.dataset?.urole;
-  if (!SUPA || !id || RO) return;
-  const p = SP.profiles.find(x => x.id === id), role = el.value;
-  if (!p || !['admin', 'guest', 'viewer', 'pending'].includes(role)) return;
+  const el = e.target, d = el?.dataset || {}, id = d.urole || d.uboss || d.uduty || d.uline;
+  if (!SUPA || !id || RO || SP.role !== 'admin') return;
+  const p = SP.profiles.find(x => x.id === id);
+  if (!p) return;
+  const nm = p.name || p.email;
+  let body, okMsg, prev;
+  if (d.urole) {
+    const role = el.value;
+    if (!ROLE_ORDER.includes(role)) return;
+    body = {role}; prev = p.role; okMsg = `เปลี่ยนสิทธิ์ของ ${nm} เป็น “${ROLE_TH[role]}” แล้ว`;
+  } else if (d.uboss) {
+    const boss = uuidv(el.value) || null;
+    body = {boss}; prev = p.boss || ''; okMsg = boss ? `ให้ ${nm} อยู่ทีมของ ${SP.profiles.find(x => x.id === boss)?.name || 'หัวหน้า'} แล้ว` : `เอา ${nm} ออกจากทีมแล้ว`;
+  } else if (d.uline) {
+    const lid = el.value.trim().toLowerCase();
+    if (lid && !/^u[0-9a-f]{32}$/.test(lid)) { el.value = p.line_id || ''; fail('LINE User ID ต้องขึ้นต้นด้วย U ตามด้วยตัวเลขหรือตัวอักษร a-f อีก 32 ตัว (รวม 33 ตัว)'); return; }
+    const norm = lid ? 'U' + lid.slice(1) : '';
+    body = {line_id: norm || null}; prev = p.line_id || ''; okMsg = norm ? `บันทึก LINE User ID ของ ${nm} แล้ว` : `ล้าง LINE User ID ของ ${nm} แล้ว`;
+  } else {
+    const duty = el.value.trim().slice(0, 200);
+    body = {duty: duty || null}; prev = p.duty || ''; okMsg = duty ? `บันทึกหน้าที่ของ ${nm} แล้ว` : `ล้างหน้าที่ของ ${nm} แล้ว`;
+  }
   el.disabled = true; el.setAttribute('aria-busy', 'true');
   try {
-    await spFetch('/rest/v1/profiles?id=eq.' + spQ(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body:{role}});
-    p.role = role;
-    toast(`เปลี่ยนสิทธิ์ของ ${p.name || p.email} เป็น “${ROLE_TH[role]}” แล้ว`, null, null, 'ok');
-  } catch (err) { el.value = p.role; fail('เปลี่ยนสิทธิ์ไม่สำเร็จ ลองอีกครั้ง'); }
+    await spFetch('/rest/v1/profiles?id=eq.' + spQ(id), {method:'PATCH', headers:{Prefer:'return=minimal'}, body});
+    toast(okMsg, null, null, 'ok');
+    await spLoadProfiles(); await spLoadRoster(); render();
+  } catch (err) { el.value = prev; fail(d.urole ? 'เปลี่ยนสิทธิ์ไม่สำเร็จ ลองอีกครั้ง' : d.uline ? 'บันทึก LINE User ID ไม่สำเร็จ (ต้องรัน line-notify.sql เวอร์ชันใหม่ก่อน)' : 'บันทึกไม่สำเร็จ (ถ้ายังไม่ได้รัน upgrade-team.sql ให้รันก่อน)'); }
   finally { el.disabled = false; el.removeAttribute('aria-busy'); }
+});
+
+/* ---------- ทีม: หัวหน้างาน / ลูกทีม (ใช้กับเวอร์ชัน Supabase ที่รัน upgrade-team.sql แล้ว) ----------
+   สิทธิ์จริงบังคับที่ฐานข้อมูล (RLS) · ส่วนนี้ทำให้หน้าจอตรงกับสิทธิ์: ซ่อนปุ่มที่ทำไม่ได้ และเลือกผู้รับผิดชอบงาน */
+const TEAM_ROLES = ['supervisor', 'member'];
+const teamUser = () => SUPA && TEAM_ROLES.includes(SP.role);
+const isSup = () => SUPA && SP.role === 'supervisor';
+const myId = () => SP.session?.user?.id || SH.uid || '';
+const uuidv = v => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '')) ? String(v).toLowerCase() : '';
+const shColls = () => SUPA ? [...SH_COLLS, 'certs'] : SH_COLLS;
+
+/* ข้อมูลของทีมต้องไม่ทำให้ข้อมูลเดิมเปลี่ยน: เก็บ team / ผู้รับผิดชอบ (assignee) / ผู้สร้าง (by) เฉพาะเมื่อมีค่า */
+NORM.certs = c => ({id:str(c.id)||uid(), from:dstr(c.from), to:dstr(c.to), status:pick(c.status, ['pending', 'ok', 'no'], 'pending'),
+  name:str(c.name).slice(0, 120), pos:str(c.pos).slice(0, 120), note:str(c.note).slice(0, 500), comment:str(c.comment).slice(0, 500),
+  approver:str(c.approver).slice(0, 120), approverPos:str(c.approverPos).slice(0, 120), sentAt:dstr(c.sentAt), at:dstr(c.at),
+  counts:{done:num(c.counts?.done, 9999), open:num(c.counts?.open, 9999), meet:num(c.counts?.meet, 9999), train:num(c.counts?.train, 9999)}});
+for (const k of Object.keys(NORM)) {
+  const f = NORM[k], who = k === 'tasks' ? 'assignee' : 'by';
+  NORM[k] = x => { const r = f(x), t = uuidv(x?.team), o = uuidv(x?.[who]); if (t) r.team = t; if (o) r[who] = o; return r; };
+}
+KIND.certs = ['รายงานรับรอง', 'name'];
+
+/* ---------- รายชื่อในทีม ---------- */
+const roster = () => SP.roster || [];
+const accOf = id => roster().find(p => p.id === id) || (id && id === myId() ? {id, name:SP.name, role:SP.role, duty:SP.duty || '', boss:SP.boss || ''} : null);
+const accName = id => accOf(id)?.name || '';
+const myTeam = () => isSup() ? myId() : SP.role === 'member' ? (SP.boss || '') : (SH.scope || '');
+const teamPeople = () => { const t = myTeam(); return t ? roster().filter(p => p.id === t || p.boss === t).sort((a, b) => (a.id === t ? -1 : 0) - (b.id === t ? -1 : 0) || String(a.name).localeCompare(String(b.name), 'th')) : []; };
+const dutyOf = id => accOf(id)?.duty || '';
+
+/* แก้ไขรายการนี้ได้ไหม: ลูกทีมแก้ได้เฉพาะของตัวเอง (งานที่ได้รับมอบหมาย / รายการที่ตัวเองสร้าง) · หัวหน้าแก้ได้ทุกอย่างในทีม · วันหยุดเป็นข้อมูลกลาง แก้ได้เฉพาะผู้ดูแล */
+function canEditItem(coll, rec) {
+  if (!teamUser()) return true;
+  if (coll === 'holidays') return false;
+  if (SP.role === 'supervisor') return true;
+  const owner = coll === 'tasks' ? rec?.assignee : rec?.by;
+  return !owner || owner === myId();
+}
+/* ลูกทีมลบงานไม่ได้ (ลบได้เฉพาะประชุม/อบรม/อื่น ๆ ที่ตัวเองสร้าง) */
+const canDeleteItem = (coll, rec) => canEditItem(coll, rec) && !(SP.role === 'member' && teamUser() && coll === 'tasks');
+const dlgLocked = () => locked() || (!!ed && !ed.isNew && !canEditItem(COLL[ed.type], ed.d));
+
+/* ---------- ข้อมูลของทีมเดียวกัน: ผู้ดูแลเลือกดูได้ทีละทีม (ค่าเริ่มต้น = ข้อมูลกลางของตัวเอง) ---------- */
+function shInScope(k, data) {
+  if (!SUPA || k === 'holidays' || k === 'certs' || RO || teamUser()) return true; /* ลูกทีม/หัวหน้า: ฐานข้อมูลคัดมาให้แล้ว */
+  return uuidv(data?.team) === (SH.scope || '');
+}
+function setScope(v) {
+  SH.scope = uuidv(v);
+  shApply(shColls());
+  if (dlg.open) { ed = null; dlg.close(); dlg.innerHTML = ''; }
+  cert.who = undefined; cert.certId = '';
+  render();
+}
+/* ก่อนบันทึก: ทุกรายการที่ลูกทีม/หัวหน้าสร้างต้องมีเจ้าของ (ฐานข้อมูลตั้งให้อีกชั้นหนึ่ง) */
+function teamStamp() {
+  if (!teamUser()) return;
+  const me = myId();
+  for (const k of shColls()) if (k !== 'holidays') for (const it of db[k]) {
+    if (k === 'tasks') { if (!it.assignee) it.assignee = me; }
+    else if (!it.by) it.by = me;
+  }
+}
+/* ลูกทีม/หัวหน้าเขียนการตั้งค่าลงฐานข้อมูลกลางไม่ได้ จึงเก็บไว้ในเครื่องนี้ แยกตามบัญชี */
+const teamKey = () => KEY + '.team.' + myId();
+function teamLocalLoad() { try { SH.local = JSON.parse(localStorage.getItem(teamKey()) || '{}') || {}; } catch (e) { SH.local = {}; } }
+function teamLocalSave() { SH.local = {...db.settings}; try { localStorage.setItem(teamKey(), JSON.stringify(SH.local)); } catch (e) {} }
+
+/* ---------- โหลดรายชื่อและหน้าที่ ---------- */
+async function spLoadRoster() {
+  if (!SUPA || !(teamUser() || SP.role === 'admin')) return;
+  try { SP.roster = await spFetch('/rest/v1/team_roster?select=id,name,role,duty,boss&order=name.asc'); }
+  catch (e) { SP.roster = SP.roster || []; } /* ยังไม่ได้รัน upgrade-team.sql */
+}
+
+/* ---------- ผู้รับผิดชอบงาน (บัญชีในทีม) ในฟอร์มงาน ---------- */
+function assigneeField(d) {
+  if (!teamUser() && !(SUPA && SP.role === 'admin' && SH.scope)) return '';
+  const people = teamPeople();
+  if (!people.length) return '';
+  if (SP.role === 'member') return `<p class="meta">ผู้ปฏิบัติ: <b>${esc(accName(d.assignee || myId()) || SP.name)}</b> · หัวหน้า ${esc(accName(SP.boss) || '-')}</p>`;
+  const opts = [['', SH.scope ? 'ยังไม่มอบหมาย' : 'ฉันเอง'], ...people.map(p => [p.id, p.name + (p.duty ? ` (${p.duty})` : '') + (p.id === myId() ? ' · ฉัน' : '')])];
+  return choose('มอบหมายให้ (ลูกทีม)', 'assignee', d.assignee || '', opts);
+}
+const assigneePill = t => t.assignee && accName(t.assignee) && (teamUser() || SH.scope) ? `<span class="pill">👤 ${esc(accName(t.assignee))}</span>` : '';
+
+/* ---------- หน้าที่ของแต่ละบทบาท (แสดงในหน้าผู้ใช้งานและแถบด้านบน) ---------- */
+const ROLE_DUTY = {
+  admin:'จัดการได้ทุกอย่าง: ข้อมูลกลาง วันหยุด ผู้ใช้ สิทธิ์ การแจ้งเตือน LINE ดูทุกทีม และรับรองรายงานของหัวหน้างาน',
+  supervisor:'ดูข้อมูลทั้งทีม · มอบหมายงานให้ลูกทีมและแก้ไขงานของทีมได้ · กดรับรองรายงานของลูกทีมในระบบ · ไม่เห็นข้อมูลกลางของผู้ดูแลและทีมอื่น',
+  member:'เห็นข้อมูลทั้งทีม · แก้ไขได้เฉพาะงานที่ได้รับมอบหมายและรายการที่ตัวเองสร้าง · ส่งรายงานให้หัวหน้ารับรองได้',
+  guest:'ดูข้อมูลกลางอย่างเดียว และฝากโน้ตขอแก้ไขได้', viewer:'ดูข้อมูลกลางอย่างเดียว (บัญชีกลาง) ฝากโน้ตไม่ได้', pending:'รอผู้ดูแลอนุมัติ ยังเข้าใช้งานไม่ได้'
+};
+function teamBanner() {
+  if (!teamUser() || SH.state !== 'ready') return '';
+  const boss = SP.role === 'member' ? accName(SP.boss) : '', who = SP.name ? ` · ${esc(SP.name)}` : '';
+  const warn = SP.role === 'member' && !SP.boss ? '<br><span class="late">ยังไม่ได้ผูกกับหัวหน้า ขอให้ผู้ดูแลเลือกหัวหน้าให้ในหน้าผู้ใช้งาน จึงจะเห็นข้อมูลของทีม</span>' : '';
+  return `<div class="banner"><span><button data-act="logout" style="float:right">ออกจากระบบ</button>${SP.role === 'supervisor' ? '🧑‍💼 <b>หัวหน้างาน</b>' : '👤 <b>ลูกทีม</b>'}${who}${SP.duty ? ` · ${esc(SP.duty)}` : ''}${boss ? ` · หัวหน้า ${esc(boss)}` : ''}<br>${esc(ROLE_DUTY[SP.role])}${warn}</span></div>`;
+}
+function scopeBox() {
+  if (!SUPA || SP.role !== 'admin' || SH.state !== 'ready') return '';
+  const sups = roster().filter(p => p.role === 'supervisor');
+  if (!sups.length) return '';
+  return `<label class="scope no-print">ดูข้อมูลของ <select data-scope aria-label="เลือกข้อมูลที่จะดู">
+    <option value="">ข้อมูลกลาง (ของฉัน)</option>${sups.map(p => `<option value="${esc(p.id)}" ${SH.scope === p.id ? 'selected' : ''}>ทีมของ ${esc(p.name || '')}${p.duty ? ' · ' + esc(p.duty) : ''}</option>`).join('')}</select></label>`;
+}
+
+/* ---------- รายงานรับรองในระบบ ---------- */
+const certWho = () => {
+  if (!teamUser() && !(SUPA && SP.role === 'admin' && SH.scope)) return '';
+  if (SP.role === 'member') return myId();
+  if (cert.who === undefined) cert.who = teamUser() ? myId() : '';
+  return cert.who;
+};
+const certOf = c => ({who:c.by || '', mine:c.by === myId()});
+const canApprove = c => c.status === 'pending' && c.by !== myId() && (SP.role === 'admin' || (isSup() && c.team === myId()));
+const CERT_ST = {pending:'รอรับรอง', ok:'รับรองแล้ว', no:'ไม่รับรอง'};
+function certPanel() {
+  if (!SUPA || !SH || SH.state !== 'ready' || (!teamUser() && SP.role !== 'admin')) return '';
+  const me = myId(), who = certWho(), people = teamPeople(), list = db.certs.slice().sort((a, b) => (b.sentAt || '').localeCompare(a.sentAt || ''));
+  const mine = list.filter(c => c.by === me), toDo = list.filter(canApprove), decided = list.filter(c => c.by !== me && c.status !== 'pending'), D = certData();
+  const pick = SP.role !== 'member' && people.length ? `<label class="f"><span>รายงานของใคร</span><select data-cert="who">
+    ${people.map(p => `<option value="${esc(p.id)}" ${who === p.id ? 'selected' : ''}>${esc(p.name)}${p.id === me ? ' (ฉัน)' : ''}</option>`).join('')}<option value="__all" ${who === '' ? 'selected' : ''}>ทั้งทีม (รวมทุกคน)</option></select></label>` : '';
+  const row = c => `<div class="row"><span aria-hidden="true">${c.status === 'ok' ? '✅' : c.status === 'no' ? '❌' : '⏳'}</span><div class="grow" style="cursor:auto"><strong>${esc(c.name || accName(c.by) || 'ไม่ระบุชื่อ')}</strong>
+    <span class="meta"><span>${fmt(c.from)} – ${fmt(c.to)}</span><span>${CERT_ST[c.status]}${c.status !== 'pending' && c.approver ? ' โดย ' + esc(c.approver) : ''}${c.at ? ' · ' + fmt(c.at) : ''}</span>
+    <span>เสร็จ ${c.counts.done} · ค้าง ${c.counts.open} · ประชุม ${c.counts.meet} · อบรม ${c.counts.train}</span></span>
+    ${c.note ? `<div class="meta">หมายเหตุผู้ส่ง: ${esc(c.note)}</div>` : ''}${c.comment ? `<div class="meta">ความเห็นผู้รับรอง: ${esc(c.comment)}</div>` : ''}</div>
+    <span class="acts"><button data-act="cert-open" data-id="${esc(c.id)}">ดูรายงาน</button>
+    ${canApprove(c) ? `<input type="text" data-ccomment="${esc(c.id)}" placeholder="ความเห็น (ไม่บังคับ)" maxlength="300" aria-label="ความเห็นของผู้รับรอง" style="width:11rem">
+      <button class="primary" data-act="cert-ok" data-id="${esc(c.id)}">✓ รับรอง</button><button class="danger" data-act="cert-no" data-id="${esc(c.id)}">ไม่รับรอง</button>` : ''}
+    ${c.by === me && c.status === 'pending' ? `<button data-act="cert-del" data-id="${esc(c.id)}">ถอนคืน</button>` : ''}</span></div>`;
+  return `<section class="cert-ctl no-print"><h2>การรับรองในระบบ</h2>${pick}
+    ${who && who === me && teamUser() ? `<p class="meta">ช่วง ${fmt(D.from)} – ${fmt(D.to)} · เสร็จ ${D.done.length} · ค้าง ${D.open.length} · ประชุม ${D.meets.length} · อบรม ${D.trains.length}</p>
+      <label class="f"><span>หมายเหตุถึงผู้รับรอง (ไม่บังคับ)</span><input type="text" data-cnote value="${esc(cert.note || '')}" maxlength="300"></label>
+      <p><button class="primary" data-act="cert-send">📨 ส่ง${SP.role === 'member' ? 'ให้หัวหน้า' : 'ให้ผู้ดูแล'}รับรอง</button></p>` : ''}
+    ${toDo.length ? `<h3>รอคุณรับรอง (${toDo.length})</h3><div class="list">${toDo.map(row).join('')}</div>` : ''}
+    ${decided.length ? `<h3>ตอบกลับแล้ว</h3><div class="list">${decided.map(row).join('')}</div>` : ''}
+    ${mine.length ? `<h3>รายงานที่ฉันส่ง</h3><div class="list">${mine.map(row).join('')}</div>` : ''}
+    ${!toDo.length && !mine.length && !decided.length ? '<p class="meta">ยังไม่มีรายงานที่ส่งหรือรอรับรอง</p>' : ''}</section>`;
+}
+const certActs = {
+  'cert-send': () => {
+    const D = certData(), me = myId();
+    if (!teamUser() || certWho() !== me) return fail('เลือกรายงานของตัวเองก่อนส่ง');
+    const dup = db.certs.find(c => c.by === me && c.status === 'pending' && c.from === D.from && c.to === D.to);
+    if (dup) return fail('ช่วงเวลานี้ส่งไปแล้วและยังรอรับรองอยู่');
+    const c = NORM.certs({from:D.from, to:D.to, status:'pending', name:SP.name, pos:SP.duty || '', note:cert.note || '', sentAt:today(),
+      counts:{done:D.done.length, open:D.open.length, meet:D.meets.length, train:D.trains.length}});
+    c.by = me; db.certs.push(c); cert.note = ''; cert.certId = c.id;
+    save(); render(); done(`ส่งรายงาน ${fmt(D.from)} – ${fmt(D.to)} ให้${SP.role === 'member' ? 'หัวหน้า' : 'ผู้ดูแล'}รับรองแล้ว`);
+  },
+  'cert-open': el => {
+    const c = byId('certs', el.dataset.id);
+    if (!c) return;
+    Object.assign(cert, {preset:'custom', from:c.from, to:c.to, certId:c.id, who:c.by === myId() || SP.role !== 'member' ? c.by : myId()});
+    render(); scrollTo(0, 0);
+  },
+  'cert-ok': el => certDecide(el, 'ok'),
+  'cert-no': el => certDecide(el, 'no'),
+  'cert-del': el => {
+    const c = byId('certs', el.dataset.id);
+    if (!c || c.by !== myId() || c.status !== 'pending') return;
+    db.certs.splice(db.certs.indexOf(c), 1);
+    if (cert.certId === c.id) cert.certId = '';
+    save(); render(); done('ถอนรายงานที่ส่งแล้ว');
+  }
+};
+function certDecide(el, status) {
+  const c = byId('certs', el.dataset.id);
+  if (!c || !canApprove(c)) return fail('คุณไม่มีสิทธิ์รับรองรายงานนี้');
+  const comment = (document.querySelector(`[data-ccomment="${CSS.escape(c.id)}"]`)?.value || '').trim().slice(0, 300);
+  if (status === 'no' && !comment) return fail('ถ้าไม่รับรอง ให้เขียนความเห็นว่าต้องแก้ไขอะไร');
+  Object.assign(c, {status, comment, approver:SP.name, approverPos:SP.duty || '', at:today()});
+  cert.certId = c.id;
+  save(); render(); done(`${status === 'ok' ? 'รับรอง' : 'ไม่รับรอง'}รายงานของ ${c.name || accName(c.by)} แล้ว`);
+}
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el?.dataset?.scope !== undefined && SUPA && SP.role === 'admin') { setScope(el.value); return; }
+  if (el?.dataset?.cnote !== undefined) { cert.note = el.value.slice(0, 300); return; }
 });
 /* ---------- แจ้งในแอป ---------- */
 /* kind: ok = สำเร็จ · err = ผิดพลาด · busy = กำลังทำ (มี spinner ไม่หายเอง ปิดด้วย box.remove()) · ไม่ระบุ = แจ้งทั่วไป */
@@ -2720,16 +2981,16 @@ function showSettings() {
   <p><button data-act="holidays">จัดการวันหยุด และเพิ่มวันหยุดฉุกเฉิน</button></p>
   ${locked() ? '' : `<h2>สำรองและส่งออก</h2>
   <p class="meta">${SUPA ? 'ข้อมูลเก็บในฐานข้อมูล Supabase ของคุณ เฉพาะผู้ที่ล็อกอินเท่านั้นที่เห็น ใช้ไฟล์สำรองเพื่อเก็บสำเนาไว้เอง หรือนำเข้าข้อมูลจากไฟล์สมุดงาน.html เดิม' : SHARED ? 'ข้อมูลเก็บอยู่ในหน้านี้ คนที่คุณแชร์ให้จะเห็นแบบดูอย่างเดียว (ไม่เห็นเบอร์โทร/อีเมล/LINE ของผู้ติดต่อ) ใช้ไฟล์สำรองเพื่อย้ายข้อมูลเข้าหรือออก' : 'ข้อมูลอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น'} ${s.lastExport ? 'สำรองล่าสุด ' + fmt(s.lastExport) : 'ยังไม่เคยสำรอง'}</p>
-  <p><button data-act="export-json">สำรองข้อมูล (JSON)</button> <button data-act="export-public" title="ไฟล์ data.json สำหรับเผยแพร่ ไม่มีเบอร์โทร/อีเมล/LINE">ส่งออกเพื่อเผยแพร่ (data.json)</button> <button data-act="import">นำเข้าไฟล์สำรอง</button> <button data-act="export-csv">งานเป็น CSV</button> <button data-act="export-ics">ปฏิทินเป็น .ics</button></p>
+  <p><button data-act="export-json">สำรองข้อมูล (JSON)</button> ${teamUser() ? '' : '<button data-act="export-public" title="ไฟล์ data.json สำหรับเผยแพร่ ไม่มีเบอร์โทร/อีเมล/LINE">ส่งออกเพื่อเผยแพร่ (data.json)</button> <button data-act="import">นำเข้าไฟล์สำรอง</button> '}<button data-act="export-csv">งานเป็น CSV</button> <button data-act="export-ics">ปฏิทินเป็น .ics</button></p>
   <input type="file" id="file" accept=".json,application/json" hidden>`}
   <h2>การแจ้งเตือน</h2>
   <div class="g2"><label class="f"><span>เตือนใกล้ครบกำหนดล่วงหน้า</span><select data-set="remindDays">${[0,1,2,3,5,7].map(n => opt(n, s.remindDays, n ? n + ' วัน' : 'เฉพาะวันครบกำหนด')).join('')}</select></label>
   <label class="f"><span>เตือนก่อนเริ่มประชุม</span><select data-set="meetMin">${[5,15,30,60].map(n => opt(n, s.meetMin, n + ' นาที')).join('')}</select></label></div>
-  ${SUPA && !locked() ? lineSettings(s, opt) : ''}
+  ${SUPA && !locked() && !teamUser() ? lineSettings(s, opt) : ''}
   ${HOSTED ? '' : `<p class="meta">การเตือนของเบราว์เซอร์ใช้ได้เฉพาะตอนที่เปิดหน้านี้อยู่ ถ้าต้องการให้เตือนตอนปิดหน้า ให้ส่งออก .ics ไปใส่ในแอปปฏิทิน</p>
   <p><button data-act="notify">เปิดการแจ้งเตือนของเบราว์เซอร์</button></p>`}
   <h2>คีย์ลัด</h2><p>N เพิ่มงาน, M เพิ่มประชุม, / ค้นหา, Esc ปิดหน้าต่าง</p>
-  ${locked() ? '' : `<h2>ล้างข้อมูล</h2><p>${HOSTED ? '' : '<button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button> '}<button class="danger" data-act="wipe">ลบข้อมูลทั้งหมด</button></p>`}</div>`;
+  ${locked() || teamUser() ? '' : `<h2>ล้างข้อมูล</h2><p>${HOSTED ? '' : '<button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button> '}<button class="danger" data-act="wipe">ลบข้อมูลทั้งหมด</button></p>`}</div>`;
   if (!dlg.open) dlg.showModal();
 }
 function showAddChooser(date) {
@@ -2857,13 +3118,18 @@ function flushOne(key) {
 /* ---------- เหตุการณ์ ---------- */
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
 const MUTATING = new Set(['new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
-  'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify']);
+  'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
+  'cert-send','cert-ok','cert-no','cert-del']);
+Object.assign(ACT, certActs);
 document.addEventListener('click', e => {
   if (e.target.matches('input,select,textarea,a')) return;
   const el = e.target.closest('[data-act]');
   if (!el) return;
   e.preventDefault();
   if (locked() && MUTATING.has(el.dataset.act)) return; /* หน้าแชร์: ผู้ดูแก้ไม่ได้ */
+  if (teamUser() && ((el.dataset.act === 'new' && el.dataset.type === 'holiday') || ['import', 'wipe', 'remove-sample', 'export-public'].includes(el.dataset.act))) return; /* วันหยุดและข้อมูลกลางเป็นของผู้ดูแล */
+  if (el.dataset.act === 'save' && ed && !ed.isNew && !canEditItem(COLL[ed.type], ed.d)) return fail('แก้ไขได้เฉพาะงานหรือรายการของตัวเอง');
+  if (el.dataset.act === 'delete' && ed && !canDeleteItem(COLL[ed.type], ed.d)) return fail('ลบรายการนี้ไม่ได้ ให้ขอหัวหน้าหรือผู้ดูแลลบให้');
   if (el.classList.contains('loading')) return; /* กำลังรอผลอยู่ ไม่รับกดซ้ำ */
   const before = DBMODE ? SH.lastBatch : null;
   ACT[el.dataset.act](el);
@@ -2887,7 +3153,9 @@ document.addEventListener('change', e => {
   }
   if (el.dataset.cert) { /* ตัวเลือกรายงานรับรอง: จำเฉพาะในหน้านี้ ไม่บันทึกลงข้อมูล */
     const k = el.dataset.cert;
+    if (k !== 'who' || SP.role !== 'member') cert.certId = '';
     if (k.startsWith('inc.')) cert.inc[k.slice(4)] = el.checked;
+    else if (k === 'who') { if (SP.role !== 'member') cert.who = el.value === '__all' ? '' : uuidv(el.value); }
     else if (k === 'preset') { const prev = certPeriodOf(); cert.preset = pick(el.value, CERT_PRESETS.map(p => p[0]), 'month'); if (cert.preset === 'custom') Object.assign(cert, prev); }
     else { const v = fixYear(el.value); if (isDate(v)) cert[k] = v; }
     render(); return;
@@ -2906,7 +3174,7 @@ document.addEventListener('change', e => {
   }
   if (el.dataset.quick === 'tstatus') {
     const t = byId('trainings', el.dataset.id);
-    if (!t || locked()) { render(); return; }
+    if (!t || locked() || !canEditItem('trainings', t)) { render(); return; }
     const was = t.status, now = pick(el.value, Object.keys(TSTATUS), was);
     if (was === now) return;
     t.status = now; t.sample = false;
@@ -2916,7 +3184,7 @@ document.addEventListener('change', e => {
   }
   if (el.dataset.quick) {
     const t = byId('tasks', el.dataset.id);
-    if (!t || locked()) { render(); return; }
+    if (!t || locked() || !canEditItem('tasks', t)) { render(); return; }
     const kind = el.dataset.quick, snap = clone(t);
     if (kind === 'prio') { t.priority = pick(Number(el.value), [0,1,2,3], t.priority); t.sample = false; }
     else setStatus(t, pick(el.value, Object.keys(STATUS), t.status));
@@ -2937,7 +3205,7 @@ document.addEventListener('change', e => {
     $('#results').innerHTML = RESULTS[page](); return;
   }
   if (el.dataset.done) {
-    if (locked()) { el.checked = !el.checked; return; }
+    if (locked() || !canEditItem('tasks', byId('tasks', el.dataset.done))) { el.checked = !el.checked; return; }
     const t = byId('tasks', el.dataset.done);
     setStatus(t, el.checked ? 'done' : 'todo'); save(); render();
     done(el.checked ? `ทำเครื่องหมาย${quoted('tasks', t)} ว่าเสร็จแล้ว` : `เปลี่ยน${quoted('tasks', t)} กลับเป็นยังไม่เสร็จ`);
