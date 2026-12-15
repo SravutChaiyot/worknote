@@ -329,8 +329,9 @@ label.scope{display:inline-flex;gap:6px;align-items:center;margin-inline-start:1
 .ct th{background:#e9e9e9}.ct .c{inline-size:2.2rem;text-align:center}
 .ct thead{display:table-header-group}.ct tr{break-inside:avoid}
 .ct .sub{font-size:9pt;color:#333}.ct-none{padding:4pt 0;color:#333}.ct-note{font-size:9pt;color:#333;margin-top:3pt}
+.tnotes{margin-top:14px;border-top:1px solid var(--line,#ccc);padding-top:8px}.tnote{padding:8px 10px;margin:6px 0;border-radius:10px;background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent)}.tnote .meta button{margin-inline-start:8px}
 .ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:18pt;break-inside:avoid}
-.ct-sign .sg{margin-top:5pt}.ct-sign .gap{block-size:16pt}
+.ct-sign .sg{margin-top:5pt}.ct-sign .sysap{font-size:.85em;opacity:.8}.ct-sign .gap{block-size:16pt}
 .box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt;line-height:.8em;text-align:center;font-size:inherit}
 .box.on{font-weight:700}
 .ct-foot{margin-top:14pt;font-size:9pt;color:#444;text-align:end}
@@ -545,6 +546,7 @@ function alerts() {
     if (dl && dl !== 'late') add(dl, 'training', t, t.regDeadline, 'ปิดรับสมัคร: ' + t.title);
     else add(trainLevel(t), 'training', t, t.date, t.title);
   });
+  if (typeof teamAlerts === 'function') out.push(...teamAlerts());
   return out.sort((a,b) => a.date.localeCompare(b.date));
 }
 const LEVELS = {late:'เลยกำหนด', now:'วันนี้', soon:'ใกล้ถึง'};
@@ -1082,7 +1084,7 @@ const HELP = {
     tips:['“ตรงเวลา” นับงานที่เสร็จภายในหรือก่อนกำหนดส่ง จากงานที่มีกำหนดส่ง', 'การเลื่อนนับเมื่อใช้ปุ่มเลื่อน หรือแก้วันที่ให้ช้าลงในฟอร์ม']},
   report: {icon:'📝', name:'สรุป / รายงาน', what:'สร้างรายงานสำหรับส่งหัวหน้า: สรุปรายสัปดาห์ (คัดลอกเป็นข้อความ) และ “รายงานรับรอง” ที่พิมพ์เป็นกระดาษ A4 พร้อมช่องลงชื่อผู้บังคับบัญชา',
     steps:['เลือกสัปดาห์ด้วยปุ่ม “‹ สัปดาห์ก่อน / สัปดาห์นี้ / สัปดาห์ถัดไป ›”', 'กด “คัดลอกส่งหัวหน้า” แล้ววางในอีเมลหรือไลน์ได้เลย', 'แท็บ “งานมอบหมาย” สรุปงานแยกตามผู้มอบหมาย', 'แท็บ “รายงานรับรอง (พิมพ์)” เลือกช่วงเวลา (สัปดาห์ เดือน ไตรมาส ปีงบประมาณ หรือกำหนดเอง) และติ๊กหัวข้อที่จะใส่ แล้วกด “พิมพ์ / บันทึกเป็น PDF”', 'ก่อนพิมพ์ ให้เปิดงานที่เสร็จแล้วหรืออบรมที่เข้าร่วมแล้วเขียน “ผลที่ได้” ไว้ (หน้านี้จะบอกว่ารายการไหนยังไม่ได้เขียน) ใส่ชื่อผู้ลงนามได้ในหัวข้อ “ชื่อผู้ลงนาม” หรือเว้นว่างไว้เซ็นด้วยมือ', 'ถ้าใช้ระบบหัวหน้า/ลูกทีม: กด “ส่งให้หัวหน้า” ในกล่อง “การรับรองในระบบ” หัวหน้าจะเห็นและกดรับรอง/ไม่รับรองได้ แล้วพิมพ์เอกสารที่มีเครื่องหมายรับรอง'],
-    tips:['รายงานสร้างจากข้อมูลจริง งานที่เสร็จนับตามวันที่กดว่าเสร็จ', 'ในหน้าต่างพิมพ์ เลือกปลายทาง “บันทึกเป็น PDF” ถ้าต้องการไฟล์ และอย่าลืมติ๊ก “กราฟิกพื้นหลัง” ถ้าอยากได้หัวตารางสีเทา']},
+    tips:['ติ๊ก “เว้นช่องลงชื่อ ชื่อ ตำแหน่ง และช่องรับรองให้ว่าง” ถ้าจะเซ็นด้วยมือ (ช่องลงชื่อเว้นว่างให้เซ็นเสมอ แม้รับรองในระบบแล้ว)', 'รายงานสร้างจากข้อมูลจริง งานที่เสร็จนับตามวันที่กดว่าเสร็จ', 'ในหน้าต่างพิมพ์ เลือกปลายทาง “บันทึกเป็น PDF” ถ้าต้องการไฟล์ และอย่าลืมติ๊ก “กราฟิกพื้นหลัง” ถ้าอยากได้หัวตารางสีเทา']},
   holidays: {icon:'🎌', name:'วันหยุด', what:'รายการวันหยุดราชการและวันสำคัญของไทยและสากล และวันหยุดพิเศษที่เพิ่มเอง',
     steps:['กด “+ วันหยุดฉุกเฉิน” เพิ่มวันปิดทำการหรือวันหยุดของหน่วยงาน ตั้งให้ซ้ำทุกปีได้', 'เปิด/ปิดการแสดงวันหยุดไทยหรือสากลได้ที่ปุ่ม “ตั้งค่า”'],
     tips:['ข้อมูลวันหยุดฝังอยู่ในแอป ใช้งานได้แม้ไม่มีอินเทอร์เน็ต']},
@@ -1094,7 +1096,7 @@ const HELP = {
     tips:['ถ้าตั้ง LINE ไว้ ผู้ดูแลจะได้รับแจ้งเตือนเมื่อมีโน้ตใหม่']},
   users: {icon:'👤', name:'ผู้ใช้', what:'จัดการบัญชีผู้ใช้ กำหนดสิทธิ์ว่าใครแก้ไขได้ ใครดูอย่างเดียว',
     steps:['บัญชีใหม่จะรออนุมัติ ผู้ดูแลเลือกสิทธิ์ให้: ผู้ดูแล / หัวหน้างาน / ลูกทีม / ผู้เยี่ยมชม (ฝากโน้ตได้) / ดูอย่างเดียว (บัญชีกลาง)', 'ลูกทีมแต่ละคน: เลือก “หัวหน้า” ของเขา (หัวหน้า 1 คนมีลูกทีมได้หลายคน แต่ละทีมเห็นเฉพาะข้อมูลทีมตัวเอง)', 'ช่อง “หน้าที่” ใส่ตำแหน่งหรือหน้าที่ของแต่ละคน ระบบนำไปเติมในรายงานให้', 'ช่อง “LINE User ID” ใส่เมื่ออยากให้คนนั้นได้แจ้งเตือน LINE ของตัวเอง (ต้องรัน line-notify.sql ฉบับใหม่)', 'บัญชีสิทธิ์ “ดูอย่างเดียว” ไม่ฝากโน้ตและไม่เห็นข้อมูลติดต่อ'],
-    tips:['ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ', 'ผู้ดูแลสลับดูข้อมูลของแต่ละทีมได้จากแถบด้านบน', 'ลูกทีมที่ยังไม่มีหัวหน้าจะยังไม่เห็นข้อมูลของทีม']}
+    tips:['หัวหน้างานมอบงานให้ลูกทีมได้ แต่แก้หรือลบงานของลูกทีมไม่ได้ ให้เปิดงานแล้วเขียน “โน้ตถึงลูกทีม” ลูกทีมจะเห็นโน้ตและมีแจ้งเตือน', 'เมื่อลูกทีมส่งรายงานให้รับรอง หัวหน้าจะเห็นที่ระฆังแจ้งเตือนและเมนู “สรุป / รายงาน” (และ LINE ถ้าใส่ LINE User ID ไว้)', 'ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ', 'ผู้ดูแลสลับดูข้อมูลของแต่ละทีมได้จากแถบด้านบน', 'ลูกทีมที่ยังไม่มีหัวหน้าจะยังไม่เห็นข้อมูลของทีม']}
 };
 const HELP_ORDER = ['today','tasks','follows','meetings','training','calendar','contacts','stats','report','holidays','timeline','notes','users'];
 const HELP_COMMON = [
@@ -1147,8 +1149,8 @@ function render() {
 }
 function renderNav() {
   const all = alerts(), count = fn => all.filter(fn).length;
-  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task'), follows: count(a => a.type === 'follow'),
-    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), calendar: count(a => a.type !== 'action'), notes: RO || teamUser() ? 0 : openNotes()};
+  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task' || a.type === 'tnote'), follows: count(a => a.type === 'follow'),
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote'].includes(a.type)), notes: RO || teamUser() ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
   $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : []), ['help','❓','วิธีใช้งาน']].map(([k,i,n]) =>
@@ -1587,7 +1589,7 @@ function viewTraining() {
   <div id="results">${trainResults()}</div>`;
 }
 /* ---------- รายงานรับรอง: สรุปงานเสร็จ/ไม่เสร็จ ประชุม อบรม พร้อมผลที่ได้ พิมพ์เสนอหัวหน้ารับรอง ---------- */
-const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true}, tmp:{}, certId:'', note:''};
+const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true}, tmp:{}, certId:'', note:'', blank:false};
 const CERT_PRESETS = [['week','สัปดาห์นี้'],['month','เดือนนี้'],['lastmonth','เดือนก่อน'],['quarter','ไตรมาสนี้'],['fy','ปีงบประมาณนี้ (ต.ค.–ก.ย.)'],['year','ปีนี้ (ม.ค.–ธ.ค.)'],['custom','เลือกวันที่เอง']];
 const CERT_META = ['repOrg','repName','repPos','bossName','bossPos'];
 /* ชื่อผู้ลงนาม: ปกติเก็บในการตั้งค่า แต่โหมดดูอย่างเดียวบันทึกไม่ได้ จึงเก็บชั่วคราวในหน้านี้ */
@@ -1661,7 +1663,7 @@ function certDoc() {
   if (inc.train) parts.push(sec('การอบรม / สัมมนา', certTable(['วันที่','หลักสูตร','ชม. / คะแนน','สถานะ','ผลที่ได้ / นำไปใช้'],
     D.trains.map(x => [trainDates(x), `<b>${esc(x.title)}</b><br><span class="sub">${esc(x.kind)}${x.organizer ? ' · จัดโดย ' + esc(clip(x.organizer, 50)) : ''}${x.place ? ' · ' + esc(clip(x.place, 40)) : ''}</span>`,
       `${x.hours ? x.hours + ' ชม.' : '—'}${x.points ? `<br><span class="sub">${x.points} คะแนน</span>` : ''}`, TSTATUS[x.status] + (x.status === 'done' && x.cert ? '<br><span class="sub">ได้ใบรับรอง</span>' : ''), nl(x.result)]))));
-  const blank = '<div class="gap"></div>';
+  const blank = '<div class="gap"></div>', nb = !!cert.blank;
   return `<article class="cert-doc">
     ${M.repOrg ? `<p class="ct-org">${esc(M.repOrg)}</p>` : ''}
     <h1>รายงานสรุปผลการปฏิบัติงาน</h1>
@@ -1670,9 +1672,10 @@ function certDoc() {
     ${sums.length ? `<p class="ct-sum">${sums.map(esc).join(' · ')}</p>` : ''}
     ${parts.join('') || '<p class="ct-none">ไม่ได้เลือกหัวข้อที่จะแสดง</p>'}
     <section class="ct-sign">
-      <div><p>ขอรับรองว่าข้อมูลข้างต้นเป็นความจริง</p>${blank}<p class="sg">ลงชื่อ ${dots('', 11)} ผู้รายงาน</p><p class="sg">( ${dots(M.repName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(M.repPos, 10)}</p><p class="sg">วันที่ ${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}</p></div>
-      <div><p>ความเห็นของผู้บังคับบัญชา</p><p class="sg"><span class="box on">${ap?.status === 'ok' ? '✓' : ''}</span> รับรอง &nbsp; <span class="box on">${ap?.status === 'no' ? '✓' : ''}</span> ไม่รับรอง / ให้แก้ไข</p><p class="sg">${dots(ap?.comment || '', 17)}</p><p class="sg">${ap ? '&nbsp;' : dots('', 17)}</p>
-        <p class="sg">ลงชื่อ ${ap ? '<span class="dots">รับรองในระบบแล้ว</span>' : dots('', 11)} ผู้บังคับบัญชา</p><p class="sg">( ${dots(M.bossName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(M.bossPos, 10)}</p><p class="sg">วันที่ ${ap?.at ? dots(fmt(ap.at), 8) : `${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}`}</p></div>
+      <div><p>ขอรับรองว่าข้อมูลข้างต้นเป็นความจริง</p>${blank}<p class="sg">ลงชื่อ ${dots('', 11)} ผู้รายงาน</p><p class="sg">( ${dots(nb ? '' : M.repName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(nb ? '' : M.repPos, 10)}</p><p class="sg">วันที่ ${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}</p></div>
+      <div><p>ความเห็นของผู้บังคับบัญชา</p><p class="sg"><span class="box on">${!nb && ap?.status === 'ok' ? '✓' : ''}</span> รับรอง &nbsp; <span class="box on">${!nb && ap?.status === 'no' ? '✓' : ''}</span> ไม่รับรอง / ให้แก้ไข</p><p class="sg">${dots(!nb && ap?.comment || '', 17)}</p><p class="sg">${!nb && ap ? '&nbsp;' : dots('', 17)}</p>
+        <p class="sg">ลงชื่อ ${dots('', 11)} ผู้บังคับบัญชา</p><p class="sg">( ${dots(nb ? '' : M.bossName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(nb ? '' : M.bossPos, 10)}</p><p class="sg">วันที่ ${!nb && ap?.at ? dots(fmt(ap.at), 8) : `${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}`}</p>
+        ${!nb && ap ? `<p class="sg sysap">${ap.status === 'ok' ? 'รับรองในระบบแล้ว' : 'ไม่รับรองในระบบ'}${ap.approver ? ' โดย ' + esc(ap.approver) : ''}</p>` : ''}</div>
     </section>
     <p class="ct-foot">พิมพ์จากสมุดงาน เมื่อ ${fmt(today())}</p>
   </article>`;
@@ -1692,6 +1695,7 @@ function viewCert() {
     <div class="g3"><label class="f"><span>ช่วงเวลา</span><select data-cert="preset">${CERT_PRESETS.map(([v, n]) => `<option value="${v}" ${cert.preset === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${cert.preset === 'custom' ? `<label class="f"><span>ตั้งแต่</span><input type="date" data-cert="from" value="${esc(D.from)}"></label><label class="f"><span>ถึง</span><input type="date" data-cert="to" value="${esc(D.to)}"></label>` : `<p class="meta" style="align-self:end">${fmt(D.from)} – ${fmt(D.to)}</p>`}</div>
     <div class="meta" style="margin:6px 0 10px">${chk('done', 'งานที่ทำเสร็จ')} ${chk('open', 'งานที่ยังไม่เสร็จ')} ${chk('meet', 'ประชุม')} ${chk('train', 'อบรม')}</div>
+    <label class="chk"><input type="checkbox" data-cert="blank" ${cert.blank ? 'checked' : ''}> เว้นช่องลงชื่อ ชื่อ ตำแหน่ง และช่องรับรองให้ว่าง (เซ็นด้วยมือ)</label>
     <details class="cert-names"><summary>ชื่อผู้ลงนามและหน่วยงาน (พิมพ์ในรายงาน)</summary><div class="g2">
       ${txt('repOrg', 'หน่วยงาน / โรงพยาบาล', 'เช่น กลุ่มงาน… โรงพยาบาล…')}${txt('repName', 'ชื่อผู้รายงาน', 'เว้นว่าง = เขียนด้วยมือ')}${txt('repPos', 'ตำแหน่งผู้รายงาน', '')}${txt('bossName', 'ชื่อผู้บังคับบัญชา', 'เว้นว่าง = เขียนด้วยมือ')}${txt('bossPos', 'ตำแหน่งผู้บังคับบัญชา', '')}</div>
       <p class="meta">${locked() ? 'โหมดดูอย่างเดียว: ชื่อที่กรอกใช้เฉพาะในหน้านี้ ปิดหน้าแล้วหาย' : 'ชื่อจะถูกบันทึกในการตั้งค่า ไม่ต้องกรอกซ้ำทุกครั้ง'}</p></details>
@@ -1717,7 +1721,7 @@ new MutationObserver(() => { const h = dlg.querySelector('.dh h2'); if (h) { h.i
   if (dlgLocked()) lockDialog(); }).observe(dlg, {childList:true});
 /* ดูอย่างเดียว: ช่องกรอกในหน้าต่างแก้ไขใช้อ่านได้อย่างเดียว ปุ่มบันทึก/ลบซ่อนด้วย CSS */
 function lockDialog() {
-  dlg.querySelectorAll(ed ? 'input,select,textarea' : '[data-done]').forEach(x => { x.disabled = true; });
+  dlg.querySelectorAll(ed ? 'input,select,textarea:not([data-tnote-text])' : '[data-done]').forEach(x => { x.disabled = true; });
   dlg.querySelectorAll('[data-done]').forEach(x => { x.disabled = true; });
 }
 
@@ -1843,7 +1847,7 @@ function drawEditor() {
   const top = dlg.scrollTop;
   dlg.dataset.view = 'editor';
   dlg.innerHTML = `<div class="dh"><h2>${ed.isNew ? 'เพิ่ม' : 'แก้ไข'}${TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
-  <div class="db">${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${datalists()}</div>
+  <div class="db">${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${tnoteBlock(ed)}${datalists()}</div>
   <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : dlgLocked() || !canDeleteItem(COLL[ed.type], ed.d) ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
   <span class="sp"></span><button data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : '<button class="primary" data-act="save">บันทึก</button>'}</div>`;
   dlg.scrollTop = top;
@@ -1985,7 +1989,7 @@ function showAlerts() {
   ed = null;
   dlg.dataset.view = 'alerts';
   const all = alerts();
-  const row = a => ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
+  const row = a => (a.type === 'cert' || a.type === 'certres' || a.type === 'tnote') ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
   const groups = Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
   dlg.innerHTML = `<div class="dh"><h2>🔔 การแจ้งเตือน</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db">${groups || empty('ไม่มีเรื่องใกล้ครบกำหนด')}</div>
@@ -2024,7 +2028,7 @@ function showPerson(id) {
 /* เจ้าของหน้า = แก้ไขได้ คนอื่น = ดูอย่างเดียว · แต่ละรายการเป็นเอกสารของตัวเอง (tasks/<id> ฯลฯ)
    เบอร์โทร/อีเมล/LINE ของผู้ติดต่ออยู่ใน private/<id> ซึ่งฐานข้อมูลไม่ให้ใครนอกจากเจ้าของอ่าน */
 const SH = {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, timer:0, busy:0, stale:false, pendingRender:false,
-  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
+  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
 const SH_COLLS = ['tasks','meetings','follows','trainings','contacts','holidays'], SH_PRIV = ['phone','email','line'], SH_LOCAL = ['be','theme','showTh','showIntl'];
 let shC = 0;
 const nextC = () => (shC = Math.max(shC + 1, Date.now())); /* ลำดับการสร้าง ใช้เรียงรายการให้คงที่ */
@@ -2523,7 +2527,7 @@ async function spLoadProfiles() {
 function spResetData() {
   clearTimeout(SH.timer); clearInterval(SP.poll);
   Object.assign(SH, {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, notes:{}, uid:'', me:'',
-    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
+    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
   db = normalize({}); RO = true; ready = false; SP.rows = []; SP.profiles = []; SP.roster = [];
 }
 function spLogout(msg) {
@@ -2672,18 +2676,23 @@ const teamUser = () => SUPA && TEAM_ROLES.includes(SP.role);
 const isSup = () => SUPA && SP.role === 'supervisor';
 const myId = () => SP.session?.user?.id || SH.uid || '';
 const uuidv = v => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '')) ? String(v).toLowerCase() : '';
-const shColls = () => SUPA ? [...SH_COLLS, 'certs'] : SH_COLLS;
+const shColls = () => SUPA ? [...SH_COLLS, 'certs', 'tnotes'] : SH_COLLS;
 
 /* ข้อมูลของทีมต้องไม่ทำให้ข้อมูลเดิมเปลี่ยน: เก็บ team / ผู้รับผิดชอบ (assignee) / ผู้สร้าง (by) เฉพาะเมื่อมีค่า */
 NORM.certs = c => ({id:str(c.id)||uid(), from:dstr(c.from), to:dstr(c.to), status:pick(c.status, ['pending', 'ok', 'no'], 'pending'),
   name:str(c.name).slice(0, 120), pos:str(c.pos).slice(0, 120), note:str(c.note).slice(0, 500), comment:str(c.comment).slice(0, 500),
   approver:str(c.approver).slice(0, 120), approverPos:str(c.approverPos).slice(0, 120), sentAt:dstr(c.sentAt), at:dstr(c.at),
   counts:{done:num(c.counts?.done, 9999), open:num(c.counts?.open, 9999), meet:num(c.counts?.meet, 9999), train:num(c.counts?.train, 9999)}});
+/* โน้ตจากหัวหน้าถึงลูกทีม (ผูกกับงาน/ประสานงาน/อบรมของลูกทีม) · หัวหน้าแก้รายการของลูกทีมไม่ได้ จึงฝากโน้ตแทน */
+const PERSONAL = ['tasks', 'follows', 'trainings'];
+NORM.tnotes = n => ({id:str(n.id)||uid(), to:uuidv(n.to), coll:pick(n.coll, PERSONAL, 'tasks'), rid:str(n.rid).slice(0, 80), title:str(n.title).slice(0, 120),
+  text:str(n.text).slice(0, 1000), from:str(n.from).slice(0, 120), at:str(n.at).slice(0, 16)});
 for (const k of Object.keys(NORM)) {
   const f = NORM[k], who = k === 'tasks' ? 'assignee' : 'by';
   NORM[k] = x => { const r = f(x), t = uuidv(x?.team), o = uuidv(x?.[who]); if (t) r.team = t; if (o) r[who] = o; return r; };
 }
 KIND.certs = ['รายงานรับรอง', 'name'];
+KIND.tnotes = ['โน้ตจากหัวหน้า', 'title'];
 
 /* ---------- รายชื่อในทีม ---------- */
 const roster = () => SP.roster || [];
@@ -2693,21 +2702,22 @@ const myTeam = () => isSup() ? myId() : SP.role === 'member' ? (SP.boss || '') :
 const teamPeople = () => { const t = myTeam(); return t ? roster().filter(p => p.id === t || p.boss === t).sort((a, b) => (a.id === t ? -1 : 0) - (b.id === t ? -1 : 0) || String(a.name).localeCompare(String(b.name), 'th')) : []; };
 const dutyOf = id => accOf(id)?.duty || '';
 
-/* แก้ไขรายการนี้ได้ไหม: ลูกทีมแก้ได้เฉพาะของตัวเอง (งานที่ได้รับมอบหมาย / รายการที่ตัวเองสร้าง) · หัวหน้าแก้ได้ทุกอย่างในทีม · วันหยุดเป็นข้อมูลกลาง แก้ได้เฉพาะผู้ดูแล */
+/* แก้ไขรายการนี้ได้ไหม: ลูกทีมและหัวหน้าแก้ได้เฉพาะของตัวเอง (งานที่ได้รับมอบหมาย / รายการที่ตัวเองสร้าง) · หัวหน้าแก้ได้ทุกอย่างในทีม · วันหยุดเป็นข้อมูลกลาง แก้ได้เฉพาะผู้ดูแล */
 function canEditItem(coll, rec) {
   if (!teamUser()) return true;
   if (coll === 'holidays') return false;
-  if (SP.role === 'supervisor') return true;
+  if (SP.role === 'supervisor' && !PERSONAL.includes(coll)) return true; /* ประชุม/ผู้ติดต่อของทีม หัวหน้าแก้ได้ · งาน ประสานงาน อบรมของลูกทีม หัวหน้าแก้ไม่ได้ ฝากโน้ตแทน */
   const owner = coll === 'tasks' ? rec?.assignee : rec?.by;
   return !owner || owner === myId();
 }
 /* ลูกทีมลบงานไม่ได้ (ลบได้เฉพาะประชุม/อบรม/อื่น ๆ ที่ตัวเองสร้าง) */
 const canDeleteItem = (coll, rec) => canEditItem(coll, rec) && !(SP.role === 'member' && teamUser() && coll === 'tasks');
+
 const dlgLocked = () => locked() || (!!ed && !ed.isNew && !canEditItem(COLL[ed.type], ed.d));
 
 /* ---------- ข้อมูลของทีมเดียวกัน: ผู้ดูแลเลือกดูได้ทีละทีม (ค่าเริ่มต้น = ข้อมูลกลางของตัวเอง) ---------- */
 function shInScope(k, data) {
-  if (!SUPA || k === 'holidays' || k === 'certs' || RO || teamUser()) return true; /* ลูกทีม/หัวหน้า: ฐานข้อมูลคัดมาให้แล้ว */
+  if (!SUPA || k === 'holidays' || k === 'certs' || k === 'tnotes' || RO || teamUser()) return true; /* ลูกทีม/หัวหน้า: ฐานข้อมูลคัดมาให้แล้ว */
   return uuidv(data?.team) === (SH.scope || '');
 }
 function setScope(v) {
@@ -2752,7 +2762,7 @@ const assigneePill = t => t.assignee && accName(t.assignee) && (teamUser() || SH
 /* ---------- หน้าที่ของแต่ละบทบาท (แสดงในหน้าผู้ใช้งานและแถบด้านบน) ---------- */
 const ROLE_DUTY = {
   admin:'จัดการได้ทุกอย่าง: ข้อมูลกลาง วันหยุด ผู้ใช้ สิทธิ์ การแจ้งเตือน LINE ดูทุกทีม และรับรองรายงานของหัวหน้างาน',
-  supervisor:'ดูข้อมูลทั้งทีม · มอบหมายงานให้ลูกทีมและแก้ไขงานของทีมได้ · กดรับรองรายงานของลูกทีมในระบบ · ไม่เห็นข้อมูลกลางของผู้ดูแลและทีมอื่น',
+  supervisor:'ดูข้อมูลทั้งทีม · มอบหมายงานให้ลูกทีมได้ (มอบแล้วแก้เองไม่ได้ ฝากโน้ตบอกลูกทีมแทน) · กดรับรองรายงานของลูกทีมในระบบ · ไม่เห็นข้อมูลกลางของผู้ดูแลและทีมอื่น',
   member:'เห็นเฉพาะงาน ประสานงาน อบรม และรายงานของตัวเอง (ประชุมและผู้ติดต่อของทีมเห็นร่วมกัน) · แก้ไขได้เฉพาะรายการของตัวเอง · ส่งรายงานให้หัวหน้ารับรองได้',
   guest:'ดูข้อมูลกลางอย่างเดียว และฝากโน้ตขอแก้ไขได้', viewer:'ดูข้อมูลกลางอย่างเดียว (บัญชีกลาง) ฝากโน้ตไม่ได้', pending:'รอผู้ดูแลอนุมัติ ยังเข้าใช้งานไม่ได้'
 };
@@ -2844,6 +2854,81 @@ document.addEventListener('change', e => {
   if (el?.dataset?.scope !== undefined && SUPA && SP.role === 'admin') { setScope(el.value); return; }
   if (el?.dataset?.cnote !== undefined) { cert.note = el.value.slice(0, 300); return; }
 });
+
+/* ---------- โน้ตจากหัวหน้า + แจ้งเตือนในระบบ ---------- */
+const NOTE_TYPE = {tasks:'task', follows:'follow', trainings:'training'};
+const tnSeenKey = () => teamKey() + '.seen';
+function tnSeen() { try { return new Set(JSON.parse(localStorage.getItem(tnSeenKey()) || '[]')); } catch (e) { return new Set(); } }
+function tnMark(keys) {
+  const s = tnSeen(), n = s.size;
+  keys.forEach(k => s.add(k));
+  if (s.size === n) return;
+  try { localStorage.setItem(tnSeenKey(), JSON.stringify([...s].slice(-300))); } catch (e) {}
+  setTimeout(() => { if (typeof renderNav === 'function' && db) { renderNav(); renderBanners(); } }, 0);
+}
+const tnotesOf = (coll, id) => (db.tnotes || []).filter(n => n.coll === coll && n.rid === id).sort((a, b) => a.at.localeCompare(b.at) || (a.id < b.id ? -1 : 1));
+const ownerOf = (coll, rec) => coll === 'tasks' ? rec?.assignee : rec?.by;
+const nowStamp = () => today() + ' ' + nowTime();
+function tnoteBlock(e) {
+  if (!SUPA || !teamUser() || e.isNew || !PERSONAL.includes(COLL[e.type])) return '';
+  const coll = COLL[e.type], d = e.d, owner = ownerOf(coll, d), list = tnotesOf(coll, d.id).filter(n => isSup() ? true : n.to === myId());
+  const canWrite = isSup() && owner && owner !== myId() && accOf(owner);
+  if (!canWrite && !list.length) return '';
+  if (!isSup()) tnMark(list.map(n => 'n' + n.id));
+  const seen = tnSeen();
+  const row = n => `<div class="tnote"><div class="meta"><b>${esc(n.from || 'หัวหน้า')}</b>${isSup() ? ` → ${esc(accName(n.to) || 'ลูกทีม')}` : ''} · ${esc(n.at.replace('-', '/').replace('-', '/'))}
+    ${isSup() && n.by === myId() ? `<button data-act="tnote-del" data-id="${esc(n.id)}" aria-label="ลบโน้ตนี้">ลบ</button>` : ''}</div><div>${nl(n.text)}</div></div>`;
+  return `<section class="tnotes"><h3>💬 ${isSup() ? 'โน้ตถึงลูกทีม' : 'โน้ตจากหัวหน้า'}</h3>
+    ${canWrite ? `<p class="meta">หัวหน้าแก้ไขรายการของลูกทีมโดยตรงไม่ได้ ถ้าต้องการให้แก้ ให้เขียนโน้ตบอก ลูกทีมจะเห็นและได้รับแจ้งเตือน</p>` : ''}
+    ${list.length ? `<div class="tnlist">${list.map(row).join('')}</div>` : ''}
+    ${canWrite ? `<label class="f"><span>ฝากโน้ตถึง ${esc(accName(owner))}</span><textarea data-tnote-text maxlength="1000" rows="3" placeholder="เช่น ขอให้เพิ่มรายละเอียด / แก้กำหนดส่งเป็น…"></textarea></label>
+      <p><button type="button" data-act="tnote-send">📨 ส่งโน้ต</button></p>` : ''}</section>`;
+}
+Object.assign(certActs, {
+  'tnote-send': () => {
+    if (!ed || ed.isNew || !isSup()) return;
+    const ta = dlg.querySelector('[data-tnote-text]'), text = (ta?.value || '').trim().slice(0, 1000), coll = COLL[ed.type], d = ed.d, owner = ownerOf(coll, d);
+    if (!text) return fail('เขียนโน้ตก่อนส่ง');
+    if (!owner || owner === myId() || !accOf(owner)) return fail('โน้ตส่งได้เฉพาะรายการของลูกทีมในทีมนี้');
+    const n = NORM.tnotes({coll, rid:d.id, to:owner, title:d.title || d.topic || '', text, from:SP.name || 'หัวหน้า', at:nowStamp()});
+    n.by = myId(); db.tnotes.push(n);
+    save(); drawEditor(); done(`ส่งโน้ตถึง ${accName(owner)} แล้ว`);
+  },
+  'tnote-del': el => {
+    const n = (db.tnotes || []).find(x => x.id === el.dataset.id);
+    if (!n || n.by !== myId()) return;
+    db.tnotes.splice(db.tnotes.indexOf(n), 1);
+    save(); if (ed) drawEditor(); done('ลบโน้ตแล้ว');
+  },
+  'cert-goto': el => {
+    const c = byId('certs', el.dataset.id);
+    if (!c) return;
+    if (c.by === myId()) tnMark(['c' + c.id + c.status]);
+    ed = null; if (dlg.open) { dlg.close(); dlg.innerHTML = ''; }
+    route = 'report'; reportTab = 'cert'; query = '';
+    certActs['cert-open'](el);
+  }
+});
+/* เรื่องที่ต้องเห็นในระฆังแจ้งเตือน: รายงานรอรับรอง (หัวหน้า/ผู้ดูแล) · ผลรับรองและโน้ตจากหัวหน้า (ลูกทีม) */
+function teamAlerts() {
+  if (!SUPA || !SH || SH.state !== 'ready' || !db.certs || (!teamUser() && SP.role !== 'admin')) return [];
+  const out = [], me = myId(), seen = tnSeen();
+  db.certs.filter(canApprove).forEach(c => out.push({lv:'now', type:'cert', rec:c, date:c.sentAt || today(), title:`รายงานรอรับรอง: ${c.name || accName(c.by) || 'ลูกทีม'}`}));
+  if (teamUser()) {
+    db.certs.filter(c => c.by === me && c.status !== 'pending' && !seen.has('c' + c.id + c.status))
+      .forEach(c => out.push({lv:'now', type:'certres', rec:c, date:c.at || today(), title:`รายงานของคุณ${c.status === 'ok' ? 'ได้รับการรับรองแล้ว' : 'ไม่ได้รับการรับรอง'}`}));
+    (db.tnotes || []).filter(n => n.to === me && !seen.has('n' + n.id))
+      .forEach(n => out.push({lv:'now', type:'tnote', rec:n, date:n.at.slice(0, 10) || today(), title:`โน้ตจากหัวหน้า: ${n.title}`}));
+  }
+  return out;
+}
+function teamAlertRow(a) {
+  const r = a.rec;
+  if (a.type === 'tnote') return `<div class="row"><span aria-hidden="true">💬</span><button class="grow" data-act="open" data-type="${NOTE_TYPE[r.coll]}" data-id="${esc(r.rid)}"><b>โน้ตจาก${esc(r.from || 'หัวหน้า')}</b>
+    <span class="meta"><span>${esc(r.title)}</span><span>${esc(clip(r.text, 80))}</span></span></button></div>`;
+  return `<div class="row"><span aria-hidden="true">${a.type === 'cert' ? '📨' : r.status === 'ok' ? '✅' : '❌'}</span><button class="grow" data-act="cert-goto" data-id="${esc(r.id)}"><b>${esc(a.title)}</b>
+    <span class="meta"><span>${fmt(r.from)} – ${fmt(r.to)}</span>${a.type === 'certres' && r.comment ? `<span>${esc(clip(r.comment, 80))}</span>` : ''}</span></button></div>`;
+}
 /* ---------- แจ้งในแอป ---------- */
 /* kind: ok = สำเร็จ · err = ผิดพลาด · busy = กำลังทำ (มี spinner ไม่หายเอง ปิดด้วย box.remove()) · ไม่ระบุ = แจ้งทั่วไป */
 const TOAST_ICON = {ok:'✓', err:'!', busy:'', info:'i'};
@@ -3149,7 +3234,7 @@ function flushOne(key) {
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
 const MUTATING = new Set(['new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
   'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
-  'cert-send','cert-ok','cert-no','cert-del']);
+  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del']);
 Object.assign(ACT, certActs);
 document.addEventListener('click', e => {
   if (e.target.matches('input,select,textarea,a')) return;
@@ -3184,6 +3269,7 @@ document.addEventListener('change', e => {
   }
   if (el.dataset.cert) { /* ตัวเลือกรายงานรับรอง: จำเฉพาะในหน้านี้ ไม่บันทึกลงข้อมูล */
     const k = el.dataset.cert;
+    if (k === 'blank') { cert.blank = el.checked; render(); return; }
     if (k !== 'who' || SP.role !== 'member') cert.certId = '';
     if (k.startsWith('inc.')) cert.inc[k.slice(4)] = el.checked;
     else if (k === 'who') { if (SP.role !== 'member') cert.who = el.value === '__all' ? '' : uuidv(el.value); }
