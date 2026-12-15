@@ -2167,13 +2167,13 @@ function sharedSave() {
   });
 }
 async function shRun(ops) {
-  let failed = 0;
+  let failed = 0, why = '';
   for (const o of ops) {
     try {
       const ref = SH.dbx.doc(o.path);
       if (o.op === 'set') await ref.set(o.data); else await ref.delete();
     } catch (e) {
-      failed++;
+      failed++; if (!why) why = typeof spWhy === 'function' ? spWhy(e) : '';
       /* ลืมสถานะของรายการนี้ เพื่อให้การบันทึกครั้งถัดไปลองส่งใหม่ */
       const mark = o.op === 'set' ? undefined : 'x';
       if (o.k === 'settings') SH.last.settings = '';
@@ -2181,7 +2181,7 @@ async function shRun(ops) {
       else if (mark) SH.last[o.k][o.id] = mark; else delete SH.last[o.k][o.id];
     }
   }
-  if (failed) { fail(`บันทึกไม่สำเร็จ ${failed} รายการ ลองกดบันทึกหรือแก้ไขอีกครั้ง`); if (teamUser()) setTimeout(() => SH.dbx?.refresh?.(), 300); } /* ลูกทีมแก้ของคนอื่นไม่ได้: ดึงข้อมูลจริงกลับมาแทนที่ที่แก้ค้างในหน้า */
+  if (failed) { fail(`บันทึกไม่สำเร็จ ${failed} รายการ${why ? ' — ' + why : ' ลองกดบันทึกหรือแก้ไขอีกครั้ง'}`); if (teamUser()) setTimeout(() => SH.dbx?.refresh?.(), 300); } /* ลูกทีมแก้ของคนอื่นไม่ได้: ดึงข้อมูลจริงกลับมาแทนที่ที่แก้ค้างในหน้า */
   return failed;
 }
 
@@ -2399,11 +2399,26 @@ async function spFetch(path, {method = 'GET', body, headers = {}, auth = true, r
     if (await spRefresh()) return spFetch(path, {method, body, headers, auth, retry:false});
     spLogout('หมดเวลาเข้าสู่ระบบ กรุณาล็อกอินใหม่');
   }
-  if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), {status:r.status});
+  if (!r.ok) {
+    let pg = null;
+    try { const j = await r.json(); pg = {code:String(j?.code || ''), message:String(j?.message || '').slice(0, 200)}; } catch (e) {}
+    throw Object.assign(new Error('HTTP ' + r.status), {status:r.status, pg});
+  }
   const text = await r.text();
   return text ? JSON.parse(text) : null;
 }
 const spQ = v => encodeURIComponent(String(v));
+/* แปลงข้อความ error จากฐานข้อมูลเป็นสาเหตุที่คนทั่วไปแก้เองได้ */
+function spWhy(e) {
+  const m = String(e?.pg?.message || ''), c = String(e?.pg?.code || '');
+  if (/no team/i.test(m)) return 'บัญชีนี้ยังไม่มีทีม: ให้ผู้ดูแลเลือก “หัวหน้า” ให้ในเมนูผู้ใช้ (และหัวหน้าต้องมีบทบาท “หัวหน้างาน”)';
+  if (/assignee not in team/i.test(m)) return 'ผู้ปฏิบัติไม่ได้อยู่ในทีมนี้';
+  if (e?.status === 401) return 'หมดเวลาเข้าสู่ระบบ ให้ล็อกอินใหม่';
+  if (c === 'PGRST204' || c === '42703' || /column .*(owner|team)/i.test(m) || /check constraint/i.test(m)) return 'ฐานข้อมูลยังไม่ได้อัปเกรด: ให้ผู้ดูแลรัน upgrade-team.sql (และ upgrade-training.sql) ใน Supabase SQL Editor';
+  if (c === '42501' || /row-level security|permission denied/i.test(m) || e?.status === 403) return 'ไม่มีสิทธิ์บันทึกรายการนี้ (แก้ได้เฉพาะงานที่ได้รับมอบหมายและรายการที่ตัวเองสร้าง)';
+  if (e?.status >= 500) return 'ฐานข้อมูลขัดข้อง ลองใหม่อีกครั้ง';
+  return e?.status ? `รหัส ${e.status}${c ? ' ' + c : ''}` : 'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ต';
+}
 
 /* ---------- ตัวแทนฐานข้อมูลหน้าตาเดียวกับ db ของแพลตฟอร์ม เพื่อใช้ตรรกะเดิมของเวอร์ชันแชร์ได้ทั้งหมด ---------- */
 function spShim() {
