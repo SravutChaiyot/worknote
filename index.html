@@ -307,6 +307,7 @@ fieldset.leads[disabled]{opacity:.5}
 fieldset.leads legend{padding:0 .4rem;font-size:.85rem}
 label.chk{display:flex;gap:8px;align-items:center;margin:10px 0;cursor:pointer;min-height:32px}
 label.chk input{width:1.1rem;height:1.1rem;flex:none}
+label.chk.nodue input{width:1.5rem;height:1.5rem}
 .meta label{display:inline-flex;gap:6px;align-items:center}
 
 /* รายงานรับรอง: กระดาษ A4 บนหน้าจอ และชุดสไตล์สำหรับพิมพ์ */
@@ -1056,7 +1057,7 @@ const HELP = {
     tips:['ปุ่มลัด: กด N เพิ่มงานใหม่ · กด M เพิ่มประชุมใหม่ · กด / เพื่อค้นหา']},
   tasks: {icon:'📌', name:'งาน', what:'รายการงานที่ได้รับมอบหมายทั้งหมด จะดูเป็นรายการ หรือ “กระดานงาน” (การ์ดแยกคอลัมน์ตามสถานะ: ยังไม่เริ่ม / กำลังทำ / รอคนอื่น / เสร็จ) ก็ได้ พร้อมตัวกรองตามสถานะ ความสำคัญ โปรเจกต์ และคน',
     steps:['กด “+ งาน” (หรือกดปุ่ม N) กรอกชื่องาน ผู้มอบหมาย กำหนดส่ง ความสำคัญ รายการงานย่อยและลิงก์ที่เกี่ยวข้อง', 'ที่ท้ายแถวมีช่องเลือก “ความสำคัญ” และ “สถานะ” กดเปลี่ยนได้ทันที', 'สลับ “รายการ / กระดานงาน” ที่มุมขวาบน ในกระดานงาน ลากการ์ดไปคอลัมน์อื่นเพื่อเปลี่ยนสถานะ', 'ตั้ง “ทำซ้ำ” (ทุกวัน ทุกสัปดาห์ ทุกเดือน) เมื่อเสร็จแล้วระบบสร้างงานรอบถัดไปให้เอง', 'ปุ่ม “📅 เลื่อน” ที่ท้ายแถวใช้เลื่อนกำหนดส่ง ระบบจดประวัติและเหตุผลไว้ให้'],
-    tips:['ปุ่ม “ไทม์ไลน์” แสดงงานและประชุมเป็นแถบเวลา', 'ใส่ “โปรเจกต์” ให้งาน แล้วกรองดูเฉพาะโปรเจกต์ได้จากตัวกรองด้านบน']},
+    tips:['งานระยะยาวที่ไม่มีกำหนดส่ง: ติ๊ก “ไม่มีกำหนดส่ง (งานระยะยาว)” ในฟอร์มงาน งานจะไม่ถูกนับว่าเลยกำหนด และแสดงในกล่อง “งานระยะยาว” ของหน้าวันนี้ กรองดูได้จากตัวกรอง “กำหนดส่ง” ในหน้างาน', 'ปุ่ม “ไทม์ไลน์” แสดงงานและประชุมเป็นแถบเวลา', 'ใส่ “โปรเจกต์” ให้งาน แล้วกรองดูเฉพาะโปรเจกต์ได้จากตัวกรองด้านบน']},
   follows: {icon:'📞', name:'ประสานงาน', what:'ติดตามเรื่องที่ต้องประสานกับคนหรือหน่วยงานอื่น และไม่ให้เรื่องที่รอการตอบกลับตกหล่น',
     steps:['กด “+ เรื่องใหม่” ระบุเรื่อง ผู้ติดต่อ ช่องทาง (โทร ไลน์ อีเมล ฯลฯ) และวันที่จะตามต่อ', 'สถานะ “รอเขาตอบ” = เราส่งเรื่องไปแล้ว · “รอเราตอบ” = ถึงตาเรา · “จบแล้ว” = ปิดเรื่อง', 'จดบันทึกการคุยแต่ละครั้งในช่องบันทึกของเรื่องนั้น เพื่อดูย้อนหลังได้', 'ถึงวันตามแล้วเขายังไม่ตอบ กด “📅 เลื่อน” เพื่อนัดวันตามครั้งถัดไป'],
     tips:['เรื่องที่รอนานจะขึ้นสีเตือน และสรุปไว้ในหน้า “สถิติ”', 'ในหน้าต่างแก้ไขของงาน มีปุ่มสร้างเรื่องประสานงานต่อจากงานนั้นได้']},
@@ -1191,7 +1192,7 @@ function taskRow(t) {
   <input type="checkbox" data-done="${esc(t.id)}" ${t.status === 'done' ? 'checked' : ''} ${canEditItem('tasks', t) ? '' : 'disabled'} aria-label="ทำเสร็จ: ${esc(t.title)}">
   <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
   <span class="meta">${taskPill(t)}${assigneePill(t)}${locked() ? `<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>` : ''}
-  ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : ''}${t.moves.length ? `<span title="เลื่อนมาแล้ว">เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}
+  ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : isOpen(t) ? '<span title="งานระยะยาว ไม่มีกำหนดส่ง">ไม่มีกำหนดส่ง</span>' : ''}${t.moves.length ? `<span title="เลื่อนมาแล้ว">เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}
   ${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}
   ${t.project ? `<span>โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.assigner) ? `<span>จาก ${esc(pname(t.assigner))}</span>` : ''}
   ${pname(t.owner) ? `<span>ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}${t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : ''}${t.tags.map(x => `<span>#${esc(x)}</span>`).join('')}
@@ -1222,7 +1223,8 @@ function viewToday() {
     soon = sortTasks(open.filter(x => x.due > t && x.due <= addDays(t,7))),
     meets = sortMeet(db.meetings.filter(m => m.date === t)),
     follows = db.follows.filter(f => f.status !== 'closed' && f.nextDate && f.nextDate <= t).sort((a,b) => a.nextDate.localeCompare(b.nextDate)),
-    trains = sortTrain(db.trainings.filter(x => trainOpen(x) && x.date <= addDays(t, 14)));
+    trains = sortTrain(db.trainings.filter(x => trainOpen(x) && x.date <= addDays(t, 14))),
+    longTerm = open.filter(x => !x.due).sort((a, b) => (a.status !== 'doing') - (b.status !== 'doing') || a.priority - b.priority);
   const tile = (title, n, body, cls = '', tone = '') => `<section class="tile ${cls}"><h2 class="${tone}"><span>${title}</span><span class="count">${n}</span></h2>${body}</section>`;
   const stat = (n, label, cls = '') => `<div class="tile stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
   return `<div class="bento">
@@ -1233,6 +1235,7 @@ function viewToday() {
   ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
   ${tile('ประชุมวันนี้', meets.length, list(meets.map(meetRow), 'วันนี้ไม่มีประชุม'), 'w5')}
   ${tile('ภายใน 7 วัน', soon.length, list(soon.map(taskRow), 'ไม่มีงานใน 7 วันข้างหน้า'), 'w7')}
+  ${longTerm.length ? tile('งานระยะยาว (ไม่มีกำหนดส่ง)', longTerm.length, list(longTerm.slice(0, 5).map(taskRow)) + (longTerm.length > 5 ? `<p class="bulk"><button data-act="tasks-nodue">ดูทั้งหมด ${longTerm.length} งาน</button></p>` : ''), 'w7') : ''}
   ${tile('ถึงวันต้องติดตาม', follows.length, list(follows.map(followRow), 'ไม่มีเรื่องค้างติดตาม'), 'w5')}
   ${trains.length ? tile('อบรมใน 14 วันข้างหน้า', trains.length, list(trains.map(trainRow))) : ''}
   </div>`;
@@ -1249,7 +1252,7 @@ function filteredTasks(ignoreStatus) {
   const f = filters.tasks;
   return db.tasks.filter(t => (ignoreStatus || !f.status || (f.status === 'open' ? isOpen(t) : t.status === f.status))
     && (!f.priority || t.priority === Number(f.priority)) && (!f.project || t.project === f.project)
-    && (!f.person || t.assigner === f.person || t.owner === f.person) && inRange(t.due, f));
+    && (!f.person || t.assigner === f.person || t.owner === f.person) && (f.due === 'none' ? !t.due : (f.due === 'has' ? !!t.due : true)) && (f.due === 'none' || inRange(t.due, f)));
 }
 function taskResults() {
   if (taskMode === 'kanban') {
@@ -1272,6 +1275,7 @@ function viewTasks() {
   ${filterBar('tasks', (taskMode === 'list' ? select('tasks','status','สถานะ', [['open','ที่ยังไม่จบ'],['','ทั้งหมด'], ...Object.entries(STATUS)]) : '')
     + select('tasks','priority','ความสำคัญ', [['','ทั้งหมด'], ...PRIO.map((n,i) => [i,n])])
     + select('tasks','project','โปรเจกต์', [['','ทั้งหมด'], ...projects.map(p => [p,p])]) + people('tasks')
+    + select('tasks','due','กำหนดส่ง', [['','ทั้งหมด'],['has','มีกำหนด'],['none','ไม่มีกำหนด (งานระยะยาว)']])
     + dateFilter('tasks','from','กำหนดตั้งแต่') + dateFilter('tasks','to','ถึง'))}
   <div id="results">${taskResults()}</div>`;
 }
@@ -1763,7 +1767,7 @@ const FORMS = {
     + `<div class="g3">${choose('สถานะ','status',d.status,Object.entries(STATUS))}${choose('ความสำคัญ','priority',d.priority,PRIO.map((n,i) => [i,n]))}${choose('ทำซ้ำ','repeat',d.repeat,Object.entries(REPEAT))}</div>`
     + assigneeField(d)
     + `<div class="g2">${person('ผู้มอบหมาย','assignerName',d.assignerName)}${person('ผู้รับผิดชอบ','ownerName',d.ownerName,'เว้นว่าง = ฉันเอง')}
-       ${field('วันที่รับงาน','received',d.received,'date')}${field('กำหนดส่ง','due',d.due,'date')}
+       ${field('วันที่รับงาน','received',d.received,'date')}<div>${field('กำหนดส่ง','due',d.due,'date')}<label class="chk nodue"><input type="checkbox" data-nodue ${d.due ? '' : 'checked'}><span>ไม่มีกำหนดส่ง (งานระยะยาว)</span></label></div>
        ${field('วันที่เสร็จ (ใช้เมื่อสถานะเป็นเสร็จแล้ว)','doneAt',d.doneAt,'date')}
        ${field('โปรเจกต์','project',d.project,'text','list="projects"')}${field('แท็ก (คั่นด้วยจุลภาค)','tagText',d.tagText)}</div>`
     + `<h2>งานย่อย ${d.checklist.length ? progress(d) + '%' : ''}</h2>`
@@ -1862,6 +1866,16 @@ function onEdit(el) {
     if (hint) hint.textContent = dateHint(o[key]);
   }
   if (ed.type === 'meeting' && ['date','start','end'].includes(key)) $('#clash').innerHTML = clashText(ed.d);
+  if (ed.type === 'task' && key === 'due') { const cb = dlg.querySelector('[data-nodue]'); if (cb) cb.checked = !ed.d.due; } /* เลือกวันที่ = มีกำหนด · ลบวันที่ = ไม่มีกำหนด */
+}
+/* ติ๊ก “ไม่มีกำหนดส่ง” = ล้างวันที่ · เอาติ๊กออก = พาไปเลือกวันที่ */
+function onNoDue(el) {
+  if (!ed || ed.type !== 'task') return;
+  const inp = dlg.querySelector('[data-f="due"]');
+  if (el.checked) {
+    ed.d.due = ''; ed.d.repeatDay = 0; ed.dirty = true;
+    if (inp) { inp.value = ''; const hint = inp.parentElement.querySelector('small'); if (hint) hint.textContent = dateHint(''); }
+  } else inp?.focus();
 }
 
 /* เก็บข้อความที่พิมพ์ค้างไว้ในช่อง "เพิ่ม" ก่อนบันทึก */
@@ -3076,6 +3090,7 @@ const ACT = {
   'copy-draft': () => { flush('meeting', ed.d); drawEditor(); copy(meetingText(ed.d, ed.d.names, a => a.whoName)); },
   'copy-meeting': el => { const m = byId('meetings', el.dataset.id); copy(meetingText(m, m.attendees.map(pname).filter(Boolean), a => pname(a.who))); },
   'task-mode': el => { taskMode = el.dataset.mode; render(); },
+  'tasks-nodue': () => { filters.tasks = {status:'open', due:'none'}; go('tasks'); },
   'clear-filter': el => { const p = el.dataset.page; filters[p] = p === 'meetings' ? {} : p === 'trainings' ? {view:'next', year:String(new Date().getFullYear())} : {status:'open'}; render(); },
   'cal-mode': el => { calMode = el.dataset.mode; render(); },
   'cal-today': () => { calDate = today(); render(); },
@@ -3158,6 +3173,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
+  if (el.hasAttribute?.('data-nodue')) { onNoDue(el); return; }
   if (el.id === 'file') { if (el.files[0]) importJSON(el.files[0]); el.value = ''; return; }
   if (el.dataset.set) {
     const key = el.dataset.set;
