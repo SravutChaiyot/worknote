@@ -50,6 +50,20 @@ h2{font-size:1.0625rem;margin:22px 0 8px}
 .side button{border:0;background:none;text-align:left;padding:9px 12px;display:flex;gap:10px;align-items:center;border-radius:var(--r-s)}
 .side button:hover{background:var(--bg)}
 .side button[aria-current=page]{background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-weight:700}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.side .nav-tg{padding:2px 9px;min-block-size:0;color:var(--muted);font-weight:700;border:1px solid var(--line);flex:none}
+.app{transition:grid-template-columns .15s}
+@media (min-width:50.01em){
+  .app.mini{grid-template-columns:76px minmax(0,1fr)}
+  .app.mini .side{padding-inline:8px}
+  .app.mini .brand{flex-direction:column;padding:2px 0 10px}
+  .app.mini .bn,.app.mini .nl{display:none}
+  .app.mini .side button{justify-content:center;padding:10px 6px;position:relative;font-size:1.15rem}
+  .app.mini .side .nav-tg{font-size:.9rem;inline-size:100%}
+  .app.mini .side .badge{position:absolute;top:1px;right:3px;min-width:16px;font-size:.625rem;margin:0}
+}
+@media (max-width:50em){.side .nav-tg{display:none}}
+@media (prefers-reduced-motion:reduce){.app{transition:none}}
 .badge{margin-left:auto;background:var(--danger);color:var(--surface);border-radius:99px;font-size:0.6875rem;min-width:19px;padding:0 5px;text-align:center;font-weight:700}
 .main{padding:14px 26px 60px;max-width:1240px;width:100%}
 .top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-top:2px}
@@ -357,9 +371,11 @@ ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3
 .notebtn{white-space:nowrap}.tnotes.write{margin:0 0 14px;padding:12px;border:2px solid var(--accent,#2563eb);border-radius:12px}.tnotes.write textarea{inline-size:100%;font-size:1.05rem}.tnotes.write .big{font-size:1.1rem;padding:.7rem 1.2rem}
 .tnotes{margin-top:14px;border-top:1px solid var(--line,#ccc);padding-top:8px}.tnote{padding:8px 10px;margin:6px 0;border-radius:10px;background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent)}.tnote .meta button{margin-inline-start:8px}
 .cert-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-.cert-split>.cert-ctl{margin:0}.cc-print{inline-size:100%;margin-bottom:8px}.cc-fs{display:grid;grid-template-columns:1fr 6.5rem;gap:8px}
+.cert-split>.cert-ctl{margin:0}.cert-ctl[hidden]{display:none}.cc-top{display:flex;gap:8px;margin-bottom:8px}.cc-print{flex:1;min-inline-size:0}.cc-hide{white-space:nowrap}
+.cc-bar{position:sticky;inset-block-start:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px;background:var(--bg,transparent)}.cc-fs{display:grid;grid-template-columns:1fr 6.5rem;gap:8px}
 @media screen and (min-width:75em){
   .cert-split{grid-template-columns:23rem minmax(0,1fr)}
+  .cert-split.hide{grid-template-columns:minmax(0,1fr)}
   .cert-split>.cert-ctl{position:sticky;inset-block-start:8px;max-block-size:calc(100vh - 16px);overflow-y:auto;padding:10px 12px}
   .cert-ctl .cc-rows{grid-template-columns:1fr;gap:1px}.cert-ctl .chk{min-block-size:0;padding-block:1px;margin-block:0}.cert-ctl .cc-wrap{row-gap:0}.cert-ctl .cc-r{min-block-size:0}.cert-ctl .cc-r .chk{font-size:.88rem;line-height:1.25}.cert-ctl select{min-block-size:0;padding-block:3px}.cert-ctl .cc-print{min-block-size:0;padding-block:7px}.cert-ctl .cc-pg{font-size:.82rem}.cert-ctl .cc-pg select{padding:2px 4px;font-size:.85rem}.cert-ctl .f{margin:0}.cert-ctl .cc-box{margin:6px 0;padding:4px 10px 8px}.cert-ctl .cc-box legend{font-size:.92rem}
   .cert-ctl .cc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.cert-ctl .cc-wrap .chk{font-size:.9rem}
@@ -371,6 +387,8 @@ ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3
 .cc-wrap{display:flex;flex-wrap:wrap;gap:6px 18px}
 .ct-pgmark{margin:14pt 0;border-top:2px dashed #9aa4b2;text-align:center;line-height:0}.ct-pgmark span{background:#fff;color:#5b6472;font-size:calc(var(--cb,11pt)*0.864);padding:0 10px}
 .ct-newpage{break-before:page;page-break-before:always}
+.ct-wrap{inline-size:100%;border-collapse:collapse;table-layout:fixed}.ct-wrap>tbody>tr>td,.ct-wrap>tfoot>tr>td{padding:0;border:0;vertical-align:top}.ct-wrap>tfoot{display:table-footer-group}
+.ct-every{display:flex;justify-content:space-between;gap:8mm;margin-top:6pt;padding-top:5pt;border-top:1px solid #000;font-size:.9em;white-space:nowrap}.ct-ftnote{margin:8pt 0 0;font-size:.8em;opacity:.7}
 .ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:18pt;break-inside:avoid}
 .ct-sign .sg{margin-top:5pt}.ct-sign .sysap{font-size:.85em;opacity:.8}.ct-sign .gap{block-size:16pt}
 .box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt;line-height:.8em;text-align:center;font-size:inherit}
@@ -1227,14 +1245,17 @@ function render() {
   view.querySelectorAll('.cscroll').forEach(e => { e.scrollLeft = e.scrollWidth; }); /* มือถือ: กราฟกว้างกว่าจอ ให้เห็นสัปดาห์ล่าสุดทางขวาก่อน */
   if (HOSTED) lockUI();
 }
+const navMini = () => { try { return localStorage.getItem('worknote.nav') === 'mini'; } catch (e) { return false; } };
 function renderNav() {
   const all = alerts(), count = fn => all.filter(fn).length;
   const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task' || a.type === 'tnote'), follows: count(a => a.type === 'follow'),
     meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote'].includes(a.type)), notes: RO || teamUser() ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
-  $('#nav').innerHTML = '<div class="brand">สมุดงาน</div>' + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : []), ['help','❓','วิธีใช้งาน']].map(([k,i,n]) =>
-    `<button data-act="go" data-to="${k}" ${(route === k || (k === 'calendar' && (route === 'holidays' || route === 'timeline'))) && !query ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${n}${badge[k] ? `<span class="badge">${badge[k]}</span>` : ''}</button>`).join('');
+  const mini = navMini();
+  $('.app').classList.toggle('mini', mini);
+  $('#nav').innerHTML = `<div class="brand"><span class="bn">สมุดงาน</span><button class="nav-tg" data-act="nav-toggle" aria-label="${mini ? 'ขยายเมนู' : 'ย่อเมนูให้เหลือแต่ไอคอน'}" aria-expanded="${!mini}" title="${mini ? 'ขยายเมนู' : 'ย่อเมนูให้เหลือแต่ไอคอน'}">${mini ? '»' : '«'}</button></div>` + [...PAGES, ...(notesEnabled() ? [['notes','💬', RO ? 'โน้ตที่ฝากไว้' : 'โน้ตขอแก้ไข']] : []), ...(usersEnabled() ? [['users','👥','ผู้ใช้งาน']] : []), ['help','❓','วิธีใช้งาน']].map(([k,i,n]) =>
+    `<button data-act="go" data-to="${k}" title="${n}" aria-label="${n}" ${(route === k || (k === 'calendar' && (route === 'holidays' || route === 'timeline'))) && !query ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span><span class="nl">${n}</span>${badge[k] ? `<span class="badge">${badge[k]}</span>` : ''}</button>`).join('');
 }
 function renderBanners() {
   if (!db) return;
@@ -1680,15 +1701,15 @@ function viewTraining() {
 }
 /* ---------- รายงานรับรอง: สรุปงานเสร็จ/ไม่เสร็จ ประชุม อบรม พร้อมผลที่ได้ พิมพ์เสนอหัวหน้ารับรอง ---------- */
 const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true, follow:true, line:true}, tl:{done:true, open:true, meet:true, train:true, follow:true},
-  opt:{durTl:true, durTb:true, dates:true, result:true, prog:true, people:true}, page:{line:1, done:1, open:1, meet:1, train:1, follow:1}, font:'sys', size:11, tmp:{}, certId:'', note:'', blank:false};
+  opt:{durTl:true, durTb:true, dates:true, result:true, prog:true, people:true, signEvery:false}, page:{line:1, done:1, open:1, meet:1, train:1, follow:1}, font:'sys', size:11, hide:false, tmp:{}, certId:'', note:'', blank:false};
 const CERT_FONTS = [['sys', 'ตัวอักษรปกติของระบบ'], ['thsn', 'TH Sarabun New (ราชการ)']];
 const CERT_SIZES = [10, 11, 12, 13, 14, 15, 16, 17, 18, 20];
-try { const f = JSON.parse(localStorage.getItem('worknote.certfmt') || '{}'); if (CERT_FONTS.some(x => x[0] === f.font)) cert.font = f.font; if (CERT_SIZES.includes(f.size)) cert.size = f.size; } catch (e) {}
-const certFmtSave = () => { try { localStorage.setItem('worknote.certfmt', JSON.stringify({font:cert.font, size:cert.size})); } catch (e) {} };
+try { const f = JSON.parse(localStorage.getItem('worknote.certfmt') || '{}'); if (CERT_FONTS.some(x => x[0] === f.font)) cert.font = f.font; if (CERT_SIZES.includes(f.size)) cert.size = f.size; cert.hide = f.hide === true; } catch (e) {}
+const certFmtSave = () => { try { localStorage.setItem('worknote.certfmt', JSON.stringify({font:cert.font, size:cert.size, hide:cert.hide})); } catch (e) {} };
 const SEC_KEYS = ['line', 'done', 'open', 'meet', 'train', 'follow'];
 const SEC_NAMES = {line:'ไทม์ไลน์ระยะเวลาปฏิบัติงาน', done:'งานที่ทำเสร็จและผลที่ได้', open:'งานที่ยังไม่เสร็จ', meet:'การประชุม', train:'การอบรม / สัมมนา', follow:'การประสานงาน'};
 const TL_NAMES = {done:'งานที่ทำเสร็จ', open:'งานที่ยังไม่เสร็จ', follow:'ประสานงาน', train:'อบรม', meet:'ประชุม'};
-const OPT_NAMES = {dates:'วันที่ (รับงาน / กำหนดส่ง / เสร็จ)', result:'ผลที่ได้ / มติที่ประชุม', prog:'ความคืบหน้า / เหตุที่ยังไม่เสร็จ', people:'ชื่อผู้ทำ โปรเจกต์ และผู้เข้าร่วม', durTb:'เวลาที่ใช้ในตารางและการ์ด', durTl:'เวลาที่ใช้ในไทม์ไลน์'};
+const OPT_NAMES = {dates:'วันที่ (รับงาน / กำหนดส่ง / เสร็จ)', result:'ผลที่ได้ / มติที่ประชุม', prog:'ความคืบหน้า / เหตุที่ยังไม่เสร็จ', people:'ชื่อผู้ทำ โปรเจกต์ และผู้เข้าร่วม', durTb:'เวลาที่ใช้ในตารางและการ์ด', durTl:'เวลาที่ใช้ในไทม์ไลน์', signEvery:'พิมพ์ช่องลงชื่อกำกับท้ายทุกหน้า'};
 const CERT_PRESETS = [['week','สัปดาห์นี้'],['month','เดือนนี้'],['lastmonth','เดือนก่อน'],['quarter','ไตรมาสนี้'],['fy','ปีงบประมาณนี้ (ต.ค.–ก.ย.)'],['year','ปีนี้ (ม.ค.–ธ.ค.)'],['custom','เลือกวันที่เอง']];
 const CERT_META = ['repOrg','repName','repPos','bossName','bossPos'];
 /* ชื่อผู้ลงนาม: ปกติเก็บในการตั้งค่า แต่โหมดดูอย่างเดียวบันทึกไม่ได้ จึงเก็บชั่วคราวในหน้านี้ */
@@ -1861,6 +1882,7 @@ function certDoc() {
   if (flow) flow += '</div>';
   const blank = '<div class="gap"></div>', nb = !!cert.blank;
   return `<article class="cert-doc" style="--cb:${cert.size}pt;--cf:${cert.font === 'thsn' ? "'TH Sarabun New','TH SarabunPSK'," : ''}system-ui,sans-serif">
+    ${O.signEvery ? '<table class="ct-wrap"><tbody><tr><td>' : ''}
     ${M.repOrg ? `<p class="ct-org">${esc(M.repOrg)}</p>` : ''}
     <h1>รายงานสรุปผลการปฏิบัติงาน</h1>
     <p class="ct-period">ช่วงเวลา ${fmt(D.from)} – ${fmt(D.to)}</p>
@@ -1874,6 +1896,7 @@ function certDoc() {
         ${!nb && ap ? `<p class="sg sysap">${ap.status === 'ok' ? 'รับรองในระบบแล้ว' : 'ไม่รับรองในระบบ'}${ap.approver ? ' โดย ' + esc(ap.approver) : ''}</p>` : ''}</div>
     </section>
     <p class="ct-foot">พิมพ์จากสมุดงาน เมื่อ ${fmt(today())}</p>
+    ${O.signEvery ? `</td></tr></tbody><tfoot><tr><td><p class="no-print ct-ftnote">แถบลงชื่อด้านล่างนี้จะพิมพ์ท้ายทุกหน้า</p><div class="ct-every"><span>ลงชื่อกำกับ</span><span>ผู้รายงาน ${dots('', 8)}</span><span>ผู้บังคับบัญชา ${dots('', 8)}</span></div></td></tr></tfoot></table>` : ''}
   </article>`;
 }
 /* งานที่เสร็จในช่วงนี้แต่ยังไม่ได้เขียนผลที่ได้ ให้กดเข้าไปเติมก่อนพิมพ์ */
@@ -1886,8 +1909,8 @@ function viewCert() {
   const txt = (k, label, ph) => `<label class="f"><span>${label}</span><input type="text" data-rset="${k}" value="${esc(M[k])}" maxlength="120" placeholder="${ph}" autocomplete="off"></label>`;
     return `<div class="head"><h1>รายงานรับรอง</h1><div>${reportTabs()}</div></div>
   <p class="meta">สรุปงานที่ทำเสร็จ (พร้อมผลที่ได้) งานที่ยังไม่เสร็จ ประสานงาน ประชุม และอบรม พร้อมไทม์ไลน์ระยะเวลาของแต่ละเรื่อง ในช่วงเวลาที่เลือก จัดหน้า A4 มีช่องลงชื่อผู้รายงานและผู้บังคับบัญชารับรอง</p>
-  <div class="cert-split"><section class="cert-ctl no-print">
-    <button class="primary cc-print" data-act="print-cert">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+  <div class="cert-split${cert.hide ? ' hide' : ''}">${cert.hide ? `<div class="cc-bar no-print"><button data-act="cert-panel" aria-expanded="false">⚙️ แสดงแถบตั้งค่า</button> <button class="primary" data-act="print-cert">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div>` : ''}<section class="cert-ctl no-print" ${cert.hide ? 'hidden' : ''}>
+    <div class="cc-top"><button class="primary cc-print" data-act="print-cert">🖨️ พิมพ์ / บันทึกเป็น PDF</button><button class="cc-hide" data-act="cert-panel" aria-expanded="true" title="ซ่อนแถบตั้งค่า ให้เอกสารกว้างเต็มจอ">« ซ่อน</button></div>
     <div class="g3"><label class="f"><span>ช่วงเวลา</span><select data-cert="preset">${CERT_PRESETS.map(([v, n]) => `<option value="${v}" ${cert.preset === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${cert.preset === 'custom' ? `<label class="f"><span>ตั้งแต่</span><input type="date" data-cert="from" value="${esc(D.from)}"></label><label class="f"><span>ถึง</span><input type="date" data-cert="to" value="${esc(D.to)}"></label>` : `<p class="meta" style="align-self:end">${fmt(D.from)} – ${fmt(D.to)}</p>`}</div>
     <fieldset class="cc-box"><legend>1) หัวข้อในรายงาน และให้อยู่หน้าไหน (ตอนพิมพ์ PDF)</legend>
@@ -3466,6 +3489,8 @@ const ACT = {
   'copy-report': el => copy(el?.dataset?.who ? reportText(repData(el.dataset.who), accName(el.dataset.who)) : repSplit() ? teamPeople().map(p => reportText(repData(p.id), p.name)).join('\n\n────────────\n\n') : reportText()),
   'report-tab': el => { reportTab = el.dataset.tab; render(); },
   'copy-assign': () => copy(assignText()),
+  'nav-toggle': () => { try { localStorage.setItem('worknote.nav', navMini() ? 'full' : 'mini'); } catch (e) {} renderNav(); },
+  'cert-panel': () => { cert.hide = !cert.hide; certFmtSave(); render(); },
   'cert-pages': el => { let n = 0; SEC_KEYS.forEach(k => { cert.page[k] = el.dataset.mode === 'each' && cert.inc[k] ? ++n : 1; }); render(); },
   'print-cert': () => { fillPrint(); setTimeout(() => print(), 50); },
   'copy-person-work': el => { const g = assignGroups().find(x => x.key === el.dataset.key); if (g) copy(assignPersonText(g)); },
