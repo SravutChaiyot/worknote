@@ -353,6 +353,11 @@ label.scope{display:inline-flex;gap:6px;align-items:center;margin-inline-start:1
 ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}ul.hbars.load .nm{grid-area:1/1;font-size:1rem;font-weight:600}ul.hbars.load b{grid-area:1/2;text-align:end}ul.hbars.load .tr{grid-area:2/1/3/3;display:flex;block-size:16px;border-radius:4px}ul.hbars.load .tr i{border-radius:0}ul.hbars.load .tr i.lt{background:var(--bad,#dc2626)}
 .notebtn{white-space:nowrap}.tnotes.write{margin:0 0 14px;padding:12px;border:2px solid var(--accent,#2563eb);border-radius:12px}.tnotes.write textarea{inline-size:100%;font-size:1.05rem}.tnotes.write .big{font-size:1.1rem;padding:.7rem 1.2rem}
 .tnotes{margin-top:14px;border-top:1px solid var(--line,#ccc);padding-top:8px}.tnote{padding:8px 10px;margin:6px 0;border-radius:10px;background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent)}.tnote .meta button{margin-inline-start:8px}
+.cc-box{border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:8px 12px 10px}.cc-box legend{font-weight:700;padding-inline:6px}.cc-box:disabled{opacity:.55}
+.cc-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:6px 18px}.cc-r{display:flex;justify-content:space-between;align-items:center;gap:8px}.cc-pg{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:.92rem}.cc-pg select{padding:3px 6px}
+.cc-wrap{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ct-pgmark{margin:14pt 0;border-top:2px dashed #9aa4b2;text-align:center;line-height:0}.ct-pgmark span{background:#fff;color:#5b6472;font-size:9.5pt;padding:0 10px}
+.ct-newpage{break-before:page;page-break-before:always}
 .ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:18pt;break-inside:avoid}
 .ct-sign .sg{margin-top:5pt}.ct-sign .sysap{font-size:.85em;opacity:.8}.ct-sign .gap{block-size:16pt}
 .box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt;line-height:.8em;text-align:center;font-size:inherit}
@@ -1661,7 +1666,12 @@ function viewTraining() {
   <div id="results">${trainResults()}</div>`;
 }
 /* ---------- รายงานรับรอง: สรุปงานเสร็จ/ไม่เสร็จ ประชุม อบรม พร้อมผลที่ได้ พิมพ์เสนอหัวหน้ารับรอง ---------- */
-const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true, follow:true, line:true, dur:true}, tmp:{}, certId:'', note:'', blank:false};
+const cert = {preset:'month', from:'', to:'', inc:{done:true, open:true, meet:true, train:true, follow:true, line:true}, tl:{done:true, open:true, meet:true, train:true, follow:true},
+  opt:{durTl:true, durTb:true, dates:true, result:true, prog:true, people:true}, page:{line:1, done:1, open:1, meet:1, train:1, follow:1}, tmp:{}, certId:'', note:'', blank:false};
+const SEC_KEYS = ['line', 'done', 'open', 'meet', 'train', 'follow'];
+const SEC_NAMES = {line:'ไทม์ไลน์ระยะเวลาปฏิบัติงาน', done:'งานที่ทำเสร็จและผลที่ได้', open:'งานที่ยังไม่เสร็จ', meet:'การประชุม', train:'การอบรม / สัมมนา', follow:'การประสานงาน'};
+const TL_NAMES = {done:'งานที่ทำเสร็จ', open:'งานที่ยังไม่เสร็จ', follow:'ประสานงาน', train:'อบรม', meet:'ประชุม'};
+const OPT_NAMES = {dates:'วันที่ (รับงาน / กำหนดส่ง / เสร็จ)', result:'ผลที่ได้ / มติที่ประชุม', prog:'ความคืบหน้า / เหตุที่ยังไม่เสร็จ', people:'ชื่อผู้ทำ โปรเจกต์ และผู้เข้าร่วม', durTb:'เวลาที่ใช้ในตารางและการ์ด', durTl:'เวลาที่ใช้ในไทม์ไลน์'};
 const CERT_PRESETS = [['week','สัปดาห์นี้'],['month','เดือนนี้'],['lastmonth','เดือนก่อน'],['quarter','ไตรมาสนี้'],['fy','ปีงบประมาณนี้ (ต.ค.–ก.ย.)'],['year','ปีนี้ (ม.ค.–ธ.ค.)'],['custom','เลือกวันที่เอง']];
 const CERT_META = ['repOrg','repName','repPos','bossName','bossPos'];
 /* ชื่อผู้ลงนาม: ปกติเก็บในการตั้งค่า แต่โหมดดูอย่างเดียวบันทึกไม่ได้ จึงเก็บชั่วคราวในหน้านี้ */
@@ -1741,7 +1751,7 @@ function ctTicks(from, to) {
   const k = Math.ceil(out.length / 12);
   return out.filter((_, i) => i % k === 0);
 }
-function certTimeline(D, inc) {
+function certTimeline(D, tl, opt) {
   const {from, to} = D, span = diffDays(from, to) + 1, t0 = today();
   if (span < 1) return '';
   const pc = d => Math.max(0, Math.min(100, diffDays(from, d) / span * 100)), mid = 50 / span;
@@ -1750,20 +1760,20 @@ function certTimeline(D, inc) {
     return `<span class="ctl-b ${cls}${cl ? ' cl' : ''}${cr ? ' cr' : ''}" style="inset-inline-start:${l.toFixed(2)}%;inline-size:${w.toFixed(2)}%"></span>`;
   };
   const row = (name, tag, a, b, cls, dur, due, point) => {
-    if (!inc.dur) dur = '';
+    if (!opt.durTl) dur = '';
     if (!a || !b || b < from || a > to) return '';
     const dm = due && due >= from && due <= to ? `<span class="ctl-due" title="กำหนดส่ง" style="inset-inline-start:${Math.min(100, pc(due) + mid).toFixed(2)}%"></span>` : '';
     const shape = point ? `<span class="ctl-pt" style="inset-inline-start:${Math.min(100, pc(a) + mid).toFixed(2)}%">◆</span>` : bar(a, b, cls);
     return `<div class="ctl-r"><div class="ctl-n"><b>${esc(clip(name, 56))}</b>${tag ? `<span class="sub">${esc(tag)}</span>` : ''}</div><div class="ctl-t">${dm}${shape}</div><div class="ctl-d">${esc(dur)}</div></div>`;
   };
   const T = [], F = [], R = [], M = [];
-  if (inc.done) D.done.forEach(t => { const a = t.received || t.doneAt; T.push([a, row(t.title, 'เสร็จ ' + fmt(t.doneAt), a, t.doneAt, 'dn', t.received ? dayN(Math.max(0, diffDays(a, t.doneAt))) : '', t.due)]); });
-  if (inc.open) D.open.forEach(t => { const a = t.received || from, e0 = t0 < to ? t0 : to, e = e0 < a ? a : e0;
+  if (tl.done) D.done.forEach(t => { const a = t.received || t.doneAt; T.push([a, row(t.title, 'เสร็จ ' + fmt(t.doneAt), a, t.doneAt, 'dn', t.received ? dayN(Math.max(0, diffDays(a, t.doneAt))) : '', t.due)]); });
+  if (tl.open) D.open.forEach(t => { const a = t.received || from, e0 = t0 < to ? t0 : to, e = e0 < a ? a : e0;
     T.push([a, row(t.title, STATUS[t.status] + (isLate(t) ? ' · เลยกำหนด' : ''), a, e, 'op', t.received && t.received <= t0 ? sofarN(diffDays(t.received, t0)) : '', t.due)]); });
-  if (inc.follow) D.follows.forEach(f => { const e0 = t0 < to ? t0 : to, b = f.status === 'closed' ? (f.closedAt || f.since) : e0;
+  if (tl.follow) D.follows.forEach(f => { const e0 = t0 < to ? t0 : to, b = f.status === 'closed' ? (f.closedAt || f.since) : e0;
     F.push([f.since, row(f.topic, FSTATUS[f.status] + (pname(f.contactId) ? ' · ' + pname(f.contactId) : ''), f.since, b < f.since ? f.since : b, 'fo', f.status === 'closed' ? dayN(diffDays(f.since, b)) : sofarN(diffDays(f.since, t0 < f.since ? f.since : t0)), '')]); });
-  if (inc.train) D.trains.forEach(x => R.push([x.date, row(x.title, TSTATUS[x.status], x.date, trainLast(x), 'tr', trainLast(x) > x.date ? `${diffDays(x.date, trainLast(x)) + 1} วัน` : '1 วัน', '')]));
-  if (inc.meet) D.meets.forEach(m => M.push([m.date, row(m.title, m.start ? m.start + ' น.' : '', m.date, m.date, 'pt', meetDur(m), '', true)]));
+  if (tl.train) D.trains.forEach(x => R.push([x.date, row(x.title, TSTATUS[x.status], x.date, trainLast(x), 'tr', trainLast(x) > x.date ? `${diffDays(x.date, trainLast(x)) + 1} วัน` : '1 วัน', '')]));
+  if (tl.meet) D.meets.forEach(m => M.push([m.date, row(m.title, m.start ? m.start + ' น.' : '', m.date, m.date, 'pt', meetDur(m), '', true)]));
   let shown = 0, total = 0;
   const grp = (title, list) => {
     list = list.filter(x => x[1]).sort((x, y) => x[0].localeCompare(y[0])); total += list.length;
@@ -1776,48 +1786,62 @@ function certTimeline(D, inc) {
   const ax = `<div class="ctl-r ctl-ax"><div class="ctl-n"></div><div class="ctl-t">${tk.map(([d, l]) => `<span style="inset-inline-start:${pc(d).toFixed(2)}%">${esc(l)}</span>`).join('')}</div><div class="ctl-d"></div></div>`;
   const plot = `<div class="ctl-plot" aria-hidden="true">${tk.map(([d]) => `<i style="inset-inline-start:${pc(d).toFixed(2)}%"></i>`).join('')}</div>`;
   return `<section class="ct-sec"><h2>ไทม์ไลน์ระยะเวลาปฏิบัติงาน</h2>
-    <div class="ctl${inc.dur ? '' : ' nodur'}" role="group" aria-label="ไทม์ไลน์ระยะเวลาปฏิบัติงานแต่ละชิ้น">${plot}${ax}${body}</div>
+    <div class="ctl${opt.durTl ? '' : ' nodur'}" role="group" aria-label="ไทม์ไลน์ระยะเวลาปฏิบัติงานแต่ละชิ้น">${plot}${ax}${body}</div>
     <p class="ct-note ctl-key"><span class="ctl-k dn"></span> ทำเสร็จแล้ว <span class="ctl-k op"></span> ยังไม่เสร็จ (นับถึงวันนี้) <span class="ctl-k fo"></span> ประสานงาน <span class="ctl-k tr"></span> อบรม ◆ ประชุม <span class="ctl-k due"></span> กำหนดส่ง</p>
     <p class="ct-note">ความยาวแท่ง = ระยะเวลาตั้งแต่วันรับงานถึงวันเสร็จ · ◀ ▶ = เริ่มก่อนหรือต่อเนื่องเลยช่วงรายงานนี้${total > shown ? ` · แสดง ${shown} จาก ${total} รายการ (รายการครบอยู่ในหัวข้อถัดไป)` : ''}</p></section>`;
 }
 
 function certDoc() {
-  const D = certData(), M = certMeta(), inc = cert.inc, C = cert.certId ? byId('certs', cert.certId) : null, ap = C && C.status !== 'pending' ? C : null;
+  const D = certData(), M = certMeta(), inc = cert.inc, tl = cert.tl, O = cert.opt, C = cert.certId ? byId('certs', cert.certId) : null, ap = C && C.status !== 'pending' ? C : null;
   const hrs = sumOf(D.trains.filter(x => x.status === 'done').map(x => x.hours));
   const late = D.open.filter(isLate).length, attended = D.trains.filter(x => x.status === 'done').length;
-  const sums = [inc.done ? `งานที่ทำเสร็จ ${D.done.length} เรื่อง` : '', inc.open ? `งานที่ยังไม่เสร็จ ${D.open.length} เรื่อง${late ? ` (เลยกำหนด ${late})` : ''}` : '',
-    inc.meet ? `ประชุม ${D.meets.length} ครั้ง` : '', inc.train ? `อบรม ${D.trains.length} หลักสูตร (เข้าร่วมแล้ว ${attended}${hrs ? ` รวม ${hrs} ชม.` : ''})` : '',
-    inc.follow ? `ประสานงาน ${D.follows.length} เรื่อง` : ''].filter(Boolean);
-  let n = 0;
-  const sec = (title, body) => `<section class="ct-sec"><h2>${++n}. ${title}</h2>${body}</section>`;
-  const parts = [];
-  if (inc.done) parts.push(sec('งานที่ทำเสร็จและผลที่ได้', certTable(['งาน','วันที่รับงาน → เสร็จ','ผลที่ได้'],
-    D.done.map(t => [`<b>${esc(t.title)}</b>${t.project ? `<br><span class="sub">โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.owner) ? `<br><span class="sub">ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}`,
-      kv('รับงาน', t.received ? fmt(t.received) : '—') + kv('เสร็จ', fmt(t.doneAt)) + (inc.dur && t.received ? `<span class="dur">ใช้เวลา ${dayN(Math.max(0, diffDays(t.received, t.doneAt)))}</span>` : ''), nl(t.result)]), [30, 25, 0])));
-  if (inc.open) parts.push(sec('งานที่ยังไม่เสร็จ', certTable(['งาน','วันที่','สถานะ','ความคืบหน้า / เหตุที่ยังไม่เสร็จ'],
-    D.open.map(t => [`<b>${esc(t.title)}</b>${t.project ? `<br><span class="sub">โปรเจกต์ ${esc(t.project)}</span>` : ''}`,
-      kv('รับงาน', t.received ? fmt(t.received) : '—') + kv('กำหนดส่ง', t.due ? fmt(t.due) : 'ไม่มีกำหนด (งานระยะยาว)') + (inc.dur && isLate(t) ? `<span class="dur">เลยกำหนด ${diffDays(t.due, today())} วัน</span>` : '') + (inc.dur && t.received && t.received <= today() ? `<span class="dur">${sofarN(diffDays(t.received, today()))}</span>` : ''),
-      STATUS[t.status] + (t.checklist.length ? ` ${progress(t)}%` : ''), nl([lastNote(t), t.moves.length ? `เลื่อนมาแล้ว ${t.moves.length} ครั้ง` : ''].filter(Boolean).join('\n'))]), [27, 25, 12, 0])
-    + '<p class="ct-note">แสดงสถานะ ณ วันที่พิมพ์ เฉพาะงานที่รับมาก่อนสิ้นสุดช่วงรายงานและกำหนดส่งไม่เกินช่วงนั้น</p>'));
-  if (inc.meet) parts.push(sec('การประชุม', ctCards(D.meets.map(m => {
+  const sh = k => inc[k];
+  const sums = [sh('done') ? `งานที่ทำเสร็จ ${D.done.length} เรื่อง` : '', sh('open') ? `งานที่ยังไม่เสร็จ ${D.open.length} เรื่อง${late ? ` (เลยกำหนด ${late})` : ''}` : '',
+    sh('meet') ? `ประชุม ${D.meets.length} ครั้ง` : '', sh('train') ? `อบรม ${D.trains.length} หลักสูตร (เข้าร่วมแล้ว ${attended}${hrs ? ` รวม ${hrs} ชม.` : ''})` : '',
+    sh('follow') ? `ประสานงาน ${D.follows.length} เรื่อง` : ''].filter(Boolean);
+  /* ตาราง: cols = [หัวคอลัมน์, ฟังก์ชันสร้างเซลล์, ความกว้าง %] คอลัมน์สุดท้ายกินที่เหลือ */
+  const tbl = (cols, list) => { const w = cols.map(c => c[2] || 0); w[w.length - 1] = 0; return certTable(cols.map(c => c[0]), list.map(r => cols.map(c => c[1](r))), cols.length > 1 ? w : [0]); };
+  const secs = {};
+  if (inc.done) secs.done = tbl([
+    ['งาน', t => `<b>${esc(t.title)}</b>${O.people && t.project ? `<br><span class="sub">โปรเจกต์ ${esc(t.project)}</span>` : ''}${O.people && pname(t.owner) ? `<br><span class="sub">ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}`, 30],
+    ...(O.dates || O.durTb ? [[O.dates ? 'วันที่รับงาน → เสร็จ' : 'ระยะเวลา', t => (O.dates ? kv('รับงาน', t.received ? fmt(t.received) : '—') + kv('เสร็จ', fmt(t.doneAt)) : '') + (O.durTb && t.received ? `<span class="dur">ใช้เวลา ${dayN(Math.max(0, diffDays(t.received, t.doneAt)))}</span>` : '') || '—', 25]] : []),
+    ...(O.result ? [['ผลที่ได้', t => nl(t.result), 0]] : [])], D.done);
+  if (inc.open) secs.open = tbl([
+    ['งาน', t => `<b>${esc(t.title)}</b>${O.people && t.project ? `<br><span class="sub">โปรเจกต์ ${esc(t.project)}</span>` : ''}`, 27],
+    ...(O.dates || O.durTb ? [[O.dates ? 'วันที่' : 'ระยะเวลา', t => (O.dates ? kv('รับงาน', t.received ? fmt(t.received) : '—') + kv('กำหนดส่ง', t.due ? fmt(t.due) : 'ไม่มีกำหนด (งานระยะยาว)') : '') + (O.durTb && isLate(t) ? `<span class="dur">เลยกำหนด ${diffDays(t.due, today())} วัน</span>` : '') + (O.durTb && t.received && t.received <= today() ? `<span class="dur">${sofarN(diffDays(t.received, today()))}</span>` : '') || '—', 25]] : []),
+    ['สถานะ', t => STATUS[t.status] + (t.checklist.length ? ` ${progress(t)}%` : ''), 12],
+    ...(O.prog ? [['ความคืบหน้า / เหตุที่ยังไม่เสร็จ', t => nl([lastNote(t), t.moves.length ? `เลื่อนมาแล้ว ${t.moves.length} ครั้ง` : ''].filter(Boolean).join('\n')), 0]] : [])], D.open)
+    + '<p class="ct-note">แสดงสถานะ ณ วันที่พิมพ์ เฉพาะงานที่รับมาก่อนสิ้นสุดช่วงรายงานและกำหนดส่งไม่เกินช่วงนั้น</p>';
+  if (inc.meet) secs.meet = ctCards(D.meets.map(m => {
     const names = m.attendees.map(pname).filter(Boolean);
     const acts = m.actions.filter(a => a.text.trim()).map(a => { const who = pname(a.who), meta = [who, a.due ? 'ภายใน ' + fmt(a.due) : ''].filter(Boolean).join(' · '); return `• ${esc(a.text)}${meta ? ` <span class="sub">(${esc(meta)})</span>` : ''}`; }).join('<br>');
-    return {head: esc(m.title), sub: [`${fmt(m.date)}${m.start ? ' เวลา ' + esc(m.start) + (m.end ? '–' + esc(m.end) : '') + ' น.' : ''}`, m.place ? esc(clip(m.place, 60)) : '', inc.dur && meetDur(m) ? 'ใช้เวลา ' + meetDur(m) : '', m.date > today() ? 'ยังไม่ถึงวันประชุม' : ''].filter(Boolean).join(' · '),
-      rows: [['ผู้เข้าร่วม', names.length ? esc(names.join(', ')) : ''], ['สรุปมติ / ผลที่ได้', nl(m.decisions)], ['งานที่ต้องทำต่อ', acts]]};
-  }))));
-  if (inc.train) parts.push(sec('การอบรม / สัมมนา', ctCards(D.trains.map(x => ({
+    return {head: esc(m.title), sub: [`${fmt(m.date)}${m.start ? ' เวลา ' + esc(m.start) + (m.end ? '–' + esc(m.end) : '') + ' น.' : ''}`, m.place ? esc(clip(m.place, 60)) : '', O.durTb && meetDur(m) ? 'ใช้เวลา ' + meetDur(m) : '', m.date > today() ? 'ยังไม่ถึงวันประชุม' : ''].filter(Boolean).join(' · '),
+      rows: [...(O.people ? [['ผู้เข้าร่วม', names.length ? esc(names.join(', ')) : '']] : []), ...(O.result ? [['สรุปมติ / ผลที่ได้', nl(m.decisions)], ['งานที่ต้องทำต่อ', acts]] : [])]};
+  }));
+  if (inc.train) secs.train = ctCards(D.trains.map(x => ({
     head: esc(x.title), sub: `${trainDates(x)} · ${esc(x.kind)}`,
     rows: [['จัดโดย / สถานที่', [x.organizer ? esc(clip(x.organizer, 50)) : '', x.place ? esc(clip(x.place, 40)) : ''].filter(Boolean).join(' · ')],
       ['ชั่วโมง / คะแนน', [x.hours ? x.hours + ' ชม.' : '', x.points ? x.points + ' คะแนน' : ''].filter(Boolean).join(' · ')],
-      ['สถานะ', TSTATUS[x.status] + (x.status === 'done' && x.cert ? ' · ได้ใบรับรอง' : '')], ['ผลที่ได้ / นำไปใช้', nl(x.result)]]})))));
-  if (inc.follow) parts.push(sec('การประสานงาน', ctCards(D.follows.map(f => {
+      ['สถานะ', TSTATUS[x.status] + (x.status === 'done' && x.cert ? ' · ได้ใบรับรอง' : '')], ...(O.result ? [['ผลที่ได้ / นำไปใช้', nl(x.result)]] : [])]})));
+  if (inc.follow) secs.follow = ctCards(D.follows.map(f => {
     const who = [pname(f.contactId), f.dept].filter(Boolean).join(' · '), task = f.taskId && byId('tasks', f.taskId)?.title;
     const logs = f.log.filter(l => l.text).slice(-3).map(l => `${fmt(l.date)}: ${esc(l.text)}`).join('<br>');
-    return {head: esc(f.topic), sub: who ? 'ประสานกับ ' + esc(who) : '',
-      rows: [['ช่องทาง', esc(f.channel)], ['เริ่มประสาน', fmt(f.since)],
+    return {head: esc(f.topic), sub: O.people && who ? 'ประสานกับ ' + esc(who) : '',
+      rows: [['ช่องทาง', esc(f.channel)], ...(O.dates ? [['เริ่มประสาน', fmt(f.since)]] : []),
         ['สถานะ', FSTATUS[f.status] + (f.status === 'closed' ? (f.closedAt ? ' เมื่อ ' + fmt(f.closedAt) : '') : f.nextDate ? ` · นัดติดตาม ${fmt(f.nextDate)}` : '')],
-        ['ความคืบหน้า', logs], ['งานที่เกี่ยวข้อง', task ? esc(task) : '']]};
-  }))));
+        ...(O.prog ? [['ความคืบหน้า', logs]] : []), ['งานที่เกี่ยวข้อง', task ? esc(task) : '']]};
+  }));
+  /* เรียงตามหน้าที่เลือก (หัวข้อที่อยู่หน้าเดียวกันต่อกันตามลำดับปกติ) หน้าที่ต่างกัน = ขึ้นหน้าใหม่ตอนพิมพ์ */
+  const keys = SEC_KEYS.filter(k => inc[k]).map((k, i) => [k, i]).sort((a, b) => (cert.page[a[0]] || 1) - (cert.page[b[0]] || 1) || a[1] - b[1]).map(x => x[0]);
+  let n = 0, last = null, pages = 0, flow = '';
+  keys.forEach(k => {
+    const pg = cert.page[k] || 1;
+    if (last === null) { flow += '<div class="ct-page">'; pages = 1; }
+    else if (pg !== last) { pages++; flow += `</div><div class="ct-pgmark no-print" aria-hidden="true"><span>ขึ้นหน้าใหม่ · หน้า ${pages}</span></div><div class="ct-page ct-newpage">`; }
+    last = pg;
+    flow += k === 'line' ? certTimeline(D, tl, O) : `<section class="ct-sec"><h2>${++n}. ${SEC_NAMES[k]}</h2>${secs[k]}</section>`;
+  });
+  if (flow) flow += '</div>';
   const blank = '<div class="gap"></div>', nb = !!cert.blank;
   return `<article class="cert-doc">
     ${M.repOrg ? `<p class="ct-org">${esc(M.repOrg)}</p>` : ''}
@@ -1825,8 +1849,7 @@ function certDoc() {
     <p class="ct-period">ช่วงเวลา ${fmt(D.from)} – ${fmt(D.to)}</p>
     <p class="ct-who">ผู้รายงาน: ${dots(M.repName, 12)}${M.repPos ? ` ตำแหน่ง ${esc(M.repPos)}` : ''}</p>
     ${sums.length ? `<p class="ct-sum">${sums.map(esc).join(' · ')}</p>` : ''}
-    ${inc.line ? certTimeline(D, inc) : ''}
-    ${parts.join('') || '<p class="ct-none">ไม่ได้เลือกหัวข้อที่จะแสดง</p>'}
+    ${flow || '<p class="ct-none">ไม่ได้เลือกหัวข้อที่จะแสดง</p>'}
     <section class="ct-sign">
       <div><p>ขอรับรองว่าข้อมูลข้างต้นเป็นความจริง</p>${blank}<p class="sg">ลงชื่อ ${dots('', 11)} ผู้รายงาน</p><p class="sg">( ${dots(nb ? '' : M.repName, 11)} )</p><p class="sg">ตำแหน่ง ${dots(nb ? '' : M.repPos, 10)}</p><p class="sg">วันที่ ${dots('', 3)} / ${dots('', 3)} / ${dots('', 4)}</p></div>
       <div><p>ความเห็นของผู้บังคับบัญชา</p><p class="sg"><span class="box on">${!nb && ap?.status === 'ok' ? '✓' : ''}</span> รับรอง &nbsp; <span class="box on">${!nb && ap?.status === 'no' ? '✓' : ''}</span> ไม่รับรอง / ให้แก้ไข</p><p class="sg">${dots(!nb && ap?.comment || '', 17)}</p><p class="sg">${!nb && ap ? '&nbsp;' : dots('', 17)}</p>
@@ -1844,13 +1867,21 @@ function certMissing() {
 function viewCert() {
   const M = certMeta(), miss = certMissing(), inc = cert.inc, D = certData();
   const txt = (k, label, ph) => `<label class="f"><span>${label}</span><input type="text" data-rset="${k}" value="${esc(M[k])}" maxlength="120" placeholder="${ph}" autocomplete="off"></label>`;
-  const chk = (k, label) => `<label class="chk"><input type="checkbox" data-cert="inc.${k}" ${inc[k] ? 'checked' : ''}> ${label}</label>`;
-  return `<div class="head"><h1>รายงานรับรอง</h1><div>${reportTabs()} <button class="primary" data-act="print-cert">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div></div>
+    return `<div class="head"><h1>รายงานรับรอง</h1><div>${reportTabs()} <button class="primary" data-act="print-cert">🖨️ พิมพ์ / บันทึกเป็น PDF</button></div></div>
   <p class="meta">สรุปงานที่ทำเสร็จ (พร้อมผลที่ได้) งานที่ยังไม่เสร็จ ประสานงาน ประชุม และอบรม พร้อมไทม์ไลน์ระยะเวลาของแต่ละเรื่อง ในช่วงเวลาที่เลือก จัดหน้า A4 มีช่องลงชื่อผู้รายงานและผู้บังคับบัญชารับรอง</p>
   <section class="cert-ctl no-print">
     <div class="g3"><label class="f"><span>ช่วงเวลา</span><select data-cert="preset">${CERT_PRESETS.map(([v, n]) => `<option value="${v}" ${cert.preset === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${cert.preset === 'custom' ? `<label class="f"><span>ตั้งแต่</span><input type="date" data-cert="from" value="${esc(D.from)}"></label><label class="f"><span>ถึง</span><input type="date" data-cert="to" value="${esc(D.to)}"></label>` : `<p class="meta" style="align-self:end">${fmt(D.from)} – ${fmt(D.to)}</p>`}</div>
-    <div class="meta" style="margin:6px 0 10px">${chk('line', 'ไทม์ไลน์')} ${chk('done', 'งานที่ทำเสร็จ')} ${chk('open', 'งานที่ยังไม่เสร็จ')} ${chk('follow', 'ประสานงาน')} ${chk('meet', 'ประชุม')} ${chk('train', 'อบรม')} ${chk('dur', 'แสดงเวลาที่ใช้ปฏิบัติงาน')}</div>
+    <fieldset class="cc-box"><legend>1) หัวข้อในรายงาน และให้อยู่หน้าไหน (ตอนพิมพ์ PDF)</legend>
+      <div class="cc-rows">${SEC_KEYS.map(k => `<div class="cc-r"><label class="chk"><input type="checkbox" data-cert="inc.${k}" ${inc[k] ? 'checked' : ''}> ${SEC_NAMES[k]}</label>
+        <label class="cc-pg">อยู่หน้า <select data-cert="page.${k}" ${inc[k] ? '' : 'disabled'} aria-label="หน้าของ ${SEC_NAMES[k]}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${(cert.page[k] || 1) === n ? 'selected' : ''}>หน้า ${n}</option>`).join('')}</select></label></div>`).join('')}</div>
+      <p class="meta"><button data-act="cert-pages" data-mode="one">รวมต่อเนื่อง ไม่ขึ้นหน้าใหม่</button> <button data-act="cert-pages" data-mode="each">แยกหน้าละหัวข้อ</button>
+      เลือกเลขหน้าเดียวกัน = อยู่ต่อกัน · เลขหน้าถัดไป = ขึ้นหน้าใหม่ (เส้นประในหน้าจอบอกตำแหน่งที่ขึ้นหน้าใหม่) · ถ้าเนื้อหายาวเกินหนึ่งหน้า ระบบจะขึ้นหน้าถัดไปให้เอง</p></fieldset>
+    <fieldset class="cc-box" ${inc.line ? '' : 'disabled'}><legend>2) ในไทม์ไลน์ให้แสดง ${inc.line ? '' : '(ติ๊กหัวข้อไทม์ไลน์ก่อน)'}</legend>
+      <div class="cc-wrap">${Object.entries(TL_NAMES).map(([k, n]) => `<label class="chk"><input type="checkbox" data-cert="tl.${k}" ${cert.tl[k] ? 'checked' : ''}> ${n}</label>`).join(' ')}</div>
+      <p class="meta">เลือกได้อิสระจากตารางด้านล่าง เช่น ติ๊กเฉพาะไทม์ไลน์โดยไม่ต้องแสดงตารางงาน</p></fieldset>
+    <fieldset class="cc-box"><legend>3) รายละเอียดที่ให้แสดง</legend>
+      <div class="cc-wrap">${Object.entries(OPT_NAMES).map(([k, n]) => `<label class="chk"><input type="checkbox" data-cert="opt.${k}" ${cert.opt[k] ? 'checked' : ''}> ${n}</label>`).join(' ')}</div></fieldset>
     <label class="chk"><input type="checkbox" data-cert="blank" ${cert.blank ? 'checked' : ''}> เว้นช่องลงชื่อ ชื่อ ตำแหน่ง และช่องรับรองให้ว่าง (เซ็นด้วยมือ)</label>
     <details class="cert-names"><summary>ชื่อผู้ลงนามและหน่วยงาน (พิมพ์ในรายงาน)</summary><div class="g2">
       ${txt('repOrg', 'หน่วยงาน / โรงพยาบาล', 'เช่น กลุ่มงาน… โรงพยาบาล…')}${txt('repName', 'ชื่อผู้รายงาน', 'เว้นว่าง = เขียนด้วยมือ')}${txt('repPos', 'ตำแหน่งผู้รายงาน', '')}${txt('bossName', 'ชื่อผู้บังคับบัญชา', 'เว้นว่าง = เขียนด้วยมือ')}${txt('bossPos', 'ตำแหน่งผู้บังคับบัญชา', '')}</div>
@@ -3414,6 +3445,7 @@ const ACT = {
   'copy-report': el => copy(el?.dataset?.who ? reportText(repData(el.dataset.who), accName(el.dataset.who)) : repSplit() ? teamPeople().map(p => reportText(repData(p.id), p.name)).join('\n\n────────────\n\n') : reportText()),
   'report-tab': el => { reportTab = el.dataset.tab; render(); },
   'copy-assign': () => copy(assignText()),
+  'cert-pages': el => { let n = 0; SEC_KEYS.forEach(k => { cert.page[k] = el.dataset.mode === 'each' && cert.inc[k] ? ++n : 1; }); render(); },
   'print-cert': () => { fillPrint(); setTimeout(() => print(), 50); },
   'copy-person-work': el => { const g = assignGroups().find(x => x.key === el.dataset.key); if (g) copy(assignPersonText(g)); },
   'summary-meeting': el => showMeetingSummary(el.dataset.id),
@@ -3500,8 +3532,11 @@ document.addEventListener('change', e => {
   if (el.dataset.cert) { /* ตัวเลือกรายงานรับรอง: จำเฉพาะในหน้านี้ ไม่บันทึกลงข้อมูล */
     const k = el.dataset.cert;
     if (k === 'blank') { cert.blank = el.checked; render(); return; }
-    if (k !== 'who' || SP.role !== 'member') cert.certId = '';
+    if ((k !== 'who' || SP.role !== 'member') && !/^(page|opt|tl)\./.test(k)) cert.certId = ''; /* ตัวเลือกการแสดงผลไม่ทำให้หลุดจากรายงานที่เปิดดูอยู่ */
     if (k.startsWith('inc.')) cert.inc[k.slice(4)] = el.checked;
+    else if (k.startsWith('tl.')) cert.tl[k.slice(3)] = el.checked;
+    else if (k.startsWith('opt.')) cert.opt[k.slice(4)] = el.checked;
+    else if (k.startsWith('page.')) cert.page[k.slice(5)] = Math.min(6, Math.max(1, parseInt(el.value, 10) || 1));
     else if (k === 'who') { if (SP.role !== 'member') cert.who = el.value === '__all' ? '' : uuidv(el.value); }
     else if (k === 'preset') { const prev = certPeriodOf(); cert.preset = pick(el.value, CERT_PRESETS.map(p => p[0]), 'month'); if (cert.preset === 'custom') Object.assign(cert, prev); }
     else { const v = fixYear(el.value); if (isDate(v)) cert[k] = v; }
