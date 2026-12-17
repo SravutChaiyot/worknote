@@ -1835,7 +1835,7 @@ function certTimeline(D, tl, opt) {
     if (!a || !b || b < from || a > to) return '';
     const dm = due && due >= from && due <= to ? `<span class="ctl-due" title="กำหนดส่ง" style="inset-inline-start:${Math.min(100, pc(due) + mid).toFixed(2)}%"></span>` : '';
     const shape = point ? `<span class="ctl-pt" style="inset-inline-start:${Math.min(100, pc(a) + mid).toFixed(2)}%">◆</span>` : bar(a, b, cls);
-    return `<div class="ctl-r"><div class="ctl-n"><b>${esc(clip(name, 56))}</b>${tag ? `<span class="sub">${esc(tag)}</span>` : ''}</div><div class="ctl-t">${dm}${shape}</div><div class="ctl-d">${esc(dur)}</div></div>`;
+    return `<div class="ctl-r"><div class="ctl-n"><b>${esc(clip(name, 300))}</b>${tag ? `<span class="sub">${esc(tag)}</span>` : ''}</div><div class="ctl-t">${dm}${shape}</div><div class="ctl-d">${esc(dur)}</div></div>`;
   };
   const T = [], F = [], R = [], M = [];
   if (tl.done) D.done.forEach(t => { const a = t.received || t.doneAt; T.push([a, row(t.title, 'เสร็จ ' + fmt(t.doneAt), a, t.doneAt, 'dn', t.received ? dayN(Math.max(0, diffDays(a, t.doneAt))) : '', t.due)]); });
