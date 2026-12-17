@@ -389,6 +389,10 @@ ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3
 .ct-newpage{break-before:page;page-break-before:always}
 .ct-wrap{inline-size:100%;border-collapse:collapse;table-layout:fixed}.ct-wrap>tbody>tr>td,.ct-wrap>tfoot>tr>td{padding:0;border:0;vertical-align:top}.ct-wrap>tfoot{display:table-footer-group}
 .ct-every{display:flex;justify-content:space-between;gap:8mm;margin-top:6pt;padding-top:5pt;border-top:1px solid #000;font-size:.9em;white-space:nowrap}.ct-ftnote{margin:8pt 0 0;font-size:.8em;opacity:.7}
+.rt p{margin:0 0 3pt}.rt ul,.rt ol{margin:2pt 0 3pt;padding-inline-start:1.5em}.rt li{margin:0 0 1pt}.rt .rh{font-weight:700}.rt>:last-child{margin-bottom:0}
+.rlog+.rlog{margin-top:5pt;padding-top:4pt;border-top:1px dotted #888}.rlog>b{display:block}
+.row .grow.lg>.meta{display:block}
+.fmtbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 10px}.fmtbar button{padding:3px 10px;font-size:.8125rem;min-block-size:0}
 .ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:18pt;break-inside:avoid}
 .ct-sign .sg{margin-top:5pt}.ct-sign .sysap{font-size:.85em;opacity:.8}.ct-sign .gap{block-size:16pt}
 .box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt;line-height:.8em;text-align:center;font-size:inherit}
@@ -504,6 +508,35 @@ function done(msg, label, fn) {
 
 /* ---------- ตัวช่วย ---------- */
 const $ = (s, el = document) => el.querySelector(s);
+/* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
+function rich(s) {
+  const inl = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  let out = '', list = '';
+  const close = () => { if (list) { out += `</${list}>`; list = ''; } };
+  for (const raw of String(s ?? '').replace(/\r/g, '').split('\n')) {
+    const t = raw.trim(); let m;
+    if (!t) { close(); continue; }
+    if ((m = t.match(/^[-•*·–]\s+(.+)$/))) { if (list !== 'ul') { close(); out += '<ul>'; list = 'ul'; } out += `<li>${inl(m[1])}</li>`; }
+    else if ((m = t.match(/^(\d{1,2})[.)](?:\s+|(?=[^\d\s]))(.+)$/))) { if (list !== 'ol') { close(); out += '<ol>'; list = 'ol'; } out += `<li value="${m[1]}">${inl(m[2])}</li>`; }
+    else if ((m = t.match(/^#{1,3}\s+(.+)$/))) { close(); out += `<p class="rh">${inl(m[1])}</p>`; }
+    else { close(); out += `<p>${inl(t)}</p>`; }
+  }
+  close();
+  return `<div class="rt">${out}</div>`;
+}
+/* ข้อความที่พิมพ์ติดกันเป็นพรืด "1.… 2.… 3.…" → แยกเป็นบรรทัดละข้อ (ทำเมื่อเรียงเลข 1,2,… ต่อกันอย่างน้อย 2 ข้อเท่านั้น) */
+function autoFmt(s) {
+  s = String(s ?? '').replace(/\r/g, '');
+  const re = /(^|\s)(\d{1,2})[.)]\s*(?=[^\s\d])/g, runs = []; let m, cur = null;
+  while ((m = re.exec(s))) {
+    const h = {at: m.index + m[1].length, end: re.lastIndex, n: +m[2]};
+    if (h.n === 1) { cur = [h]; runs.push(cur); }
+    else if (cur && h.n === cur[cur.length - 1].n + 1) cur.push(h);
+  }
+  const hits = runs.filter(r => r.length >= 2).flat().sort((a, b) => b.at - a.at);
+  for (const h of hits) s = s.slice(0, h.at).replace(/[ \t]+$/, '') + (h.at > 0 && !/\n\s*$/.test(s.slice(0, h.at)) ? '\n' : '') + `${h.n}. ` + s.slice(h.end);
+  return s;
+}
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -1756,7 +1789,7 @@ function certData() {
   const cancelled = db.tasks.filter(t => mineT(t) && t.status === 'cancel' && certWithin(t.received, from, to)).length;
   return {from, to, done, open, meets, trains, follows, cancelled};
 }
-const nl = s => s && s.trim() ? esc(s.trim()).replace(/\n/g, '<br>') : '—';
+const nl = s => s && s.trim() ? rich(s.trim()) : '—';
 const lastNote = t => { const l = [...t.log].reverse().find(x => x.text && !x.text.startsWith('เปลี่ยนสถานะ')); return l ? `${fmt(l.date)}: ${l.text}` : ''; };
 /* ตารางงาน: widths = ความกว้างของแต่ละคอลัมน์เป็น % (0 = ที่เหลือ) */
 function certTable(head, rows, widths = []) {
@@ -1863,7 +1896,7 @@ function certDoc() {
       ['สถานะ', TSTATUS[x.status] + (x.status === 'done' && x.cert ? ' · ได้ใบรับรอง' : '')], ...(O.result ? [['ผลที่ได้ / นำไปใช้', nl(x.result)]] : [])]})));
   if (inc.follow) secs.follow = ctCards(D.follows.map(f => {
     const who = [pname(f.contactId), f.dept].filter(Boolean).join(' · '), task = f.taskId && byId('tasks', f.taskId)?.title;
-    const logs = f.log.filter(l => l.text).slice(-3).map(l => `${fmt(l.date)}: ${esc(l.text)}`).join('<br>');
+    const logs = f.log.filter(l => l.text).slice(-3).map(l => `<div class="rlog"><b>${fmt(l.date)}</b>${rich(autoFmt(l.text))}</div>`).join('');
     return {head: esc(f.topic), sub: O.people && who ? 'ประสานกับ ' + esc(who) : '',
       rows: [['ช่องทาง', esc(f.channel)], ...(O.dates ? [['เริ่มประสาน', fmt(f.since)]] : []),
         ['สถานะ', FSTATUS[f.status] + (f.status === 'closed' ? (f.closedAt ? ' เมื่อ ' + fmt(f.closedAt) : '') : f.nextDate ? ` · นัดติดตาม ${fmt(f.nextDate)}` : '')],
@@ -1985,10 +2018,11 @@ function closeEditor(force) {
 
 const field = (label, path, value, type = 'text', extra = '') =>
   `<label class="f"><span>${label}</span><input type="${type}" data-f="${path}" value="${esc(value)}" ${extra}>${type === 'date' ? `<small>${esc(dateHint(value))}</small>` : ''}</label>`;
-const area = (label, path, value, rows = 3, ph = '') => `<label class="f"><span>${label}</span><textarea data-f="${path}" rows="${rows}" placeholder="${ph}">${esc(value)}</textarea></label>`;
+const fmtBar = path => `<div class="fmtbar" role="toolbar" aria-label="จัดรูปแบบข้อความ"><span class="meta">จัดข้อความ:</span><button type="button" data-act="fmt" data-k="ul" data-for="${path}" title="ขึ้นต้นบรรทัดด้วย - เป็นหัวข้อย่อย">• หัวข้อย่อย</button><button type="button" data-act="fmt" data-k="ol" data-for="${path}" title="ใส่เลข 1. 2. 3. ให้แต่ละบรรทัด">1. เลขลำดับ</button><button type="button" data-act="fmt" data-k="b" data-for="${path}" title="ทำตัวหนา (ครอบข้อความที่เลือกด้วย **)"><b>B</b> ตัวหนา</button><button type="button" data-act="fmt" data-k="auto" data-for="${path}" title="ข้อความที่ติดกันเป็นพรืด เช่น 1.… 2.… 3.… ให้แยกเป็นบรรทัดละข้อ">✨ จัดให้อ่านง่าย</button></div>`;
+const area = (label, path, value, rows = 3, ph = '', fmt = true) => `<label class="f"><span>${label}</span><textarea data-f="${path}" rows="${rows}" placeholder="${ph}">${esc(value)}</textarea></label>${fmt ? fmtBar(path) : ''}`;
 const choose = (label, path, value, options) => `<label class="f"><span>${label}</span><select data-f="${path}">${options.map(([v,n]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
 const person = (label, path, value, ph = 'พิมพ์หรือเลือกชื่อ') => field(label, path, value, 'text', `list="people" placeholder="${ph}" autocomplete="off"`);
-const logList = log => log.length ? `<div class="list" style="margin-bottom:8px">${log.map((l,i) => `<div class="row"><div class="grow" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${esc(l.text)}</div><button data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).join('')}</div>` : '';
+const logList = log => log.length ? `<div class="list" style="margin-bottom:8px">${log.map((l,i) => `<div class="row"><div class="grow lg" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${rich(autoFmt(l.text))}</div><button data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).join('')}</div>` : '';
 
 /* ---------- โครงฟอร์ม: การ์ดหัวข้อ + ส่วนที่พับเก็บได้ ---------- */
 /* การ์ดหนึ่งใบ = เรื่องเดียวที่ต้องกรอก มีชื่อหัวข้อและคำอธิบายสั้น ๆ */
@@ -2021,7 +2055,7 @@ const FORMS = {
         + `<div class="g2">${choose('ความสำคัญ', 'priority', d.priority, PRIO.map((n, i) => [i, n]))}${choose('ทำซ้ำ', 'repeat', d.repeat, Object.entries(REPEAT))}
            ${person('ใครสั่งงานนี้ (ผู้มอบหมาย)', 'assignerName', d.assignerName)}${person('ผู้ทำ (ถ้าไม่ใช่ตัวเอง)', 'ownerName', d.ownerName, 'เว้นว่าง = ฉันเอง')}
            ${field('โปรเจกต์', 'project', d.project, 'text', 'list="projects"')}${field('แท็ก (คั่นด้วยจุลภาค)', 'tagText', d.tagText)}</div>`
-        + area('ลิงก์เอกสาร (บรรทัดละ 1 ลิงก์)', 'linkText', d.linkText, 2, 'https://')
+        + area('ลิงก์เอกสาร (บรรทัดละ 1 ลิงก์)', 'linkText', d.linkText, 2, 'https://', false)
         + (safe.length ? `<p>${safe.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์: ${esc(u.slice(0, 60))}</a>`).join('<br>')}</p>` : ''), extra)
     + (ed.isNew ? '' : sect('💬', 'เรื่องประสานงานของงานนี้', '', `${list(related.map(followRow), 'ยังไม่มี')}<p><button data-act="follow-from-task">+ เรื่องประสานงานสำหรับงานนี้</button></p>`));
   },
@@ -2032,7 +2066,7 @@ const FORMS = {
     + sect('⏳', 'ตอนนี้เป็นอย่างไร', 'เลือกว่ารอใครอยู่ และวันที่จะตามเรื่องอีกครั้ง (ระบบจะเตือนให้)',
         `<div class="g2">${choose('สถานะ', 'status', d.status, Object.entries(FSTATUS))}${field('วันที่จะตามเรื่องอีกครั้ง', 'nextDate', d.nextDate, 'date')}</div>`)
     + sect('📞', 'บันทึกการคุย', 'จดสั้น ๆ ว่าคุยอะไร ได้ผลอย่างไร',
-        logList(d.log) + area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 2) + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div><p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>`)
+        logList(d.log) + area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div><p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>`)
     + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)',
         `<div class="g2">${choose('ช่องทางที่ใช้', 'channel', d.channel, CHANNELS.map(c => [c, c]))}${field('เริ่มรอตั้งแต่วันที่', 'since', d.since, 'date')}</div>`
         + choose('เกี่ยวกับงานไหน', 'taskId', d.taskId, [['', 'ไม่เกี่ยวกับงานใด'], ...db.tasks.filter(t => isOpen(t) || t.id === d.taskId).map(t => [t.id, t.title])])
@@ -2094,6 +2128,7 @@ function datalists() {
 /* ดูอย่างเดียว (เช่น หัวหน้าเปิดดูงานลูกทีม): ตัดช่องว่าง ปุ่มเพิ่ม และการ์ดที่ไม่มีอะไรให้ดู ให้อ่านเหมือนเอกสาร */
 function viewOnlyTidy() {
   dlg.querySelectorAll('.f').forEach(f => { const c = f.querySelector('input,select,textarea'); if (c && c.type !== 'checkbox' && !String(c.value || '').trim()) f.classList.add('empty'); });
+  dlg.querySelectorAll('.fmtbar').forEach(x => x.remove());
   dlg.querySelectorAll('.line:has(>input[data-enter]), .nodue, [data-act="add-log"], [data-act="follow-from-task"]').forEach(x => x.remove());
   dlg.querySelectorAll('.db .fs, .db .more').forEach(x => {
     if (!x.querySelector('.f:not(.empty), .row, .tag, .action, .line, .tnote, .meta')) x.hidden = true;
@@ -3489,6 +3524,24 @@ const ACT = {
   'copy-report': el => copy(el?.dataset?.who ? reportText(repData(el.dataset.who), accName(el.dataset.who)) : repSplit() ? teamPeople().map(p => reportText(repData(p.id), p.name)).join('\n\n────────────\n\n') : reportText()),
   'report-tab': el => { reportTab = el.dataset.tab; render(); },
   'copy-assign': () => copy(assignText()),
+  'fmt': el => {
+    const ta = dlg.querySelector(`textarea[data-f="${el.dataset.for}"]`); if (!ta) return;
+    const v = ta.value, k = el.dataset.k;
+    if (k === 'auto') ta.value = autoFmt(v);
+    else if (k === 'b') {
+      const a = ta.selectionStart, z = ta.selectionEnd;
+      ta.value = v.slice(0, a) + '**' + (a === z ? 'ข้อความตัวหนา' : v.slice(a, z)) + '**' + v.slice(z);
+    } else {
+      const all = ta.selectionStart === ta.selectionEnd; /* ไม่ได้ลากเลือกข้อความ = ทำทั้งกล่อง */
+      const a = all ? 0 : v.lastIndexOf('\n', ta.selectionStart - 1) + 1, zi = v.indexOf('\n', ta.selectionEnd), z = all || zi < 0 ? v.length : zi;
+      const lines = v.slice(a, z).split('\n'), has = k === 'ul' ? /^\s*[-•*]\s/ : /^\s*\d{1,2}[.)]\s/;
+      const off = lines.every(l => !l.trim() || has.test(l));
+      let n = 0;
+      const out = lines.map(l => { const t = l.replace(/^\s*(?:[-•*]|\d{1,2}[.)])\s+/, ''); if (!l.trim()) return l; return off ? t : (k === 'ul' ? '- ' : `${++n}. `) + t; });
+      ta.value = v.slice(0, a) + out.join('\n') + v.slice(z);
+    }
+    ta.dispatchEvent(new Event('input', {bubbles: true})); ta.focus();
+  },
   'nav-toggle': () => { try { localStorage.setItem('worknote.nav', navMini() ? 'full' : 'mini'); } catch (e) {} renderNav(); },
   'cert-panel': () => { cert.hide = !cert.hide; certFmtSave(); render(); },
   'cert-pages': el => { let n = 0; SEC_KEYS.forEach(k => { cert.page[k] = el.dataset.mode === 'each' && cert.inc[k] ? ++n : 1; }); render(); },
