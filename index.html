@@ -409,6 +409,16 @@ ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3
 .cert-doc.thsn .ct-sum{padding:.35em 8pt .15em}
 .cert-doc.thsn .ct-sign .sg{margin-top:.3em}
 .cert-doc.thsn .rt p,.cert-doc.thsn .rt li{margin-bottom:.05em}
+.evbox{margin:2px 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:color-mix(in srgb,var(--bg,#fff) 94%,var(--text,#000) 6%)}
+.evbox h4{margin:0 0 2px;font-size:.9375rem}.evbox .hint{margin:2px 0 8px}
+.evbtns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.evbtns button.on{border-color:var(--accent,#2563eb)}
+.evs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+.evw{display:inline-flex;align-items:center;gap:2px}
+.evchip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.8125rem;background:var(--card,#fff);color:inherit;text-decoration:none;min-block-size:0;cursor:pointer;max-inline-size:100%;overflow-wrap:anywhere;text-align:start}
+.evchip.info{cursor:default}.evchip small{opacity:.7}
+.evx{padding:0 7px;min-block-size:0;border-radius:999px;font-size:.75rem}
+.evform{margin-top:6px;padding-top:8px;border-top:1px dotted var(--line)}
+.rev{margin-top:3pt;font-size:.92em}.rev ul{margin:1pt 0 0;padding-inline-start:1.3em}
 .ct-sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:18pt;break-inside:avoid}
 .ct-sign .sg{margin-top:5pt}.ct-sign .sysap{font-size:.85em;opacity:.8}.ct-sign .gap{block-size:16pt}
 .box{display:inline-block;inline-size:.8em;block-size:.8em;border:1px solid #000;vertical-align:-1pt;line-height:.8em;text-align:center;font-size:inherit}
@@ -584,7 +594,12 @@ const pick = (v, list, d) => list.includes(v) ? v : d;
 const num = (v, max = 1e7) => { const n = Number(v); return Number.isFinite(n) && n > 0 ? Math.min(Math.round(n * 100) / 100, max) : 0; };
 /* แจ้งเตือนทาง LINE (ใช้ในเวอร์ชัน Supabase): ชั่วโมงที่ส่งสรุป และช่วงนาทีก่อนประชุมที่เลือกได้ */
 const LINE_HOURS = [6,7,8,9,10,11,12,13,14,15,16,17,18], LINE_LEADS = [5,10,15,30,60,120];
-const logs = v => objs(v).map(l => ({id:str(l.id)||uid(), date:dstr(l.date), time:tstr(l.time), text:str(l.text)}));
+/* หลักฐานของการคุยแต่ละครั้ง: ไฟล์ (เก็บใน Supabase Storage) · ลิงก์เอกสาร · ข้อมูล/เอกสารที่ได้รับ (พิมพ์ชื่อ+ที่เก็บ) */
+const EV_KIND = {file:['📄', 'ไฟล์'], link:['🔗', 'ลิงก์'], info:['📝', 'ข้อมูล']};
+const evs = v => objs(v).slice(0, 12).map(e => ({id:str(e.id)||uid(), k:pick(e.k, Object.keys(EV_KIND), 'info'), name:str(e.name).slice(0, 120),
+  url:/^https?:\/\//i.test(str(e.url)) ? str(e.url).slice(0, 500) : '', path:str(e.path).slice(0, 300), size:Math.max(0, Number(e.size) || 0), note:str(e.note).slice(0, 300)})).filter(e => e.name || e.url || e.path);
+const fsize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : n >= 1024 ? Math.round(n / 1024) + ' KB' : n + ' B';
+const logs = v => objs(v).map(l => ({id:str(l.id)||uid(), date:dstr(l.date), time:tstr(l.time), text:str(l.text), ev:evs(l.ev)}));
 
 const moves = v => objs(v).map(m => ({id:str(m.id)||uid(), at:dstr(m.at), from:dstr(m.from), to:dstr(m.to), reason:str(m.reason)}));
 const NORM = {
@@ -1348,7 +1363,7 @@ function taskRow(t) {
   ${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}
   ${t.project ? `<span>โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.assigner) ? `<span>จาก ${esc(pname(t.assigner))}</span>` : ''}
   ${pname(t.owner) ? `<span>ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}${t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : ''}${t.tags.map(x => `<span>#${esc(x)}</span>`).join('')}
-  ${t.status === 'done' ? (t.result ? `<span class="res">ผลที่ได้: ${esc(clip(t.result, 80))}</span>` : `<span class="res none">＋ ใส่ผลที่ได้ (ใช้ในรายงาน)</span>`) : ''}</span></button>${quickBar(t)}${ppBtn('tasks', t)}${noteBtn('tasks', t)}</div>`;
+  ${t.status === 'done' ? (t.result ? `<span class="res">ผลที่ได้: ${esc(clip(t.result, 80))}</span>` : `<span class="res none">＋ ใส่ผลที่ได้ (ใช้ในรายงาน)</span>`) : ''}</span></button>${quickBar(t)}${followBtn(t)}${ppBtn('tasks', t)}${noteBtn('tasks', t)}</div>`;
 }
 function followRow(f) {
   const waited = Math.max(0, diffDays(f.since, today()));
@@ -1913,7 +1928,8 @@ function certDoc() {
       ['สถานะ', TSTATUS[x.status] + (x.status === 'done' && x.cert ? ' · ได้ใบรับรอง' : '')], ...(O.result ? [['ผลที่ได้ / นำไปใช้', nl(x.result)]] : [])]})));
   if (inc.follow) secs.follow = ctCards(D.follows.map(f => {
     const who = [pname(f.contactId), f.dept].filter(Boolean).join(' · '), task = f.taskId && byId('tasks', f.taskId)?.title;
-    const logs = f.log.filter(l => l.text).slice(-3).map(l => `<div class="rlog"><b>${fmt(l.date)}</b>${rich(autoFmt(l.text))}</div>`).join('');
+    const evTxt = e => `${EV_KIND[e.k][0]} ${esc(e.name || e.url)}${e.k === 'file' && e.size ? ' (' + fsize(e.size) + ')' : ''}${e.k === 'link' ? ' — ' + esc(e.url) : ''}${e.k === 'info' && e.note ? ' — ' + esc(e.note) : ''}`;
+    const logs = f.log.filter(l => l.text || l.ev.length).slice(-3).map(l => `<div class="rlog"><b>${fmt(l.date)}</b>${l.text ? rich(autoFmt(l.text)) : ''}${l.ev.length ? `<div class="rev">หลักฐาน:<ul>${l.ev.map(e => `<li>${evTxt(e)}</li>`).join('')}</ul></div>` : ''}</div>`).join('');
     return {head: esc(f.topic), sub: O.people && who ? 'ประสานกับ ' + esc(who) : '',
       rows: [['ช่องทาง', esc(f.channel)], ...(O.dates ? [['เริ่มประสาน', fmt(f.since)]] : []),
         ['สถานะ', FSTATUS[f.status] + (f.status === 'closed' ? (f.closedAt ? ' เมื่อ ' + fmt(f.closedAt) : '') : f.nextDate ? ` · นัดติดตาม ${fmt(f.nextDate)}` : '')],
@@ -2016,7 +2032,7 @@ function openEditor(type, id, preset = {}) {
     if (!found) d.received = today();
     Object.assign(d, {assignerName:pname(d.assigner), ownerName:pname(d.owner), tagText:d.tags.join(', '), linkText:d.links.join('\n'), newCheck:'', newLog:''});
   }
-  if (type === 'follow') Object.assign(d, {contactName:pname(d.contactId), newLog:{date:today(), time:nowTime(), text:''}});
+  if (type === 'follow') Object.assign(d, {contactName:pname(d.contactId), newLog:{date:today(), time:nowTime(), text:''}, newEv:[], evForm:'', evName:'', evUrl:'', evBusy:0});
   if (type === 'meeting') {
     d.names = d.attendees.map(pname).filter(Boolean);
     d.actions.forEach(a => a.whoName = pname(a.who));
@@ -2039,7 +2055,30 @@ const fmtBar = path => `<div class="fmtbar" role="toolbar" aria-label="จัด
 const area = (label, path, value, rows = 3, ph = '', fmt = true) => `<label class="f"><span>${label}</span><textarea data-f="${path}" rows="${rows}" placeholder="${ph}">${esc(value)}</textarea></label>${fmt ? fmtBar(path) : ''}`;
 const choose = (label, path, value, options) => `<label class="f"><span>${label}</span><select data-f="${path}">${options.map(([v,n]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
 const person = (label, path, value, ph = 'พิมพ์หรือเลือกชื่อ') => field(label, path, value, 'text', `list="people" placeholder="${ph}" autocomplete="off"`);
-const logList = log => log.length ? `<div class="list" style="margin-bottom:8px">${log.map((l,i) => `<div class="row"><div class="grow lg" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${rich(autoFmt(l.text))}</div><button data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).join('')}</div>` : '';
+/* ชิปหลักฐาน: ไฟล์ = ปุ่มเปิดผ่านลิงก์ชั่วคราว · ลิงก์ = เปิดแท็บใหม่ · ข้อมูล = ข้อความ */
+const evChip = (e, del = '') => {
+  const ic = EV_KIND[e.k][0], nm = esc(e.name || (e.k === 'link' ? e.url : 'ไฟล์แนบ'));
+  const body = e.k === 'file' ? `<button type="button" class="evchip" data-act="ev-open" data-path="${esc(e.path)}" title="เปิดไฟล์ (ในแท็บใหม่)">${ic} ${nm}${e.size ? ` <small>${fsize(e.size)}</small>` : ''}</button>`
+    : e.k === 'link' ? `<a class="evchip" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" title="เปิดลิงก์ในแท็บใหม่">${ic} ${nm}</a>`
+    : `<span class="evchip info">${ic} ${nm}${e.note ? ` <small>· ${esc(e.note)}</small>` : ''}</span>`;
+  return `<span class="evw">${body}${del}</span>`;
+};
+const evList = list => list && list.length ? `<div class="evs"><span class="meta">📎 หลักฐาน</span>${list.map(e => evChip(e)).join('')}</div>` : '';
+const evBox = d => `<div class="evbox"><h4>📎 หลักฐานของการคุยครั้งนี้ <span class="meta">(ไม่ต้องแนบก็ได้)</span></h4>
+  <p class="hint">เช่น ภาพแชต LINE · หนังสือขอข้อมูล · ไฟล์ Excel ที่ได้รับ — แนบแล้วจะติดไปกับบันทึกการคุยครั้งนี้ และขึ้นในรายงาน</p>
+  ${d.newEv.length || d.evBusy ? `<div class="evs">${d.newEv.map((e, i) => evChip(e, `<button type="button" class="evx" data-act="ev-del" data-i="${i}" aria-label="เอา ${esc(e.name)} ออก">✕</button>`)).join('')}${d.evBusy ? '<span class="meta" role="status">กำลังอัปโหลด…</span>' : ''}</div>` : ''}
+  <div class="evbtns">
+    ${SUPA ? `<button type="button" data-act="ev-pick">📄 แนบไฟล์</button><input type="file" data-evfile multiple hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip">`
+      : `<button type="button" disabled title="แนบไฟล์ได้เฉพาะเวอร์ชันที่ล็อกอิน (Supabase) — เวอร์ชันนี้ใช้ลิงก์หรือจดข้อมูลแทน">📄 แนบไฟล์ (ไม่รองรับในเวอร์ชันนี้)</button>`}
+    <button type="button" data-act="ev-form" data-k="link" class="${d.evForm === 'link' ? 'on' : ''}">🔗 ใส่ลิงก์เอกสาร</button>
+    <button type="button" data-act="ev-form" data-k="info" class="${d.evForm === 'info' ? 'on' : ''}">📝 จดว่าได้รับเอกสาร/ข้อมูลอะไร</button>
+  </div>
+  ${SUPA ? '<p class="hint">ไฟล์ละไม่เกิน 5 MB · ภาพ PDF Word Excel PowerPoint TXT CSV ZIP</p>' : ''}
+  ${d.evForm ? `<div class="evform"><div class="g2">${field(d.evForm === 'link' ? 'ชื่อเอกสาร' : 'เอกสารหรือข้อมูลที่ได้รับ', 'evName', d.evName, 'text', 'placeholder="' + (d.evForm === 'link' ? 'เช่น หนังสือขอข้อมูลงบ' : 'เช่น หนังสือเลขที่ 123/2569') + '"')}
+    ${field(d.evForm === 'link' ? 'ลิงก์ (ขึ้นต้นด้วย https://)' : 'เก็บไว้ที่ไหน (ไม่ต้องกรอกก็ได้)', 'evUrl', d.evUrl, 'text', 'placeholder="' + (d.evForm === 'link' ? 'https://' : 'เช่น แฟ้มสีฟ้า ตู้ 3') + '"')}</div>
+    <p><button type="button" class="primary" data-act="ev-add">เพิ่มหลักฐานนี้</button> <button type="button" data-act="ev-form" data-k="">ยกเลิก</button></p></div>` : ''}
+</div>`;
+const logList = log => log.length ? `<div class="list" style="margin-bottom:8px">${log.map((l,i) => `<div class="row"><div class="grow lg" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${rich(autoFmt(l.text))}${evList(l.ev)}</div><button data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).join('')}</div>` : '';
 
 /* ---------- โครงฟอร์ม: การ์ดหัวข้อ + ส่วนที่พับเก็บได้ ---------- */
 /* การ์ดหนึ่งใบ = เรื่องเดียวที่ต้องกรอก มีชื่อหัวข้อและคำอธิบายสั้น ๆ */
@@ -2083,7 +2122,7 @@ const FORMS = {
     + sect('⏳', 'ตอนนี้เป็นอย่างไร', 'เลือกว่ารอใครอยู่ และวันที่จะตามเรื่องอีกครั้ง (ระบบจะเตือนให้)',
         `<div class="g2">${choose('สถานะ', 'status', d.status, Object.entries(FSTATUS))}${field('วันที่จะตามเรื่องอีกครั้ง', 'nextDate', d.nextDate, 'date')}</div>`)
     + sect('📞', 'บันทึกการคุย', 'จดสั้น ๆ ว่าคุยอะไร ได้ผลอย่างไร',
-        logList(d.log) + area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div><p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>`)
+        logList(d.log) + area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div>${evBox(d)}<p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>`)
     + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)',
         `<div class="g2">${choose('ช่องทางที่ใช้', 'channel', d.channel, CHANNELS.map(c => [c, c]))}${field('เริ่มรอตั้งแต่วันที่', 'since', d.since, 'date')}</div>`
         + choose('เกี่ยวกับงานไหน', 'taskId', d.taskId, [['', 'ไม่เกี่ยวกับงานใด'], ...db.tasks.filter(t => isOpen(t) || t.id === d.taskId).map(t => [t.id, t.title])])
@@ -2145,7 +2184,7 @@ function datalists() {
 /* ดูอย่างเดียว (เช่น หัวหน้าเปิดดูงานลูกทีม): ตัดช่องว่าง ปุ่มเพิ่ม และการ์ดที่ไม่มีอะไรให้ดู ให้อ่านเหมือนเอกสาร */
 function viewOnlyTidy() {
   dlg.querySelectorAll('.f').forEach(f => { const c = f.querySelector('input,select,textarea'); if (c && c.type !== 'checkbox' && !String(c.value || '').trim()) f.classList.add('empty'); });
-  dlg.querySelectorAll('.fmtbar').forEach(x => x.remove());
+  dlg.querySelectorAll('.fmtbar, .evbox').forEach(x => x.remove());
   dlg.querySelectorAll('.line:has(>input[data-enter]), .nodue, [data-act="add-log"], [data-act="follow-from-task"]').forEach(x => x.remove());
   dlg.querySelectorAll('.db .fs, .db .more').forEach(x => {
     if (!x.querySelector('.f:not(.empty), .row, .tag, .action, .line, .tnote, .meta')) x.hidden = true;
@@ -2200,9 +2239,9 @@ function flush(type, d) {
     if (d.newLog.trim()) d.log.push({id:uid(), date:today(), time:nowTime(), text:d.newLog.trim()});
     d.newCheck = d.newLog = '';
   }
-  if (type === 'follow' && d.newLog.text.trim()) {
-    d.log.push({id:uid(), ...d.newLog, text:d.newLog.text.trim()});
-    d.newLog = {date:today(), time:nowTime(), text:''};
+  if (type === 'follow' && (d.newLog.text.trim() || d.newEv.length)) {
+    d.log.push({id:uid(), ...d.newLog, text:d.newLog.text.trim(), ev:d.newEv});
+    d.newLog = {date:today(), time:nowTime(), text:''}; d.newEv = []; d.evForm = d.evName = d.evUrl = '';
   }
   if (type === 'meeting') {
     const n = d.newName.trim();
@@ -2986,6 +3025,54 @@ document.addEventListener('change', async e => {
   finally { el.disabled = false; el.removeAttribute('aria-busy'); }
 });
 
+
+/* ---------- หลักฐานแนบ: ไฟล์เก็บใน Supabase Storage (ถัง "evidence" · ส่วนตัว · เปิดผ่านลิงก์ชั่วคราว 5 นาที) ---------- */
+const EV_MAX = 5 * 1024 * 1024;
+const EV_EXT = {png:1, jpg:1, jpeg:1, gif:1, webp:1, heic:1, heif:1, pdf:1, doc:1, docx:1, xls:1, xlsx:1, ppt:1, pptx:1, txt:1, csv:1, zip:1};
+async function evHeaders(extra = {}) {
+  if (SP.session.expires_at - 30 < Date.now() / 1000 && !await spRefresh()) throw new Error('session');
+  return {apikey:SP.key, Authorization:'Bearer ' + SP.session.access_token, ...extra};
+}
+const evErr = (r, j) => r.status === 404 || /bucket not found/i.test(j?.message || '') ? 'ยังไม่ได้เปิดใช้การแนบไฟล์: ให้ผู้ดูแลรันไฟล์ upgrade-evidence.sql ใน Supabase หนึ่งครั้ง (ใช้ลิงก์หรือจดข้อมูลแทนได้ระหว่างนี้)'
+  : r.status === 413 ? 'ไฟล์ใหญ่เกินไป (ไม่เกิน 5 MB)' : r.status === 401 || r.status === 403 ? 'ไม่มีสิทธิ์แนบไฟล์ ลองออกจากระบบแล้วเข้าใหม่' : 'แนบไฟล์ไม่สำเร็จ ลองอีกครั้ง';
+async function evUpload(input) {
+  const d = ed?.d, files = [...input.files]; input.value = '';
+  if (!SUPA || !d || ed.type !== 'follow' || !files.length) return;
+  for (const f of files) {
+    const ext = (f.name.split('.').pop() || '').toLowerCase();
+    if (d.newEv.length >= 12) { toast('แนบหลักฐานได้ครั้งละไม่เกิน 12 รายการ'); break; }
+    if (!EV_EXT[ext]) { toast('ชนิดไฟล์ “' + f.name.slice(0, 40) + '” ไม่รองรับ (รองรับ ภาพ PDF Word Excel PowerPoint TXT CSV ZIP)'); continue; }
+    if (f.size > EV_MAX) { toast('ไฟล์ “' + f.name.slice(0, 40) + '” ใหญ่เกิน 5 MB'); continue; }
+    if (!f.size) { toast('ไฟล์ “' + f.name.slice(0, 40) + '” ว่างเปล่า'); continue; }
+    const path = SP.session.user.id + '/' + uid() + '.' + ext;
+    d.evBusy++; drawEditor(); let msg = '';
+    try {
+      const r = await fetch(SP.url + '/storage/v1/object/evidence/' + path, {method:'POST', headers:await evHeaders({'Content-Type':f.type || 'application/octet-stream', 'x-upsert':'false'}), body:f});
+      if (!r.ok) { let j = null; try { j = await r.json(); } catch (e) {} msg = evErr(r, j); }
+      else if (ed?.d === d) { d.newEv.push({id:uid(), k:'file', name:f.name.slice(0, 120), path, size:f.size}); ed.dirty = true; }
+      else evRemoveFiles([{path}]);
+    } catch (e) { msg = 'แนบไฟล์ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง'; }
+    d.evBusy--; if (ed?.d === d) drawEditor();
+    if (msg) fail(msg);   /* แสดงหลังวาดหน้าต่างใหม่ ไม่งั้นข้อความหายทันที */
+  }
+}
+async function evOpen(path) {
+  if (!SUPA || !path) return;
+  const w = window.open('about:blank', '_blank');
+  try {
+    const r = await fetch(SP.url + '/storage/v1/object/sign/evidence/' + path, {method:'POST', headers:await evHeaders({'Content-Type':'application/json'}), body:JSON.stringify({expiresIn:300})});
+    const j = r.ok ? await r.json() : null;
+    if (!j?.signedURL) throw new Error('sign');
+    const url = SP.url + '/storage/v1' + j.signedURL;
+    if (w) { w.opener = null; w.location.href = url; } else window.open(url, '_blank', 'noopener');
+  } catch (e) { if (w) w.close(); toast('เปิดไฟล์ไม่ได้ (ไฟล์อาจถูกลบแล้ว หรือไม่มีสิทธิ์ดู)'); }
+}
+async function evRemoveFiles(list) {
+  if (!SUPA) return;
+  for (const e of list) if (e.path && e.path.startsWith(SP.session.user.id + '/')) {
+    try { await fetch(SP.url + '/storage/v1/object/evidence/' + e.path, {method:'DELETE', headers:await evHeaders()}); } catch (x) {}
+  }
+}
 /* ---------- ทีม: หัวหน้างาน / ลูกทีม (ใช้กับเวอร์ชัน Supabase ที่รัน upgrade-team.sql แล้ว) ----------
    สิทธิ์จริงบังคับที่ฐานข้อมูล (RLS) · ส่วนนี้ทำให้หน้าจอตรงกับสิทธิ์: ซ่อนปุ่มที่ทำไม่ได้ และเลือกผู้รับผิดชอบงาน */
 const TEAM_ROLES = ['supervisor', 'member'];
@@ -3284,6 +3371,30 @@ function repPicker() {
     <option value="__all" ${w === '__all' ? 'selected' : ''}>ทั้งทีม (รวมทุกคนไว้ด้วยกัน)</option><option value="__split" ${w === '__split' ? 'selected' : ''}>ทั้งทีม (แยกเป็นรายบุคคล)</option>
     ${teamPeople().map(p => `<option value="${esc(p.id)}" ${w === p.id ? 'selected' : ''}>เฉพาะ ${esc(p.name)}${p.id === me ? ' (ฉัน)' : ''}</option>`).join('')}</select></label>`;
 }
+/* ---------- ปุ่ม “ดูประสานงาน” บนรายการงาน: เปิดดูเรื่องประสานที่ผูกกับงานนั้น (ไม่มีเรื่องประสาน = ไม่แสดงปุ่ม) ---------- */
+const followsOf = t => db.follows.filter(f => f.taskId === t.id).sort((a, b) => (a.status === 'closed') - (b.status === 'closed') || b.since.localeCompare(a.since));
+function followBtn(t) {
+  const n = followsOf(t).length;
+  return n ? `<button class="notebtn fvbtn" data-act="show-follows" data-id="${esc(t.id)}" title="ดูเรื่องที่ประสานเกี่ยวกับงานนี้">🤝 ดูประสานงาน (${n})</button>` : '';
+}
+function showFollows(taskId) {
+  const t = byId('tasks', taskId); if (!t) return;
+  const fs = followsOf(t);
+  ed = null; dlg.dataset.view = 'follows'; dlg.dataset.task = taskId;
+  const card = f => {
+    const who = [pname(f.contactId), f.dept].filter(Boolean).join(' · ');
+    const logs = f.log.filter(l => l.text || l.ev.length).slice().reverse();
+    return `<section class="fs fv"><h3><span aria-hidden="true">🤝</span> ${esc(f.topic)} <span class="pill">${FSTATUS[f.status]}</span></h3>
+    <p class="meta">${who ? `<span>กับ ${esc(who)}</span> ` : ''}<span>${esc(f.channel)}</span> <span>เริ่ม ${fmt(f.since)}</span>${f.status !== 'closed' && f.nextDate ? ` <span class="${f.nextDate < today() ? 'late' : ''}">นัดติดตาม ${fmt(f.nextDate)}</span>` : ''}${f.status === 'closed' && f.closedAt ? ` <span>จบเมื่อ ${fmt(f.closedAt)}</span>` : ''}</p>
+    ${logs.length ? `<div class="list">${logs.slice(0, 4).map(l => `<div class="row"><div class="grow lg" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${l.text ? rich(autoFmt(l.text)) : ''}${evList(l.ev)}</div></div>`).join('')}</div>${logs.length > 4 ? `<p class="meta">แสดง 4 ครั้งล่าสุด จากทั้งหมด ${logs.length} ครั้ง — กด “เปิดรายละเอียด” เพื่อดูครบ</p>` : ''}` : '<p class="meta">ยังไม่มีบันทึกการคุย</p>'}
+    <p><button data-act="open" data-type="follow" data-id="${esc(f.id)}">เปิดรายละเอียด</button></p></section>`;
+  };
+  dlg.innerHTML = `<div class="dh"><h2>🤝 ประสานงานของงานนี้</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db"><p>งาน: <strong>${esc(t.title)}</strong>${ownerName(t) ? ` <span class="meta">· ผู้ทำ ${esc(ownerName(t))}</span>` : ''}</p>${fs.map(card).join('')}</div>
+  <div class="df"><span class="sp"></span><button data-act="close">ปิด</button></div>`;
+  if (!dlg.open) dlg.showModal();
+}
+Object.assign(certActs, {'show-follows': el => showFollows(el.dataset.id)});
 /* ---------- แจ้งในแอป ---------- */
 /* kind: ok = สำเร็จ · err = ผิดพลาด · busy = กำลังทำ (มี spinner ไม่หายเอง ปิดด้วย box.remove()) · ไม่ระบุ = แจ้งทั่วไป */
 const TOAST_ICON = {ok:'✓', err:'!', busy:'', info:'i'};
@@ -3500,10 +3611,22 @@ const ACT = {
     spin(el, b).then(failed => { if (failed) return; if (ed && ed.d.id === rec.id) closeEditor(true); render(); toast(msg, null, null, 'ok'); });
   },
   delete: el => { const {type, d} = ed; remove(COLL[type], d.id, el, () => closeEditor(true)); },
-  'del-item': el => { ed.d[el.dataset.list].splice(Number(el.dataset.i), 1); redraw(); },
+  'del-item': el => { const [gone] = ed.d[el.dataset.list].splice(Number(el.dataset.i), 1); if (el.dataset.list === 'log' && gone?.ev?.length) evRemoveFiles(gone.ev); redraw(); },
   'add-check': () => { flushOne('newCheck'); refocus('[data-f=newCheck]'); },
+  'ev-pick': () => dlg.querySelector('[data-evfile]')?.click(),
+  'ev-form': el => { ed.d.evForm = el.dataset.k || ''; ed.d.evName = ed.d.evUrl = ''; redraw(); if (ed.d.evForm) refocus('[data-f=evName]'); },
+  'ev-add': () => {
+    const d = ed.d, name = d.evName.trim(), url = d.evUrl.trim();
+    if (!name) return refocus('[data-f=evName]');
+    if (d.evForm === 'link' && !/^https?:\/\/\S+$/i.test(url)) { toast('ลิงก์ต้องขึ้นต้นด้วย https:// หรือ http://'); return refocus('[data-f=evUrl]'); }
+    if (d.newEv.length >= 12) return toast('แนบหลักฐานได้ครั้งละไม่เกิน 12 รายการ');
+    d.newEv.push(d.evForm === 'link' ? {id:uid(), k:'link', name, url} : {id:uid(), k:'info', name, note:url.slice(0, 300)});
+    d.evForm = d.evName = d.evUrl = ''; redraw();
+  },
+  'ev-del': el => { const [e] = ed.d.newEv.splice(Number(el.dataset.i), 1); if (e?.path) evRemoveFiles([e]); redraw(); },
+  'ev-open': el => evOpen(el.dataset.path),
   'add-log': () => {
-    if (ed.type === 'follow') { const d = ed.d; if (!d.newLog.text.trim()) return refocus('[data-f="newLog.text"]'); flush('follow', d); redraw(); }
+    if (ed.type === 'follow') { const d = ed.d; if (d.evBusy) return toast('รอให้อัปโหลดไฟล์เสร็จก่อน'); if (!d.newLog.text.trim() && !d.newEv.length) return refocus('[data-f="newLog.text"]'); flush('follow', d); redraw(); }
     else { flushOne('newLog'); refocus('[data-f=newLog]'); }
   },
   'add-name': () => { const n = ed.d.newName.trim(); if (n && !ed.d.names.includes(n)) ed.d.names.push(n); ed.d.newName = ''; redraw(); refocus('[data-f=newName]'); },
@@ -3608,7 +3731,7 @@ function flushOne(key) {
 
 /* ---------- เหตุการณ์ ---------- */
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
-const MUTATING = new Set(['new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
+const MUTATING = new Set(['ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
   'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
   'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del']);
 Object.assign(ACT, certActs);
@@ -3635,6 +3758,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.hasAttribute?.('data-nodue')) { onNoDue(el); return; }
+  if (el.hasAttribute?.('data-evfile')) { evUpload(el); return; }
   if (el.id === 'file') { if (el.files[0]) importJSON(el.files[0]); el.value = ''; return; }
   if (el.dataset.set) {
     const key = el.dataset.set;
@@ -3710,7 +3834,7 @@ document.addEventListener('change', e => {
     const t = byId('tasks', el.dataset.done);
     setStatus(t, el.checked ? 'done' : 'todo'); save(); render();
     done(el.checked ? `ทำเครื่องหมาย${quoted('tasks', t)} ว่าเสร็จแล้ว` : `เปลี่ยน${quoted('tasks', t)} กลับเป็นยังไม่เสร็จ`);
-    if (dlg.open && !ed) dlg.dataset.view === 'alerts' ? showAlerts() : dlg.dataset.view === 'summary' ? showMeetingSummary(dlg.dataset.meeting) : showPerson(dlg.dataset.person);
+    if (dlg.open && !ed) dlg.dataset.view === 'follows' ? showFollows(dlg.dataset.task) : dlg.dataset.view === 'alerts' ? showAlerts() : dlg.dataset.view === 'summary' ? showMeetingSummary(dlg.dataset.meeting) : showPerson(dlg.dataset.person);
     else if (ed?.type === 'task' && ed.d.id === t.id) { ed.d.status = t.status; drawEditor(); }
     return;
   }
