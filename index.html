@@ -361,7 +361,7 @@ label.scope{display:inline-flex;gap:6px;align-items:center;margin-inline-start:1
 .cert-ctl details{margin-top:8px}.cert-ctl summary{cursor:pointer;font-weight:600}
 .cert-doc{background:#fff;color:#000;max-inline-size:210mm;margin-inline:auto;padding:var(--pt,25mm) 20mm 20mm 30mm;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);font-family:var(--cf,inherit);font-size:var(--cb,11pt);line-height:1.5}
 .cert-doc h1{font-size:calc(var(--cb,11pt)*1.455);text-align:center;margin:0 0 2pt;color:#000}
-.cert-doc h2{font-size:calc(var(--cb,11pt)*1.091);margin:14pt 0 5pt;color:#000}
+.cert-doc h2{break-after:avoid;page-break-after:avoid;font-size:calc(var(--cb,11pt)*1.091);margin:14pt 0 5pt;color:#000}
 .cert-doc p{margin:0}.ct-org{text-align:center;font-weight:600}.ct-period{text-align:center;margin-bottom:8pt}
 .ct-who{margin-bottom:4pt}.ct-sum{margin:6pt 0 2pt;padding:5pt 8pt;border:1px solid #000;border-radius:3px}
 .dots{display:inline-block;min-inline-size:3rem;border-bottom:1px dotted #000;text-align:center;padding-inline:4pt}
@@ -442,7 +442,7 @@ ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3
 /* ไทม์ไลน์: กรอบนอก + เส้นตารางสีดำทุกช่อง */
 .ctl{position:relative;font-size:calc(var(--cb,11pt)*0.864);margin-top:4pt}
 .ctl-r{position:relative;z-index:1;display:grid;grid-template-columns:34% 1fr calc(var(--cb,11pt)*7.6);align-items:center;min-block-size:calc(var(--cb,11pt)*1.45);break-inside:avoid}
-.ctl-tb{inline-size:100%;border-collapse:collapse;table-layout:fixed}.ctl-tb td{padding:0;border:1px solid #000}.ctl-tb thead{display:table-header-group}.ctl-tb tr{break-inside:avoid}
+.ctl-tb{inline-size:100%;border-collapse:collapse;table-layout:fixed}.ctl-tb td{padding:0;border:1px solid #000}.ctl-tb thead{display:table-header-group;break-after:avoid}.ctl-tb tr{break-inside:avoid}.ctl-tb tbody tr:nth-child(-n+2){break-after:avoid}
 .ctl-n{padding:1pt 6pt 1pt 5pt;line-height:1.25;overflow-wrap:anywhere}.ctl-n .sub{display:block;font-size:calc(var(--cb,11pt)*0.773);color:#333}
 .ctl-t{position:relative;block-size:calc(var(--cb,11pt)*1.65);border-inline:1px solid #000;background:var(--gl,none);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .ctl.nodur .ctl-r{grid-template-columns:34% 1fr}.ctl.nodur .ctl-plot{inset-inline-end:0}.ctl.nodur .ctl-d{display:none}
