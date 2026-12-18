@@ -1890,7 +1890,7 @@ function certTimeline(D, tl, opt) {
   const body = grp('งาน', T) + grp('ประสานงาน', F) + grp('อบรม / สัมมนา', R) + grp('ประชุม', M);
   if (!body) return '';
   const tk = ctTicks(from, to);
-  const ax = `<div class="ctl-r ctl-ax"><div class="ctl-n"></div><div class="ctl-t">${tk.map(([d, l]) => `<span style="inset-inline-start:${pc(d).toFixed(2)}%">${esc(l)}</span>`).join('')}</div><div class="ctl-d"></div></div>`;
+  const ax = `<div class="ctl-r ctl-ax"><div class="ctl-n"></div><div class="ctl-t">${tk.map(([d, l]) => { const x = pc(d); return `<span style="inset-inline-start:${x.toFixed(2)}%">${esc(x > 85 && /^\d+ \S/.test(l) ? l.split(' ')[0] : l)}</span>`; }).join('')}</div><div class="ctl-d"></div></div>`;
   /* เส้นแบ่งช่วงวันวาดเป็นพื้นหลังของแต่ละแถว (ไม่ใช้เส้นยาวทั้งก้อน) เพื่อไม่ให้เส้นค้างกลางหน้าว่างเมื่อตารางข้ามหน้า */
   const gl = tk.map(([d]) => `linear-gradient(#999,#999) ${pc(d).toFixed(2)}% 0/1px 100% no-repeat`).join(',') || 'none';
   return `<section class="ct-sec"><h2>ไทม์ไลน์ระยะเวลาปฏิบัติงาน</h2>
