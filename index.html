@@ -3204,6 +3204,7 @@ function certPanel() {
   if (!SUPA || !SH || SH.state !== 'ready' || (!teamUser() && SP.role !== 'admin')) return '';
   const me = myId(), who = certWho(), people = teamPeople(), list = db.certs.slice().sort((a, b) => (b.sentAt || '').localeCompare(a.sentAt || ''));
   const mine = list.filter(c => c.by === me), toDo = list.filter(canApprove), decided = list.filter(c => c.by !== me && c.status !== 'pending'), D = certData();
+  if (teamUser()) tnMark(mine.filter(c => c.status !== 'pending').map(c => 'c' + c.id + c.status)); /* เปิดหน้ารายงานรับรองแล้ว = เห็นผลแล้ว แจ้งเตือนหาย */
   const pick = SP.role !== 'member' && people.length ? `<label class="f"><span>รายงานของใคร</span><select data-cert="who">
     ${people.map(p => `<option value="${esc(p.id)}" ${who === p.id ? 'selected' : ''}>${esc(p.name)}${p.id === me ? ' (ฉัน)' : ''}</option>`).join('')}<option value="__all" ${who === '' ? 'selected' : ''}>ทั้งทีม (รวมทุกคน)</option></select></label>` : '';
   const row = c => `<div class="row"><span aria-hidden="true">${c.status === 'ok' ? '✅' : c.status === 'no' ? '❌' : '⏳'}</span><div class="grow" style="cursor:auto"><strong>${esc(c.name || accName(c.by) || 'ไม่ระบุชื่อ')}</strong>
@@ -3213,7 +3214,8 @@ function certPanel() {
     <span class="acts"><button data-act="cert-open" data-id="${esc(c.id)}">ดูรายงาน</button>
     ${canApprove(c) ? `<input type="text" data-ccomment="${esc(c.id)}" placeholder="ความเห็น (ไม่บังคับ)" maxlength="300" aria-label="ความเห็นของผู้รับรอง" style="width:11rem">
       <button class="primary" data-act="cert-ok" data-id="${esc(c.id)}">✓ รับรอง</button><button class="danger" data-act="cert-no" data-id="${esc(c.id)}">ไม่รับรอง</button>` : ''}
-    ${c.by === me && c.status === 'pending' ? `<button data-act="cert-del" data-id="${esc(c.id)}">ถอนคืน</button>` : ''}</span></div>`;
+    ${c.by === me && c.status === 'pending' ? `<button data-act="cert-del" data-id="${esc(c.id)}">ถอนคืน</button>` : ''}
+    ${SP.role === 'admin' ? `<button class="danger" data-act="cert-del-admin" data-id="${esc(c.id)}">🗑 ลบ</button>` : ''}</span></div>`;
   return `<section class="cert-ctl no-print"><h2>การรับรองในระบบ</h2>${pick}
     ${who && who === me && teamUser() ? `<p class="meta">ช่วง ${fmt(D.from)} – ${fmt(D.to)} · เสร็จ ${D.done.length} · ค้าง ${D.open.length} · ประชุม ${D.meets.length} · อบรม ${D.trains.length}</p>
       <label class="f"><span>หมายเหตุถึงผู้รับรอง (ไม่บังคับ)</span><input type="text" data-cnote value="${esc(cert.note || '')}" maxlength="300"></label>
@@ -3242,6 +3244,16 @@ const certActs = {
   },
   'cert-ok': el => certDecide(el, 'ok'),
   'cert-no': el => certDecide(el, 'no'),
+  'cert-del-admin': el => {
+    const c = byId('certs', el.dataset.id);
+    if (!c || SP.role !== 'admin') return fail('เฉพาะผู้ดูแลระบบเท่านั้นที่ลบรายงานได้');
+    const doDel = () => {
+      db.certs.splice(db.certs.indexOf(c), 1);
+      if (cert.certId === c.id) cert.certId = '';
+      save(); render(); done(`ลบรายงานของ ${c.name || accName(c.by) || 'ลูกทีม'} แล้ว`);
+    };
+    if (confirmSync(`ลบรายงานของ ${c.name || accName(c.by) || 'ลูกทีม'} (${fmt(c.from)} – ${fmt(c.to)}) ที่${CERT_ST[c.status]}?\nลบแล้วย้อนกลับไม่ได้ ลูกทีมจะเห็นว่ารายงานหายไป`, doDel)) doDel();
+  },
   'cert-del': el => {
     const c = byId('certs', el.dataset.id);
     if (!c || c.by !== myId() || c.status !== 'pending') return;
