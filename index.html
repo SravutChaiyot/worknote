@@ -1396,7 +1396,7 @@ function viewToday() {
   const stat = (n, label, cls = '') => `<div class="tile stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
   return `<div class="bento">
   <div class="tile dayhead hero" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>${holidayLine(t)}
-    <form class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button class="primary">เพิ่มงาน</button></form></div>
+    <div class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button type="button" class="primary" data-act="quick-add">เพิ่มงาน</button></div></div>
   ${stat(late.length, 'งานเลยกำหนด', late.length ? 'bad' : '')}${stat(now.length, 'ครบกำหนดวันนี้')}${stat(meets.length, 'ประชุมวันนี้')}${stat(follows.length, 'ต้องติดตาม')}
   ${late.length ? tile('เลยกำหนด', late.length, `<p class="bulk"><button data-act="postpone-late">📅 เลื่อนทั้งหมด ${late.length} งาน…</button></p>` + list(late.map(taskRow)), 'danger', 'late') : ''}
   ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
@@ -3731,7 +3731,7 @@ function flushOne(key) {
 
 /* ---------- เหตุการณ์ ---------- */
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
-const MUTATING = new Set(['ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
+const MUTATING = new Set(['quick-add','ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
   'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
   'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del']);
 Object.assign(ACT, certActs);
@@ -3839,17 +3839,23 @@ document.addEventListener('change', e => {
     return;
   }
 });
-document.addEventListener('submit', e => {
-  e.preventDefault();
-  if (e.target.id !== 'quick' || locked()) return;
-  const title = e.target.title.value.trim();
-  if (!title) return;
+/* เพิ่มงานด่วน: ไม่ใช้ <form> เพราะหน้าเว็บที่ฝังใน artifact (sandbox) ห้ามส่งฟอร์ม ทำให้กดแล้วเงียบ */
+function quickAdd() {
+  if (locked()) return;
+  const inp = $('#quick input');
+  const title = inp ? inp.value.trim() : '';
+  if (!title) { inp?.focus(); return; }
   const t = NORM.tasks({title, due:today(), received:today()});
   db.tasks.push(t);
   save(); render(); $('#quick input').focus();
   spin($('#quick button'), pendingBatch());
   done(`เพิ่ม${quoted('tasks', t)} แล้ว`);
+}
+document.addEventListener('submit', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing && e.target.closest?.('#quick')) { e.preventDefault(); quickAdd(); }
 });
+ACT['quick-add'] = quickAdd;
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if ($('#cfm')?.open) return;
