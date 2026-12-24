@@ -595,7 +595,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '24/12/2569 20:27'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '24/12/2569 21:00'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -772,6 +772,7 @@ function alerts() {
     else add(trainLevel(t), 'training', t, t.date, t.title);
   });
   if (typeof teamAlerts === 'function') out.push(...teamAlerts());
+  if (typeof folioAlerts === 'function') out.push(...folioAlerts());
   return out.sort((a,b) => a.date.localeCompare(b.date));
 }
 const LEVELS = {late:'เลยกำหนด', now:'วันนี้', soon:'ใกล้ถึง'};
@@ -1299,8 +1300,8 @@ const HELP = {
       'เลือก “ปี” ที่ตัวกรองเพื่อดูชั่วโมงและคะแนนสะสมของปีนั้น และตั้ง “เป้าหมายชั่วโมงต่อปี” เพื่อดูความคืบหน้า'],
     tips:['นับชั่วโมงและคะแนนเฉพาะรายการที่สถานะ “เข้าร่วมแล้ว”', 'อบรมแสดงในปฏิทินเป็นสีชมพู ลากไปวางวันอื่นเพื่อเลื่อน อบรมหลายวันจะเลื่อนทั้งช่วงให้', 'สรุปค่าลงทะเบียนแสดงเฉพาะผู้ดูแล']},
   folio: {icon:'🗂️', name:'แฟ้มผลงาน', what:'รวมประวัติ ผลงานเด่น อบรม ตัวชี้วัด สมรรถนะ และแผนพัฒนาของแต่ละคนไว้ในแฟ้มเดียว ใช้ประเมินรอบ เลื่อนตำแหน่ง ต่อสัญญา หรือรับการตรวจคุณภาพได้',
-    steps:['เลือกรอบประเมินด้านบน แล้วกรอกทีละแท็บ ระบบบันทึกให้เองเมื่อออกจากช่อง แท็บที่ครบแล้วจะมี ✓', 'แท็บ “ผลงานเด่น” กด “+ ใส่ในแฟ้ม” ที่งานที่เสร็จแล้ว ชื่องานและผลที่ได้มาจากสมุดงาน ไม่ต้องพิมพ์ซ้ำ', 'แท็บ “ตัวชี้วัดและสมรรถนะ” ใส่น้ำหนักให้รวมได้ 100 แล้วประเมินตนเอง', 'หัวหน้าเลือกชื่อลูกทีม ให้คะแนนในแท็บเดียวกัน แล้วกด “ยืนยันผลประเมิน” ลูกทีมจึงจะเห็นคะแนน', 'กด “จัดชุดและพิมพ์” เลือกว่าจะใช้ทำอะไร ระบบเลือกหัวข้อให้ และปรับเองได้'],
-    tips:['เห็นแฟ้มได้เฉพาะเจ้าของ หัวหน้า และผู้ดูแล', 'ไม่ควรใส่เลขบัตรประชาชนหรือข้อมูลผู้ป่วยในแฟ้มและไฟล์แนบ']},
+    steps:['เลือกรอบประเมินด้านบน แล้วกรอกทีละแท็บ ระบบบันทึกให้เองเมื่อออกจากช่อง แท็บที่ครบแล้วจะมี ✓', 'แท็บ “ผลงานเด่น” กด “+ ใส่ในแฟ้ม” ที่งานที่เสร็จแล้ว ชื่องานและผลที่ได้มาจากสมุดงาน ไม่ต้องพิมพ์ซ้ำ', 'แท็บ “ตัวชี้วัดและสมรรถนะ” ใส่น้ำหนักให้รวมได้ 100 แล้วประเมินตนเอง', 'กรอกเสร็จแล้วกด “ส่งให้ประเมิน” หัวหน้าจะเห็นในกระดิ่ง ถ้าต้องแก้ให้กด “ถอนกลับมาแก้”', 'หัวหน้าเลือกชื่อลูกทีม ให้คะแนนในแท็บเดียวกัน แล้วกด “ยืนยันผลประเมิน” ลูกทีมจึงจะเห็นคะแนน', 'กด “จัดชุดและพิมพ์” เลือกว่าจะใช้ทำอะไร ระบบเลือกหัวข้อให้ และปรับเองได้'],
+    tips:['รอบใหม่ใช้ตัวชี้วัดและแผนที่ยังไม่เสร็จของรอบก่อนได้ ไม่ต้องพิมพ์ใหม่', 'กระดิ่งเตือนก่อนสิ้นรอบ 30 วัน และก่อนใบอนุญาตหมดอายุ 60 วัน', 'เห็นแฟ้มได้เฉพาะเจ้าของ หัวหน้า และผู้ดูแล', 'ไม่ควรใส่เลขบัตรประชาชนหรือข้อมูลผู้ป่วยในแฟ้มและไฟล์แนบ']},
   calendar: {icon:'📅', name:'ปฏิทิน', what:'ดูงาน ประชุม และเรื่องที่ต้องตามทั้งหมดในมุมมองเดือนหรือสัปดาห์ พร้อมวันหยุดไทยและสากล',
     steps:['กดวันที่ในปฏิทิน แล้วเลือก “+ งาน” หรือ “+ ประชุม” เพื่อเพิ่มในวันนั้น', 'ลากรายการไปวางวันอื่นเพื่อเลื่อนกำหนดได้ทันที (กด “เลิกทำ” ถ้าลากผิด) หรือกดปุ่ม 📅 ข้างรายการ (มุมมองสัปดาห์แสดงตลอด มุมมองเดือนแสดงเมื่อเอาเมาส์ชี้) แล้วเลือกวันใหม่', 'บนมือถือกดเลขวันที่เข้ามุมมองวัน แล้วกด “📅 เลื่อน” ที่รายการ', 'ปุ่ม “วันหยุด” ใช้ดูและเพิ่มวันหยุดฉุกเฉินของหน่วยงาน เช่น ปิดทำการ'],
     tips:['วันหยุดแสดงเป็นสีแดงอ่อน ถ้าตั้งกำหนดส่งตรงวันหยุดจะมีคำเตือน']},
@@ -1382,7 +1383,7 @@ const navMini = () => { try { return localStorage.getItem('worknote.nav') === 'm
 function renderNav() {
   const all = alerts(), count = fn => all.filter(fn).length;
   const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => a.type === 'task' || a.type === 'tnote'), follows: count(a => a.type === 'follow'),
-    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote'].includes(a.type)), notes: RO || teamUser() ? 0 : openNotes()};
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote', 'folio'].includes(a.type)), folio: count(a => a.type === 'folio'), notes: RO || teamUser() ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
   const mini = navMini();
@@ -2407,7 +2408,7 @@ function showAlerts() {
   ed = null;
   dlg.dataset.view = 'alerts';
   const all = alerts();
-  const row = a => (a.type === 'cert' || a.type === 'certres' || a.type === 'tnote') ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
+  const row = a => a.type === 'folio' ? folioAlertRow(a) : (a.type === 'cert' || a.type === 'certres' || a.type === 'tnote') ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
   const groups = Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
   dlg.innerHTML = `<div class="dh"><h2>🔔 การแจ้งเตือน</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db">${groups || empty('ไม่มีเรื่องใกล้ครบกำหนด')}</div>
@@ -3170,7 +3171,7 @@ const foRows = (v, n, f) => objs(v).slice(0, n).map(x => ({id:str(x.id) || uid()
 const foS = (v, n = 160) => str(v).slice(0, n), foL = v => pick(Number(v), [1, 2, 3, 4, 5], 0);
 const foKpis = v => foRows(v, 15, x => ({name:foS(x.name, 200), target:foS(x.target, 300), weight:Math.min(100, num(x.weight, 100)) || 0, result:foS(x.result, 500), self:foL(x.self)}));
 const foMap = v => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {}).slice(0, 30).map(([k, n]) => [k, foL(n)]).filter(x => x[1]));
-NORM.folios = r => r.kind === 'c' ? {id:str(r.id) || uid(), kind:'c', cyc:foS(r.cyc, 6), kpis:foKpis(r.kpis),
+NORM.folios = r => r.kind === 'c' ? {id:str(r.id) || uid(), kind:'c', cyc:foS(r.cyc, 6), ready:dstr(r.ready), kpis:foKpis(r.kpis),
     comp:Object.fromEntries(FO_COMP.filter(c => r.comp?.[c[0]]).map(c => [c[0], {self:foL(r.comp[c[0]].self), note:foS(r.comp[c[0]].note, 400)}])),
     idp:foRows(r.idp, 15, x => ({topic:foS(x.topic), why:foS(x.why, 300), how:pick(x.how, FO_HOW, ''), when:foS(x.when), goal:foS(x.goal, 300), result:foS(x.result, 500), status:pick(x.status, Object.keys(FO_IDP), 'plan')}))}
   : {id:str(r.id) || uid(), kind:'p', emp:pick(r.emp, Object.keys(FO_EMP), ''), wk:Math.min(100, num(r.wk ?? 70, 100)) || 0, start:dstr(r.start), unit:foS(r.unit), duties:foS(r.duties, 1500),
@@ -3722,14 +3723,14 @@ const foViews = {
       dis ? '' : '<button data-act="go" data-to="training">ไปหน้าอบรม</button>');
   },
   score(w, p, dis, c) {
-    const y = foC(w, c), e = foE(w, c), canE = foCanEval(w), fin = e.status === 'final', lock = dis || fin, see = canE || fin, wk = foWeight(p);
+    const y = foC(w, c), e = foE(w, c), canE = foCanEval(w), fin = e.status === 'final', lock = dis || fin || !!y.ready, see = canE || fin, wk = foWeight(p);
     const lv = Object.entries(FO_LEVEL).sort((x, z) => z[0] - x[0]);
     const pickL = (label, path, v, d) => foIn(label, path, v, {opts:[['', 'เลือกระดับ'], ...lv.filter(x => x[0])], dis:d});
     const kp = fin && e.snap.length ? e.snap : y.kpis;
     return (fin ? `<div class="banner ok-b"><span>✅ ${esc(e.approver || 'ผู้บังคับบัญชา')} ยืนยันผลประเมินแล้วเมื่อ ${fmt(e.at)} ตัวชี้วัดและคะแนนของรอบนี้จึงแก้ไขไม่ได้</span>${canE ? '<button data-act="fo-reopen">ปลดล็อกเพื่อแก้</button>' : ''}</div>` : '')
     + foBox('ตัวชี้วัดผลงาน', `น้ำหนักรวมต้องได้ 100 · ตอนนี้ <b data-out="sum">${foKpiSum(kp)}</b>`, kp.map(k => `<div class="fo-item"><div class="fo-row w2">${foIn('ตัวชี้วัด / งานที่ตกลงกัน', `C|kpis|${k.id}|name`, k.name, {dis:lock, max:200})}${foIn('น้ำหนัก', `C|kpis|${k.id}|weight`, k.weight || '', {type:'number', attr:'min="0" max="100" inputmode="decimal"', dis:lock})}</div>
         <div class="g2">${foIn('ค่าเป้าหมาย', `C|kpis|${k.id}|target`, k.target, {rows:2, max:300, dis:lock})}${foIn('ผลที่ทำได้', `C|kpis|${k.id}|result`, k.result, {rows:2, max:500, dis:lock})}</div>
-        <div class="g2">${pickL('ประเมินตนเอง', `C|kpis|${k.id}|self`, k.self, lock)}${see ? pickL('ผู้บังคับบัญชาให้', `E|kpi|${k.id}`, e.kpi[k.id], !canE || fin) : ''}</div>${foDel('kpis', k.id, lock, 'ตัวชี้วัด') ? `<p class="fo-act">${foDel('kpis', k.id, lock, 'ตัวชี้วัด')}</p>` : ''}</div>`).join('') || foNone('ยังไม่มีตัวชี้วัด เริ่มจากงานหลัก 3–5 ข้อที่ตกลงกับหัวหน้า'), foAdd('kpis', 'เพิ่มตัวชี้วัด', lock))
+        <div class="g2">${pickL('ประเมินตนเอง', `C|kpis|${k.id}|self`, k.self, lock)}${see ? pickL('ผู้บังคับบัญชาให้', `E|kpi|${k.id}`, e.kpi[k.id], !canE || fin) : ''}</div>${foDel('kpis', k.id, lock, 'ตัวชี้วัด') ? `<p class="fo-act">${foDel('kpis', k.id, lock, 'ตัวชี้วัด')}</p>` : ''}</div>`).join('') || foNone('ยังไม่มีตัวชี้วัด เริ่มจากงานหลัก 3–5 ข้อที่ตกลงกับหัวหน้า'), (lock || y.kpis.length || !foPrev(w, c, 'kpis').length ? '' : '<button data-act="fo-copy" data-list="kpis">ใช้ตัวชี้วัดของรอบก่อน</button> ') + foAdd('kpis', 'เพิ่มตัวชี้วัด', lock))
     + foBox('สมรรถนะหลัก 5 ด้าน', '', FO_COMP.map(([k, n, d]) => `<div class="fo-item"><div class="fo-ttl"><b>${n}</b><br><span class="meta">${d}</span></div><div class="g2">${pickL('ประเมินตนเอง', `C|comp|${k}|self`, y.comp[k]?.self, lock)}${see ? pickL('ผู้บังคับบัญชาให้', `E|comp|${k}`, e.comp[k], !canE || fin) : ''}</div>${foIn('ตัวอย่างพฤติกรรมที่แสดงออก', `C|comp|${k}|note`, y.comp[k]?.note || '', {rows:2, max:400, dis:lock})}</div>`).join(''))
     + foBox('สรุปคะแนน', p.emp ? `สัดส่วน ${FO_EMP[p.emp][0]}: ผลงาน ${wk} · สมรรถนะ ${100 - wk}` : 'เลือกประเภทบุคลากรในแท็บประวัติก่อน เพื่อใช้สัดส่วนที่ถูกต้อง',
         `${p.emp === 'other' ? `<div class="g3">${foIn('น้ำหนักผลงาน (%)', 'P|wk', p.wk, {type:'number', attr:'min="0" max="100"', dis:lock})}</div>` : ''}<div data-out="score">${foScoreTable(w, c)}</div><p class="meta">คะแนนนี้ใช้เตรียมและคุยกันก่อนประเมิน ผลทางการให้ยึดแบบประเมินและประกาศของหน่วยงาน</p>`)
@@ -3741,7 +3742,7 @@ const foViews = {
     return foBox(`แผนพัฒนาใน${cycName(c)}`, 'เลือกเรื่องที่ช่วยให้งานดีขึ้นจริง 1–3 เรื่องก็พอ', (low.length && !dis ? `<p class="fo-sug"><span class="meta">สมรรถนะที่ได้ระดับ 3 ลงมา กดเพื่อใส่ในแผน</span> ${low.map(x => `<button data-act="fo-sug" data-k="${x[0]}">+ ${x[1]}</button>`).join(' ')}</p>` : '')
       + (y.idp.map(r => `<div class="fo-item"><div class="fo-row w2">${foIn('ความรู้ ทักษะ หรือสมรรถนะที่จะพัฒนา', `C|idp|${r.id}|topic`, r.topic, {dis})}${foIn('สถานะ', `C|idp|${r.id}|status`, r.status, {opts:Object.entries(FO_IDP), dis})}</div>
         <div class="g3">${foIn('เหตุผล', `C|idp|${r.id}|why`, r.why, {rows:2, max:300, dis})}${foIn('วิธีพัฒนา', `C|idp|${r.id}|how`, r.how, {opts:[['', 'เลือกวิธี'], ...FO_HOW.map(x => [x, x])], dis})}${foIn('ช่วงเวลา', `C|idp|${r.id}|when`, r.when, {ph:'เช่น ม.ค.–มี.ค. 2570', dis})}</div>
-        <div class="g2">${foIn('ตัวชี้วัดความสำเร็จ', `C|idp|${r.id}|goal`, r.goal, {rows:2, max:300, dis})}${foIn('ผลการพัฒนา', `C|idp|${r.id}|result`, r.result, {rows:2, max:500, dis})}</div>${dis ? '' : `<p class="fo-act">${foDel('idp', r.id, dis, 'แผนพัฒนา')}</p>`}</div>`).join('') || foNone('ยังไม่มีแผนพัฒนา')), foAdd('idp', 'เพิ่มเรื่องที่จะพัฒนา', dis));
+        <div class="g2">${foIn('ตัวชี้วัดความสำเร็จ', `C|idp|${r.id}|goal`, r.goal, {rows:2, max:300, dis})}${foIn('ผลการพัฒนา', `C|idp|${r.id}|result`, r.result, {rows:2, max:500, dis})}</div>${dis ? '' : `<p class="fo-act">${foDel('idp', r.id, dis, 'แผนพัฒนา')}</p>`}</div>`).join('') || foNone('ยังไม่มีแผนพัฒนา')), (dis || !foPrev(w, c, 'idp').length ? '' : `<button data-act="fo-copy" data-list="idp">ทำแผนรอบก่อนต่อ (${foPrev(w, c, 'idp').length})</button> `) + foAdd('idp', 'เพิ่มเรื่องที่จะพัฒนา', dis));
   }
 };
 const foLic = r => { if (!r.to) return ''; const n = diffDays(today(), r.to); return n < 0 ? `<p class="late">หมดอายุแล้วเมื่อ ${fmt(r.to)}</p>` : n <= 90 ? `<p class="nores">จะหมดอายุใน ${n} วัน</p>` : ''; };
@@ -3761,20 +3762,57 @@ function viewFolio() {
   if (!w) return `<div class="head"><h1>แฟ้มผลงานของทีม</h1></div>${sel}${foTeam(ps, c)}`;
   const p = foP(w), ro = !foMine() || locked(), ok = foDone(w, c), nm = foPerson(w).name;
   if (fo.print) return foPrintView(w, c, sel);
+  if (SUPA && foMine() && fo.tab === 'score' && foFinal(w, c)) tnMark([foSeen(foE(w, c))]);
   return `<div class="head"><h1>${foMine() ? 'แฟ้มผลงานของฉัน' : 'แฟ้มผลงานของ ' + esc(nm)}</h1><button class="primary" data-act="fo-print">🖨️ จัดชุดและพิมพ์</button></div>${sel}
   ${ro ? '<p class="meta">แฟ้มนี้เจ้าของเป็นผู้กรอก คุณอ่านได้และให้คะแนนได้ในแท็บตัวชี้วัดและสมรรถนะ</p>' : ''}
   <div class="fo-tabs" role="tablist">${FO_TABS.map(([k, n]) => `<button role="tab" aria-selected="${fo.tab === k}" class="${fo.tab === k ? 'on' : ''}" data-act="fo-tab" data-k="${k}">${n} <span class="fo-ok" data-mark="${k}">${ok[k] ? '✓' : ''}</span></button>`).join('')}</div>
   <p class="meta fo-st"><span data-out="left">${foLeft(ok)}</span> <span id="fo-saved" role="status"></span></p>
-  ${foViews[fo.tab](w, p, ro, c)}`;
+  ${foReady(w, c)}${foViews[fo.tab](w, p, ro, c)}`;
 }
 const foLeft = ok => { const l = FO_TABS.filter(t => !ok[t[0]]).map(t => t[1]); return l.length ? `ยังไม่ครบ: ${l.join(' · ')}` : 'ครบทุกหัวข้อแล้ว พร้อมพิมพ์'; };
 function foTeam(ps, c) {
   const [fa, fb] = cycFY(c), [a, b] = cycRange(c);
   const rows = ps.map(p => { const ok = foDone(p.id, c), n = Object.values(ok).filter(Boolean).length, tr = foTrains(p.id, fa, fb), y = foC(p.id, c), e = foE(p.id, c), t = foBoss(foP(p.id), y, e).total;
-    const st = e.status === 'final' ? `ยืนยันแล้ว ${t === null ? '' : t}` : Object.keys(e.kpi).length || Object.keys(e.comp).length ? 'ให้คะแนนอยู่' : 'ยังไม่ประเมิน';
+    const st = e.status === 'final' ? `ยืนยันแล้ว ${t === null ? '' : t}` : Object.keys(e.kpi).length || Object.keys(e.comp).length ? 'ให้คะแนนอยู่' : y.ready ? `<b>รอประเมิน</b> <span class="meta">ส่งเมื่อ ${fmt(y.ready)}</span>` : 'ยังไม่ส่ง';
     return `<tr><th scope="row"><button class="link" data-act="fo-open" data-id="${esc(p.id)}">${esc(p.name)}</button><br><span class="meta">${esc(p.duty || '')}</span></th><td><span class="bar"><i style="width:${n * 20}%"></i></span>${n}/5</td><td>${foWork(foP(p.id), a, b).length}</td><td>${foHours(tr)}</td><td>${y.idp.filter(i => i.status === 'done').length}/${y.idp.filter(i => i.topic.trim()).length}</td><td>${p.id === myId() ? 'ผู้ดูแลเป็นผู้ประเมิน' : st}</td></tr>`; });
   return `<div class="tile fo-scroll"><table class="fo-tb team"><thead><tr><th>ชื่อ</th><th>ความครบถ้วน</th><th>ผลงานเด่น</th><th>อบรมทั้งปีงบ (ชม.)</th><th>แผนพัฒนาที่เสร็จ</th><th>ผลประเมิน</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p class="meta">กดชื่อเพื่อเปิดแฟ้มและให้คะแนน</p>`;
 }
+
+/* ส่งให้ประเมิน: ล็อกตัวชี้วัดและคะแนนตนเองไว้ ไม่ให้เปลี่ยนระหว่างหัวหน้าให้คะแนน · ถอนกลับมาแก้ได้จนกว่าจะยืนยันผล */
+const foJudge = w => accOf(w)?.role === 'supervisor' ? 'ผู้ดูแล' : accName(accOf(w)?.boss) || 'หัวหน้า';
+function foReady(w, c) {
+  const y = foC(w, c); if (!SUPA || !teamUser() || foFinal(w, c)) return '';
+  if (y.ready) return `<div class="banner ok-b"><span>📨 ${foMine() ? `ส่งให้${esc(foJudge(w))}ประเมินแล้วเมื่อ ${fmt(y.ready)} ระหว่างนี้ตัวชี้วัดและสมรรถนะแก้ไม่ได้` : `ส่งมาให้ประเมินเมื่อ ${fmt(y.ready)}`}</span>${foMine() ? '<button data-act="fo-unready">ถอนกลับมาแก้</button>' : fo.tab !== 'score' && foCanEval(w) ? '<button data-act="fo-tab" data-k="score">ไปให้คะแนน</button>' : ''}</div>`;
+  return foMine() ? `<div class="banner"><span>กรอกเสร็จแล้วส่งให้${esc(foJudge(w))}ประเมินได้เลย</span><button class="primary" data-act="fo-ready">📨 ส่งให้ประเมิน</button></div>` : '<p class="meta">เจ้าของแฟ้มยังไม่ได้ส่งให้ประเมินในรอบนี้</p>';
+}
+/* ของรอบก่อนที่นำมาใช้ต่อได้: ตัวชี้วัดของรอบล่าสุดที่มี · แผนพัฒนาที่ยังไม่เสร็จและยังไม่อยู่ในรอบนี้ */
+function foPrev(w, c, list) {
+  const cur = foC(w, c), pre = `c-${w}-`, old = db.folios.filter(r => r.kind === 'c' && r.id.startsWith(pre) && r.cyc < c && r[list].some(x => (x.name || x.topic || '').trim())).sort((a, b) => b.cyc.localeCompare(a.cyc))[0];
+  if (!old) return [];
+  return list === 'kpis' ? old.kpis.filter(k => k.name.trim()) : old.idp.filter(i => i.topic.trim() && (i.status === 'plan' || i.status === 'doing') && !cur.idp.some(x => x.topic === i.topic));
+}
+
+/* ---------- แจ้งเตือนในกระดิ่ง ---------- */
+const FO_END_DAYS = 30, FO_LIC_DAYS = 60;
+const foSeen = e => `e${e.id}${e.at}${[...Object.values(e.kpi), ...Object.values(e.comp)].join('')}`;
+function folioAlerts() {
+  if (!folioOn() || !db.folios) return [];
+  const out = [], t = today(), me = SUPA ? myId() : 'me', c = cycOf(t), p = byId('folios', 'p-' + me), y = byId('folios', `c-${me}-${c}`);
+  const add = (lv, id, date, title, sub, go) => out.push({lv, type:'folio', rec:{id, sub, go}, date, title});
+  const own = !(SUPA && SP.role === 'admin' && SH.scope);
+  if (own && p) p.lic.filter(l => l.name.trim() && l.to).forEach(l => { const n = diffDays(t, l.to); if (n <= FO_LIC_DAYS) add(n < 0 ? 'late' : n ? 'soon' : 'now', 'l' + l.id, l.to, `${n < 0 ? 'หมดอายุแล้ว' : 'ใกล้หมดอายุ'}: ${l.name}`, `วันหมดอายุ ${fmt(l.to)}`, {who:me, tab:'me'}); });
+  const end = cycRange(c)[1], left = diffDays(t, end), done = own && foFinal(me, c);
+  if (own && left <= FO_END_DAYS && !done && !y?.ready && (teamUser() || p || y)) { const ok = foDone(me, c); if (teamUser() || Object.values(ok).includes(false)) add('soon', 'end' + c, end, `แฟ้มผลงาน${Object.values(ok).includes(false) ? 'ยังไม่ครบ' : 'ยังไม่ได้ส่งให้ประเมิน'}`, `สิ้นรอบ ${fmt(end)} (อีก ${left} วัน)`, {who:me, cyc:c}); }
+  if (!SUPA) return out;
+  if (teamUser()) { const seen = tnSeen(); db.evals.filter(e => e.to === me && e.status === 'final' && !seen.has(foSeen(e))).forEach(e => add('now', e.id, e.at || t, 'หัวหน้ายืนยันผลประเมินของคุณแล้ว', cycName(e.cyc), {who:me, cyc:e.cyc, tab:'score'})); }
+  /* รอฉันประเมิน: หัวหน้า = ลูกทีม · ผู้ดูแล = หัวหน้าทุกทีม (อ่านจากข้อมูลดิบ เพราะหน้าจอแสดงทีละทีม) */
+  const all = SP.role === 'admin' ? (SH.raw.folios || []).map(r => ({id:r.id, ...r.data})) : db.folios;
+  const fin = new Set((SP.role === 'admin' ? (SH.raw.evals || []).map(r => ({id:r.id, ...r.data})) : db.evals).filter(e => e.status === 'final').map(e => e.id));
+  if (isSup() || SP.role === 'admin') all.filter(r => r.kind === 'c' && r.ready && r.by && r.by !== me && r.id === `c-${r.by}-${r.cyc}` && !fin.has(`e-${r.by}-${r.cyc}`) && (isSup() ? accOf(r.by)?.boss === me : accOf(r.by)?.role === 'supervisor'))
+    .forEach(r => add('now', r.id, dstr(r.ready) || t, `แฟ้มรอประเมิน: ${accName(r.by)}`, cycName(r.cyc), {who:r.by, cyc:r.cyc, tab:'score', scope:SP.role === 'admin' ? r.by : ''}));
+  return out;
+}
+const folioAlertRow = a => `<div class="row"><span aria-hidden="true">🗂️</span><button class="grow" data-act="fo-goto" ${Object.entries(a.rec.go).filter(x => x[1]).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><b>${esc(a.title)}</b><span class="meta"><span>${esc(a.rec.sub)}</span></span></button></div>`;
 
 /* ---------- จัดชุดและพิมพ์ ---------- */
 const FO_SEC = {info:'ประวัติและหน้าที่', edu:'การศึกษาและประวัติการทำงาน', lic:'ใบอนุญาต ใบรับรอง และรางวัล', work:'ผลงานเด่น', train:'การอบรม', kpi:'ตัวชี้วัดผลงาน', comp:'สมรรถนะ', idp:'แผนพัฒนารายบุคคล', ev:'รายการหลักฐาน', sign:'ช่องลงชื่อ'};
@@ -3830,7 +3868,8 @@ function foRec(kind) {
   if (!byId(coll, r.id)) db[coll].push(r);
   return byId(coll, r.id);
 }
-const foLockedList = l => l === 'kpis' && foFinal(foWho(), foCyc());
+const foLocked = () => foFinal(foWho(), foCyc()) || !!foC(foWho(), foCyc()).ready;
+const foLockedList = l => l === 'kpis' && foLocked();
 function foSaved() {
   save(); const b = pendingBatch(), show = () => { const s = $('#fo-saved'); if (s) s.textContent = `· บันทึกแล้ว ${nowTime()} น.`; };
   if (b) b.then(f => { if (!f) show(); }); else show();
@@ -3840,7 +3879,7 @@ function foSaved() {
 }
 function foSet(el) {
   const [kind, list, id, f] = el.dataset.fo.split('|'), r = foRec(kind); if (!r) { render(); return; }
-  if (kind === 'C' && (list === 'kpis' || list === 'comp') && foFinal(foWho(), foCyc())) { render(); return; }
+  if (kind === 'C' && (list === 'kpis' || list === 'comp') && foLocked()) { render(); return; }
   let v = el.type === 'date' ? fixYear(el.value) : el.value.trim();
   const lvl = x => pick(Number(x), [1, 2, 3, 4, 5], 0);
   if (kind === 'E') { if (id) { const n = lvl(v); if (n) r[list][id] = n; else delete r[list][id]; } else r[list] = v; }
@@ -3891,6 +3930,26 @@ document.addEventListener('change', e => {
   else if (d.fosel) { const k = d.fosel; if (k === 'use') { fo.use = el.value; fo.sec = null; fo.span = FO_USE[fo.use][1]; } else fo[k] = el.value; el.blur(); foDraw(); }
 });
 Object.assign(certActs, {
+  'fo-goto': el => {
+    const d = el.dataset; ed = null; if (dlg.open) { dlg.close(); dlg.innerHTML = ''; }
+    if (d.scope && SH.scope !== d.scope) setScope(d.scope);
+    fo.who = d.who || ''; if (d.cyc) fo.cyc = d.cyc; if (d.tab) fo.tab = d.tab; go('folio');
+  },
+  'fo-ready': () => {
+    const w = foWho(), c = foCyc(), y = foC(w, c), ok = foDone(w, c), miss = FO_TABS.filter(t => !ok[t[0]] && t[0] !== 'score').map(t => t[1]);
+    if (SP.role === 'member' && !SP.boss) return fail('ยังไม่ได้ผูกกับหัวหน้า ให้ผู้ดูแลเลือกหัวหน้าให้ก่อน');
+    if (!foP(w).emp) { fo.tab = 'me'; render(); return fail('เลือกประเภทบุคลากรก่อน เพื่อใช้สัดส่วนคะแนนที่ถูกต้อง'); }
+    if (!ok.score || y.kpis.some(k => !k.name.trim())) { fo.tab = 'score'; render(); return fail(foKpiSum(y.kpis) !== 100 ? `น้ำหนักตัวชี้วัดรวมได้ ${foKpiSum(y.kpis)} ต้องเป็น 100 ก่อนส่ง` : 'กรอกชื่อตัวชี้วัดและประเมินตนเองให้ครบทุกข้อก่อนส่ง'); }
+    const go = () => { const r = foRec('C'); if (!r) return; r.ready = today(); save(); foDraw(); done(`ส่งให้${foJudge(w)}ประเมินแล้ว`); };
+    if (confirmSync(`ส่งแฟ้ม ${cycName(c)} ให้${foJudge(w)}ประเมิน?${miss.length ? `\nหัวข้อที่ยังไม่ครบ: ${miss.join(', ')} (เติมทีหลังได้)` : ''}`, go)) go();
+  },
+  'fo-unready': () => { if (foFinal(foWho(), foCyc())) return; const r = foRec('C'); if (!r) return; r.ready = ''; save(); foDraw(); done('ถอนกลับมาแล้ว แก้เสร็จให้กดส่งอีกครั้ง'); },
+  'fo-copy': el => {
+    const list = el.dataset.list, src = foPrev(foWho(), foCyc(), list); if (!src.length || foLockedList(list)) return;
+    const r = foRec('C'); if (!r) return;
+    const add = src.slice(0, FO_MAX[list] - r[list].length).map(x => list === 'kpis' ? {...x, id:uid(), result:'', self:0} : {...x, id:uid()});
+    r[list].push(...add); save(); foDraw(); done(`นำมาจากรอบก่อน ${add.length} รายการแล้ว`);
+  },
   'fo-tab': el => { fo.tab = el.dataset.k; render(); $(`.fo-tabs [data-k="${fo.tab}"]`)?.focus(); },
   'fo-open': el => { fo.who = el.dataset.id; fo.print = false; render(); scrollTo(0, 0); },
   'fo-print': () => { fo.print = true; render(); scrollTo(0, 0); },
