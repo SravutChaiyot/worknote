@@ -166,6 +166,22 @@ h2{font-size:1.0625rem;margin:22px 0 8px}
 .oldlogs summary{cursor:pointer;color:var(--accent);font-size:.875rem;padding:6px 0}
 .addany{display:grid;grid-template-columns:1fr 1fr;gap:10px}.addany button{padding:18px 12px;font-weight:600}
 @media (max-width:50em){.db.form{padding-inline:14px}dialog[data-view=editor]{inline-size:100vw;max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;border-radius:0;border:0}dialog[data-view=editor][open]{display:flex;flex-direction:column}dialog[data-view=editor]>.db{flex:1 0 auto}.df .primary[data-act=save]{flex:1}}
+/* ฟอร์มทีละหน้า */
+dialog.paged[data-view=editor][open]{display:flex;flex-direction:column;block-size:min(44rem,92dvh);overflow:hidden}
+.paged .db.form{flex:1;min-block-size:0;overflow-y:auto;overflow-x:hidden}
+.paged .db.form>[data-pg]{display:none}.paged .db.form>[data-pg].pg-on{display:block}.paged .db.form>.pg-on[data-off]{display:none}
+.paged .form>.fs,.paged .form>.more,.paged .form>.more[open]{border-top:0;padding:10px 0 0}.paged .form>.fs>h3,.paged .form>.more>summary{display:none}
+.paged .form>.s-names>h3{display:block!important;font-size:.875rem;margin:0 0 4px}.paged .evbox{padding-block:8px}.paged .evbox>h4{margin:0}.paged .evbox h4+.hint{display:none}
+.paged .form>.s-check>.hint{margin-top:4px}.paged .form>.pp-b h2{font-size:1rem}
+.paged .fnav{gap:4px;margin-inline:0;border-radius:10px;scroll-behavior:smooth}.paged .fnav button{color:var(--muted)}
+.paged .fnav [aria-selected=true]{background:color-mix(in srgb,var(--accent) 16%,var(--surface));color:var(--accent);font-weight:600}
+.fnav button span{font-size:.75rem;opacity:.85}
+.paged .cancel{display:none}.pgbtn:disabled{opacity:.35}
+.sl-n>.pg-on{animation:sln .2s ease-out}.sl-p>.pg-on{animation:slp .2s ease-out}
+@keyframes sln{from{transform:translateX(36px);opacity:0}}@keyframes slp{from{transform:translateX(-36px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sl-n>.pg-on,.sl-p>.pg-on{animation:none}}
+@media (max-width:50em){dialog.paged[data-view=editor][open]{block-size:100dvh}.paged .df{flex-wrap:nowrap;gap:6px;padding-inline:10px}.paged .df button{padding-inline:12px}}
+@media (max-width:26em){.pgbtn>span{display:none}.pgbtn{min-inline-size:44px;font-size:1.125rem}}
 .more-row{text-align:center;margin-top:10px}
 .fmore{flex-basis:auto}.fmore[open]{flex-basis:100%}.fmore>summary{cursor:pointer;color:var(--accent);font-size:.8125rem;padding:6px 0}.fmore>.filters{margin:6px 0 0}
 .ver{margin-top:auto;padding:10px 12px 0;font-size:.6875rem;color:var(--muted)}.app.mini .ver{display:none}@media (max-width:50em){.ver{display:none}}
@@ -628,7 +644,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '24/12/2569 22:05'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '24/12/2569 22:32'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -2169,14 +2185,40 @@ const chips = (label, path, value, options) => dlgLocked() ? choose(label, path,
 const quickDates = (path, list) => dlgLocked() ? '' : `<div class="qd">${list.map(([v, n]) => `<button type="button" data-act="qdate" data-for="${path}" data-v="${v}" title="${fmtLong(v)}">${n}</button>`).join('')}</div>`;
 const nextFri = () => { const n = (5 - new Date().getDay() + 7) % 7; return addDays(today(), n < 2 ? n + 7 : n); };
 const monthEnd = () => { const d = new Date(); return ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
-/* แถบกระโดดไปหัวข้อ (เฉพาะตอนแก้ไข ฟอร์มยาว) */
-function formNav() {
-  const d = ed.d; if (ed.isNew || dlgLocked()) return '';
-  const l = ed.type === 'task' ? [['s-main', 'ข้อมูลหลัก'], ['s-check', `ขั้นตอนย่อย${d.checklist.length ? ` ${d.checklist.filter(c => c.done).length}/${d.checklist.length}` : ''}`], ['s-log', `ความคืบหน้า${d.log.length ? ' ' + d.log.length : ''}`], ['s-extra', 'เพิ่มเติม'], ['s-fol', 'ประสานงาน']]
-    : ed.type === 'meeting' ? [['s-main', 'วันเวลา'], ['s-names', 'ผู้เข้าร่วม'], ['s-dec', 'ผลการประชุม'], ['s-act', `งานต่อ${d.actions.length ? ' ' + d.actions.length : ''}`], ['s-extra', 'วาระ']]
-    : ed.type === 'follow' ? [['s-main', 'ข้อมูลหลัก'], ['s-log', `บันทึกการคุย${d.log.length ? ' ' + d.log.length : ''}`], ['s-extra', 'เพิ่มเติม']] : null;
-  return l ? `<nav class="fnav" aria-label="ไปยังหัวข้อ">${l.map(([k, n]) => `<button type="button" data-act="jump" data-k="${k}">${n}</button>`).join('')}</nav>` : '';
+/* ฟอร์มทีละหน้า: แต่ละหน้ามีเรื่องเดียว กดถัดไป / กดชื่อหน้า / ปัดซ้ายขวา · บันทึกได้จากทุกหน้า · ตั้งค่าให้กลับเป็นหน้าเดียวยาวได้ (จำในเครื่องนี้) */
+const formLong = () => { try { return localStorage.getItem('worknote.form') === 'long'; } catch (e) { return false; } };
+const FORM_PAGES = {
+  task: d => [['s-main', 'ข้อมูลหลัก'], ['s-result', 'ผลที่ได้'], ['s-check', 'ขั้นตอนย่อย', d.checklist.length && `${d.checklist.filter(c => c.done).length}/${d.checklist.length}`], ['s-log', 'ความคืบหน้า', d.log.length], ['s-fol', 'ประสานงาน', db.follows.filter(f => f.taskId === d.id).length], ['s-extra', 'เพิ่มเติม']],
+  follow: d => [['s-main', 'ข้อมูลหลัก'], ['s-log', 'จดการคุย'], ['s-hist', 'ประวัติการคุย', d.log.length], ['s-extra', 'เพิ่มเติม']],
+  meeting: d => [['s-main', 'นัดประชุม'], ['s-dec', 'ผลการประชุม'], ['s-act', 'งานที่ต้องทำต่อ', d.actions.length], ['s-extra', 'วาระและเนื้อหา']],
+  training: () => [['s-main', 'ข้อมูลหลัก'], ['s-after', 'หลังอบรม'], ['s-extra', 'เพิ่มเติม']]
+};
+const formPaged = () => !!ed && !!FORM_PAGES[ed.type] && !dlgLocked() && !formLong();
+const pageList = () => FORM_PAGES[ed.type](ed.d).filter(p => dlg.querySelector(`.db.form>.${p[0]}:not([data-off])`));
+/* จัดส่วนต่าง ๆ ของฟอร์มเข้าหน้า: ส่วนที่ไม่มีชื่อหน้าของตัวเองอยู่กับหน้าก่อนหน้า */
+function pageSetup() {
+  if (!formPaged()) { dlg.classList.remove('paged'); return; }
+  dlg.classList.add('paged');
+  const keys = FORM_PAGES[ed.type](ed.d).map(p => p[0]); let cur = 's-main';
+  dlg.querySelectorAll('.db.form>*').forEach(x => { const k = keys.find(c => x.classList.contains(c)); if (k) cur = k; x.dataset.pg = cur; if (x.matches('details.more')) x.open = true; });
+  showPage(ed.pg || 's-main', 0);
 }
+function showPage(k, dir) {
+  const l = pageList(), i = Math.max(0, l.findIndex(p => p[0] === k)), key = l[i][0], db_ = dlg.querySelector('.db.form'), moved = dir && ed.pg !== key;
+  ed.pg = key;
+  db_.querySelectorAll(':scope>[data-pg]').forEach(x => x.classList.toggle('pg-on', x.dataset.pg === key));
+  db_.classList.remove('sl-n', 'sl-p');
+  if (moved) { void db_.offsetWidth; db_.classList.add(dir > 0 ? 'sl-n' : 'sl-p'); dlg.querySelector('.db.form').scrollTop = 0; }
+  dlg.querySelector('.fnav').innerHTML = l.map(([c, n, m]) => `<button type="button" role="tab" data-act="jump" data-k="${c}" aria-selected="${c === key}">${n}${m ? ` <span>${m}</span>` : ''}</button>`).join('');
+  const on = dlg.querySelector('.fnav [aria-selected=true]'), nav = on.parentElement; nav.scrollLeft = on.offsetLeft - nav.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+  const [p, n] = dlg.querySelectorAll('.pgbtn'); p.disabled = !i; n.disabled = i === l.length - 1; n.title = l[i + 1]?.[1] || ''; p.title = l[i - 1]?.[1] || '';
+  dlg.querySelectorAll('[data-onpg]').forEach(x => { x.hidden = x.dataset.onpg !== key; });
+}
+const stepPage = n => { const l = pageList(), i = l.findIndex(p => p[0] === ed.pg) + n; if (l[i]) showPage(l[i][0], n); };
+/* ปัดซ้าย/ขวาบนมือถือ (ไม่แย่งการเลือกข้อความในช่องกรอก) */
+let swipe = null;
+dlg.addEventListener('touchstart', e => { swipe = e.touches.length === 1 && ed && dlg.classList.contains('paged') && e.target.closest('.db.form') && !e.target.closest('input,textarea,select') ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, {passive:true});
+dlg.addEventListener('touchend', e => { if (!swipe || !ed) return; const dx = e.changedTouches[0].clientX - swipe[0], dy = e.changedTouches[0].clientY - swipe[1]; swipe = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) stepPage(dx < 0 ? 1 : -1); }, {passive:true});
 const person = (label, path, value, ph = 'พิมพ์หรือเลือกชื่อ') => field(label, path, value, 'text', `list="people" placeholder="${ph}" autocomplete="off"`);
 /* ชิปหลักฐาน: ไฟล์ = ปุ่มเปิดผ่านลิงก์ชั่วคราว · ลิงก์ = เปิดแท็บใหม่ · ข้อมูล = ข้อความ */
 const evChip = (e, del = '') => {
@@ -2225,7 +2267,7 @@ const FORMS = {
       + `<div class="g2">${field('วันที่รับงาน', 'received', d.received, 'date')}<div>${field('กำหนดส่ง', 'due', d.due, 'date')}${quickDates('due', [[today(), 'วันนี้'], [addDays(today(), 1), 'พรุ่งนี้'], [nextFri(), 'ศุกร์' + (diffDays(today(), nextFri()) > 6 ? 'หน้า' : 'นี้')], [monthEnd(), 'สิ้นเดือน']])}<label class="chk nodue"><input type="checkbox" data-nodue ${d.due ? '' : 'checked'}><span>ไม่มีกำหนดส่ง (งานระยะยาว)</span></label></div></div>`
       + chips('ตอนนี้ทำถึงไหนแล้ว', 'status', d.status, Object.entries(STATUS)))
     + more('✅ เมื่อทำเสร็จแล้ว — เขียนผลที่ได้ (ใช้ในรายงานส่งหัวหน้า)',
-        field('วันที่เสร็จ', 'doneAt', d.doneAt, 'date') + area('ผลที่ได้', 'result', d.result, 3, 'เช่น ส่งรายงานให้ผู้อำนวยการแล้ว อนุมัติเรียบร้อย'), finished, 'data-ondone' + (finished ? '' : ' hidden'))
+        field('วันที่เสร็จ', 'doneAt', d.doneAt, 'date') + area('ผลที่ได้', 'result', d.result, 3, 'เช่น ส่งรายงานให้ผู้อำนวยการแล้ว อนุมัติเรียบร้อย'), finished, 'data-ondone' + (finished ? '' : ' hidden data-off'), 's-result')
     + sect('☑️', 'ขั้นตอนย่อย (ถ้ามี)', d.checklist.length ? `<span class="ckp"><span class="bar"><i style="width:${progress(d)}%"></i></span><span>ทำไปแล้ว ${progress(d)}%</span></span>` : 'แตกงานเป็นข้อ ๆ แล้วติ๊กเมื่อทำเสร็จ',
         d.checklist.map((c, i) =>  `<div class="line ck ${c.done ? 'on' : ''}"><input type="checkbox" data-f="checklist.${i}.done" ${c.done ? 'checked' : ''} aria-label="เสร็จ"><input type="text" data-f="checklist.${i}.text" value="${esc(c.text)}" aria-label="งานย่อย"><button class="x" data-act="del-item" data-list="checklist" data-i="${i}" aria-label="ลบงานย่อย">✕</button></div>`).join('')
         + `<div class="line"><input type="text" data-f="newCheck" data-enter="add-check" value="${esc(d.newCheck)}" placeholder="พิมพ์ขั้นตอนแล้วกด Enter"><button data-act="add-check">เพิ่ม</button></div>`, 's-check')
@@ -2247,7 +2289,8 @@ const FORMS = {
     + sect('⏳', 'ตอนนี้เป็นอย่างไร', 'เลือกว่ารอใครอยู่ และวันที่จะตามเรื่องอีกครั้ง (ระบบจะเตือนให้)',
         chips('สถานะ', 'status', d.status, Object.entries(FSTATUS)) + field('วันที่จะตามเรื่องอีกครั้ง', 'nextDate', d.nextDate, 'date') + quickDates('nextDate', [[addDays(today(), 1), 'พรุ่งนี้'], [addDays(today(), 3), 'อีก 3 วัน'], [addDays(today(), 7), 'อีก 7 วัน']]))
     + sect('📞', 'บันทึกการคุย', '',
-        area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div>${evBox(d)}<p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>${logList(d.log)}`, 's-log')
+        area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div>${evBox(d)}<p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>`, 's-log')
+    + (d.log.length ? sect('🗒️', 'ประวัติการคุย', '', logList(d.log), 's-hist') : '')
     + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)',
         chips('ช่องทางที่ใช้', 'channel', d.channel, CHANNELS.map(c => [c, c])) + field('เริ่มรอตั้งแต่วันที่', 'since', d.since, 'date')
         + choose('เกี่ยวกับงานไหน', 'taskId', d.taskId, [['', 'ไม่เกี่ยวกับงานใด'], ...db.tasks.filter(t => isOpen(t) || t.id === d.taskId).map(t => [t.id, t.title])])
@@ -2259,7 +2302,7 @@ const FORMS = {
       + `<div class="warnbox" id="clash" role="alert">${clashText(d)}</div>` + field('สถานที่หรือลิงก์ประชุม', 'place', d.place), 's-main')
     + sect('👥', 'ผู้เข้าร่วม', '', `<div>${d.names.map((n, i) => `<span class="tag">${esc(n)}<button data-act="del-item" data-list="names" data-i="${i}" aria-label="เอา ${esc(n)} ออก">✕</button></span>`).join('')}</div>
         <div class="line"><input type="text" data-f="newName" data-enter="add-name" value="${esc(d.newName)}" list="people" placeholder="พิมพ์ชื่อ แล้วกด Enter" aria-label="เพิ่มผู้เข้าร่วม"><button data-act="add-name">เพิ่ม</button></div>`, 's-names')
-    + (x => ed.isNew ? more('📌 ผลการประชุมและงานที่ต้องทำต่อ (กรอกหลังประชุมได้)', x, filled(d.decisions, d.actions.length)) : x)(''
+    + (x => ed.isNew && formLong() ? more('📌 ผลการประชุมและงานที่ต้องทำต่อ (กรอกหลังประชุมได้)', x, filled(d.decisions, d.actions.length)) : x)(''
     + sect('📌', 'ผลการประชุม', 'สรุปสั้น ๆ ว่าตกลงอะไรกัน ข้อความนี้จะขึ้นในรายงานส่งหัวหน้า', area('มติที่ประชุม', 'decisions', d.decisions, 3, 'เช่น อนุมัติงบ 100,000 บาท / ให้ส่งเอกสารภายในวันศุกร์'), 's-dec')
     + sect('✅', 'งานที่ต้องทำต่อ (Action Item)', 'ใครต้องทำอะไร ภายในวันไหน',
         d.actions.map((a, i) => `<div class="action">
@@ -2281,12 +2324,12 @@ const FORMS = {
     + more('🏅 หลังอบรม — ชั่วโมง ใบรับรอง ผลที่ได้ (ใช้ในรายงานส่งหัวหน้า)',
         `<div class="g2">${field('จำนวนชั่วโมง', 'hours', d.hours || '', 'number', 'min="0" step="any" inputmode="decimal"')}${field('คะแนน / หน่วยกิต', 'points', d.points || '', 'number', 'min="0" step="any" inputmode="decimal"')}</div>`
         + `<label class="chk"><input type="checkbox" data-f="cert" ${d.cert ? 'checked' : ''}> ได้รับใบรับรอง / วุฒิบัตรแล้ว</label>`
-        + area('ผลที่ได้ / นำไปใช้อย่างไร', 'result', d.result, 3, 'เช่น ได้ความรู้เรื่อง… นำไปปรับขั้นตอน…'), after, 'data-ondone')
+        + area('ผลที่ได้ / นำไปใช้อย่างไร', 'result', d.result, 3, 'เช่น ได้ความรู้เรื่อง… นำไปปรับขั้นตอน…'), after, 'data-ondone', 's-after')
     + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)',
         `<div class="g2">${field('เวลาเริ่ม', 'start', d.start, 'time')}${field('เวลาสิ้นสุด', 'end', d.end, 'time')}${field('ปิดรับสมัคร', 'regDeadline', d.regDeadline, 'date')}${field('ค่าลงทะเบียน (บาท)', 'cost', d.cost || '', 'number', 'min="0" step="any" inputmode="decimal"')}</div>`
         + field('หน่วยงานที่จัด', 'organizer', d.organizer) + field('ลิงก์รายละเอียดหรือสมัคร', 'link', d.link, 'text', 'placeholder="https://" inputmode="url" autocomplete="off"')
         + (safe ? `<p><a href="${esc(link)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์: ${esc(link.slice(0, 60))}</a></p>` : '')
-        + area('บันทึก (สิ่งที่ได้เรียนรู้ เรื่องที่ต้องนำไปทำต่อ)', 'notes', d.notes, 4), extra);
+        + area('บันทึก (สิ่งที่ได้เรียนรู้ เรื่องที่ต้องนำไปทำต่อ)', 'notes', d.notes, 4), extra, '', 's-extra');
   },
   holiday(d) {
     return field('ชื่อวันหยุด', 'name', d.name, 'text', 'data-autofocus placeholder="เช่น น้ำท่วม ปิดสำนักงาน ประกาศหยุดพิเศษ"')
@@ -2319,11 +2362,12 @@ function viewOnlyTidy() {
 function drawEditor() {
   const top = dlg.scrollTop;
   dlg.dataset.view = 'editor';
-  dlg.innerHTML = `<div class="dh"><h2>${ed.isNew && ed.type === 'meeting' ? 'เพิ่มประชุม' : (ed.isNew ? 'เพิ่ม' : dlgLocked() ? 'รายละเอียด' : 'แก้ไข') + TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button>${formNav()}</div>
-  <div class="db form">${tnoteBlock(ed)}${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${datalists()}</div>
-  <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : dlgLocked() || !canDeleteItem(COLL[ed.type], ed.d) ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
-  <span class="sp"></span><button data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : `<button class="primary" data-act="save" title="Ctrl + Enter">${ed.isNew ? 'เพิ่ม' + ({meeting:'ประชุม', follow:'เรื่องประสานงาน'}[ed.type] || TITLES[ed.type]) : 'บันทึก'}</button>`}</div>`;
+  dlg.innerHTML = `<div class="dh"><h2>${ed.isNew && ed.type === 'meeting' ? 'เพิ่มประชุม' : (ed.isNew ? 'เพิ่ม' : dlgLocked() ? 'รายละเอียด' : 'แก้ไข') + TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button>${formPaged() ? '<div class="fnav" role="tablist" aria-label="หน้าของฟอร์ม"></div>' : ''}</div>
+  <div class="db form">${tnoteBlock(ed)}${FORMS[ed.type](ed.d)}${ed.isNew ? '' : (x => x && `<div class="s-extra pp-b">${x}</div>`)(postponeBlock(ed))}${datalists()}</div>
+  <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : dlgLocked() || !canDeleteItem(COLL[ed.type], ed.d) ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto" data-onpg="s-dec">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft" data-onpg="s-dec">คัดลอกบันทึกเต็ม</button>' : ''}
+  <span class="sp"></span>${formPaged() ? '<button class="pgbtn" data-act="pg" data-n="-1" aria-label="หน้าก่อนหน้า">‹<span> ก่อนหน้า</span></button><button class="pgbtn" data-act="pg" data-n="1" aria-label="หน้าถัดไป"><span>ถัดไป </span>›</button>' : ''}<button class="cancel" data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : `<button class="primary" data-act="save" title="Ctrl + Enter">${ed.isNew ? 'เพิ่ม' + ({meeting:'ประชุม', follow:'เรื่องประสานงาน'}[ed.type] || TITLES[ed.type]) : 'บันทึก'}</button>`}</div>`;
   dlg.classList.toggle('view', dlgLocked());
+  pageSetup();
   if (dlgLocked()) viewOnlyTidy();
   dlg.scrollTop = top;
 }
@@ -2345,10 +2389,11 @@ function onEdit(el) {
     if (hint) hint.textContent = dateHint(o[key]);
   }
   if (el.classList.contains('sr-sel')) el.parentElement.querySelectorAll('.pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === el.value)));
-  if (key === 'done' && el.dataset.f.startsWith('checklist.')) { el.closest('.line').classList.toggle('on', el.checked); const p = dlg.querySelector('.ckp'), n = progress(ed.d); if (p) { p.querySelector('i').style.width = n + '%'; p.lastElementChild.textContent = `ทำไปแล้ว ${n}%`; } }
+  if (key === 'done' && el.dataset.f.startsWith('checklist.')) { el.closest('.line').classList.toggle('on', el.checked); const p = dlg.querySelector('.ckp'), n = progress(ed.d); if (p) { p.querySelector('i').style.width = n + '%'; p.lastElementChild.textContent = `ทำไปแล้ว ${n}%`; } if (formPaged()) showPage(ed.pg, 0); }
   /* ใส่เวลาเริ่มแล้วยังไม่มีเวลาจบ: เดาให้ 1 ชั่วโมง แก้ได้ */
   if (ed.type === 'meeting' && key === 'start' && tstr(ed.d.start) && !ed.d.end) { ed.d.end = endTime({start:ed.d.start, end:''}); const x = dlg.querySelector('[data-f="end"]'); if (x) x.value = ed.d.end; }
   if (key === 'status' && el.value === 'done') dlg.querySelectorAll('details[data-ondone]').forEach(x => { x.hidden = false; x.open = true; });
+  if (key === 'status' && ed.type === 'task' && formPaged()) { const x = dlg.querySelector('.s-result'); x.toggleAttribute('data-off', !(el.value === 'done' || filled(ed.d.result, ed.d.doneAt))); showPage(ed.pg, 0); }
   if (ed.type === 'meeting' && ['date','start','end'].includes(key)) $('#clash').innerHTML = clashText(ed.d);
   if (ed.type === 'task' && key === 'due') { const cb = dlg.querySelector('[data-nodue]'); if (cb) cb.checked = !ed.d.due; } /* เลือกวันที่ = มีกำหนด · ลบวันที่ = ไม่มีกำหนด */
 }
@@ -4244,6 +4289,7 @@ function showSettings() {
   dlg.innerHTML = `<div class="dh"><h2>ตั้งค่า</h2><button data-act="close" aria-label="ปิด">✕</button></div><div class="db">
   <div class="g2"><label class="f"><span>การแสดงปี</span><select data-set="be">${opt('1', s.be ? '1' : '0', 'พ.ศ.')}${opt('0', s.be ? '1' : '0', 'ค.ศ.')}</select></label>
   <label class="f"><span>ธีม</span><select data-set="theme">${opt('auto', s.theme, 'ตามเครื่อง')}${opt('light', s.theme, 'สว่าง')}${opt('dark', s.theme, 'มืด')}</select></label></div>
+  <label class="f"><span>ฟอร์มเพิ่มและแก้ไข</span><select data-formmode>${opt('page', formLong() ? 'long' : 'page', 'ทีละหน้า กดถัดไป')}${opt('long', formLong() ? 'long' : 'page', 'หน้าเดียวยาว เลื่อนลง')}</select></label>
   <div class="g2"><label class="f"><span>แสดงวันหยุดไทย (ราชการ/ธนาคาร)</span><select data-set="showTh">${opt('1', s.showTh ? '1' : '0', 'แสดง')}${opt('0', s.showTh ? '1' : '0', 'ซ่อน')}</select></label>
   <label class="f"><span>แสดงวันสำคัญสากล</span><select data-set="showIntl">${opt('1', s.showIntl ? '1' : '0', 'แสดง')}${opt('0', s.showIntl ? '1' : '0', 'ซ่อน')}</select></label></div>
   <p><button data-act="holidays">จัดการวันหยุด และเพิ่มวันหยุดฉุกเฉิน</button></p>
@@ -4292,7 +4338,10 @@ const ACT = {
   close: () => { closeEditor(); render(); },
   save: el => {
     const wasNew = ed.isNew, coll = COLL[ed.type], rec = commit();
-    if (!rec) return;
+    if (!rec) { /* พาไปหน้าที่มีช่องที่ต้องแก้ */
+      if (formPaged()) { const d = ed.d, nm = ed.type === 'follow' ? 'topic' : 'title', bad = d[nm] ? ed.type === 'task' ? 's-result' : ed.type === 'training' && d.regDeadline && !isDate(d.regDeadline) ? 's-extra' : 's-main' : 's-main'; showPage(bad, 0); if (!d[nm]) refocus(`[data-f=${nm}]`); }
+      return;
+    }
     const msg = `${wasNew ? 'เพิ่ม' : 'แก้ไข'}${quoted(coll, rec)} เรียบร้อยแล้ว`, b = pendingBatch();
     if (!b) { closeEditor(true); render(); return done(msg); }
     /* มีฐานข้อมูล: คงหน้าต่างไว้พร้อม spinner จนเขียนเสร็จ สำเร็จค่อยปิดและแจ้ง ถ้าไม่สำเร็จคงหน้าต่างไว้ให้กดบันทึกซ้ำ (toast ผิดพลาดมาจาก shRun) */
@@ -4315,7 +4364,7 @@ const ACT = {
   'ev-del': el => { const [e] = ed.d.newEv.splice(Number(el.dataset.i), 1); if (e?.path) evRemoveFiles([e]); redraw(); },
   'ev-open': el => evOpen(el.dataset.path),
   'add-log': () => {
-    if (ed.type === 'follow') { const d = ed.d; if (d.evBusy) return toast('รอให้อัปโหลดไฟล์เสร็จก่อน'); if (!d.newLog.text.trim() && !d.newEv.length) return refocus('[data-f="newLog.text"]'); flush('follow', d); redraw(); }
+    if (ed.type === 'follow') { const d = ed.d; if (d.evBusy) return toast('รอให้อัปโหลดไฟล์เสร็จก่อน'); if (!d.newLog.text.trim() && !d.newEv.length) return refocus('[data-f="newLog.text"]'); flush('follow', d); if (formPaged()) ed.pg = 's-hist'; redraw(); }
     else { flushOne('newLog'); refocus('[data-f=newLog]'); }
   },
   'add-name': () => { const n = ed.d.newName.trim(); if (n && !ed.d.names.includes(n)) ed.d.names.push(n); ed.d.newName = ''; redraw(); refocus('[data-f=newName]'); },
@@ -4344,7 +4393,8 @@ const ACT = {
   'task-mode': el => { taskMode = el.dataset.mode; try { localStorage.setItem('worknote.taskmode', taskMode); } catch (e) {} render(); },
   pick: el => { const s = dlg.querySelector(`select[data-f="${el.dataset.for}"]`); if (!s) return; s.value = el.dataset.v; s.dispatchEvent(new Event('input', {bubbles:true})); },
   qdate: el => { const i = dlg.querySelector(`input[data-f="${el.dataset.for}"]`); if (!i) return; i.value = el.dataset.v; i.dispatchEvent(new Event('input', {bubbles:true})); },
-  jump: el => { const s = dlg.querySelector('.' + el.dataset.k); if (!s) return; if (s.tagName === 'DETAILS') s.open = true; dlg.scrollTo({top:s.offsetTop - dlg.querySelector('.dh').offsetHeight - 8, behavior:'smooth'}); },
+  jump: el => { const l = pageList(), at = k => l.findIndex(p => p[0] === k); showPage(el.dataset.k, at(el.dataset.k) - at(ed.pg)); dlg.querySelector('.fnav [aria-selected=true]')?.focus(); },
+  pg: el => { stepPage(+el.dataset.n); },
   'add-any': () => { ed = null; dlg.dataset.view = 'addany'; dlg.innerHTML = `<div class="dh"><h2>เพิ่มอะไร</h2><button data-act="close" aria-label="ปิด">✕</button></div><div class="db addany">${[['task', '📌', 'งาน'], ['follow', '📞', 'เรื่องประสานงาน'], ['meeting', '👥', 'ประชุม'], ['training', '🎓', 'อบรม']].map(([k, i, n]) => `<button data-act="new" data-type="${k}"><span aria-hidden="true">${i}</span> ${n}</button>`).join('')}</div>`; if (!dlg.open) dlg.showModal(); },
   'tasks-late': () => { filters.tasks = {status:'open', to:addDays(today(), -1)}; taskMode = 'list'; go('tasks'); },
   'tasks-nodue': () => { filters.tasks = {status:'open', due:'none'}; go('tasks'); },
@@ -4451,6 +4501,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
+  if (el.hasAttribute?.('data-formmode')) { try { localStorage.setItem('worknote.form', el.value); } catch (x) {} toast('ปรับรูปแบบฟอร์มแล้ว', null, null, 'ok'); return; }
   if (el.hasAttribute?.('data-nodue')) { onNoDue(el); return; }
   if (el.hasAttribute?.('data-evfile')) { evUpload(el); return; }
   if (el.id === 'file') { if (el.files[0]) importJSON(el.files[0]); el.value = ''; return; }
