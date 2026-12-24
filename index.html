@@ -70,6 +70,7 @@ h2{font-size:1.0625rem;margin:22px 0 8px}
 .top input{flex:1;min-width:160px;border-radius:999px;padding-inline:16px}
 .banner{background:var(--surface);border:1px solid color-mix(in srgb,var(--warn) 55%,var(--line));border-radius:var(--r-s);box-shadow:var(--shadow);padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .banner span{flex:1;min-width:200px}
+.banner:has(>.who){box-shadow:none;border-color:var(--line);padding:5px 8px 5px 14px;gap:8px}.banner .who{flex:1 1 14rem;min-width:0}.banner .who>summary{cursor:pointer;padding:4px 0}.banner .who p{margin:4px 0 6px;color:var(--muted)}.banner:has(>.who) button{margin:0;font-size:.875rem;padding:5px 12px}.al-chip{border-color:var(--now);color:var(--now)}
 .banner button{margin-left:8px}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .dayhead p{margin:2px 0 0;color:var(--muted)}
@@ -137,6 +138,34 @@ h2{font-size:1.0625rem;margin:22px 0 8px}
 .row-a{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;margin-left:auto;max-inline-size:100%}
 .row .notebtn{font-size:.8125rem;padding:4px 10px;min-height:32px}
 .row-a button{font-size:.8125rem;padding:4px 10px;min-height:32px;align-self:auto!important}
+.m-only{display:none}
+.main .phelp>summary{min-block-size:28px;display:flex;align-items:center;gap:6px}
+/* ฟอร์มเพิ่ม/แก้ไข: หัวข้อคั่นด้วยเส้นเดียว ไม่ซ้อนกล่อง */
+.dh:has(.fnav){row-gap:4px;padding-bottom:6px}.dh>h2{flex:1}
+.fnav{flex:1 0 100%;order:3;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}
+.fnav button{border:0;background:none;color:var(--muted);font-size:.875rem;padding:5px 9px;flex:none;border-radius:8px}.fnav button:hover{background:var(--bg);color:var(--ink)}
+.db.form{padding:4px 20px 14px}
+.form>.fs,.form>.more{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:16px 0 8px}
+.form>.more[hidden]{display:none}
+.form>.fs:first-of-type,.form>.fs:first-child{border-top:0;padding-top:8px}
+.form>.fs>h3{font-size:1rem;margin-bottom:8px}.form>.fs>h3>span[aria-hidden]{display:none}
+.form>.s-main>h3{display:none}
+.form>.more,.form>.more[open]{background:none;padding:6px 0}.form>.more>summary{padding:10px 0}.form>.more>.mb{padding-inline:0}.form .mb>.fs{background:none;border:0;padding:0 0 6px;margin:0}.phelp .link{min-block-size:24px}
+.form [data-autofocus]{font-size:1.125rem;font-weight:600;padding-block:10px}
+.form .f input,.form .f select,.form .f textarea,.form .line>input[type=text]{background:var(--bg)}
+.form .fmtbar button{border:0;background:none;color:var(--muted);padding:3px 7px}.form .fmtbar button:hover{color:var(--ink);background:var(--bg)}.form .fmtbar>.meta{display:none}
+.pick{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}.pick button,.qd button{font-size:.875rem;padding:6px 13px;border-radius:99px;background:none}
+.pick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.f:has(>.sr-sel){position:relative}.form .f>select.sr-sel{position:absolute;inline-size:1px;block-size:1px;min-block-size:0;padding:0;border:0;opacity:.01;pointer-events:none;inset:auto auto 0 0}
+.qd{display:flex;flex-wrap:wrap;gap:5px;margin:-6px 0 10px}.qd button{font-size:.8125rem;padding:3px 10px;color:var(--muted)}
+.form .x{border:0;background:none;color:var(--muted);padding:6px 10px;flex:none}.form .x:hover,.form .x:focus-visible{color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.form .ck{margin-bottom:2px;border-radius:10px}.form .ck:hover,.form .ck:focus-within{background:var(--bg)}.form .ck{padding-inline-start:6px}
+.form .ck>input[type=text]{background:none;border-color:transparent;padding-inline:8px}.form .ck>input[type=text]:focus{border-color:var(--accent)}.form .ck.on>input[type=text]{color:var(--muted);text-decoration:line-through}
+.ckp{display:flex;align-items:center;gap:10px}.ckp .bar{flex:1;margin:0}
+.logs .row{padding:9px 2px;flex-wrap:nowrap}.logs .row.sys{color:var(--muted);font-size:.875rem;padding-block:5px}.logs .row.sys .lg{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}
+.oldlogs summary{cursor:pointer;color:var(--accent);font-size:.875rem;padding:6px 0}
+.addany{display:grid;grid-template-columns:1fr 1fr;gap:10px}.addany button{padding:18px 12px;font-weight:600}
+@media (max-width:50em){.db.form{padding-inline:14px}dialog[data-view=editor]{inline-size:100vw;max-inline-size:100vw;block-size:100dvh;max-block-size:100dvh;border-radius:0;border:0}dialog[data-view=editor][open]{display:flex;flex-direction:column}dialog[data-view=editor]>.db{flex:1 0 auto}.df .primary[data-act=save]{flex:1}}
 .more-row{text-align:center;margin-top:10px}
 .fmore{flex-basis:auto}.fmore[open]{flex-basis:100%}.fmore>summary{cursor:pointer;color:var(--accent);font-size:.8125rem;padding:6px 0}.fmore>.filters{margin:6px 0 0}
 .ver{margin-top:auto;padding:10px 12px 0;font-size:.6875rem;color:var(--muted)}.app.mini .ver{display:none}@media (max-width:50em){.ver{display:none}}
@@ -223,6 +252,8 @@ select.qsel option{color:var(--ink);background:var(--surface);font-weight:400}
 .pp-list{margin:4px 0 0;padding-left:1.2rem;color:var(--muted)}
 /* คำอธิบายหน้า */
 .phelp{min-width:0;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:10px 16px;margin:0 0 14px}
+.main .phelp:not(.tile):not([open]){background:none;border:0;box-shadow:none;padding:0 4px;margin:-4px 0 8px;font-size:.875rem}
+.tile.boss{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.tile.boss h3{margin:14px 0 4px;font-size:.9375rem}
 .phelp>summary{cursor:pointer;font-weight:600;color:var(--accent);padding:2px 0}
 .phelp p{margin:8px 0}
 .phelp ol,.phelp ul{margin:6px 0;padding-left:1.4rem}
@@ -344,6 +375,7 @@ pre.report{white-space:pre-wrap;padding:16px 18px;font:inherit}
   .side button{border-radius:12px}
   .side .badge{position:absolute;top:0;right:2px;min-width:16px;font-size:0.625rem}
   .main{padding:10px 10px 90px}
+  .top{gap:6px;margin-bottom:10px}.top input{flex-basis:100%}.top [data-act=new]:not(.primary){display:none}.top .m-only{display:block}.top>button{flex:1 1 auto;padding-inline:10px}
   .cols,.g2,.g3,.action{grid-template-columns:minmax(0,1fr)}
   .bento{gap:10px}.tile{padding:14px}.tile.stat{grid-column:span 6}.tile.hero{padding-left:22px}.tile.hero h1{font-size:1.4rem}.w5,.w7{grid-column:span 12}
   .cell{min-height:70px;padding:2px}
@@ -547,6 +579,7 @@ ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3
       <button data-act="new" data-type="meeting">+ ประชุม</button>
       <button data-act="new" data-type="follow">+ ประสานงาน</button>
       <button data-act="new" data-type="training">+ อบรม</button>
+      <button class="m-only" data-act="add-any">+ อื่น ๆ</button>
       <button id="bell" data-act="alerts">🔔 แจ้งเตือน</button>
       <button data-act="settings">ตั้งค่า</button>
     </header>
@@ -595,7 +628,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '24/12/2569 21:00'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '24/12/2569 22:05'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -1300,7 +1333,7 @@ const HELP = {
       'เลือก “ปี” ที่ตัวกรองเพื่อดูชั่วโมงและคะแนนสะสมของปีนั้น และตั้ง “เป้าหมายชั่วโมงต่อปี” เพื่อดูความคืบหน้า'],
     tips:['นับชั่วโมงและคะแนนเฉพาะรายการที่สถานะ “เข้าร่วมแล้ว”', 'อบรมแสดงในปฏิทินเป็นสีชมพู ลากไปวางวันอื่นเพื่อเลื่อน อบรมหลายวันจะเลื่อนทั้งช่วงให้', 'สรุปค่าลงทะเบียนแสดงเฉพาะผู้ดูแล']},
   folio: {icon:'🗂️', name:'แฟ้มผลงาน', what:'รวมประวัติ ผลงานเด่น อบรม ตัวชี้วัด สมรรถนะ และแผนพัฒนาของแต่ละคนไว้ในแฟ้มเดียว ใช้ประเมินรอบ เลื่อนตำแหน่ง ต่อสัญญา หรือรับการตรวจคุณภาพได้',
-    steps:['เลือกรอบประเมินด้านบน แล้วกรอกทีละแท็บ ระบบบันทึกให้เองเมื่อออกจากช่อง แท็บที่ครบแล้วจะมี ✓', 'แท็บ “ผลงานเด่น” กด “+ ใส่ในแฟ้ม” ที่งานที่เสร็จแล้ว ชื่องานและผลที่ได้มาจากสมุดงาน ไม่ต้องพิมพ์ซ้ำ', 'แท็บ “ตัวชี้วัดและสมรรถนะ” ใส่น้ำหนักให้รวมได้ 100 แล้วประเมินตนเอง', 'กรอกเสร็จแล้วกด “ส่งให้ประเมิน” หัวหน้าจะเห็นในกระดิ่ง ถ้าต้องแก้ให้กด “ถอนกลับมาแก้”', 'หัวหน้าเลือกชื่อลูกทีม ให้คะแนนในแท็บเดียวกัน แล้วกด “ยืนยันผลประเมิน” ลูกทีมจึงจะเห็นคะแนน', 'กด “จัดชุดและพิมพ์” เลือกว่าจะใช้ทำอะไร ระบบเลือกหัวข้อให้ และปรับเองได้'],
+    steps:['เลือกรอบประเมินด้านบน แล้วกรอกทีละแท็บ ระบบบันทึกให้เองเมื่อออกจากช่อง แท็บที่ครบแล้วจะมี ✓', 'แท็บ “ผลงานเด่น” กด “+ ใส่ในแฟ้ม” ที่งานที่เสร็จแล้ว ชื่องานและผลที่ได้มาจากสมุดงาน ไม่ต้องพิมพ์ซ้ำ', 'แท็บ “ตัวชี้วัดและสมรรถนะ” ใส่น้ำหนักให้รวมได้ 100 แล้วประเมินตนเอง', 'กรอกเสร็จแล้วกด “ส่งให้ประเมิน” หัวหน้าจะเห็นในกระดิ่ง ถ้าต้องแก้ให้กด “ถอนกลับมาแก้” หรือหัวหน้ากด “ส่งกลับให้แก้” พร้อมเหตุผล', 'หัวหน้าเลือกชื่อลูกทีม ให้คะแนนในแท็บเดียวกัน แล้วกด “ยืนยันผลประเมิน” ลูกทีมจึงจะเห็นคะแนน', 'กด “จัดชุดและพิมพ์” เลือกว่าจะใช้ทำอะไร ระบบเลือกหัวข้อให้ และปรับเองได้'],
     tips:['รอบใหม่ใช้ตัวชี้วัดและแผนที่ยังไม่เสร็จของรอบก่อนได้ ไม่ต้องพิมพ์ใหม่', 'กระดิ่งเตือนก่อนสิ้นรอบ 30 วัน และก่อนใบอนุญาตหมดอายุ 60 วัน', 'เห็นแฟ้มได้เฉพาะเจ้าของ หัวหน้า และผู้ดูแล', 'ไม่ควรใส่เลขบัตรประชาชนหรือข้อมูลผู้ป่วยในแฟ้มและไฟล์แนบ']},
   calendar: {icon:'📅', name:'ปฏิทิน', what:'ดูงาน ประชุม และเรื่องที่ต้องตามทั้งหมดในมุมมองเดือนหรือสัปดาห์ พร้อมวันหยุดไทยและสากล',
     steps:['กดวันที่ในปฏิทิน แล้วเลือก “+ งาน” หรือ “+ ประชุม” เพื่อเพิ่มในวันนั้น', 'ลากรายการไปวางวันอื่นเพื่อเลื่อนกำหนดได้ทันที (กด “เลิกทำ” ถ้าลากผิด) หรือกดปุ่ม 📅 ข้างรายการ (มุมมองสัปดาห์แสดงตลอด มุมมองเดือนแสดงเมื่อเอาเมาส์ชี้) แล้วเลือกวันใหม่', 'บนมือถือกดเลขวันที่เข้ามุมมองวัน แล้วกด “📅 เลื่อน” ที่รายการ', 'ปุ่ม “วันหยุด” ใช้ดูและเพิ่มวันหยุดฉุกเฉินของหน่วยงาน เช่น ปิดทำการ'],
@@ -1394,8 +1427,9 @@ function renderNav() {
 function renderBanners() {
   if (!db) return;
   let h = DBMODE ? sharedBanner() : STATIC ? staticBanner() : '';
-  const due = alerts();
-  if (due.length) h += `<div class="banner alert"><span>⏰ <b>${countText(due)}</b></span><button data-act="alerts">ดูทั้งหมด</button></div>`;
+  const due = alerts(), chip = due.length && teamUser() && h.endsWith('</div>') ? `<button class="al-chip" data-act="alerts">⏰ <b>${countText(due)}</b></button>` : '';
+  if (chip) h = h.replace('<button data-act="logout">', chip + '<button data-act="logout">'); /* ลูกทีม/หัวหน้า: รวมเป็นแถวเดียว ให้เนื้อหาอยู่สูงขึ้น */
+  else if (due.length) h += `<div class="banner alert"><span>⏰ <b>${countText(due)}</b></span><button data-act="alerts">ดูทั้งหมด</button></div>`;
   if (saveError) h += `<div class="banner"><span class="late">${esc(saveError)}</span><button data-act="export-json">Export ข้อมูล</button></div>`;
   if (['tasks','meetings','follows'].some(k => db[k].some(x => x.sample)))
     h += `<div class="banner"><span>ตอนนี้มีข้อมูลตัวอย่างให้ลองใช้${foundNothing ? ' (ถ้าเคยบันทึกงานไว้แล้ว อย่าเพิ่งแก้อะไร ให้กด F5 อีกครั้ง)' : ''}</span><button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button></div>`;
@@ -1464,17 +1498,23 @@ function viewToday() {
     longTerm = open.filter(x => !x.due).sort((a, b) => (a.status !== 'doing') - (b.status !== 'doing') || a.priority - b.priority);
   const tile = (title, n, body, cls = '', tone = '') => `<section class="tile ${cls}"><h2 class="${tone}"><span>${title}</span><span class="count">${n}</span></h2>${body}</section>`;
   const stat = (n, label, cls = '') => `<div class="tile stat ${cls}"><b>${n}</b><span>${label}</span></div>`;
+  const quick = `<div class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button type="button" class="primary" data-act="quick-add">เพิ่มงาน</button></div>`;
+  /* หัวหน้า: เรื่องที่ต้องตัดสินใจมาก่อน งานของตัวเองตามหลัง */
+  const boss = isSup(), theirs = boss ? late.filter(x => x.assignee && x.assignee !== myId()) : [], mineLate = boss ? late.filter(x => !theirs.includes(x)) : late;
+  const wait = boss ? [...teamAlerts().filter(a => a.type === 'cert').map(teamAlertRow), ...folioAlerts().filter(a => a.rec.wait).map(folioAlertRow)] : [];
+  const bossTile = !boss ? '' : tile('รอคุณตัดสินใจ', wait.length + theirs.length, (wait.length ? list(wait) : '') + (theirs.length ? `<h3 class="late">งานลูกทีมที่เลยกำหนด (${theirs.length})</h3>${list(theirs.slice(0, 5).map(taskRow))}${theirs.length > 5 ? '<p class="bulk"><button data-act="tasks-late">ดูทั้งหมด</button></p>' : ''}` : '') || empty('ไม่มีเรื่องค้าง ลูกทีมไม่มีงานเลยกำหนด'), 'boss');
   return `<div class="bento">
   <div class="tile dayhead hero" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>${holidayLine(t)}
-    <div class="quick" id="quick"><input name="title" placeholder="เพิ่มงานด่วนของวันนี้ แล้วกด Enter" aria-label="เพิ่มงานด่วน" autocomplete="off"><button type="button" class="primary" data-act="quick-add">เพิ่มงาน</button></div></div>
+    ${boss ? '' : quick}</div>${bossTile}
   ${stat(late.length, 'งานเลยกำหนด', late.length ? 'bad' : '')}${stat(now.length, 'ครบกำหนดวันนี้')}${stat(meets.length, 'ประชุมวันนี้')}${stat(follows.length, 'ต้องติดตาม')}
-  ${late.length ? tile('เลยกำหนด', late.length, `<p class="bulk"><button data-act="postpone-late">📅 เลื่อนทั้งหมด ${late.length} งาน…</button></p>` + list(late.map(taskRow)), 'danger', 'late') : ''}
+  ${mineLate.length ? tile(boss ? 'งานของฉันที่เลยกำหนด' : 'เลยกำหนด', mineLate.length, `<p class="bulk"><button data-act="postpone-late">📅 เลื่อนทั้งหมด ${mineLate.length} งาน…</button></p>` + list(mineLate.map(taskRow)), 'danger', 'late') : ''}
   ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
   ${tile('ประชุมวันนี้', meets.length, list(meets.map(meetRow), 'วันนี้ไม่มีประชุม'), 'w5')}
   ${tile('ภายใน 7 วัน', soon.length, list(soon.map(taskRow), 'ไม่มีงานใน 7 วันข้างหน้า'), 'w7')}
   ${longTerm.length ? tile('งานระยะยาว (ไม่มีกำหนดส่ง)', longTerm.length, list(longTerm.slice(0, 5).map(taskRow)) + (longTerm.length > 5 ? `<p class="bulk"><button data-act="tasks-nodue">ดูทั้งหมด ${longTerm.length} งาน</button></p>` : ''), 'w7') : ''}
   ${tile('ถึงวันต้องติดตาม', follows.length, list(follows.map(followRow), 'ไม่มีเรื่องค้างติดตาม'), 'w5')}
   ${trains.length ? tile('อบรมใน 14 วันข้างหน้า', trains.length, list(trains.map(trainRow))) : ''}
+  ${boss ? `<section class="tile"><h2><span>เพิ่มงานด่วนของฉัน</span></h2>${quick}</section>` : ''}
   </div>`;
 }
 
@@ -2123,6 +2163,20 @@ const field = (label, path, value, type = 'text', extra = '') =>
 const fmtBar = path => `<div class="fmtbar" role="toolbar" aria-label="จัดรูปแบบข้อความ"><span class="meta">จัดข้อความ:</span><button type="button" data-act="fmt" data-k="ul" data-for="${path}" title="ขึ้นต้นบรรทัดด้วย - เป็นหัวข้อย่อย">• หัวข้อย่อย</button><button type="button" data-act="fmt" data-k="ol" data-for="${path}" title="ใส่เลข 1. 2. 3. ให้แต่ละบรรทัด">1. เลขลำดับ</button><button type="button" data-act="fmt" data-k="b" data-for="${path}" title="ทำตัวหนา (ครอบข้อความที่เลือกด้วย **)"><b>B</b> ตัวหนา</button><button type="button" data-act="fmt" data-k="auto" data-for="${path}" title="ข้อความที่ติดกันเป็นพรืด เช่น 1.… 2.… 3.… ให้แยกเป็นบรรทัดละข้อ">✨ จัดให้อ่านง่าย</button></div>`;
 const area = (label, path, value, rows = 3, ph = '', fmt = true) => `<label class="f"><span>${label}</span><textarea data-f="${path}" rows="${rows}" placeholder="${ph}">${esc(value)}</textarea></label>${fmt ? fmtBar(path) : ''}`;
 const choose = (label, path, value, options) => `<label class="f"><span>${label}</span><select data-f="${path}">${options.map(([v,n]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+/* ตัวเลือกน้อย ๆ ที่ใช้บ่อย: ปุ่มกดครั้งเดียว · ข้างใต้ยังเป็น select ตัวเดิม (ย่อไว้) เพื่อให้ค่าและคีย์บอร์ดทำงานทางเดียวกัน */
+const chips = (label, path, value, options) => dlgLocked() ? choose(label, path, value, options) : `<div class="f"><span>${label}</span><div class="pick" role="group" aria-label="${label}">${options.map(([v, n]) => `<button type="button" data-act="pick" data-for="${path}" data-v="${esc(v)}" aria-pressed="${String(v) === String(value)}">${esc(n)}</button>`).join('')}</div><select class="sr-sel" data-f="${path}" tabindex="-1" aria-hidden="true">${options.map(([v, n]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>`;
+/* ปุ่มลัดเลือกวันที่ใต้ช่องวันที่ */
+const quickDates = (path, list) => dlgLocked() ? '' : `<div class="qd">${list.map(([v, n]) => `<button type="button" data-act="qdate" data-for="${path}" data-v="${v}" title="${fmtLong(v)}">${n}</button>`).join('')}</div>`;
+const nextFri = () => { const n = (5 - new Date().getDay() + 7) % 7; return addDays(today(), n < 2 ? n + 7 : n); };
+const monthEnd = () => { const d = new Date(); return ymd(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
+/* แถบกระโดดไปหัวข้อ (เฉพาะตอนแก้ไข ฟอร์มยาว) */
+function formNav() {
+  const d = ed.d; if (ed.isNew || dlgLocked()) return '';
+  const l = ed.type === 'task' ? [['s-main', 'ข้อมูลหลัก'], ['s-check', `ขั้นตอนย่อย${d.checklist.length ? ` ${d.checklist.filter(c => c.done).length}/${d.checklist.length}` : ''}`], ['s-log', `ความคืบหน้า${d.log.length ? ' ' + d.log.length : ''}`], ['s-extra', 'เพิ่มเติม'], ['s-fol', 'ประสานงาน']]
+    : ed.type === 'meeting' ? [['s-main', 'วันเวลา'], ['s-names', 'ผู้เข้าร่วม'], ['s-dec', 'ผลการประชุม'], ['s-act', `งานต่อ${d.actions.length ? ' ' + d.actions.length : ''}`], ['s-extra', 'วาระ']]
+    : ed.type === 'follow' ? [['s-main', 'ข้อมูลหลัก'], ['s-log', `บันทึกการคุย${d.log.length ? ' ' + d.log.length : ''}`], ['s-extra', 'เพิ่มเติม']] : null;
+  return l ? `<nav class="fnav" aria-label="ไปยังหัวข้อ">${l.map(([k, n]) => `<button type="button" data-act="jump" data-k="${k}">${n}</button>`).join('')}</nav>` : '';
+}
 const person = (label, path, value, ph = 'พิมพ์หรือเลือกชื่อ') => field(label, path, value, 'text', `list="people" placeholder="${ph}" autocomplete="off"`);
 /* ชิปหลักฐาน: ไฟล์ = ปุ่มเปิดผ่านลิงก์ชั่วคราว · ลิงก์ = เปิดแท็บใหม่ · ข้อมูล = ข้อความ */
 const evChip = (e, del = '') => {
@@ -2147,13 +2201,15 @@ const evBox = d => `<div class="evbox"><h4>📎 หลักฐานของ�
     ${field(d.evForm === 'link' ? 'ลิงก์ (ขึ้นต้นด้วย https://)' : 'เก็บไว้ที่ไหน (ไม่ต้องกรอกก็ได้)', 'evUrl', d.evUrl, 'text', 'placeholder="' + (d.evForm === 'link' ? 'https://' : 'เช่น แฟ้มสีฟ้า ตู้ 3') + '"')}</div>
     <p><button type="button" class="primary" data-act="ev-add">เพิ่มหลักฐานนี้</button> <button type="button" data-act="ev-form" data-k="">ยกเลิก</button></p></div>` : ''}
 </div>`;
-const logList = log => log.length ? `<div class="list" style="margin-bottom:8px">${log.map((l,i) => `<div class="row"><div class="grow lg" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${rich(autoFmt(l.text))}${evList(l.ev)}</div><button data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).join('')}</div>` : '';
+const logList = log => log.length ? (() => { /* ใหม่สุดอยู่บน เกิน 3 รายการพับไว้ · data-i ยังเป็นลำดับจริงในข้อมูล */
+  const rows = log.map((l, i) => `<div class="row${/^เปลี่ยนสถานะ: /.test(l.text) ? ' sys' : ''}"><div class="grow lg" style="cursor:auto"><span class="meta">${fmt(l.date)} ${l.time}</span>${rich(autoFmt(l.text))}${evList(l.ev)}</div><button class="x" data-act="del-item" data-list="log" data-i="${i}" aria-label="ลบบันทึก">✕</button></div>`).reverse();
+  return `<div class="logs">${rows.slice(0, 3).join('')}</div>${rows.length > 3 ? `<details class="oldlogs"><summary>ดูบันทึกก่อนหน้าอีก ${rows.length - 3} รายการ</summary><div class="logs">${rows.slice(3).join('')}</div></details>` : ''}`; })() : '';
 
 /* ---------- โครงฟอร์ม: การ์ดหัวข้อ + ส่วนที่พับเก็บได้ ---------- */
 /* การ์ดหนึ่งใบ = เรื่องเดียวที่ต้องกรอก มีชื่อหัวข้อและคำอธิบายสั้น ๆ */
 const sect = (icon, title, hint, body, cls = '') => `<section class="fs ${cls}"><h3><span aria-hidden="true">${icon}</span> ${title}</h3>${hint ? `<p class="hint">${hint}</p>` : ''}${body}</section>`;
 /* ส่วนที่ไม่ต้องกรอกก็ได้: พับเก็บไว้ (เปิดเองถ้ามีข้อมูลอยู่แล้ว หรือกำลังดูอย่างเดียว) · attrs ใส่ data-ondone เพื่อให้เปิดเองเมื่อเลือกสถานะเสร็จ */
-const more = (title, body, open, attrs = '') => `<details class="more" ${open || dlgLocked() ? 'open' : ''} ${attrs}><summary>${title}</summary><div class="mb">${body}</div></details>`;
+const more = (title, body, open, attrs = '', cls = '') => `<details class="more ${cls}" ${open || dlgLocked() ? 'open' : ''} ${attrs}><summary>${title}</summary><div class="mb">${body}</div></details>`;
 const filled = (...v) => v.some(x => x !== '' && x != null && x !== 0 && x !== false);
 
 const FORMS = {
@@ -2164,46 +2220,47 @@ const FORMS = {
     const finished = d.status === 'done' || filled(d.result, d.doneAt);
     const extra = filled(d.detail, d.assignerName, d.ownerName, d.project, d.tagText, d.linkText, d.repeat) || d.priority !== 2;
     return sect('📝', 'งานนี้คืออะไร', '', field('ชื่องาน', 'title', d.title, 'text', 'data-autofocus placeholder="เช่น ทำรายงานงบการเงินเดือนธันวาคม"')
-      + (m ? `<p>จากประชุม <button class="link" data-act="open" data-type="meeting" data-id="${esc(m.id)}">${esc(m.title)}</button></p>` : ''))
+      + (m ? `<p>จากประชุม <button class="link" data-act="open" data-type="meeting" data-id="${esc(m.id)}">${esc(m.title)}</button></p>` : ''), 's-main')
     + sect('📅', 'ใครทำ และต้องเสร็จเมื่อไร', '', assigneeField(d)
-      + `<div class="g2">${field('วันที่รับงาน', 'received', d.received, 'date')}<div>${field('กำหนดส่ง', 'due', d.due, 'date')}<label class="chk nodue"><input type="checkbox" data-nodue ${d.due ? '' : 'checked'}><span>ไม่มีกำหนดส่ง (งานระยะยาว)</span></label></div></div>`
-      + choose('ตอนนี้ทำถึงไหนแล้ว', 'status', d.status, Object.entries(STATUS)))
+      + `<div class="g2">${field('วันที่รับงาน', 'received', d.received, 'date')}<div>${field('กำหนดส่ง', 'due', d.due, 'date')}${quickDates('due', [[today(), 'วันนี้'], [addDays(today(), 1), 'พรุ่งนี้'], [nextFri(), 'ศุกร์' + (diffDays(today(), nextFri()) > 6 ? 'หน้า' : 'นี้')], [monthEnd(), 'สิ้นเดือน']])}<label class="chk nodue"><input type="checkbox" data-nodue ${d.due ? '' : 'checked'}><span>ไม่มีกำหนดส่ง (งานระยะยาว)</span></label></div></div>`
+      + chips('ตอนนี้ทำถึงไหนแล้ว', 'status', d.status, Object.entries(STATUS)))
     + more('✅ เมื่อทำเสร็จแล้ว — เขียนผลที่ได้ (ใช้ในรายงานส่งหัวหน้า)',
-        field('วันที่เสร็จ', 'doneAt', d.doneAt, 'date') + area('ผลที่ได้', 'result', d.result, 3, 'เช่น ส่งรายงานให้ผู้อำนวยการแล้ว อนุมัติเรียบร้อย'), finished, 'data-ondone')
-    + sect('☑️', 'ขั้นตอนย่อย (ถ้ามี)', d.checklist.length ? `ทำไปแล้ว ${progress(d)}%` : 'แตกงานเป็นข้อ ๆ แล้วติ๊กเมื่อทำเสร็จ',
-        d.checklist.map((c, i) => `<div class="line"><input type="checkbox" data-f="checklist.${i}.done" ${c.done ? 'checked' : ''} aria-label="เสร็จ"><input type="text" data-f="checklist.${i}.text" value="${esc(c.text)}" aria-label="งานย่อย"><button data-act="del-item" data-list="checklist" data-i="${i}" aria-label="ลบงานย่อย">✕</button></div>`).join('')
-        + `<div class="line"><input type="text" data-f="newCheck" data-enter="add-check" value="${esc(d.newCheck)}" placeholder="พิมพ์ขั้นตอนแล้วกด Enter"><button data-act="add-check">เพิ่ม</button></div>`)
-    + sect('🗒️', 'บันทึกความคืบหน้า', 'จดสั้น ๆ ว่าทำอะไรไปแล้ว หรือรออะไรอยู่',
-        logList(d.log) + `<div class="line"><input type="text" data-f="newLog" data-enter="add-log" value="${esc(d.newLog)}" placeholder="เช่น ส่งร่างให้หัวหน้าตรวจแล้ว"><button data-act="add-log">บันทึก</button></div>`)
+        field('วันที่เสร็จ', 'doneAt', d.doneAt, 'date') + area('ผลที่ได้', 'result', d.result, 3, 'เช่น ส่งรายงานให้ผู้อำนวยการแล้ว อนุมัติเรียบร้อย'), finished, 'data-ondone' + (finished ? '' : ' hidden'))
+    + sect('☑️', 'ขั้นตอนย่อย (ถ้ามี)', d.checklist.length ? `<span class="ckp"><span class="bar"><i style="width:${progress(d)}%"></i></span><span>ทำไปแล้ว ${progress(d)}%</span></span>` : 'แตกงานเป็นข้อ ๆ แล้วติ๊กเมื่อทำเสร็จ',
+        d.checklist.map((c, i) =>  `<div class="line ck ${c.done ? 'on' : ''}"><input type="checkbox" data-f="checklist.${i}.done" ${c.done ? 'checked' : ''} aria-label="เสร็จ"><input type="text" data-f="checklist.${i}.text" value="${esc(c.text)}" aria-label="งานย่อย"><button class="x" data-act="del-item" data-list="checklist" data-i="${i}" aria-label="ลบงานย่อย">✕</button></div>`).join('')
+        + `<div class="line"><input type="text" data-f="newCheck" data-enter="add-check" value="${esc(d.newCheck)}" placeholder="พิมพ์ขั้นตอนแล้วกด Enter"><button data-act="add-check">เพิ่ม</button></div>`, 's-check')
+    + (ed.isNew ? '' : sect('🗒️', 'บันทึกความคืบหน้า', '',
+        `<div class="line"><input type="text" data-f="newLog" data-enter="add-log" value="${esc(d.newLog)}" placeholder="เช่น ส่งร่างให้หัวหน้าตรวจแล้ว"><button data-act="add-log">จดไว้</button></div>` + logList(d.log), 's-log'))
     + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)',
         area('รายละเอียดงาน', 'detail', d.detail, 3)
         + `<div class="g2">${choose('ความสำคัญ', 'priority', d.priority, PRIO.map((n, i) => [i, n]))}${choose('ทำซ้ำ', 'repeat', d.repeat, Object.entries(REPEAT))}
            ${person('ใครสั่งงานนี้ (ผู้มอบหมาย)', 'assignerName', d.assignerName)}${person('ผู้ทำ (ถ้าไม่ใช่ตัวเอง)', 'ownerName', d.ownerName, 'เว้นว่าง = ฉันเอง')}
            ${field('โปรเจกต์', 'project', d.project, 'text', 'list="projects"')}${field('แท็ก (คั่นด้วยจุลภาค)', 'tagText', d.tagText)}</div>`
         + area('ลิงก์เอกสาร (บรรทัดละ 1 ลิงก์)', 'linkText', d.linkText, 2, 'https://', false)
-        + (safe.length ? `<p>${safe.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์: ${esc(u.slice(0, 60))}</a>`).join('<br>')}</p>` : ''), extra)
-    + (ed.isNew ? '' : sect('💬', 'เรื่องประสานงานของงานนี้', '', `${list(related.map(followRow), 'ยังไม่มี')}<p><button data-act="follow-from-task">+ เรื่องประสานงานสำหรับงานนี้</button></p>`));
+        + (safe.length ? `<p>${safe.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">เปิดลิงก์: ${esc(u.slice(0, 60))}</a>`).join('<br>')}</p>` : ''), extra, '', 's-extra')
+    + (ed.isNew ? '' : sect('💬', 'เรื่องประสานงานของงานนี้', '', `${list(related.map(followRow), 'ยังไม่มี')}<p><button data-act="follow-from-task">+ เรื่องประสานงานสำหรับงานนี้</button></p>`, 's-fol'));
   },
   follow(d) {
     const extra = d.channel !== CHANNELS[0] || !!d.taskId || d.since !== today();
-    return sect('💬', 'เรื่องที่ต้องประสาน', '', field('เรื่องที่ประสาน', 'topic', d.topic, 'text', 'data-autofocus placeholder="เช่น ขอข้อมูลงบจากการเงิน"'))
+    return sect('💬', 'เรื่องที่ต้องประสาน', '', field('เรื่องที่ประสาน', 'topic', d.topic, 'text', 'data-autofocus placeholder="เช่น ขอข้อมูลงบจากการเงิน"'), 's-main')
     + sect('👥', 'ประสานกับใคร', '', `<div class="g2">${person('ชื่อคนที่ประสานด้วย', 'contactName', d.contactName)}${field('หน่วยงาน', 'dept', d.dept)}</div>`)
     + sect('⏳', 'ตอนนี้เป็นอย่างไร', 'เลือกว่ารอใครอยู่ และวันที่จะตามเรื่องอีกครั้ง (ระบบจะเตือนให้)',
-        `<div class="g2">${choose('สถานะ', 'status', d.status, Object.entries(FSTATUS))}${field('วันที่จะตามเรื่องอีกครั้ง', 'nextDate', d.nextDate, 'date')}</div>`)
-    + sect('📞', 'บันทึกการคุย', 'จดสั้น ๆ ว่าคุยอะไร ได้ผลอย่างไร',
-        logList(d.log) + area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div>${evBox(d)}<p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>`)
+        chips('สถานะ', 'status', d.status, Object.entries(FSTATUS)) + field('วันที่จะตามเรื่องอีกครั้ง', 'nextDate', d.nextDate, 'date') + quickDates('nextDate', [[addDays(today(), 1), 'พรุ่งนี้'], [addDays(today(), 3), 'อีก 3 วัน'], [addDays(today(), 7), 'อีก 7 วัน']]))
+    + sect('📞', 'บันทึกการคุย', '',
+        area('คุยอะไร ได้ผลอย่างไร', 'newLog.text', d.newLog.text, 4, 'เช่น 1. ... 2. ... (พิมพ์หลายบรรทัดได้ กด Enter ขึ้นบรรทัดใหม่)') + `<div class="g2">${field('คุยเมื่อวันที่', 'newLog.date', d.newLog.date, 'date')}${field('เวลา', 'newLog.time', d.newLog.time, 'time')}</div>${evBox(d)}<p><button data-act="add-log">เพิ่มบันทึกการคุย</button></p>${logList(d.log)}`, 's-log')
     + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)',
-        `<div class="g2">${choose('ช่องทางที่ใช้', 'channel', d.channel, CHANNELS.map(c => [c, c]))}${field('เริ่มรอตั้งแต่วันที่', 'since', d.since, 'date')}</div>`
+        chips('ช่องทางที่ใช้', 'channel', d.channel, CHANNELS.map(c => [c, c])) + field('เริ่มรอตั้งแต่วันที่', 'since', d.since, 'date')
         + choose('เกี่ยวกับงานไหน', 'taskId', d.taskId, [['', 'ไม่เกี่ยวกับงานใด'], ...db.tasks.filter(t => isOpen(t) || t.id === d.taskId).map(t => [t.id, t.title])])
-        + (byId('tasks', d.taskId) ? `<p><button class="link" data-act="open" data-type="task" data-id="${esc(d.taskId)}">เปิดงานที่ผูกไว้</button></p>` : ''), extra);
+        + (byId('tasks', d.taskId) ? `<p><button class="link" data-act="open" data-type="task" data-id="${esc(d.taskId)}">เปิดงานที่ผูกไว้</button></p>` : ''), extra, '', 's-extra');
   },
   meeting(d) {
     return sect('📅', 'ประชุมเรื่องอะไร เมื่อไร', '', field('หัวข้อประชุม', 'title', d.title, 'text', 'data-autofocus placeholder="เช่น ประชุมติดตามงบประมาณประจำเดือน"')
-      + `<div class="g3">${field('วันที่', 'date', d.date, 'date')}${field('เริ่ม', 'start', d.start, 'time')}${field('สิ้นสุด', 'end', d.end, 'time')}</div>`
-      + `<div class="warnbox" id="clash" role="alert">${clashText(d)}</div>` + field('สถานที่หรือลิงก์ประชุม', 'place', d.place))
+      + `<div class="g3">${field('วันที่', 'date', d.date, 'date')}${field('เริ่ม', 'start', d.start, 'time')}${field('สิ้นสุด', 'end', d.end, 'time')}</div>` + quickDates('date', [[today(), 'วันนี้'], [addDays(today(), 1), 'พรุ่งนี้'], [addDays(today(), 7), 'อีก 7 วัน']])
+      + `<div class="warnbox" id="clash" role="alert">${clashText(d)}</div>` + field('สถานที่หรือลิงก์ประชุม', 'place', d.place), 's-main')
     + sect('👥', 'ผู้เข้าร่วม', '', `<div>${d.names.map((n, i) => `<span class="tag">${esc(n)}<button data-act="del-item" data-list="names" data-i="${i}" aria-label="เอา ${esc(n)} ออก">✕</button></span>`).join('')}</div>
-        <div class="line"><input type="text" data-f="newName" data-enter="add-name" value="${esc(d.newName)}" list="people" placeholder="พิมพ์ชื่อ แล้วกด Enter" aria-label="เพิ่มผู้เข้าร่วม"><button data-act="add-name">เพิ่ม</button></div>`)
-    + sect('📌', 'ผลการประชุม', 'สรุปสั้น ๆ ว่าตกลงอะไรกัน ข้อความนี้จะขึ้นในรายงานส่งหัวหน้า', area('มติที่ประชุม', 'decisions', d.decisions, 3, 'เช่น อนุมัติงบ 100,000 บาท / ให้ส่งเอกสารภายในวันศุกร์'))
+        <div class="line"><input type="text" data-f="newName" data-enter="add-name" value="${esc(d.newName)}" list="people" placeholder="พิมพ์ชื่อ แล้วกด Enter" aria-label="เพิ่มผู้เข้าร่วม"><button data-act="add-name">เพิ่ม</button></div>`, 's-names')
+    + (x => ed.isNew ? more('📌 ผลการประชุมและงานที่ต้องทำต่อ (กรอกหลังประชุมได้)', x, filled(d.decisions, d.actions.length)) : x)(''
+    + sect('📌', 'ผลการประชุม', 'สรุปสั้น ๆ ว่าตกลงอะไรกัน ข้อความนี้จะขึ้นในรายงานส่งหัวหน้า', area('มติที่ประชุม', 'decisions', d.decisions, 3, 'เช่น อนุมัติงบ 100,000 บาท / ให้ส่งเอกสารภายในวันศุกร์'), 's-dec')
     + sect('✅', 'งานที่ต้องทำต่อ (Action Item)', 'ใครต้องทำอะไร ภายในวันไหน',
         d.actions.map((a, i) => `<div class="action">
       <input type="text" data-f="actions.${i}.text" value="${esc(a.text)}" placeholder="ทำอะไร" aria-label="ทำอะไร">
@@ -2211,15 +2268,15 @@ const FORMS = {
       <input type="date" data-f="actions.${i}.due" value="${esc(a.due)}" aria-label="ส่งเมื่อไร">
       <div>${byId('tasks', a.taskId) ? `<button data-act="open" data-type="task" data-id="${esc(a.taskId)}">เปิดงานที่สร้างแล้ว</button>` : `<button data-act="to-task" data-i="${i}">สร้างเป็นงาน</button>`}
       <button class="danger" data-act="del-item" data-list="actions" data-i="${i}">ลบข้อนี้</button></div></div>`).join('')
-      + `<div class="line"><input type="text" data-f="newAction" data-enter="add-action" value="${esc(d.newAction)}" placeholder="พิมพ์งาน แล้วกด Enter"><button data-act="add-action">เพิ่ม</button></div>`)
-    + more('➕ วาระและเนื้อหาที่คุย (ไม่ต้องกรอกก็ได้)', area('วาระ', 'agenda', d.agenda) + area('เนื้อหาที่คุย', 'notes', d.notes, 6), filled(d.agenda, d.notes));
+      + `<div class="line"><input type="text" data-f="newAction" data-enter="add-action" value="${esc(d.newAction)}" placeholder="พิมพ์งาน แล้วกด Enter"><button data-act="add-action">เพิ่ม</button></div>`, 's-act'))
+    + more('➕ วาระและเนื้อหาที่คุย (ไม่ต้องกรอกก็ได้)', area('วาระ', 'agenda', d.agenda) + area('เนื้อหาที่คุย', 'notes', d.notes, 6), filled(d.agenda, d.notes), '', 's-extra');
   },
   training(d) {
     const link = d.link.trim(), safe = /^(https?:\/\/|mailto:)/i.test(link);
     const after = d.status === 'done' || filled(d.hours, d.points, d.cert, d.result);
     const extra = filled(d.start, d.end, d.regDeadline, d.cost, d.organizer, d.link, d.notes);
     return sect('🎓', 'อบรมอะไร', '', field('ชื่อหลักสูตร / การอบรม', 'title', d.title, 'text', 'data-autofocus placeholder="เช่น อบรมการบริหารงบประมาณ"')
-      + `<div class="g2">${choose('ประเภท', 'kind', d.kind, TKIND.map(k => [k, k]))}${choose('ตอนนี้', 'status', d.status, Object.entries(TSTATUS))}</div>`)
+      + chips('ประเภท', 'kind', d.kind, TKIND.map(k => [k, k])) + chips('ตอนนี้', 'status', d.status, Object.entries(TSTATUS)), 's-main')
     + sect('📅', 'วันและสถานที่', '', `<div class="g2">${field('วันที่เริ่ม', 'date', d.date, 'date')}${field('วันสุดท้าย (เว้นว่าง = วันเดียว)', 'endDate', d.endDate, 'date')}</div>` + field('สถานที่หรือลิงก์เข้าร่วม', 'place', d.place))
     + more('🏅 หลังอบรม — ชั่วโมง ใบรับรอง ผลที่ได้ (ใช้ในรายงานส่งหัวหน้า)',
         `<div class="g2">${field('จำนวนชั่วโมง', 'hours', d.hours || '', 'number', 'min="0" step="any" inputmode="decimal"')}${field('คะแนน / หน่วยกิต', 'points', d.points || '', 'number', 'min="0" step="any" inputmode="decimal"')}</div>`
@@ -2262,10 +2319,10 @@ function viewOnlyTidy() {
 function drawEditor() {
   const top = dlg.scrollTop;
   dlg.dataset.view = 'editor';
-  dlg.innerHTML = `<div class="dh"><h2>${ed.isNew ? 'เพิ่ม' : dlgLocked() ? 'รายละเอียด' : 'แก้ไข'}${TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
-  <div class="db">${tnoteBlock(ed)}${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${datalists()}</div>
+  dlg.innerHTML = `<div class="dh"><h2>${ed.isNew && ed.type === 'meeting' ? 'เพิ่มประชุม' : (ed.isNew ? 'เพิ่ม' : dlgLocked() ? 'รายละเอียด' : 'แก้ไข') + TITLES[ed.type]}</h2><button data-act="close" aria-label="ปิด">✕</button>${formNav()}</div>
+  <div class="db form">${tnoteBlock(ed)}${FORMS[ed.type](ed.d)}${ed.isNew ? '' : postponeBlock(ed)}${datalists()}</div>
   <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : dlgLocked() || !canDeleteItem(COLL[ed.type], ed.d) ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft">คัดลอกบันทึกเต็ม</button>' : ''}
-  <span class="sp"></span><button data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : '<button class="primary" data-act="save">บันทึก</button>'}</div>`;
+  <span class="sp"></span><button data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : `<button class="primary" data-act="save" title="Ctrl + Enter">${ed.isNew ? 'เพิ่ม' + ({meeting:'ประชุม', follow:'เรื่องประสานงาน'}[ed.type] || TITLES[ed.type]) : 'บันทึก'}</button>`}</div>`;
   dlg.classList.toggle('view', dlgLocked());
   if (dlgLocked()) viewOnlyTidy();
   dlg.scrollTop = top;
@@ -2287,7 +2344,11 @@ function onEdit(el) {
     const hint = el.parentElement.querySelector('small');
     if (hint) hint.textContent = dateHint(o[key]);
   }
-  if (key === 'status' && el.value === 'done') dlg.querySelectorAll('details[data-ondone]').forEach(x => { x.open = true; });
+  if (el.classList.contains('sr-sel')) el.parentElement.querySelectorAll('.pick button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === el.value)));
+  if (key === 'done' && el.dataset.f.startsWith('checklist.')) { el.closest('.line').classList.toggle('on', el.checked); const p = dlg.querySelector('.ckp'), n = progress(ed.d); if (p) { p.querySelector('i').style.width = n + '%'; p.lastElementChild.textContent = `ทำไปแล้ว ${n}%`; } }
+  /* ใส่เวลาเริ่มแล้วยังไม่มีเวลาจบ: เดาให้ 1 ชั่วโมง แก้ได้ */
+  if (ed.type === 'meeting' && key === 'start' && tstr(ed.d.start) && !ed.d.end) { ed.d.end = endTime({start:ed.d.start, end:''}); const x = dlg.querySelector('[data-f="end"]'); if (x) x.value = ed.d.end; }
+  if (key === 'status' && el.value === 'done') dlg.querySelectorAll('details[data-ondone]').forEach(x => { x.hidden = false; x.open = true; });
   if (ed.type === 'meeting' && ['date','start','end'].includes(key)) $('#clash').innerHTML = clashText(ed.d);
   if (ed.type === 'task' && key === 'due') { const cb = dlg.querySelector('[data-nodue]'); if (cb) cb.checked = !ed.d.due; } /* เลือกวันที่ = มีกำหนด · ลบวันที่ = ไม่มีกำหนด */
 }
@@ -3159,8 +3220,8 @@ NORM.certs = c => ({id:str(c.id)||uid(), from:dstr(c.from), to:dstr(c.to), statu
   approver:str(c.approver).slice(0, 120), approverPos:str(c.approverPos).slice(0, 120), sentAt:dstr(c.sentAt), at:dstr(c.at),
   counts:{done:num(c.counts?.done, 9999), open:num(c.counts?.open, 9999), meet:num(c.counts?.meet, 9999), train:num(c.counts?.train, 9999)}});
 /* โน้ตจากหัวหน้าถึงลูกทีม (ผูกกับงาน/ประสานงาน/อบรมของลูกทีม) · หัวหน้าแก้รายการของลูกทีมไม่ได้ จึงฝากโน้ตแทน */
-const PERSONAL = ['tasks', 'follows', 'trainings'];
-NORM.tnotes = n => ({id:str(n.id)||uid(), to:uuidv(n.to), coll:pick(n.coll, PERSONAL, 'tasks'), rid:str(n.rid).slice(0, 80), title:str(n.title).slice(0, 120),
+const PERSONAL = ['tasks', 'follows', 'trainings'], NOTE_COLLS = [...PERSONAL, 'folios'];
+NORM.tnotes = n => ({id:str(n.id)||uid(), to:uuidv(n.to), coll:pick(n.coll, NOTE_COLLS, 'tasks'), rk:str(n.rk).slice(0, 40), rid:str(n.rid).slice(0, 80), title:str(n.title).slice(0, 120),
   text:str(n.text).slice(0, 1000), from:str(n.from).slice(0, 120), at:str(n.at).slice(0, 16)});
 /* แฟ้มผลงาน: [ชื่อ, น้ำหนักผลงาน %] · 0 = กำหนดเอง */
 const FO_EMP = {civil:['ข้าราชการ (วิชาการ / ทั่วไป)', 70], probe:['ข้าราชการทดลองปฏิบัติราชการ', 50], gov:['พนักงานราชการทั่วไป', 80], moph:['พนักงานกระทรวงสาธารณสุข (พกส.)', 80], other:['อื่น ๆ (กำหนดสัดส่วนเอง)', 0]};
@@ -3171,7 +3232,7 @@ const foRows = (v, n, f) => objs(v).slice(0, n).map(x => ({id:str(x.id) || uid()
 const foS = (v, n = 160) => str(v).slice(0, n), foL = v => pick(Number(v), [1, 2, 3, 4, 5], 0);
 const foKpis = v => foRows(v, 15, x => ({name:foS(x.name, 200), target:foS(x.target, 300), weight:Math.min(100, num(x.weight, 100)) || 0, result:foS(x.result, 500), self:foL(x.self)}));
 const foMap = v => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {}).slice(0, 30).map(([k, n]) => [k, foL(n)]).filter(x => x[1]));
-NORM.folios = r => r.kind === 'c' ? {id:str(r.id) || uid(), kind:'c', cyc:foS(r.cyc, 6), ready:dstr(r.ready), kpis:foKpis(r.kpis),
+NORM.folios = r => r.kind === 'c' ? {id:str(r.id) || uid(), kind:'c', cyc:foS(r.cyc, 6), ready:dstr(r.ready), rk:foS(r.rk, 40), kpis:foKpis(r.kpis),
     comp:Object.fromEntries(FO_COMP.filter(c => r.comp?.[c[0]]).map(c => [c[0], {self:foL(r.comp[c[0]].self), note:foS(r.comp[c[0]].note, 400)}])),
     idp:foRows(r.idp, 15, x => ({topic:foS(x.topic), why:foS(x.why, 300), how:pick(x.how, FO_HOW, ''), when:foS(x.when), goal:foS(x.goal, 300), result:foS(x.result, 500), status:pick(x.status, Object.keys(FO_IDP), 'plan')}))}
   : {id:str(r.id) || uid(), kind:'p', emp:pick(r.emp, Object.keys(FO_EMP), ''), wk:Math.min(100, num(r.wk ?? 70, 100)) || 0, start:dstr(r.start), unit:foS(r.unit), duties:foS(r.duties, 1500),
@@ -3265,8 +3326,8 @@ const ROLE_DUTY = {
 function teamBanner() {
   if (!teamUser() || SH.state !== 'ready') return '';
   const boss = SP.role === 'member' ? accName(SP.boss) : '', who = SP.name ? ` · ${esc(SP.name)}` : '';
-  const warn = SP.role === 'member' && !SP.boss ? '<br><span class="late">ยังไม่ได้ผูกกับหัวหน้า ขอให้ผู้ดูแลเลือกหัวหน้าให้ในหน้าผู้ใช้งาน จึงจะเห็นข้อมูลของทีม</span>' : '';
-  return `<div class="banner"><span><button data-act="logout" style="float:right">ออกจากระบบ</button>${SP.role === 'supervisor' ? '🧑‍💼 <b>หัวหน้างาน</b>' : '👤 <b>ลูกทีม</b>'}${who}${SP.duty ? ` · ${esc(SP.duty)}` : ''}${boss ? ` · หัวหน้า ${esc(boss)}` : ''}${route !== 'today' || query ? '' : `<br>${esc(ROLE_DUTY[SP.role])}`}${SP.role === 'supervisor' && !query && (route === 'today' || (route === 'tasks' && taskMode === 'list')) ? '<br>💬 <b>อยากให้ลูกทีมแก้งาน?</b> กดปุ่ม “ฝากโน้ต” ที่แถวของงานนั้น (หัวหน้าแก้งานของลูกทีมเองไม่ได้)' : ''}${warn}</span></div>`;
+  const warn = SP.role === 'member' && !SP.boss ? '<span class="late">ยังไม่ได้ผูกกับหัวหน้า ขอให้ผู้ดูแลเลือกหัวหน้าให้ในหน้าผู้ใช้งาน จึงจะเห็นข้อมูลของทีม</span>' : '';
+  return `<div class="banner"><details class="who"><summary>${SP.role === 'supervisor' ? '🧑‍💼 <b>หัวหน้างาน</b>' : '👤 <b>ลูกทีม</b>'}${who}${SP.duty ? ` · ${esc(SP.duty)}` : ''}</summary><p>${boss ? `หัวหน้า ${esc(boss)}<br>` : ''}${esc(ROLE_DUTY[SP.role])}${SP.role === 'supervisor' ? '<br>💬 <b>อยากให้ลูกทีมแก้งาน?</b> กดปุ่ม “ฝากโน้ต” ที่แถวของงานนั้น (หัวหน้าแก้งานของลูกทีมเองไม่ได้)' : ''}</p></details>${warn}<button data-act="logout">ออกจากระบบ</button></div>`;
 }
 function scopeBox() {
   if (!SUPA || SP.role !== 'admin' || SH.state !== 'ready') return '';
@@ -3432,7 +3493,7 @@ function teamAlerts() {
   if (teamUser()) {
     db.certs.filter(c => c.by === me && c.status !== 'pending' && !seen.has('c' + c.id + c.status))
       .forEach(c => out.push({lv:'now', type:'certres', rec:c, date:c.at || today(), title:`รายงานของคุณ${c.status === 'ok' ? 'ได้รับการรับรองแล้ว' : 'ไม่ได้รับการรับรอง'}`}));
-    (db.tnotes || []).filter(n => n.to === me && !seen.has('n' + n.id))
+    (db.tnotes || []).filter(n => n.coll !== 'folios' && n.to === me && !seen.has('n' + n.id))
       .forEach(n => out.push({lv:'now', type:'tnote', rec:n, date:n.at.slice(0, 10) || today(), title:`โน้ตจากหัวหน้า: ${n.title}`}));
   }
   return out;
@@ -3723,7 +3784,7 @@ const foViews = {
       dis ? '' : '<button data-act="go" data-to="training">ไปหน้าอบรม</button>');
   },
   score(w, p, dis, c) {
-    const y = foC(w, c), e = foE(w, c), canE = foCanEval(w), fin = e.status === 'final', lock = dis || fin || !!y.ready, see = canE || fin, wk = foWeight(p);
+    const y = foC(w, c), e = foE(w, c), canE = foCanEval(w), fin = e.status === 'final', lock = dis || fin || foSent(y), see = canE || fin, wk = foWeight(p);
     const lv = Object.entries(FO_LEVEL).sort((x, z) => z[0] - x[0]);
     const pickL = (label, path, v, d) => foIn(label, path, v, {opts:[['', 'เลือกระดับ'], ...lv.filter(x => x[0])], dis:d});
     const kp = fin && e.snap.length ? e.snap : y.kpis;
@@ -3773,16 +3834,23 @@ const foLeft = ok => { const l = FO_TABS.filter(t => !ok[t[0]]).map(t => t[1]); 
 function foTeam(ps, c) {
   const [fa, fb] = cycFY(c), [a, b] = cycRange(c);
   const rows = ps.map(p => { const ok = foDone(p.id, c), n = Object.values(ok).filter(Boolean).length, tr = foTrains(p.id, fa, fb), y = foC(p.id, c), e = foE(p.id, c), t = foBoss(foP(p.id), y, e).total;
-    const st = e.status === 'final' ? `ยืนยันแล้ว ${t === null ? '' : t}` : Object.keys(e.kpi).length || Object.keys(e.comp).length ? 'ให้คะแนนอยู่' : y.ready ? `<b>รอประเมิน</b> <span class="meta">ส่งเมื่อ ${fmt(y.ready)}</span>` : 'ยังไม่ส่ง';
+    const st = e.status === 'final' ? `ยืนยันแล้ว ${t === null ? '' : t}` : Object.keys(e.kpi).length || Object.keys(e.comp).length ? 'ให้คะแนนอยู่' : foSent(y) ? `<b>รอประเมิน</b> <span class="meta">ส่งเมื่อ ${fmt(y.ready)}</span>` : foBack(y) ? 'ส่งกลับให้แก้แล้ว' : 'ยังไม่ส่ง';
     return `<tr><th scope="row"><button class="link" data-act="fo-open" data-id="${esc(p.id)}">${esc(p.name)}</button><br><span class="meta">${esc(p.duty || '')}</span></th><td><span class="bar"><i style="width:${n * 20}%"></i></span>${n}/5</td><td>${foWork(foP(p.id), a, b).length}</td><td>${foHours(tr)}</td><td>${y.idp.filter(i => i.status === 'done').length}/${y.idp.filter(i => i.topic.trim()).length}</td><td>${p.id === myId() ? 'ผู้ดูแลเป็นผู้ประเมิน' : st}</td></tr>`; });
   return `<div class="tile fo-scroll"><table class="fo-tb team"><thead><tr><th>ชื่อ</th><th>ความครบถ้วน</th><th>ผลงานเด่น</th><th>อบรมทั้งปีงบ (ชม.)</th><th>แผนพัฒนาที่เสร็จ</th><th>ผลประเมิน</th></tr></thead><tbody>${rows.join('')}</tbody></table></div><p class="meta">กดชื่อเพื่อเปิดแฟ้มและให้คะแนน</p>`;
 }
 
+/* ส่งกลับให้แก้: หัวหน้าเขียนแฟ้มของลูกทีมไม่ได้ จึงบันทึกเป็นโน้ตที่อ้างรหัสการส่งครั้งนั้น (rk) · ส่งใหม่ = รหัสใหม่ โน้ตเก่าจึงหมดผลเอง */
+const foBackIn = (y, notes) => y?.ready ? notes.find(n => n.coll === 'folios' && n.rid === y.id && (n.rk || '') === (y.rk || '')) : null;
+const foBack = y => foBackIn(y, db.tnotes || []);
+const foSent = y => !!y?.ready && !foBack(y);
 /* ส่งให้ประเมิน: ล็อกตัวชี้วัดและคะแนนตนเองไว้ ไม่ให้เปลี่ยนระหว่างหัวหน้าให้คะแนน · ถอนกลับมาแก้ได้จนกว่าจะยืนยันผล */
 const foJudge = w => accOf(w)?.role === 'supervisor' ? 'ผู้ดูแล' : accName(accOf(w)?.boss) || 'หัวหน้า';
 function foReady(w, c) {
   const y = foC(w, c); if (!SUPA || !teamUser() || foFinal(w, c)) return '';
-  if (y.ready) return `<div class="banner ok-b"><span>📨 ${foMine() ? `ส่งให้${esc(foJudge(w))}ประเมินแล้วเมื่อ ${fmt(y.ready)} ระหว่างนี้ตัวชี้วัดและสมรรถนะแก้ไม่ได้` : `ส่งมาให้ประเมินเมื่อ ${fmt(y.ready)}`}</span>${foMine() ? '<button data-act="fo-unready">ถอนกลับมาแก้</button>' : fo.tab !== 'score' && foCanEval(w) ? '<button data-act="fo-tab" data-k="score">ไปให้คะแนน</button>' : ''}</div>`;
+  const back = foBack(y);
+  if (foSent(y)) return `<div class="banner ok-b"><span>📨 ${foMine() ? `ส่งให้${esc(foJudge(w))}ประเมินแล้วเมื่อ ${fmt(y.ready)} ระหว่างนี้ตัวชี้วัดและสมรรถนะแก้ไม่ได้` : `ส่งมาให้ประเมินเมื่อ ${fmt(y.ready)}`}</span>${foMine() ? '<button data-act="fo-unready">ถอนกลับมาแก้</button>' : foCanEval(w) ? '<button data-act="fo-return">↩ ส่งกลับให้แก้</button>' : ''}${!foMine() && fo.tab !== 'score' && foCanEval(w) ? '<button data-act="fo-tab" data-k="score">ไปให้คะแนน</button>' : ''}</div>`;
+  const why = back ? `<b>${esc(back.from || 'หัวหน้า')} ส่งกลับให้แก้</b> <span class="meta">${fmt(back.at.slice(0, 10))}</span>${rich(back.text)}` : '';
+  if (back) return `<div class="banner alert"><span>↩ ${why}</span>${foMine() ? '<button class="primary" data-act="fo-ready">📨 ส่งให้ประเมินอีกครั้ง</button>' : ''}</div>`;
   return foMine() ? `<div class="banner"><span>กรอกเสร็จแล้วส่งให้${esc(foJudge(w))}ประเมินได้เลย</span><button class="primary" data-act="fo-ready">📨 ส่งให้ประเมิน</button></div>` : '<p class="meta">เจ้าของแฟ้มยังไม่ได้ส่งให้ประเมินในรอบนี้</p>';
 }
 /* ของรอบก่อนที่นำมาใช้ต่อได้: ตัวชี้วัดของรอบล่าสุดที่มี · แผนพัฒนาที่ยังไม่เสร็จและยังไม่อยู่ในรอบนี้ */
@@ -3798,18 +3866,20 @@ const foSeen = e => `e${e.id}${e.at}${[...Object.values(e.kpi), ...Object.values
 function folioAlerts() {
   if (!folioOn() || !db.folios) return [];
   const out = [], t = today(), me = SUPA ? myId() : 'me', c = cycOf(t), p = byId('folios', 'p-' + me), y = byId('folios', `c-${me}-${c}`);
-  const add = (lv, id, date, title, sub, go) => out.push({lv, type:'folio', rec:{id, sub, go}, date, title});
+  const add = (lv, id, date, title, sub, go, wait) => out.push({lv, type:'folio', rec:{id, sub, go, wait}, date, title});
   const own = !(SUPA && SP.role === 'admin' && SH.scope);
   if (own && p) p.lic.filter(l => l.name.trim() && l.to).forEach(l => { const n = diffDays(t, l.to); if (n <= FO_LIC_DAYS) add(n < 0 ? 'late' : n ? 'soon' : 'now', 'l' + l.id, l.to, `${n < 0 ? 'หมดอายุแล้ว' : 'ใกล้หมดอายุ'}: ${l.name}`, `วันหมดอายุ ${fmt(l.to)}`, {who:me, tab:'me'}); });
   const end = cycRange(c)[1], left = diffDays(t, end), done = own && foFinal(me, c);
-  if (own && left <= FO_END_DAYS && !done && !y?.ready && (teamUser() || p || y)) { const ok = foDone(me, c); if (teamUser() || Object.values(ok).includes(false)) add('soon', 'end' + c, end, `แฟ้มผลงาน${Object.values(ok).includes(false) ? 'ยังไม่ครบ' : 'ยังไม่ได้ส่งให้ประเมิน'}`, `สิ้นรอบ ${fmt(end)} (อีก ${left} วัน)`, {who:me, cyc:c}); }
+  if (own && left <= FO_END_DAYS && !done && !foSent(y) && !foBack(y) && (teamUser() || p || y)) { const ok = foDone(me, c); if (teamUser() || Object.values(ok).includes(false)) add('soon', 'end' + c, end, `แฟ้มผลงาน${Object.values(ok).includes(false) ? 'ยังไม่ครบ' : 'ยังไม่ได้ส่งให้ประเมิน'}`, `สิ้นรอบ ${fmt(end)} (อีก ${left} วัน)`, {who:me, cyc:c}); }
   if (!SUPA) return out;
+  if (teamUser()) db.folios.filter(r => r.kind === 'c' && r.id === `c-${me}-${r.cyc}`).forEach(r => { const b = foBack(r); if (b && !foFinal(me, r.cyc)) add('now', 'b' + b.id, b.at.slice(0, 10) || t, 'แฟ้มถูกส่งกลับให้แก้', clip(b.text, 80), {who:me, cyc:r.cyc, tab:'score'}); });
   if (teamUser()) { const seen = tnSeen(); db.evals.filter(e => e.to === me && e.status === 'final' && !seen.has(foSeen(e))).forEach(e => add('now', e.id, e.at || t, 'หัวหน้ายืนยันผลประเมินของคุณแล้ว', cycName(e.cyc), {who:me, cyc:e.cyc, tab:'score'})); }
   /* รอฉันประเมิน: หัวหน้า = ลูกทีม · ผู้ดูแล = หัวหน้าทุกทีม (อ่านจากข้อมูลดิบ เพราะหน้าจอแสดงทีละทีม) */
   const all = SP.role === 'admin' ? (SH.raw.folios || []).map(r => ({id:r.id, ...r.data})) : db.folios;
   const fin = new Set((SP.role === 'admin' ? (SH.raw.evals || []).map(r => ({id:r.id, ...r.data})) : db.evals).filter(e => e.status === 'final').map(e => e.id));
-  if (isSup() || SP.role === 'admin') all.filter(r => r.kind === 'c' && r.ready && r.by && r.by !== me && r.id === `c-${r.by}-${r.cyc}` && !fin.has(`e-${r.by}-${r.cyc}`) && (isSup() ? accOf(r.by)?.boss === me : accOf(r.by)?.role === 'supervisor'))
-    .forEach(r => add('now', r.id, dstr(r.ready) || t, `แฟ้มรอประเมิน: ${accName(r.by)}`, cycName(r.cyc), {who:r.by, cyc:r.cyc, tab:'score', scope:SP.role === 'admin' ? r.by : ''}));
+  const notes = SP.role === 'admin' ? (SH.raw.tnotes || []).map(r => r.data) : db.tnotes || [];
+  if (isSup() || SP.role === 'admin') all.filter(r => r.kind === 'c' && r.ready && !foBackIn(r, notes) && r.by && r.by !== me && r.id === `c-${r.by}-${r.cyc}` && !fin.has(`e-${r.by}-${r.cyc}`) && (isSup() ? accOf(r.by)?.boss === me : accOf(r.by)?.role === 'supervisor'))
+    .forEach(r => add('now', r.id, dstr(r.ready) || t, `แฟ้มรอประเมิน: ${accName(r.by)}`, cycName(r.cyc), {who:r.by, cyc:r.cyc, tab:'score', scope:SP.role === 'admin' ? r.by : ''}, true));
   return out;
 }
 const folioAlertRow = a => `<div class="row"><span aria-hidden="true">🗂️</span><button class="grow" data-act="fo-goto" ${Object.entries(a.rec.go).filter(x => x[1]).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}><b>${esc(a.title)}</b><span class="meta"><span>${esc(a.rec.sub)}</span></span></button></div>`;
@@ -3868,7 +3938,7 @@ function foRec(kind) {
   if (!byId(coll, r.id)) db[coll].push(r);
   return byId(coll, r.id);
 }
-const foLocked = () => foFinal(foWho(), foCyc()) || !!foC(foWho(), foCyc()).ready;
+const foLocked = () => foFinal(foWho(), foCyc()) || foSent(foC(foWho(), foCyc()));
 const foLockedList = l => l === 'kpis' && foLocked();
 function foSaved() {
   save(); const b = pendingBatch(), show = () => { const s = $('#fo-saved'); if (s) s.textContent = `· บันทึกแล้ว ${nowTime()} น.`; };
@@ -3940,10 +4010,23 @@ Object.assign(certActs, {
     if (SP.role === 'member' && !SP.boss) return fail('ยังไม่ได้ผูกกับหัวหน้า ให้ผู้ดูแลเลือกหัวหน้าให้ก่อน');
     if (!foP(w).emp) { fo.tab = 'me'; render(); return fail('เลือกประเภทบุคลากรก่อน เพื่อใช้สัดส่วนคะแนนที่ถูกต้อง'); }
     if (!ok.score || y.kpis.some(k => !k.name.trim())) { fo.tab = 'score'; render(); return fail(foKpiSum(y.kpis) !== 100 ? `น้ำหนักตัวชี้วัดรวมได้ ${foKpiSum(y.kpis)} ต้องเป็น 100 ก่อนส่ง` : 'กรอกชื่อตัวชี้วัดและประเมินตนเองให้ครบทุกข้อก่อนส่ง'); }
-    const go = () => { const r = foRec('C'); if (!r) return; r.ready = today(); save(); foDraw(); done(`ส่งให้${foJudge(w)}ประเมินแล้ว`); };
+    const go = () => { const r = foRec('C'); if (!r) return; r.ready = today(); r.rk = uid(); save(); foDraw(); done(`ส่งให้${foJudge(w)}ประเมินแล้ว`); };
     if (confirmSync(`ส่งแฟ้ม ${cycName(c)} ให้${foJudge(w)}ประเมิน?${miss.length ? `\nหัวข้อที่ยังไม่ครบ: ${miss.join(', ')} (เติมทีหลังได้)` : ''}`, go)) go();
   },
   'fo-unready': () => { if (foFinal(foWho(), foCyc())) return; const r = foRec('C'); if (!r) return; r.ready = ''; save(); foDraw(); done('ถอนกลับมาแล้ว แก้เสร็จให้กดส่งอีกครั้ง'); },
+  'fo-return': () => {
+    const w = foWho(); if (locked() || !foCanEval(w) || !foSent(foC(w, foCyc()))) return;
+    ed = null; dlg.dataset.view = 'foreturn';
+    dlg.innerHTML = `<div class="dh"><h2>ส่งกลับให้แก้</h2><button data-act="close" aria-label="ปิด">✕</button></div><div class="db"><p>${esc(foPerson(w).name)} จะเห็นข้อความนี้ในกระดิ่ง และแก้ตัวชี้วัดกับสมรรถนะได้อีกครั้ง คะแนนที่คุณให้ไว้แล้วยังอยู่</p><label class="f"><span>อยากให้แก้อะไร</span><textarea id="fo-why" rows="4" maxlength="1000" placeholder="เช่น ปรับน้ำหนักตัวชี้วัดข้อ 2 เป็น 30 และเพิ่มค่าเป้าหมายที่วัดได้"></textarea></label></div><div class="df"><span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="fo-return-ok">ส่งกลับ</button></div>`;
+    if (!dlg.open) dlg.showModal(); $('#fo-why').focus();
+  },
+  'fo-return-ok': () => {
+    const w = foWho(), y = foC(w, foCyc()), text = $('#fo-why').value.trim();
+    if (!text) { fail('พิมพ์สิ่งที่อยากให้แก้ก่อนส่ง'); return $('#fo-why').focus(); }
+    if (locked() || !foCanEval(w) || !foSent(y)) return closeEditor(true);
+    const n = NORM.tnotes({to:w, coll:'folios', rid:y.id, rk:y.rk, title:'แฟ้มผลงาน ' + cycName(y.cyc), text, from:SP.name, at:nowStamp()}); if (teamUser()) n.by = myId();
+    db.tnotes.push(n); save(); closeEditor(true); foDraw(); done(`ส่งกลับให้ ${foPerson(w).name} แก้แล้ว`);
+  },
   'fo-copy': el => {
     const list = el.dataset.list, src = foPrev(foWho(), foCyc(), list); if (!src.length || foLockedList(list)) return;
     const r = foRec('C'); if (!r) return;
@@ -4066,9 +4149,18 @@ function publicData() {
     follows:db.follows.map(({sample, ...f}) => f), trainings:db.trainings.map(({sample, ...x}) => x), contacts:db.contacts.map(strip), holidays:db.holidays};
 }
 function exportPublic() { download('data.json', JSON.stringify(publicData(), null, 1), 'application/json'); }
+/* ผู้ดูแล: หน้าจอแสดงทีละทีม แต่ไฟล์สำรองต้องมีครบทุกทีมเสมอ (อ่านจากข้อมูลดิบที่โหลดไว้) · บัญชีแนบไว้ดูว่าใครอยู่ทีมไหน ไม่ถูกนำเข้ากลับ */
+function fullBackup() {
+  if (!SUPA || SP.role !== 'admin' || SH.state !== 'ready') return null;
+  const out = {version:VERSION, scope:'all', exportedAt:today(), settings:db.settings};
+  for (const k of shColls()) out[k] = (SH.raw[k] || []).map(r => NORM[k]({...r.data, ...(k === 'contacts' ? SH.priv[r.id] : null), id:r.id}));
+  out.accounts = roster().map(({id, name, role, duty, boss}) => ({id, name, role, duty:duty || '', boss:boss || ''}));
+  return out;
+}
 function exportJSON() {
   db.settings.lastExport = today(); save();
-  download(`สมุดงาน-สำรอง-${today()}.json`, JSON.stringify(db, null, 1), 'application/json');
+  const all = fullBackup();
+  download(`สมุดงาน-สำรอง${all ? '-ทุกทีม' : ''}-${today()}.json`, JSON.stringify(all || db, null, 1), 'application/json');
   renderBanners();
 }
 const csvCell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g,'""') + '"'; };
@@ -4109,20 +4201,24 @@ function buildICS() {
   return out.map(icsFold).join('\r\n') + '\r\n';
 }
 async function importJSON(file) {
-  let data;
+  let data, full = false;
   try {
     const raw = JSON.parse(await file.text());
     if (raw.version !== VERSION || !['tasks','meetings','follows','contacts'].every(k => Array.isArray(raw[k]))) throw 0;
-    data = normalize(raw);
+    data = normalize(raw); full = raw.scope === 'all' && SUPA && SP.role === 'admin';
   } catch (e) { return fail('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดงาน'); }
   const apply = () => {
+    if (full) { /* ไฟล์ทุกทีม: นำเข้าจากมุมมองข้อมูลกลาง ไม่งั้นข้อมูลกลางจะถูกย้ายเข้าทีมที่เปิดอยู่ */
+      if (SH.scope) setScope('');
+      shColls().forEach(k => (SH.raw[k] || []).forEach(r => { SH.created[shKey(k, r.id)] = Number(r.data._c) || 0; }));
+    }
     db = data; save(); closeEditor(true); render();
     const b = pendingBatch();
     if (!b) return toast('นำเข้าข้อมูลแล้ว', null, null, 'ok');
     const t = toast('กำลังนำเข้าข้อมูล…', null, null, 'busy');
     b.then(failed => { t.remove(); if (!failed) toast('นำเข้าข้อมูลแล้ว', null, null, 'ok'); });
   };
-  if (confirmSync(`ข้อมูลปัจจุบันจะถูกแทนที่ทั้งหมด\nไฟล์นี้มี งาน ${data.tasks.length}, ประชุม ${data.meetings.length}, ประสานงาน ${data.follows.length}, อบรม ${data.trainings.length}, ผู้ติดต่อ ${data.contacts.length}, วันหยุดที่เพิ่มเอง ${data.holidays.length}\nดำเนินการต่อหรือไม่`, apply)) apply();
+  if (confirmSync(`${full ? 'ไฟล์นี้มีข้อมูลทุกทีม รายการที่ตรงกันจะกลับไปเป็นตามไฟล์ รายการที่ทีมเพิ่มหลังวันสำรองยังอยู่ ส่วนข้อมูลกลางจะถูกแทนที่ทั้งหมด' : 'ข้อมูลปัจจุบันจะถูกแทนที่ทั้งหมด'}\nไฟล์นี้มี งาน ${data.tasks.length}, ประชุม ${data.meetings.length}, ประสานงาน ${data.follows.length}, อบรม ${data.trainings.length}, ผู้ติดต่อ ${data.contacts.length}, วันหยุดที่เพิ่มเอง ${data.holidays.length}\nดำเนินการต่อหรือไม่`, apply)) apply();
 }
 
 /* ---------- ตั้งค่า ---------- */
@@ -4162,7 +4258,7 @@ function showSettings() {
   ${HOSTED ? '' : `<p class="meta">การเตือนของเบราว์เซอร์ใช้ได้เฉพาะตอนที่เปิดหน้านี้อยู่ ถ้าต้องการให้เตือนตอนปิดหน้า ให้ส่งออก .ics ไปใส่ในแอปปฏิทิน</p>
   <p><button data-act="notify">เปิดการแจ้งเตือนของเบราว์เซอร์</button></p>`}
   <h2>เวอร์ชัน</h2><p class="meta">${BUILD}</p>
-  <h2>คีย์ลัด</h2><p>N เพิ่มงาน, M เพิ่มประชุม, / ค้นหา, Esc ปิดหน้าต่าง</p>
+  <h2>คีย์ลัด</h2><p>N เพิ่มงาน, M เพิ่มประชุม, Ctrl+Enter บันทึกฟอร์มที่เปิดอยู่, / ค้นหา, Esc ปิดหน้าต่าง</p>
   ${locked() || teamUser() ? '' : `<h2>ล้างข้อมูล</h2><p>${HOSTED ? '' : '<button data-act="remove-sample">ลบข้อมูลตัวอย่าง</button> '}<button class="danger" data-act="wipe">ลบข้อมูลทั้งหมด</button></p>`}</div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -4246,6 +4342,11 @@ const ACT = {
   'copy-draft': () => { flush('meeting', ed.d); drawEditor(); copy(meetingText(ed.d, ed.d.names, a => a.whoName)); },
   'copy-meeting': el => { const m = byId('meetings', el.dataset.id); copy(meetingText(m, m.attendees.map(pname).filter(Boolean), a => pname(a.who))); },
   'task-mode': el => { taskMode = el.dataset.mode; try { localStorage.setItem('worknote.taskmode', taskMode); } catch (e) {} render(); },
+  pick: el => { const s = dlg.querySelector(`select[data-f="${el.dataset.for}"]`); if (!s) return; s.value = el.dataset.v; s.dispatchEvent(new Event('input', {bubbles:true})); },
+  qdate: el => { const i = dlg.querySelector(`input[data-f="${el.dataset.for}"]`); if (!i) return; i.value = el.dataset.v; i.dispatchEvent(new Event('input', {bubbles:true})); },
+  jump: el => { const s = dlg.querySelector('.' + el.dataset.k); if (!s) return; if (s.tagName === 'DETAILS') s.open = true; dlg.scrollTo({top:s.offsetTop - dlg.querySelector('.dh').offsetHeight - 8, behavior:'smooth'}); },
+  'add-any': () => { ed = null; dlg.dataset.view = 'addany'; dlg.innerHTML = `<div class="dh"><h2>เพิ่มอะไร</h2><button data-act="close" aria-label="ปิด">✕</button></div><div class="db addany">${[['task', '📌', 'งาน'], ['follow', '📞', 'เรื่องประสานงาน'], ['meeting', '👥', 'ประชุม'], ['training', '🎓', 'อบรม']].map(([k, i, n]) => `<button data-act="new" data-type="${k}"><span aria-hidden="true">${i}</span> ${n}</button>`).join('')}</div>`; if (!dlg.open) dlg.showModal(); },
+  'tasks-late': () => { filters.tasks = {status:'open', to:addDays(today(), -1)}; taskMode = 'list'; go('tasks'); },
   'tasks-nodue': () => { filters.tasks = {status:'open', due:'none'}; go('tasks'); },
   'clear-filter': el => { const p = el.dataset.page; filters[p] = p === 'meetings' ? {} : p === 'trainings' ? {view:'next', year:String(new Date().getFullYear())} : {status:'open'}; render(); },
   'cal-mode': el => { calMode = el.dataset.mode; render(); },
@@ -4452,6 +4553,7 @@ document.addEventListener('keydown', e => {
 });
 ACT['quick-add'] = quickAdd;
 document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && dlg.open && ed) { const b = dlg.querySelector('[data-act="save"]'); if (b) { e.preventDefault(); b.click(); } return; }
   if (e.key === 'Escape') {
     if ($('#cfm')?.open) return;
     if (dlg.open) { e.preventDefault(); closeEditor(); if (!dlg.open) render(); }
