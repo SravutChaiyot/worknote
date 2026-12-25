@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flow เตรียม รพ.อัจฉริยะ 2570</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@600;700&family=IBM+Plex+Sans+Thai+Looped:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: header, then the flow (left) beside the worked example (right); one column on phones */
+:root{--ground:#F0F5F5;--surface:#FFFFFF;--ink:#0E2A2F;--muted:#4C676D;--line:#C5D7D9;--accent:#00766A;--warn:#A9361B;--warnbg:#FBE9E4;--d1:#B4452C;--d2:#0D776B;--d3:#2B5CAF;--d4:#6F44A3;--d5:#82600A;--disp:'Bai Jamjuree','Noto Sans Thai',sans-serif;--body:'IBM Plex Sans Thai Looped','Noto Sans Thai',sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0B171A;--surface:#122529;--ink:#E3EFF0;--muted:#9BB5BA;--line:#2C464D;--accent:#45CBB6;--warn:#FF9C7C;--warnbg:#3A1E17;--d1:#F08E70;--d2:#50CAB9;--d3:#83ACF2;--d4:#C19CEC;--d5:#E2B858;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#0B171A;--surface:#122529;--ink:#E3EFF0;--muted:#9BB5BA;--line:#2C464D;--accent:#45CBB6;--warn:#FF9C7C;--warnbg:#3A1E17;--d1:#F08E70;--d2:#50CAB9;--d3:#83ACF2;--d4:#C19CEC;--d5:#E2B858;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.65 var(--body)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top,.wrap,footer{max-width:1120px;margin:0 auto;padding-left:16px;padding-right:16px}
+.top{padding-top:22px}
+h1{font:700 clamp(23px,3.6vw,32px)/1.3 var(--disp);margin:0;text-wrap:balance}
+.nw{white-space:nowrap}
+.lead{margin:4px 0 12px;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:2px 12px;font-size:13.5px}
+.chip.warn{border-color:var(--warn);background:var(--warnbg);color:var(--warn);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 14px;position:relative;overflow:hidden}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ground);font-weight:600}
+.btn.playing::after{content:'';position:absolute;left:0;bottom:0;height:3px;background:var(--ground);animation:run 9s linear infinite}
+@keyframes run{from{width:0}to{width:100%}}
+</style>
+<header class="top">
+  <h1>Flow เตรียมประเมิน<wbr><span class="nw">โรงพยาบาลอัจฉริยะ</span> ปีงบ 2570</h1>
+  <p class="lead">กดแต่ละขั้นเพื่อดูว่าต้องทำอะไร พร้อมตัวอย่างการทำและตารางที่คัดลอกไปใช้ได้ ชื่อคนและตัวเลขในตัวอย่างเป็นข้อมูลสมมติ</p>
+  <div class="chips">
+    <span class="chip">ระดับทองต้องได้ 700 และจำเป็นครบ 560</span>
+    <span class="chip">ส่งผลล่วงหน้าอย่างน้อย 5 วัน</span>
+    <span class="chip">ด้านบริการต้องมี Usage Log 3 เดือน</span>
+    <span class="chip warn">ด่วน: Windows Server 2016 หมดซัพพอร์ต 12 ม.ค. 2570</span>
+  </div>
+  <div class="controls">
+    <button class="btn primary" id="play" type="button">เล่นทีละขั้น</button>
+    <button class="btn" id="all" type="button">ดูทุกขั้นในหน้าเดียว</button>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:330px minmax(0,1fr);gap:22px;align-items:start;padding-top:18px;padding-bottom:24px}
+.flowbox{position:relative}
+@media (min-width:861px) and (min-height:720px){.flowbox{position:sticky;top:8px}}
+.flowbox ol{list-style:none;margin:0;padding:0}
+.node{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:6px 8px}
+.node:hover{background:var(--surface)}
+.node[aria-current="step"]{background:var(--surface);border-color:var(--c)}
+.nic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);color:var(--c);background:var(--surface)}
+.node[aria-current="step"] .nic{background:var(--c);color:var(--surface)}
+.node b{display:block;font:600 15px/1.4 var(--disp)}
+.node small{display:block;color:var(--muted);font-size:12.5px}
+.link{height:18px;margin-left:30px;width:3px;background:repeating-linear-gradient(to bottom,var(--line) 0 5px,transparent 5px 9px)}
+.link.done{background:var(--accent)}
+.link.next{background:repeating-linear-gradient(to bottom,var(--accent) 0 5px,transparent 5px 9px);animation:march .7s linear infinite}
+@keyframes march{to{background-position-y:9px}}
+.par{border:1.5px dashed var(--line);border-radius:14px;padding:6px 4px 6px 10px;margin-left:4px}
+.par>p{margin:0 0 2px 8px;font-size:12.5px;color:var(--muted)}
+.ring{position:absolute;left:0;top:0;width:54px;height:54px;border-radius:50%;border:2px solid currentColor;pointer-events:none;animation:beat 1.6s ease-out infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}li>#detail .ph .badge,li>#detail .ph h2{display:none}li>#detail .goal{color:var(--ink);font-weight:500}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;scroll-margin-top:8px}
+li>#detail .panel{margin:8px 0 4px;padding:14px}
+.ph{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:none;width:46px;height:46px;border-radius:12px;background:var(--c);color:var(--surface);display:grid;place-items:center}
+h2{font:700 20px/1.35 var(--disp);margin:0;text-wrap:balance}
+.goal{margin:2px 0 0;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 13px;font-size:13.5px}
+.tab[aria-selected="true"]{background:var(--c);border-color:var(--c);color:var(--surface);font-weight:600}
+.stage{margin:14px 0 0;padding:16px 12px;border-radius:12px;background:var(--ground);overflow:hidden}
+.stage figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:10px}
+h3{font:600 15px/1.4 var(--disp);margin:18px 0 6px}
+.how{margin:0;padding-left:0;list-style:none;counter-reset:n}
+.how li{counter-increment:n;display:flex;gap:10px;margin:5px 0}
+.how li::before{content:counter(n);flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;border:1.5px solid var(--c);color:var(--c);font-size:12px;font-weight:600;display:grid;place-items:center}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--ground);font-weight:600}
+@media (max-width:560px){.long thead{display:none}.long table,.long tbody,.long tr,.long td{display:block;width:100%}.long tr{padding:7px 0;border-bottom:1px solid var(--line)}.long tr:last-child{border-bottom:0}.long td{border:0;padding:1px 10px}.long td:first-child{font-weight:600}.long.ev td:nth-child(3){color:var(--muted)}.long.ev td:nth-child(3)::before{content:'กรรมการดู: '}dl{grid-template-columns:minmax(0,1fr)}}
+.under{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;font-size:13px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:16px 0 0}
+dt{font-weight:600}
+dd{margin:0}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.pager .btn:only-child{margin-left:auto}
+
+.pipe{display:flex;justify-content:center;align-items:flex-start}
+.st{flex:0 1 84px;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:12px;line-height:1.4}
+.ic{width:44px;height:44px;margin-bottom:5px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--c);color:var(--c)}
+.wire{flex:1 1 12px;max-width:80px;height:44px;position:relative}
+.wire::before{content:'';position:absolute;left:0;right:0;top:21px;border-top:2px dashed var(--line)}
+.wire i{position:absolute;top:18px;left:0;width:8px;height:8px;border-radius:50%;background:var(--c);animation:travel 1.8s linear infinite}
+.wire i+i{animation-delay:.9s}
+@keyframes travel{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+@keyframes travelv{0%{top:0;opacity:0}15%,85%{opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+@media (max-width:560px){.pipe{flex-direction:column;align-items:stretch;max-width:280px;margin:0 auto}.st{flex:none;flex-direction:row;gap:12px;text-align:left;font-size:13.5px}.ic{flex:none;margin-bottom:0;width:38px;height:38px}.wire{flex:none;width:38px;height:16px}.wire::before{left:18px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}.wire i{left:15px;top:0;animation-name:travelv}}
+.gate{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:104px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:12.5px}
+.track{position:relative;height:24px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 2px no-repeat}
+.wall{position:absolute;left:62%;top:0;bottom:-8px;width:8px;background:var(--c)}
+.dot{position:absolute;top:7px;width:10px;height:10px;border-radius:50%}
+.pass .dot{left:calc(100% - 10px);background:var(--accent);animation:pass 2.4s linear infinite}
+.stop .dot{left:calc(62% - 11px);background:var(--warn);animation:stop 2.4s linear infinite}
+.pass em{color:var(--accent)}
+.stop em{color:var(--warn)}
+.row em{font-style:normal;font-weight:600}
+@keyframes pass{from{left:0}to{left:calc(100% - 10px)}}
+@keyframes stop{0%{left:0;opacity:1}55%{left:calc(62% - 11px);opacity:1}75%{left:calc(62% - 11px);opacity:1}100%{left:calc(48% - 11px);opacity:0}}
+.checks{list-style:none;margin:0 auto;padding:0;display:grid;gap:7px;max-width:380px}
+.checks li{display:flex;gap:10px;align-items:center;font-size:13.5px}
+.tick{flex:none;width:21px;height:21px;border-radius:50%;background:var(--c);color:var(--surface);display:grid;place-items:center;animation:pop .35s ease-out both;animation-delay:calc(var(--i)*.45s + .2s)}
+@keyframes pop{from{transform:scale(0)}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:112px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:12.5px}
+.meter{position:relative;height:12px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--c);animation:grow 1.3s ease-out both}
+.mark{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink)}
+@keyframes grow{from{width:0}}
+.ladder{display:flex;align-items:flex-end;gap:6px;height:130px}
+.rung{flex:1;min-width:0;border-radius:6px 6px 0 0;background:var(--c);color:var(--surface);font-size:11.5px;font-weight:600;text-align:center;padding-top:5px;overflow:hidden;animation:rise .5s ease-out both;animation-delay:calc(var(--i)*.4s)}
+@keyframes rise{from{height:0}}
+.folders{display:flex;justify-content:space-around}
+.fold{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:30px;font-size:12px;color:var(--c)}
+.paper{position:absolute;top:14px;color:var(--ink);animation:drop 2.4s ease-in infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes drop{0%{transform:translateY(-16px);opacity:0}30%{opacity:1}75%{transform:translateY(20px);opacity:1}100%{transform:translateY(24px);opacity:0}}
+.days{position:relative;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;padding-top:30px}
+.day{border:1px solid var(--line);background:var(--surface);border-radius:6px;text-align:center;font-size:11.5px;padding:6px 0}
+.day.send{border:2px solid var(--c);font-weight:600}
+.day.exam{background:var(--c);border-color:var(--c);color:var(--surface);font-weight:600}
+.plane{position:absolute;top:0;left:calc(31.25% - 12px);color:var(--c);animation:fly 3.5s ease-in-out infinite}
+@keyframes fly{0%{left:0}55%,100%{left:calc(31.25% - 12px)}}
+.level{display:grid;gap:8px}
+.level input[type=range]{width:100%;accent-color:var(--c)}
+.level label{display:flex;gap:8px;align-items:center}
+.medal{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;background:var(--surface);border:2px solid var(--m);color:var(--ink)}
+.medal span{color:var(--m);flex:none}
+.medal b{display:block;font:700 19px/1.3 var(--disp)}
+.medal.won span{animation:pop .4s ease-out}
+</style>
+<main class="wrap">
+  <nav class="flowbox" aria-label="ผังขั้นตอน"><ol id="flow"></ol><div class="ring" id="ring" aria-hidden="true"></div></nav>
+  <section id="side" aria-live="polite"><div id="detail"></div></section>
+</main>
+
+<style>
+footer{padding-bottom:36px;font-size:13px;color:var(--muted)}
+</style>
+<footer>
+  เกณฑ์และคะแนนมาจากสไลด์ที่อ้างคู่มือฉบับ 17 ธ.ค. 2569 ส่วนวิธีทำ ตัวอย่าง เครื่องมือ และหลักฐานของด้าน 2 ถึง 5 บางส่วนเป็นข้อเสนอ ไม่ใช่ข้อบังคับ
+  <a href="./">กลับไปสมุดงาน</a>
+</footer>
+
+<script>
+const I={
+users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.300 2.700-5.500 6-5.500s6 2.200 6 5.500"/><circle cx="17" cy="9" r="2.500"/><path d="M16.500 14.600c2.700.3 4.500 2.300 4.500 5.400"/>',
+gap:'<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21M8 10.500l1.800 1.800 3.500-3.600"/>',
+shield:'<path d="M12 3l8 3v6c0 4.600-3.300 7.900-8 9-4.700-1.100-8-4.400-8-9V6z"/><path d="M8.500 12l2.400 2.400 4.600-4.800"/>',
+building:'<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10M3 21h18M8 8h3M8 12h3M8 16h3"/>',
+stetho:'<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="10.500" r="2.300"/>',
+grad:'<path d="M2 9l10-4 10 4-10 4zM6 11v4c0 1.700 2.700 3 6 3s6-1.300 6-3v-4M22 9v5"/>',
+chip:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13.500l2 2 4-4"/>',
+send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+award:'<circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 21l5-3 5 3-1.500-7"/>',
+firewall:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9.300h18M3 14.700h18M9 4v5.300M15 9.300v5.400M9 14.700V20"/>',
+server:'<rect x="4" y="4" width="16" height="7" rx="1.500"/><rect x="4" y="13" width="16" height="7" rx="1.500"/><path d="M8 7.500h.01M8 16.500h.01M12 7.500h5M12 16.500h5"/>',
+drive:'<rect x="3" y="13" width="18" height="7" rx="2"/><path d="M5 13l2.500-8h9L19 13M17 16.500h.01"/>',
+cloud:'<path d="M7 18h10a4 4 0 0 0 .6-7.950A6 6 0 0 0 6 9.500 4.300 4.300 0 0 0 7 18z"/>',
+phone:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2.500 2.500"/>',
+list:'<path d="M8 6h13M8 12h13M8 18h13M3.500 6h.01M3.500 12h.01M3.500 18h.01"/>',
+bell:'<path d="M6 10a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
+idcard:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M5.500 16c.5-1.500 1.700-2.300 3-2.300s2.500.8 3 2.300M14 10h4M14 14h4"/>',
+doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+home:'<path d="M4 11l8-7 8 7M6 10v10h12V10"/>',
+video:'<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3"/>',
+pill:'<path d="M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7"/>',
+ticket:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4zM14 6v12"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>'
+};
+const icon=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
+
+/* animated scenes */
+const pipe=a=>`<div class="pipe">${a.map(([ic,l],k)=>(k?'<span class="wire"><i></i><i></i></span>':'')+`<span class="st"><span class="ic">${icon(ic)}</span>${l}</span>`).join('')}</div>`;
+const checks=a=>`<ul class="checks">${a.map((t,k)=>`<li style="--i:${k}"><span class="tick">${icon('check',14)}</span>${t}</li>`).join('')}</ul>`;
+const bars=a=>`<div class="bars">${a.map(([l,p,g,t])=>`<div class="bar"><span>${l}</span><span class="meter"><b class="fill" style="width:${p}%"></b>${g?`<b class="mark" style="left:${g}%"></b>`:''}</span><span>${t||p+'%'}</span></div>`).join('')}</div>`;
+const gate=()=>`<div class="gate">${[['Windows Update',1],['ระบบกระทรวง',1],['IP ต่างประเทศ',0],['ไม่ตรงกฎใด',0]].map(([l,ok],k)=>`<div class="row ${ok?'pass':'stop'}"><span>${l}</span><span class="track"><b class="wall"></b><i class="dot" style="animation-delay:${k*.55}s"></i></span><em>${ok?'ผ่าน':'บล็อก'}</em></div>`).join('')}</div>`;
+const ladder=()=>`<div class="ladder">${['Aware','Ready','Enabled','Driven','AI Org'].map((t,k)=>`<div class="rung" style="--i:${k};height:${38+k*22}px">${t}<br>${(k+1)*20}</div>`).join('')}</div>`;
+const folders=()=>`<div class="folders">${['1','2','3','4'].map((t,k)=>`<span class="fold" style="--i:${k}"><span class="paper">${icon('doc',18)}</span>${icon('folder',44)}ด้าน ${t}</span>`).join('')}</div>`;
+const countdown=()=>`<div class="days"><span class="plane">${icon('send',24)}</span>${['D-7','D-6','D-5','D-4','D-3','D-2','D-1','ตรวจ'].map((d,k)=>`<span class="day${k==2?' send':k==7?' exam':''}">${d}</span>`).join('')}</div>`;
+const levelBox=()=>`<div class="level">
+<label for="score">คะแนนรวม <b id="scoreOut">${state.score}</b> จาก 1,100</label>
+<input id="score" type="range" min="0" max="1100" value="${state.score}">
+<label><input id="mand" type="checkbox" ${state.mand?'checked':''}> คะแนนจำเป็นครบ 560</label>
+<label><input id="ctam" type="checkbox" ${state.ctam?'checked':''}> ผ่าน CTAM+ ครบ 17 ข้อ</label>
+<div id="medal"></div></div>`;
+
+const STEPS=[
+{id:'team',title:'ตั้งทีม มอบเจ้าของหมวด',short:'คำสั่งและผู้รับผิดชอบ',icon:'users',c:'--accent',subs:[{
+goal:'ให้ทุกหมวดมีเจ้าของและกำหนดเสร็จก่อนลงมือ',
+anim:()=>pipe([['users','ผอ.ลงนาม'],['doc','คำสั่งคณะกรรมการ'],['idcard','เจ้าของหมวด'],['folder','หลักฐาน']]),
+how:['ออกคำสั่งคณะกรรมการพัฒนาบุคลากรตามข้อ 4.4 (ผอ./รอง, HR, พัฒนาบุคลากร, แผน, IT, วิชาชีพ) ข้อนี้ได้ 20 คะแนน','แต่งตั้งคนที่เกณฑ์เรียกหา: HR Admin ของ Provider ID, DPO, คณะกรรมการ DG, งานสื่อสารองค์กร, คณะกรรมการไซเบอร์ (1.30), คณะกรรมการรับข้อร้องเรียน PHR','ทำตารางเจ้าของหมวด กำหนดเสร็จโดยนับถอยหลังจากวันตรวจ','นัดติดตามทุก 2 สัปดาห์ และจดผลประชุมไว้'],
+table:['ตารางเจ้าของหมวด',['หมวด','เจ้าของ','เสร็จก่อนตรวจ'],[['ด้าน 1 ความปลอดภัย','หัวหน้างาน IT','3 เดือน'],['ด้าน 2 บริหารจัดการ','งานแผนและ DPO','3 เดือน'],['ด้าน 3 บริการ','พยาบาลและ IT','3 เดือน (ต้องใช้จริงแล้ว)'],['ด้าน 4 บุคลากร','งาน HR','1 เดือน']]],
+proof:'คำสั่งแต่งตั้ง และบันทึกการประชุม',tools:'สเปรดชีตติดตามงาน'}]},
+
+{id:'gap',title:'สำรวจช่องว่าง',short:'เทียบของจริงกับ 560 คะแนน',icon:'gap',c:'--accent',subs:[{
+goal:'รู้ว่าขาดอะไร และข้อไหนต้องรีบ',
+anim:()=>bars([['ด้าน 1',53,100,'90/170'],['ด้าน 2',71,100,'120/170'],['ด้าน 3',50,100,'85/170'],['ด้าน 4',60,100,'30/50']]),
+cap:'ตัวอย่างสมมติ: คะแนนจำเป็นที่มีแล้ว เส้นดำคือเป้าครบทุกข้อ',
+how:['ให้เจ้าของหมวดกรอก มี / บางส่วน / ไม่มี ครบ 56 หมวดบังคับ พร้อมชื่อหลักฐานที่มีจริง','แยกข้อที่ต้องจัดซื้อออกมาก่อน เช่น License Firewall, อินเทอร์เน็ตเส้นที่ 2, UPS','เริ่มเก็บหลักฐานที่ต้องย้อนหลังทันที: Log 90 วัน และ Usage Log 3 เดือน','รีบหาเครื่องที่ยังใช้ Windows Server 2016 เพราะ Extended Support สิ้นสุด 12 ม.ค. 2570'],
+table:['แบบสำรวจช่องว่าง',['ข้อ','สถานะ','หลักฐานที่มี','ต้องทำ'],[['1.6 สำรองข้อมูล','บางส่วน','Backup Report','เพิ่มชุด Offline'],['1.10 Firewall','บางส่วน','Export Rule','ปิดกฎ any-any'],['1.14 Remote','ไม่มี','-','เลิก AnyDesk ตรง ใช้ VPN+MFA'],['2.1 Provider ID','บางส่วน','คำสั่ง HR Admin','ตามคนที่ยังไม่สมัคร']]],
+proof:'ผลสำรวจและแผนพัฒนา ใช้ติดตามภายใน',tools:'สเปรดชีต'}]},
+
+{id:'d1',title:'ด้าน 1 ความปลอดภัย',short:'จำเป็น 170 จาก 300',icon:'shield',c:'--d1',par:1,subs:[
+{id:'fw',tab:'Firewall',goal:'ข้อ 1.10 ต้องผ่านครบทั้งระดับ 1 และ 2',anim:gate,cap:'ปล่อยเฉพาะที่อนุญาต ที่เหลือบล็อก (Default Deny)',
+how:['เช็กวันหมดอายุ License ของ IPS และ App Control','Export กฎทั้งหมด หากฎที่ต้นทางและปลายทางเป็น any','เปิด Log ของกฎนั้น ดูว่าใครใช้จริง แล้วเขียนกฎเฉพาะมาแทน','ทำ Allow list (Windows Update, ระบบของกระทรวง) ก่อนบล็อกต่างประเทศ','ติดตั้ง CA ที่เครื่องลูกข่ายก่อนเปิด SSL Inspection','ทบทวนกฎทุก 6 เดือนและลงบันทึก'],
+table:['บันทึกทบทวนกฎ Firewall',['วันที่','กฎ','ผลทบทวน','ผู้ทำ'],[['15 ม.ค. 2570','#12 any → any','ปิด แทนด้วยกฎเฉพาะ 3 ข้อ','นาย ก.'],['15 ม.ค. 2570','#18 RDP จากภายนอก','ปิด ให้เข้าผ่าน VPN+MFA','นาย ก.']]],
+proof:'หน้าจอ IPS และ License, ไฟล์ Export Rule, ผลทดสอบ GeoIP, บันทึกทบทวน',tools:'FortiGate, Palo Alto, Sophos หรือ OPNsense, pfSense'},
+{id:'backup',tab:'สำรอง 3-2-1',goal:'ข้อ 1.6 และ 1.7: มี 3 ชุด 2 สื่อ 1 นอกอาคาร และกู้คืนได้จริง',anim:()=>pipe([['server','ชุด 1 ข้อมูลจริง HIS'],['drive','ชุด 2 NAS ทุกคืน'],['cloud','ชุด 3 Offline นอกอาคาร']]),
+how:['ตั้งงานสำรองทุกคืน (RPO ไม่เกิน 24 ชม.) ไป NAS คนละเครื่องกับ Server จริง เก็บย้อนหลังอย่างน้อย 7 วัน','คัดลอกอีกชุดไปสื่อ Offline (ถอดเก็บ) หรือ Immutable นอกอาคาร','ให้ครอบคลุม HIS DB, VM สำคัญ, Config ของ Firewall/Switch และ AD','ดูผลสำรองทุกเช้า ถ้าไม่สำเร็จให้แก้ในวันเดียวกัน','ซ้อมกู้คืนทุก 6 เดือน จับเวลาเทียบ RTO (รพช. ไม่เกิน 24 ชม., รพศ./รพท. ไม่เกิน 8 ชม.)','ซ้อมแผนรับ Ransomware และไฟดับ (BCP/DRP) ปีละครั้ง'],
+table:['บันทึกซ้อมกู้คืน',['วันที่','ระบบ','เริ่ม','ใช้งานได้','รวมเวลา','ผล'],[['10 ก.พ. 2570','HIS DB','09:00','11:40','2 ชม. 40 นาที','ผ่าน RTO']]],
+proof:'Backup Report 7 วัน, สื่อ Offline จริงพร้อมวันที่ล่าสุด, รายงานซ้อมกู้คืน, แผน BCP/DRP',tools:'Veeam, Proxmox Backup Server, Nakivo, HDD หรือเทปแยกเก็บ'},
+{id:'patch',tab:'OS และ Patch',goal:'ข้อ 1.17 ระดับ 2: OS ที่ยังรองรับ 100% และแพตช์ 95% ขึ้นไป',anim:()=>bars([['OS ยังรองรับ',72,100],['แพตช์แล้ว',88,95]]),cap:'ตัวอย่างสมมติ: เส้นดำคือเป้า ตัวอย่างนี้ยังไม่ผ่านทั้งสองข้อ',
+how:['ทำทะเบียน OS ทุกเครื่องจาก AD, WSUS หรือสำรวจจริง','แบ่ง 3 กลุ่ม: อัปเดตได้, ต้องอัปเกรด (Windows 10, Server 2016, CentOS 7), ข้อยกเว้น','แพตช์เป็นรอบรายเดือน ลองกับกลุ่มนำร่องก่อน ให้ Critical ลงครบใน 30 วัน และอย่าลืม Browser, PDF, Java','เครื่องข้อยกเว้นให้แยก VLAN ปิดอินเทอร์เน็ต และลงทะเบียน','ขอแผนแก้ช่องโหว่ Critical/High ของ HIS จากผู้พัฒนา'],
+table:['ทะเบียนข้อยกเว้น',['เครื่อง','OS','เหตุผล','มาตรการชดเชย','ทบทวน'],[['คอมพิวเตอร์คุมเครื่อง X-ray','Windows 7','ผู้ผลิตยังไม่รองรับ','แยก VLAN ไม่ออกอินเทอร์เน็ต','ทุก 6 เดือน']]],
+note:'สไลด์ไม่ระบุว่าเครื่องข้อยกเว้นนับรวมใน % หรือไม่ ให้เช็กกับคู่มือ',
+proof:'รายงาน OS Version, WSUS Compliance, แพตช์ค้างของ HIS, ทะเบียนข้อยกเว้น',tools:'WSUS, Intune, ManageEngine, Action1, Ansible'},
+{id:'mfa',tab:'MFA',goal:'ข้อ 1.22: รหัสผ่านอย่างเดียวต้องเข้าไม่ได้',anim:()=>pipe([['key','ใส่รหัสผ่าน'],['phone','ยืนยันบนมือถือ'],['shield','เข้าระบบได้']]),
+how:['ทำรายชื่อบัญชี VPN/Remote, Admin (Hypervisor, Firewall, Backup, AD), อีเมล และผู้ใช้สิทธิ์สูงใน HIS','ลงแอป Authenticator บนมือถือเจ้าของบัญชี','เปิดทีละระบบ เริ่มจาก VPN และ Remote','เก็บรหัสกู้คืนไว้ใน Password Vault','ถามผู้พัฒนา HIS เรื่อง MFA หรือ Passwordless ตั้งแต่ตอนนี้'],
+table:['สถานะการเปิด MFA',['ระบบ','บัญชี','วิธี','สถานะ'],[['VPN','ทุกบัญชี','รหัสจากแอป','เปิดแล้ว'],['Firewall','Admin 2 คน','รหัสจากแอป','เปิดแล้ว'],['Hypervisor','Admin 2 คน','รหัสจากแอป','รอทดสอบ'],['HIS','ผู้ดูแลระบบ','รอผู้พัฒนา','ยังไม่เปิด']]],
+proof:'สาธิต Login VPN และ Console ระบบหลัก, การตั้งค่าอีเมลและสิทธิ์สูงใน HIS',tools:'Google หรือ Microsoft Authenticator, privacyIDEA, FortiToken, Duo'},
+{id:'log',tab:'Log และ SIEM',goal:'ข้อ 1.24 และ 1.25: เก็บ Log 90 วัน และมีคนตอบสนองเมื่อแจ้งเตือน',anim:()=>pipe([['firewall','FW, VPN, AD, Server'],['list','Log กลาง'],['bell','SIEM แจ้งเตือน'],['users','เวรตอบสนอง']]),
+how:['ตั้งทุกเครื่องให้ใช้ NTP เดียวกัน','ส่ง Log จาก Firewall, VPN, AD และ Server สำคัญเข้าเครื่องกลาง','เผื่อพื้นที่เก็บอย่างน้อย 90 วัน แล้วลองค้นย้อนหลัง','ตั้ง Rule: Brute Force, Malware, Login ของ Admin ผิดปกติ','บันทึกการตอบสนองทุก Alert สำคัญ'],
+table:['บันทึกตอบสนอง Alert',['เวลา','Alert','ผู้รับ','ทำอะไร'],[['12 ม.ค. 02:14','Login ผิด 30 ครั้ง บัญชี admin','เวร IT','บล็อก IP และเปลี่ยนรหัส']]],
+proof:'ค้น Log ย้อนหลัง 90 วัน, รายการ Rule, Alert 3 เดือนพร้อมบันทึกตอบสนอง',tools:'Wazuh, Graylog, Elastic, FortiAnalyzer'},
+{id:'room',tab:'ห้อง Server',goal:'ข้อ 1.1 และ 1.2: ห้องปลอดภัย ไฟไม่ดับ ไม่ร้อน',anim:()=>checks(['ห้องล็อกได้ ไม่เป็นทางผ่าน','CCTV เก็บภาพ 30 วันขึ้นไป','ตรวจจับควัน และถัง CO2 หรือ Clean Agent 2 ถัง','UPS True Online 2 ตัว สำรองได้ 15 นาที (รพช. 10 นาที)','เครื่องปั่นไฟจ่ายผ่าน ATS ภายใน 10 นาที','แอร์ 2 ตัว แจ้งเตือนเมื่อเกิน 27°C']),
+how:['เดินตรวจห้องตามรายการ ถ่ายภาพก่อนแก้ไว้','คุมประตู: รพศ./รพท. ใช้บัตรหรือ Biometric พร้อม Log ส่วน รพช. ใช้กุญแจกับสมุดเข้าออก','ย้ายของที่ไม่เกี่ยวออก เช็กว่าไม่มีท่อน้ำเหนือ Rack','ลองปิดแอร์ 1 ตัว ดูว่าอีกตัวรับไหว','เดินเครื่องปั่นไฟตามรอบและจดบันทึก','เช็กแบต UPS ต้องอายุไม่เกิน 5 ปี'],
+table:['บันทึกตรวจห้อง Server',['วันที่','อุณหภูมิ','UPS','ถังดับเพลิง','ผู้ตรวจ'],[['1 ม.ค. 2570','22°C','ปกติ','แรงดันปกติ','นาย ก.'],['1 ก.พ. 2570','23°C','ปกติ','แรงดันปกติ','นาย ข.']]],
+proof:'สมุดเข้าออก 3 เดือน, ภาพ CCTV 30 วัน, จอ UPS, บันทึกเครื่องปั่นไฟ 3 เดือน',tools:'CCTV, Access Control, UPS พร้อม SNMP, เซนเซอร์อุณหภูมิ'},
+{id:'rest',tab:'อีก 21 ข้อ',goal:'ข้อที่เหลือของด้าน 1 ครบทุกข้อ คัดลอกไปใช้เป็น Checklist ได้',
+table:['Checklist ด้าน 1 ที่เหลือ',['ข้อ','ต้องทำ','กรรมการดู'],[
+['1.29 ฐานข้อมูล HIS (บังคับเต็ม)','ไม่เปิด DB สู่อินเทอร์เน็ต ห้ามใช้ root/sa ร่วมกัน เปลี่ยนรหัสเริ่มต้น มี Change Log','Rule เปิดพอร์ต DB, รายการบัญชี DB, Change Log 3 เดือน'],
+['1.30 ธรรมาภิบาลไซเบอร์ (บังคับเต็ม 10 คะแนน)','คณะกรรมการ นโยบาย Risk Register อบรม 80% ขึ้นไป IR Plan และ Playbook 3 เหตุ ซ้อมพร้อม AAR ปีละครั้ง ทดสอบ Phishing ปีละ 2 ครั้ง','คำสั่ง, นโยบาย, Risk Register, ผลอบรม, AAR, ผล Phishing'],
+['1.3 เวรดูแลระบบ','IT ดูแลอย่างน้อยวันละ 8 ชม. ทุกวัน On-Call 24 ชม. มี Call Tree','ตารางเวร 3 เดือน, Call Tree, สุ่มถามเวร'],
+['1.4 Server Platform','ระบบสำคัญอยู่บน Virtualization มี Monitoring 30 วัน RAID พร้อมแจ้งเตือน ไม่มีเครื่องหมดซัพพอร์ต หรือมีแผนเปลี่ยนใน 1 ปี','Console VM, กราฟ 30 วัน, สถานะ RAID'],
+['1.5 ความพร้อมใช้ HIS','Uptime 99.5% ขึ้นไป (รพช. 99%) ซ้อมขึ้นเครื่องสำรองปีละครั้ง','ทะเบียน Downtime 12 เดือน, บันทึกซ้อม'],
+['1.8 แผนเมื่อ HIS ล่ม','แบบฟอร์มสำรองหรือระบบอ่านอย่างเดียว ขั้นตอนคีย์ย้อนหลัง ซ้อมปีละครั้ง','คู่มือที่จุดบริการ, สุ่มถาม, บันทึกซ้อม'],
+['1.9 อินเทอร์เน็ต 2 ค่าย','แยกเส้นทาง สลับอัตโนมัติที่ Firewall ทดสอบปีละครั้ง','สัญญา 2 ค่าย, บันทึกทดสอบถอดสาย'],
+['1.11 สำรอง Firewall และ Core','รพศ./รพท. ทำ HA ส่วน รพช. สำรอง Config อัตโนมัติ และมีเครื่องสำรองหรือสัญญาเปลี่ยนใน 24 ชม.','Diagram, หน้าจอ HA หรือ Config, ผลซ้อม'],
+['1.12 แบ่ง VLAN','อย่างน้อย 5 โซน (DMZ, Server, Client, เครื่องแพทย์, Guest) ข้ามโซนผ่าน Firewall','Diagram, Rule, ลอง Ping จาก Guest'],
+['1.13 คุมการเข้าเครือข่าย','Wi-Fi ล็อกอินรายคน Guest แยกโซน ปิดพอร์ตที่ไม่ใช้ คุมเครื่องแพทย์ด้วย MAC','หน้าจอ Controller, ลองเสียบพอร์ต, รายการ MAC'],
+['1.14 ระบบที่เปิดอินเทอร์เน็ต','ทำทะเบียน ปิดพอร์ตที่ไม่ใช้ สแกนทุกไตรมาส Remote ผ่าน VPN+MFA เว็บใช้ TLS 1.2 และ WAF','ทะเบียน, ผลสแกน, การตั้งค่า VPN และ WAF'],
+['1.15 Monitoring และ DNS','แจ้งเตือนเมื่ออุปกรณ์หลักหรือ ISP ล่ม Diagram ไม่เก่ากว่า 6 เดือน กรองเว็บอันตราย','จอ Monitoring, Diagram, ลองเปิดเว็บอันตราย'],
+['1.16 ทะเบียนทรัพย์สิน','ครุภัณฑ์ ซอฟต์แวร์ เครื่องแพทย์ที่ต่อเครือข่าย ระบุที่ตั้ง IP/MAC OS วันหมดประกัน','สุ่ม 10 เครื่อง ต้องตรงอย่างน้อย 9'],
+['1.18 Antivirus/EDR','Server ทุกเครื่องมี EDR หรือ Next-gen AV เครื่องผู้ใช้อัปเดตทุกวันจาก Console กลาง','จำนวนใน Console ครบ, ไม่อัปเดตไม่เกิน 5%'],
+['1.19 Hardening และ LAPS','ผู้ใช้ไม่มี Local Admin รหัสไม่ซ้ำ ล็อกจออัตโนมัติ เปลี่ยนรหัสเริ่มต้นเครื่องแพทย์และ IoT','สุ่ม 10 เครื่อง, หน้าจอ LAPS, ทะเบียนเครื่องแพทย์'],
+['1.20 บัญชีรายบุคคล','ไม่ใช้บัญชีกลาง ปิดบัญชีคนพ้นสภาพใน 7 วัน ทบทวนสิทธิ์ปีละครั้ง','สุ่มคนพ้นสภาพ 5 ราย, บันทึกทบทวน'],
+['1.21 บัญชีสิทธิ์สูง','แยกบัญชี Admin ให้สิทธิ์เท่าที่จำเป็น ทบทวนทุก 6 เดือน เก็บรหัสใน Password Vault','รายชื่อ Admin, จอ Vault, ผลทบทวน'],
+['1.23 ลิขสิทธิ์','ซอฟต์แวร์ใน Data Center และเครื่องผู้ใช้มีสิทธิ์ถูกต้อง รวม Open Source','ทะเบียนเทียบ License, สุ่ม 5 เครื่อง'],
+['1.26 VA และ PenTest','สแกนในและนอกทุก 6 เดือน (รพช. ปีละครั้ง) HIS ไม่มี Critical/High ค้าง PenTest ปีละครั้ง','รายงาน VA, สถานะแก้ช่องโหว่, รายงาน PenTest'],
+['1.27 HIS ระบบเดียว','ผู้ป่วย 1 คนมี HN เดียว หรือดูประวัติข้ามระบบได้','สาธิตค้นผู้ป่วยจากหลายจุด'],
+['1.28 Audit Log ของ HIS','กำหนดสิทธิ์ตามบทบาท ค้นได้ว่าใครเปิดเวชระเบียนใคร เมื่อใด','ตารางสิทธิ์, สาธิตค้น Audit Log']
+],true],note:'ข้อที่ไม่ได้ระบุว่าบังคับเต็ม ได้ข้อละ 5 คะแนนและบังคับระดับ 1'}]},
+
+{id:'d2',title:'ด้าน 2 บริหารจัดการ',short:'จำเป็น 170 จาก 300',icon:'building',c:'--d2',par:1,subs:[
+{id:'pid',tab:'Provider ID และ PHR',goal:'ข้อ 2.1 และ 2.2: บุคลากรมีตัวตนในระบบกลาง ข้อมูลผู้ป่วยส่งถึง PHR',anim:()=>pipe([['server','HIS'],['cloud','PHR กระทรวง'],['phone','หมอพร้อมของผู้ป่วย']]),
+how:['ผู้บริหารสูงสุดแต่งตั้ง HR Admin และออกระเบียบรายงานตัวอัปเดต','ทำรายชื่อ 7 วิชาชีพ ตามคนที่ยังไม่สมัครจนเกิน 70%','มีคนเข้าหรือออก ให้อัปเดตภายใน 1 เดือน','ทำให้สถานะเชื่อม PHR เป็นสีเหลือง Online และส่งข้อมูล OPD 50–90%','ตั้งเครื่องอ่านบัตรและป้ายเกินครึ่งของห้องตรวจ แล้วใส่ PHR ในแผน BCP','ตั้งคณะกรรมการรับข้อร้องเรียนเรื่อง PHR'],
+table:['ติดตามการสมัคร Provider ID',['วิชาชีพ','ทั้งหมด','สมัครแล้ว','ร้อยละ'],[['พยาบาล','120','96','80%'],['แพทย์','24','18','75%'],['เภสัชกร','10','6','60% ต้องตาม']]],
+proof:'คำสั่ง HR Admin, หน้าจอ Provider ID และ PHR, ภาพจุดอ่านบัตรและป้าย',tools:'Provider ID, MOPH PHR, Smart Card Reader'},
+{id:'fdh',tab:'FDH และ e-Refer',goal:'ข้อ 2.3 และ 2.4: ส่งข้อมูลการเงินและใบส่งตัวผ่านระบบกลาง',anim:()=>pipe([['server','HIS ของ รพ.'],['cloud','FDH / MOPH Refer'],['building','ปลายทางตอบกลับ']]),
+how:['ประกาศให้ส่งข้อมูลเข้า FDH ช่องทางเดียว','เทียบยอดใน Dashboard FDH กับ HIS ทุกเดือน','ออกใบส่งตัวผ่าน MOPH Refer เกิน 30 ใบต่อเดือน','ตั้งคนตอบกลับใบส่งตัวทุกวัน และให้ต่ออายุออนไลน์ได้'],
+table:['สรุปการส่งตัวรายเดือน',['เดือน','ส่งผ่าน MOPH Refer','ตอบกลับแล้ว'],[['ม.ค. 2570','45 ใบ','20 ใบ'],['ก.พ. 2570','52 ใบ','31 ใบ']]],
+proof:'Dashboard FDH และรายงาน MOPH Refer',tools:'FDH, MOPH Refer'},
+{id:'pdpa',tab:'PDPA และ Dashboard',goal:'ข้อ 2.11 และ 2.12: ข้อมูลมีกติกา และใช้ตัดสินใจได้',anim:()=>checks(['นโยบาย DG และ Data Security ลงนามแล้ว','คณะกรรมการ DG ประชุมแล้ว นิติกรเป็นเลขา','แต่งตั้ง DPO ตาม ม.41','ROPA อย่างน้อย 3 ระบบ รวม HIS','ตารางสิทธิ์ และบันทึกทบทวนสิทธิ์']),
+how:['เสนอนโยบาย DG และ Data Security ให้ผู้บริหารสูงสุดลงนาม','ตั้งคณะกรรมการ DG และประชุม 1–2 ครั้ง','เขียน ROPA เริ่มจาก HIS, LIS และระบบนัดหมาย (ใช้ GPPC ได้)','ทำ Dashboard คลินิก 5 เรื่อง (รอตรวจ OPD, ER, เตียง IPD, ความปลอดภัยผู้ป่วย, ติดเชื้อและดื้อยา) บริหาร 5 เรื่อง และ KPI ยุทธศาสตร์','ออกระเบียบขอรายงาน และให้ส่งออก Excel หรือ CSV ได้'],
+table:['ตัวอย่างแถวใน ROPA',['กิจกรรม','ข้อมูล','ฐานกฎหมาย','ผู้เข้าถึง','ระยะเก็บ'],[['ลงทะเบียนผู้ป่วย (HIS)','ชื่อ เลขบัตร ที่อยู่ สิทธิ์','ให้ DPO ยืนยัน (ข้อมูลสุขภาพ ดู ม.26)','งานเวชระเบียน','ตามระเบียบเวชระเบียน']]],
+proof:'นโยบาย, คำสั่ง, ROPA, Access Control Matrix, หน้าจอ Dashboard',tools:'GPPC, Metabase, Grafana, Power BI'},
+{id:'rest',tab:'ข้อ 2.5–2.10',goal:'สื่อสาร สารบรรณ การเงิน Health ID และงานบุคคล',
+table:['Checklist ด้าน 2 ที่เหลือ',['ข้อ (จำเป็น/เต็ม)','ต้องทำ'],[
+['2.5 งานสื่อสารองค์กร (10/14)','ตั้งคณะกรรมการหรือมอบหมายงาน และทำทะเบียนช่องทางสื่อสารทุกช่องทาง'],
+['2.6 ช่องทางสื่อสารภายใน (10/14)','ส่งข่าวแบบกลุ่มผ่าน MOPH Alert, Notify หรือ CCM และแบบรายคนที่ยืนยันตัวได้ผ่าน MOPH Alert, CCM, Meet หรือ Chat'],
+['2.7 e-Office (10/20)','ส่งหนังสือภายในผ่านระบบอย่างน้อย 1 ระบบ เช่น บน GDCC'],
+['2.8 Payment (10/10)','รับชำระด้วย QR หรือออนไลน์ และมีระบบ e-Donation'],
+['2.9 Health ID (10/10)','มีจุดสมัครที่ OPD, IPD, ER (หมอพร้อม, Line OA, MOPH ID) และสื่อแนะนำแพลตฟอร์มกลาง'],
+['2.10 ERP (10/16)','ระบบบุคลากรครบ 5 โมดูล (HRIS, ตารางเวร, ลงเวลา, ลา, OT/รายได้) และฐานข้อมูลแผนยุทธศาสตร์']
+],true]}]},
+
+{id:'d3',title:'ด้าน 3 บริการ',short:'จำเป็น 170 จาก 300',icon:'stetho',c:'--d3',par:1,subs:[
+{id:'opd',tab:'ผู้ป่วยนอก',goal:'ข้อ 3.1–3.4: ผู้ป่วยใช้ระบบดิจิทัลตั้งแต่หน้าประตู',anim:()=>pipe([['idcard','Kiosk ยืนยันตัว'],['ticket','คิวดิจิทัล'],['stetho','ตรวจไร้กระดาษ'],['pill','รับยา'],['calendar','นัดใน หมอพร้อม']]),
+how:['ตั้ง Kiosk ยืนยันตัวและปิดสิทธิ์ (บัตรประชาชน, Health ID, แอป สปสช.)','ออกบัตรคิว แสดงคิวหน้าจุดบริการ OPD อย่างน้อย 1 จุด และส่งคิวให้ผู้รับบริการ','ใช้ Digital Hospital Card ในหมอพร้อมกับงานจริงอย่างน้อย 1 อย่าง เช่น ใบนัด หรือแพ้ยา','เปิดนัดผ่านหมอพร้อม มีแจ้งเตือนและแจ้งเลื่อนนัด เชื่อม Appointment Data Hub และรับนัดจากหน่วยต้นทางผ่าน MOPH Refer','ขยาย OPD ไร้กระดาษทีละคลินิกจนเกิน 50% และให้สืบค้นเวชระเบียนเก่าได้','เก็บ Usage Log, SOP และ KPI ย้อนหลังอย่างน้อย 3 เดือน'],
+table:['สัดส่วน OPD ไร้กระดาษ',['เดือน','ผู้ป่วยนอก (ครั้ง)','ไร้กระดาษ','ร้อยละ'],[['ม.ค. 2570','9,000','4,300','48%'],['ก.พ. 2570','8,800','5,100','58%']]],
+proof:'Usage Log 3 เดือน, SOP, KPI และสาธิตจริง',tools:'Kiosk, ระบบคิว, หมอพร้อม, โมดูล OPD ของ HIS'},
+{id:'ipd',tab:'ผู้ป่วยใน',goal:'ข้อ 3.5: เริ่มจาก 1 หอผู้ป่วยแล้วค่อยขยาย',anim:()=>checks(['ใบแรกรับแพทย์','Doctor Order','ใบสั่งยา','ใบสั่ง Lab','ใบสั่ง X-ray']),cap:'กระดาษ 5 ใบที่ต้องเลิกใช้ในหอผู้ป่วยอย่างน้อย 25%',
+how:['เลือกหอนำร่อง ทำครบ 16 แบบฟอร์มในระบบ (8 คะแนน ทำได้ 1 หอถือว่ามีระบบ)','จัดหาอุปกรณ์ให้ถึง 25% (10 คะแนน) สำรวจ Wi-Fi และเก็บเอกสารจัดซื้อหรือภาพถ่าย','อบรมแพทย์และพยาบาล แล้วกำหนดวันเลิกกระดาษ','ขยายจนกระดาษ 5 ใบหมดไปอย่างน้อย 25% ของหอผู้ป่วย','สแกนเวชระเบียนผู้ป่วยในเก่าให้สืบค้นได้','วางแบบฟอร์มสำรอง และซ้อมกรณีระบบล่มในหอ'],
+table:['ความคืบหน้ารายหอ',['หอผู้ป่วย','5 ใบไร้กระดาษ','16 แบบฟอร์ม'],[['อายุรกรรมชาย','ครบ','16/16'],['ศัลยกรรม','3/5','9/16'],['เด็ก','ยังไม่เริ่ม','-']]],
+proof:'เอกสารจัดซื้อหรือภาพอุปกรณ์ที่หอ, สาธิตในระบบ, Usage Log',tools:'โมดูล IPD ของ HIS, รถเข็นคอมพิวเตอร์, Tablet, Access Point'},
+{id:'tele',tab:'Telemed และเยี่ยมบ้าน',goal:'ข้อ 3.7 และ 3.8: ดูแลผู้ป่วยถึงบ้าน',anim:()=>pipe([['home','ผู้ป่วยที่บ้าน'],['video','วิดีโอคอล'],['stetho','แพทย์ หรือเภสัชกร'],['pill','ส่งยาใกล้บ้าน']]),
+how:['ออกคำสั่งแพทย์หรือพยาบาลผู้ดูแล Telemed','เปิดคลินิกกลุ่มเปราะบางอย่างน้อย 2 คลินิก และอย่างน้อย 3 เคสต่อเดือน','ยืนยันผู้รับด้วย Health ID และผู้ให้ด้วย Provider ID','ทำยอดให้ถึงต่อเดือน: รพศ. 300, รพท. 200, รพช. 30 ครั้ง','มีเภสัชทางไกลส่งยา ปรึกษาทั่วไป และส่งยาใกล้บ้านหรือ Delivery','เยี่ยมบ้านบันทึกแบบไร้กระดาษผ่านหมอพร้อม Station, สอน.บัดดี้ หรือ HIS on Cloud'],
+table:['ทะเบียน Telemed',['วันที่','คลินิก','รหัสผู้ป่วย','ยืนยันตัว','ส่งยา'],[['5 ก.พ. 2570','จิตเวช','T-001','Health ID','ใช่'],['5 ก.พ. 2570','ติดเตียง','T-002','Health ID','ใช่']]],
+proof:'Usage Log 3 เดือน, คำสั่งแต่งตั้ง, รายงานยอดรายเดือน',tools:'ระบบ Telemed ที่ยืนยัน Health ID และ Provider ID, หมอพร้อม Station'},
+{id:'rest',tab:'ข้อ 3.6, 3.10, 3.11',goal:'IoT นวัตกรรม และใบรับรองอิเล็กทรอนิกส์',
+table:['Checklist ด้าน 3 ที่เหลือ',['ข้อ (จำเป็น/เต็ม)','ต้องทำ'],[
+['3.6 Smart IoT (11/15)','ส่งค่าความดันและชีพจรเข้า HIS มี Alarm อย่างน้อย 1 ชนิด และส่งข้อมูลเข้า MOPH IoT Data Hub อย่างน้อย 1 อย่าง'],
+['3.10 นวัตกรรม IT (5/10)','สร้างใหม่หรือยกระดับของเดิมอย่างน้อย 1 ระบบในปี 2570 ให้เห็นผลลัพธ์'],
+['3.11 MOPH CERT (5/15)','ออกใบรับรองแพทย์หรือใบรับรองความพิการแบบอิเล็กทรอนิกส์ พร้อม Digital Signature']
+],true]}]},
+
+{id:'d4',title:'ด้าน 4 บุคลากร',short:'จำเป็น 50 จาก 100',icon:'grad',c:'--d4',par:1,subs:[{
+goal:'คำสั่ง 1 ฉบับได้ 20 คะแนน ที่เหลือคือใบประกาศ',
+anim:()=>bars([['ผอ. (Concept)',100,100],['เจ้าหน้าที่ IT',80,100],['บุคลากรทั่วไป',38,50]]),cap:'ตัวอย่างสมมติ: เส้นดำคือเป้า',
+how:['ผอ. เรียนหลักสูตร MOPH Digital Health Platform Concept','ส่งอบรม DPO และ CISO อย่างน้อยอย่างละ 1 คน','IT ทุกคนเรียน Concept และวิชาเครื่องมือ 1 วิชา (DB, Server/Network หรือ AI) ครบ 100%','บุคลากรทั่วไปอย่างน้อย 50% เรียนครบ 4 วิชา: Digital Literacy, Cybercrime, PDPA, Gen AI','รวมใบประกาศไว้ที่เดียว ตั้งชื่อไฟล์ตามชื่อคนและวิชา'],
+table:['ติดตามใบประกาศ',['แผนก','คนทั้งหมด','ครบ 4 วิชา','ร้อยละ'],[['พยาบาล OPD','40','26','65%'],['เภสัชกรรม','18','10','56%'],['การเงิน','12','3','25% ต้องตาม']]],
+proof:'ใบประกาศจาก MOPH Academy, TDGA หรือ ThaiMOOC และคำสั่งคณะกรรมการ',tools:'MOPH Academy, TDGA, ThaiMOOC, สเปรดชีต'}]},
+
+{id:'d5',title:'ด้าน 5 AI (เสริม)',short:'ไม่บังคับ เต็ม 100',icon:'chip',c:'--d5',par:1,subs:[{
+goal:'คะแนนเสริม ไต่ทีละระดับ ระดับละ 20',anim:ladder,
+how:['ออกนโยบาย AI ให้มีคนกำกับ และห้ามใส่ข้อมูลผู้ป่วยใน GenAI สาธารณะ','ทำทะเบียน AI ที่ใช้อยู่ และอบรม AI Literacy','เลือกงานที่วัดผลได้ 1 งาน เช่น AI อ่านเอกซเรย์ปอด แล้วเช็กว่าเข้าข่ายเครื่องมือแพทย์ (อย.) หรือไม่','ทดสอบก่อนใช้จริง กำหนดคนที่แก้ผลแทน AI ได้ และวิธีทำงานเมื่อ AI ใช้ไม่ได้','เก็บค่าก่อนใช้ แล้ววัดผลทุกเดือน'],
+table:['ทะเบียน AI',['ระบบ','ใช้ทำอะไร','เจ้าของ','ความเสี่ยง'],[['AI อ่านเอกซเรย์ปอด','ช่วยคัดกรอง แพทย์ยืนยันผล','งานรังสี','สูง'],['แชตบอตนัดหมาย','ตอบคำถามและนัด','งานประชาสัมพันธ์','ต่ำ']]],
+proof:'แบบฟอร์ม F-AI01 ถึง F-AI12',tools:'แบบประเมินความเสี่ยง, NIST AI RMF, ISO/IEC 42001'}]},
+
+{id:'proof',title:'เก็บหลักฐาน ซ้อมตรวจ',short:'จัดแฟ้มตามเลขหมวด',icon:'folder',c:'--accent',subs:[{
+goal:'กรรมการขอข้อไหน เปิดได้ทันทีตามเลขหมวด',anim:folders,
+how:['สร้างโฟลเดอร์ตามเลขหมวด ใส่คำสั่ง ภาพหน้าจอ Log และบันทึกซ้อม','ตั้งชื่อไฟล์แบบ เลขหมวด_ชื่อหลักฐาน_วันที่','ซ้อมสาธิตจากระบบจริง: Login ด้วย MFA, ค้น Log 90 วัน, ค้น Audit Log ของ HIS, บล็อกเว็บอันตราย, Ping จาก Guest','ให้คนนอกทีมสุ่มถามแบบกรรมการ แล้วแก้ก่อนวันจริง'],
+table:['ตัวอย่างชื่อไฟล์หลักฐาน',['หมวด','ชื่อไฟล์'],[['1.6','1.6_backup-report_2570-02-01.pdf'],['1.10','1.10_export-rule_2570-01-15.csv'],['2.12','2.12_ROPA-HIS_2570-01-20.xlsx'],['3.4','3.4_usage-log_2569-12_2570-02.xlsx']]],
+proof:'แฟ้มหลักฐานครบทุกหมวดบังคับ',tools:'Shared drive หรือ e-Office'}]},
+
+{id:'submit',title:'ส่งผลประเมินตนเอง',short:'ล่วงหน้าอย่างน้อย 5 วัน',icon:'send',c:'--accent',subs:[{
+goal:'ส่งถึงคณะกรรมการจังหวัดก่อนวันตรวจอย่างน้อย 5 วัน',anim:countdown,cap:'D คือวันตรวจ ส่งได้ช้าสุดที่ D-5',
+how:['รวมคะแนนแต่ละด้าน แล้วเช็กว่าจำเป็นครบ 560','ให้ ผอ. รับรองผลประเมินตนเอง','ส่งคณะกรรมการระดับจังหวัด เผื่อเวลามากกว่า 5 วันได้ยิ่งดี','นัดห้อง อุปกรณ์ และคนสาธิตของแต่ละหมวด'],
+table:['สรุปคะแนนก่อนส่ง',['ด้าน','จำเป็น','ได้ข้อจำเป็น','รวมทั้งด้าน'],[['1','170','170','215'],['2','170','170','228'],['3','170','170','205'],['4','50','50','70'],['5','0','0','40'],['รวม','560','560','758']]],
+proof:'ผลประเมินตนเองและวันที่ส่ง',tools:'ช่องทางที่จังหวัดกำหนด'}]},
+
+{id:'result',title:'ตรวจและรับรองระดับ',short:'เงิน ทอง เพชร',icon:'award',c:'--accent',subs:[{
+goal:'คณะกรรมการจังหวัดคืนผลวันตรวจ ถ้าได้ 800 ขึ้นไป เขตสุขภาพตรวจซ้ำ',anim:levelBox,cap:'เลื่อนคะแนนและติ๊กเงื่อนไขเพื่อดูระดับ',
+note:'สไลด์ระบุว่าทำด้าน 1 ครบ 170 คะแนน จะครอบคลุมโครงสร้าง CTAM+ ทั้ง 17 ข้อไปด้วย',
+how:['เปิดหลักฐานตามเลขหมวดและสาธิตจากระบบจริง','ให้เจ้าของหมวดเป็นคนตอบคำถาม','รับผลในวันตรวจ แล้วจดข้อเสนอแนะไว้แก้','ถ้าได้ 800 ขึ้นไป เตรียมรับคณะกรรมการระดับเขต และต้องผ่าน CTAM+ ครบ 17 ข้อ'],
+proof:'แฟ้มหลักฐานและการสาธิต'}]}
+];
+
+/* rendering */
+const $=id=>document.getElementById(id);
+const state={i:0,s:0,all:false,score:758,mand:true,ctam:false};
+const narrow=matchMedia('(max-width:860px)');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seq=STEPS.flatMap((st,i)=>st.subs.map((_,s)=>[i,s]));
+let timer=null,ringAt=null;
+
+function nodeLi(st,i){return `<li id="li-${i}"><button type="button" class="node" data-i="${i}" style="--c:var(${st.c})"><span class="nic">${icon(st.icon)}</span><span><b>${st.title}</b><small>${st.short}</small></span></button></li>`;}
+function buildFlow(){
+  let h='',inPar=false;
+  STEPS.forEach((st,i)=>{
+    if(st.par&&!inPar){h+=`<li class="link" data-to="${i}" aria-hidden="true"></li><li class="par"><p>ทำพร้อมกันได้</p><ol>`;inPar=true;}
+    else if(!st.par&&inPar){h+=`</ol></li><li class="link" data-to="${i}" aria-hidden="true"></li>`;inPar=false;}
+    else if(i&&!st.par){h+=`<li class="link" data-to="${i}" aria-hidden="true"></li>`;}
+    h+=nodeLi(st,i);
+  });
+  $('flow').innerHTML=h;
+}
+function tableHTML(t,i,s){
+  if(!t)return '';
+  return `<h3>${t[3]?'':'ตัวอย่าง: '}${t[0]}</h3><div class="tbl${t[3]?' long':''}${t[1].length===3&&t[3]?' ev':''}"><table><thead><tr>${t[1].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t[2].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="under"><button type="button" class="btn copy" data-i="${i}" data-s="${s}">คัดลอกตาราง</button><span role="status"></span></div>`;
+}
+function panel(i,s){
+  const st=STEPS[i],x=st.subs[s],n=seq.findIndex(p=>p[0]===i&&p[1]===s);
+  const tabs=st.subs.length>1&&!state.all?`<div class="tabs" role="tablist">${st.subs.map((u,k)=>`<button type="button" class="tab" role="tab" aria-selected="${k===s}" data-i="${i}" data-s="${k}">${u.tab}</button>`).join('')}</div>`:'';
+  return `<article class="panel" id="p-${i}-${s}" style="--c:var(${st.c})">
+  <div class="ph"><span class="badge">${icon(st.icon,26)}</span><div><h2>${st.title}${state.all&&x.tab?': '+x.tab:''}</h2><p class="goal">${x.goal}</p></div></div>${tabs}
+  ${x.anim?`<figure class="stage">${x.anim()}${x.cap?`<figcaption>${x.cap}</figcaption>`:''}</figure>`:''}
+  ${x.how?`<h3>ทำตามนี้</h3><ol class="how">${x.how.map(t=>`<li><span>${t}</span></li>`).join('')}</ol>`:''}
+  ${tableHTML(x.table,i,s)}${x.note?`<p class="note">${x.note}</p>`:''}
+  ${x.proof?`<dl><dt>หลักฐานที่ควรเตรียม</dt><dd>${x.proof}</dd>${x.tools?`<dt>เครื่องมือ</dt><dd>${x.tools}</dd>`:''}</dl>`:''}
+  ${state.all?'':`<div class="pager">${n>0?`<button type="button" class="btn" data-go="${n-1}">ก่อนหน้า</button>`:''}${n<seq.length-1?`<button type="button" class="btn primary" data-go="${n+1}">ขั้นต่อไป</button>`:''}</div>`}
+  </article>`;
+}
+function medal(){
+  const el=$('medal'); if(!el)return;
+  const {score:v,mand,ctam}=state; let name,why,col,won=true;
+  if(mand&&v<560){name='ตัวเลขขัดกัน';why='ถ้าจำเป็นครบ คะแนนรวมต้องไม่ต่ำกว่า 560';col='var(--warn)';won=false;}
+  else if(v>=800&&mand&&ctam){name='ระดับเพชร';why='เขตสุขภาพลงตรวจซ้ำก่อนรับรอง';col='#2F8FB8';}
+  else if(v>=700&&mand){name='ระดับทอง';why=v>=800?'จะเป็นเพชรต้องผ่าน CTAM+ ครบ 17 ข้อ':`อีก ${800-v} คะแนนจึงถึงเกณฑ์เพชร`;col='#B78905';}
+  else if(v>=600){name='ระดับเงิน';why=v>=700?'คะแนนถึงทอง แต่ข้อจำเป็นยังไม่ครบ':mand?`อีก ${700-v} คะแนนจึงได้ทอง`:`อีก ${700-v} คะแนนและจำเป็นครบ 560 จึงได้ทอง`;col='#76868F';}
+  else{name='ยังไม่ได้รับรอง';why=`อีก ${600-v} คะแนนจึงถึงระดับเงิน`;col='var(--warn)';won=false;}
+  const fresh=el.dataset.name!==name; el.dataset.name=name;
+  el.innerHTML=`<div class="medal${won&&fresh?' won':''}" style="--m:${col}"><span>${icon('award',44)}</span><div><b>${name}</b>${why}</div></div>`;
+  $('scoreOut').textContent=v;
+}
+function moveRing(){
+  const ring=$('ring'),ic=document.querySelector(`#li-${state.i} .nic`),box=ring.parentElement.getBoundingClientRect();
+  if(!ic)return;
+  const r=ic.getBoundingClientRect();
+  const to=`translate(${r.left-box.left-5}px,${r.top-box.top-5}px)`;
+  if(ringAt&&ringAt!==to&&!calm&&ring.animate)ring.animate([{transform:ringAt},{transform:to}],{duration:450,easing:'ease-in-out'});
+  ring.style.transform=to;ringAt=to;ring.style.color=`var(${STEPS[state.i].c})`;
+}
+function mark(){
+  document.querySelectorAll('.node').forEach(b=>{if(+b.dataset.i===state.i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  document.querySelectorAll('.link').forEach(l=>{const t=+l.dataset.to;l.className='link'+(t<=state.i?' done':'');});
+  const nx=[...document.querySelectorAll('.link')].find(l=>+l.dataset.to>state.i); if(nx)nx.classList.add('next');
+}
+function show(scroll){
+  const d=$('detail'),side=$('side');
+  d.innerHTML=state.all?seq.map(([i,s])=>panel(i,s)).join(''):panel(state.i,state.s);
+  if(narrow.matches&&!state.all)$('li-'+state.i).appendChild(d);else side.appendChild(d);
+  side.style.display=narrow.matches&&!state.all?'none':'';
+  mark();medal();moveRing();
+  if(scroll){
+    const target=state.all?$(`p-${state.i}-${state.s}`):narrow.matches?$('li-'+state.i):d;
+    if(state.all||narrow.matches||d.getBoundingClientRect().top<0)target.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }
+}
+function go(i,s=0,scroll=true){
+  state.i=i;state.s=s;
+  const x=STEPS[i].subs[s];
+  try{history.replaceState(null,'','#'+STEPS[i].id+(s?'-'+x.id:''));}catch(e){}
+  show(scroll);
+}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('play').classList.remove('playing');$('play').textContent='เล่นทีละขั้น';}
+function play(){
+  if(timer){stop();return;}
+  if(state.all)toggleAll();
+  let n=seq.findIndex(p=>p[0]===state.i&&p[1]===state.s);
+  if(n>=seq.length-1){n=0;go(0,0);}
+  $('play').textContent='หยุด';$('play').classList.add('playing');
+  timer=setInterval(()=>{n++;if(n>=seq.length){stop();return;}go(...seq[n]);},9000);
+}
+function toggleAll(){
+  state.all=!state.all;
+  $('all').textContent=state.all?'ดูทีละขั้น':'ดูทุกขั้นในหน้าเดียว';
+  show(false);
+}
+function copy(btn){
+  const t=STEPS[+btn.dataset.i].subs[+btn.dataset.s].table,out=btn.nextElementSibling;
+  const text=[t[1],...t[2]].map(r=>r.join('\t')).join('\n');
+  const fail=()=>{out.textContent='คัดลอกไม่ได้ ให้ลากเลือกตารางแล้วกด Ctrl+C';};
+  try{navigator.clipboard.writeText(text).then(()=>{out.textContent='คัดลอกแล้ว วางใน Excel ได้';},fail);}catch(e){fail();}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.id==='play'){play();return;}
+  if(b.id==='all'){stop();toggleAll();return;}
+  if(b.classList.contains('copy')){copy(b);return;}
+  stop();
+  if(b.dataset.go!==undefined)go(...seq[+b.dataset.go]);
+  else if(b.classList.contains('tab'))go(+b.dataset.i,+b.dataset.s,false);
+  else if(b.classList.contains('node')){const i=+b.dataset.i;go(i,0,true);}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='score')state.score=+e.target.value;
+  else if(e.target.id==='mand')state.mand=e.target.checked;
+  else if(e.target.id==='ctam')state.ctam=e.target.checked;
+  else return;
+  medal();
+});
+document.addEventListener('keydown',e=>{
+  if(state.all||e.target.tagName==='INPUT'||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft'))return;
+  if(e.target.closest('.tbl'))return;
+  const n=seq.findIndex(p=>p[0]===state.i&&p[1]===state.s)+(e.key==='ArrowRight'?1:-1);
+  if(seq[n]){stop();go(...seq[n],false);}
+});
+function fromHash(){
+  const h=location.hash.slice(1); if(!h)return false;
+  const [a,b]=h.split('-'),i=STEPS.findIndex(st=>st.id===a); if(i<0)return false;
+  state.i=i;state.s=Math.max(0,STEPS[i].subs.findIndex(u=>u.id===b));return true;
+}
+addEventListener('hashchange',()=>{if(fromHash())show(true);});
+narrow.addEventListener('change',()=>{$('side').appendChild($('detail'));show(false);});
+addEventListener('resize',moveRing);
+document.fonts&&document.fonts.ready.then(moveRing);
+function start(d){
+  Object.assign(state,d||{});
+  buildFlow();fromHash();
+  if(state.all)$('all').textContent='ดูทีละขั้น';
+  show(false);
+}
+window.claude?.hot?.snapshot?.(()=>state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
