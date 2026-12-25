@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="text-scale" content="scale">
+<meta name="build" content="25/12/2569 10:14">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; img-src data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>สมุดงาน</title>
 <meta name="robots" content="noindex,nofollow">
@@ -115,7 +116,11 @@ h2{font-size:1.0625rem;margin:22px 0 8px}
 .al-late{color:var(--danger);font-weight:700}.al-now{color:var(--now);font-weight:700}.al-soon{color:var(--warn)}
 .chip.lv-late{outline:2px solid var(--danger);outline-offset:-2px}.chip.lv-now{outline:2px solid var(--now);outline-offset:-2px}.chip.lv-soon{outline:1px dashed var(--warn);outline-offset:-1px}
 #bell .badge{display:inline-block;margin-left:6px}
-.banner.alert{border-color:var(--now)}.good{color:var(--ok)}
+.banner.alert{border-color:var(--now)}.banner.upd{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));position:sticky;top:8px;z-index:15}
+.mg{border:0;padding:0;margin:16px 0 0;min-inline-size:0;display:grid;gap:6px}.mg legend{font-weight:700;padding:0;margin-bottom:4px}
+.mgo{display:block;cursor:pointer}.mgo input{position:absolute;opacity:0}.mgo>span{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.mgo b{display:block;font-size:.8125rem;color:var(--muted)}
+.mgo input:checked+span{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}.mgo input:checked+span b{color:var(--accent)}.mgo input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.mgv{display:block;white-space:pre-wrap;overflow-wrap:anywhere;max-block-size:9.5rem;overflow-y:auto}.good{color:var(--ok)}
 .bar{display:inline-block;width:60px;height:6px;background:var(--line);border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:5px}
 .bar i{display:block;height:100%;background:var(--ok)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
@@ -498,7 +503,8 @@ label.scope{display:inline-flex;gap:6px;align-items:center;margin-inline-start:1
 .ct .sub{font-size:calc(var(--cb,11pt)*0.818);color:#333}.ct-none{padding:4pt 0;color:#333}.ct-note{font-size:calc(var(--cb,11pt)*0.818);color:#333;margin-top:3pt}
 ul.hbars.load li,ul.hbars.load li{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}ul.hbars.load .nm{grid-area:1/1;font-size:1rem;font-weight:600}ul.hbars.load b{grid-area:1/2;text-align:end}ul.hbars.load .tr{grid-area:2/1/3/3;display:flex;block-size:16px;border-radius:4px}ul.hbars.load .tr i{border-radius:0}ul.hbars.load .tr i.lt{background:var(--bad,#dc2626)}
 .notebtn{white-space:nowrap}.tnotes.write{margin:0 0 14px;padding:12px;border:2px solid var(--accent,#2563eb);border-radius:12px}.tnotes.write textarea{inline-size:100%;font-size:1.05rem}.tnotes.write .big{font-size:1.1rem;padding:.7rem 1.2rem}
-.tnotes{margin-top:14px;border-top:1px solid var(--line,#ccc);padding-top:8px}.tnote{padding:8px 10px;margin:6px 0;border-radius:10px;background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent)}.tnote .meta button{margin-inline-start:8px}
+.tnotes{margin-top:14px;border-top:1px solid var(--line,#ccc);padding-top:8px}.tnote{padding:8px 10px;margin:6px 0;border-radius:10px;background:color-mix(in srgb,var(--accent,#2563eb) 8%,transparent)}.tnote .meta button{margin-inline-start:8px;padding:0 8px;min-block-size:24px;font-size:.75rem}.tnote{max-inline-size:88%;inline-size:fit-content}.tnote.me{margin-inline-start:auto;background:var(--bg)}.tnotes textarea{inline-size:100%}.tnbtn{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}.tnotes h3{margin:0 0 6px;font-size:1rem}
+.pill.ackok{color:var(--ok);border-color:var(--ok)}.row-a .ackbtn,.ackbtn{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}.jobnew{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 8%,var(--surface));font-size:.9375rem}.tile.newjob{border-color:var(--accent)}.acthint{color:var(--accent);font-size:.8125rem;align-self:center}.acthint:empty{display:none}
 .cert-split{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .cert-split>.cert-ctl{margin:0}.cert-ctl[hidden]{display:none}.cc-top{display:flex;gap:8px;margin-bottom:8px}.cc-print{flex:1;min-inline-size:0}.cc-hide{white-space:nowrap}
 .cc-bar{position:sticky;inset-block-start:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 10px;background:var(--bg,transparent)}.cc-fs{display:grid;grid-template-columns:1fr 6.5rem;gap:8px}
@@ -661,7 +667,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '25/12/2569 08:40'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '25/12/2569 10:14'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -834,7 +840,7 @@ function alerts() {
   db.meetings.forEach(m => {
     add(meetLevel(m), 'meeting', m, m.date, m.title);
     /* Action Item ที่ยังไม่ได้สร้างเป็นงาน (ไม่มีสถานะเสร็จ จึงไม่เตือนย้อนหลัง) */
-    m.actions.filter(a => !byId('tasks', a.taskId) && level(a.due) !== 'late').forEach(a => add(level(a.due), 'action', {...a, meeting:m}, a.due, a.text));
+    m.actions.filter(a => !actMade(a) && actMine(a, m) && level(a.due) !== 'late').forEach(a => add(level(a.due), 'action', {...a, meeting:m}, a.due, a.text));
   });
   /* อบรม: ที่ยังไม่สมัครและมีวันปิดรับสมัครใกล้ถึง เตือนวันปิดรับสมัครก่อน นอกนั้นเตือนวันเริ่มอบรม */
   db.trainings.filter(trainOpen).forEach(t => {
@@ -855,6 +861,7 @@ function setStatus(t, status) {
   t.status = status;
   t.doneAt = status === 'done' ? today() : '';
   t.sample = false;
+  ackSet(t);
   spawnNext(t);
 }
 /* งานทำซ้ำ: เสร็จแล้วสร้างรอบถัดไปครั้งเดียว */
@@ -1080,7 +1087,7 @@ function meetingParts(m) {
   actions.forEach(a => a.owner = pname(a.who) || a.whoName);
   return {decisions, actions, points:p.points};
 }
-const pendingActions = m => meetingParts(m).actions.filter(a => !byId('tasks', a.taskId));
+const pendingActions = m => meetingParts(m).actions.filter(a => !actMade(a) && actMine(a, m));
 
 function meetingSummary(m) {
   const {decisions, actions, points} = meetingParts(m), names = m.attendees.map(pname).filter(Boolean);
@@ -1116,15 +1123,15 @@ function absorbMeeting(m) {
 }
 function tasksFromMeeting(m) {
   absorbMeeting(m);
-  let n = 0;
+  const made = [], skip = new Set();
   m.actions.forEach(a => {
-    if (!a.text.trim() || byId('tasks', a.taskId)) return;
-    const t = NORM.tasks({title:a.text.trim(), owner:a.who, due:a.due, received:m.date, meetingId:m.id});
-    db.tasks.push(t); a.taskId = t.id; n++;
+    if (!a.text.trim() || actMade(a)) return;
+    if (!actMine(a, m)) { skip.add(accName(actTo(a))); return; } /* ของเพื่อนในทีม: ให้หัวหน้าเป็นคนสร้าง งานจึงเข้ารายการของเขา */
+    made.push(taskFromAction(a, m));
   });
   m.sample = false;
   save();
-  return n;
+  return {n:made.length, who:madeText(made), skip:[...skip].filter(Boolean)};
 }
 
 /* ---------- สรุปงานมอบหมายรายคน ---------- */
@@ -1133,7 +1140,7 @@ function assignGroups(R = repData()) {
   const map = new Map(), t0 = today();
   const put = (id, item, nm) => { id = pname(id) ? id : (nm ? 'n:' + nm : ''); if (!map.has(id)) map.set(id, {key:id, name:pname(id) || nm || NO_OWNER, items:[], late:0}); const g = map.get(id); g.items.push(item); if (item.late) g.late++; };
   [...R.tasks, ...R.watch.filter(t => t.cat === 'policy')].filter(isOpen).forEach(t => put(t.owner, {kind:'task', title:t.title, due:t.due, late:isLate(t), from:pname(t.assigner), meeting:''}, ownerName(t)));
-  R.meetings.forEach(m => m.actions.filter(a => a.text.trim() && !byId('tasks', a.taskId)).forEach(a =>
+  R.meetings.forEach(m => m.actions.filter(a => a.text.trim() && !actMade(a)).forEach(a =>
     put(a.who, {kind:'action', title:a.text.trim(), due:a.due, late:!!a.due && a.due < t0, from:'', meeting:m.title})));
   const gs = [...map.values()];
   gs.forEach(g => g.items.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || a.title.localeCompare(b.title)));
@@ -1355,14 +1362,14 @@ const HELP = {
     steps:['เพิ่มงานด่วนได้ทันทีที่ช่องด้านบน พิมพ์ชื่อแล้วกด Enter (ตั้งกำหนดส่งเป็นวันนี้ให้เอง)', 'ติ๊กช่องหน้างานเพื่อทำเครื่องหมายว่าเสร็จ กดชื่องานเพื่อดูหรือแก้ไข', 'เปลี่ยน “ความสำคัญ” และ “สถานะ” ได้จากแถวงานเลย (กดช่องเลือกที่ท้ายแถว) ไม่ต้องเปิดรายละเอียด และกด “เลิกทำ” ได้ถ้าเลือกผิด', 'งานเลยกำหนดกด “📅 เลื่อนทั้งหมด” เพื่อเลื่อนทุกงานไปวันเดียวกันได้ครั้งเดียว หรือกด “เลื่อน” ที่แต่ละงาน', 'ตัวเลข 4 ช่องด้านบนสรุปจำนวนให้เห็นทันที'],
     tips:['ปุ่มลัด: กด N เพิ่มงานใหม่ · กด M เพิ่มประชุมใหม่ · กด / เพื่อค้นหา']},
   tasks: {icon:'📌', name:'งาน', what:'รายการงานที่ได้รับมอบหมายทั้งหมด จะดูเป็นรายการ หรือ “กระดานงาน” (การ์ดแยกคอลัมน์ตามสถานะ: ยังไม่เริ่ม / กำลังทำ / รอคนอื่น / เสร็จ) ก็ได้ พร้อมตัวกรองตามสถานะ ความสำคัญ โปรเจกต์ และคน',
-    steps:['กด “+ งาน” (หรือกดปุ่ม N) กรอกชื่องาน ผู้มอบหมาย กำหนดส่ง ความสำคัญ รายการงานย่อยและลิงก์ที่เกี่ยวข้อง', 'ที่ท้ายแถวมีช่องเลือก “ความสำคัญ” และ “สถานะ” กดเปลี่ยนได้ทันที', 'สลับ “รายการ / กระดานงาน” ที่มุมขวาบน ในกระดานงาน ลากการ์ดไปคอลัมน์อื่นเพื่อเปลี่ยนสถานะ (บนมือถือใช้ช่องเลือกสถานะที่ท้ายการ์ด)', 'กด “📄 ดูรายละเอียด” เพื่ออ่านงานนั้นแบบรายงานหน้าเดียว คัดลอกข้อความหรือพิมพ์เป็น PDF ได้', 'กระดานงานแสดงงานที่เสร็จล่าสุด 5 งาน กด “ดูเพิ่ม” เพื่อดูงานเก่า และกดหัวคอลัมน์เพื่อย่อหรือกางคอลัมน์', 'ตั้ง “ทำซ้ำ” (ทุกวัน ทุกสัปดาห์ ทุกเดือน) เมื่อเสร็จแล้วระบบสร้างงานรอบถัดไปให้เอง', 'ปุ่ม “📅 เลื่อน” ที่ท้ายแถวใช้เลื่อนกำหนดส่ง ระบบจดประวัติและเหตุผลไว้ให้'],
+    steps:[...(SUPA ? ['งานที่หัวหน้ามอบให้จะขึ้นบนสุดของหน้า “วันนี้” และในกระดิ่ง กด “✓ รับทราบ” ให้หัวหน้ารู้ว่าเห็นแล้ว (เริ่มทำหรือแก้งานแล้ว ระบบนับว่ารับทราบให้เอง)'] : []), 'กด “+ งาน” (หรือกดปุ่ม N) กรอกชื่องาน ผู้มอบหมาย กำหนดส่ง ความสำคัญ รายการงานย่อยและลิงก์ที่เกี่ยวข้อง', 'ที่ท้ายแถวมีช่องเลือก “ความสำคัญ” และ “สถานะ” กดเปลี่ยนได้ทันที', 'สลับ “รายการ / กระดานงาน” ที่มุมขวาบน ในกระดานงาน ลากการ์ดไปคอลัมน์อื่นเพื่อเปลี่ยนสถานะ (บนมือถือใช้ช่องเลือกสถานะที่ท้ายการ์ด)', 'กด “📄 ดูรายละเอียด” เพื่ออ่านงานนั้นแบบรายงานหน้าเดียว คัดลอกข้อความหรือพิมพ์เป็น PDF ได้', 'กระดานงานแสดงงานที่เสร็จล่าสุด 5 งาน กด “ดูเพิ่ม” เพื่อดูงานเก่า และกดหัวคอลัมน์เพื่อย่อหรือกางคอลัมน์', 'ตั้ง “ทำซ้ำ” (ทุกวัน ทุกสัปดาห์ ทุกเดือน) เมื่อเสร็จแล้วระบบสร้างงานรอบถัดไปให้เอง', 'ปุ่ม “📅 เลื่อน” ที่ท้ายแถวใช้เลื่อนกำหนดส่ง ระบบจดประวัติและเหตุผลไว้ให้'],
     tips:['งานระยะยาวที่ไม่มีกำหนดส่ง: ติ๊ก “ไม่มีกำหนดส่ง (งานระยะยาว)” ในฟอร์มงาน งานจะไม่ถูกนับว่าเลยกำหนด และแสดงในกล่อง “งานระยะยาว” ของหน้าวันนี้ กรองดูได้จากตัวกรอง “กำหนดส่ง” ในหน้างาน', 'ปุ่ม “ไทม์ไลน์” แสดงงานและประชุมเป็นแถบเวลา', 'ใส่ “โปรเจกต์” ให้งาน แล้วกรองดูเฉพาะโปรเจกต์ได้จากตัวกรองด้านบน']},
   follows: {icon:'📞', name:'ประสานงาน', what:'ติดตามเรื่องที่ต้องประสานกับคนหรือหน่วยงานอื่น และไม่ให้เรื่องที่รอการตอบกลับตกหล่น',
     steps:['กด “+ เรื่องใหม่” ระบุเรื่อง ผู้ติดต่อ ช่องทาง (โทร ไลน์ อีเมล ฯลฯ) และวันที่จะตามต่อ', 'สถานะ “รอเขาตอบ” = เราส่งเรื่องไปแล้ว · “รอเราตอบ” = ถึงตาเรา · “จบแล้ว” = ปิดเรื่อง', 'จดบันทึกการคุยแต่ละครั้งในช่องบันทึกของเรื่องนั้น เพื่อดูย้อนหลังได้', 'ถึงวันตามแล้วเขายังไม่ตอบ กด “📅 เลื่อน” เพื่อนัดวันตามครั้งถัดไป'],
     tips:['เรื่องที่รอนานจะขึ้นสีเตือน และสรุปไว้ในหน้า “สถิติ”', 'ในหน้าต่างแก้ไขของงาน มีปุ่มสร้างเรื่องประสานงานต่อจากงานนั้นได้']},
   meetings: {icon:'👥', name:'ประชุม', what:'นัดประชุม บันทึกวาระ มติ และ Action items ของแต่ละการประชุม',
-    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
-    tips:['ประชุมที่ผ่านไปแล้วจะไม่มีปุ่มเลื่อน เพราะถือว่าจัดไปแล้ว']},
+    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', 'กด “📄 ดูรายละเอียด” เพื่ออ่านทั้งเรื่องในหน้าเดียว ทั้งวาระ มติ และงานที่ต้องทำต่อ แล้วคัดลอกหรือพิมพ์ได้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
+    tips:[...(SUPA ? ['ช่อง “ใครรับผิดชอบ” เลือกชื่อคนในทีม แล้วให้หัวหน้ากด “สร้างเป็นงาน” งานจะเข้ารายการของคนนั้นและเขาได้แจ้งเตือน'] : []), 'ประชุมที่ผ่านไปแล้วจะไม่มีปุ่มเลื่อน เพราะถือว่าจัดไปแล้ว']},
   watch: {icon:'🏛️', name:'งานติดตาม', what:'แยกงานที่ต้องตามเป็นระยะออกจากงานทั่วไป มี 2 แท็บ คือ งานตามนโยบายกระทรวงหรือรัฐบาล และการอัปเดตซอฟต์แวร์ ซึ่งเก็บคู่มือและเช็กลิสต์ของแต่ละตัวไว้ด้วย',
     steps:['เลือกแท็บ “นโยบายกระทรวง / รัฐบาล” หรือ “อัปเดตซอฟต์แวร์” แล้วกดปุ่ม + เพื่อเพิ่ม', 'ตั้งรอบ เช่น ทุก 1 เดือน ระบบจะเตือนเมื่อถึงวัน', 'ถึงรอบแล้วกด “✔ บันทึกการติดตาม” หรือ “✔ บันทึกการตรวจ” เลือกผล ระบบนัดครั้งถัดไปให้เอง'],
     parts:[
@@ -1375,6 +1382,7 @@ const HELP = {
       'ตั้ง “สถานะ” เป็น ยังไม่สมัคร / สมัครแล้ว / เข้าร่วมแล้ว / ยกเลิก/ไม่ได้ไป เปลี่ยนจากแถวรายการได้เลยโดยไม่ต้องเปิดรายละเอียด',
       'ถ้ายังไม่สมัคร ใส่วัน “ปิดรับสมัคร” ไว้ ระบบจะเตือนก่อนถึงวันนั้น',
       'หลังอบรมเสร็จ เปลี่ยนเป็น “เข้าร่วมแล้ว” ใส่ชั่วโมงและคะแนน แล้วติ๊ก “ได้รับใบรับรอง / วุฒิบัตรแล้ว” เมื่อได้เอกสาร',
+      'กด “📄 ดูรายละเอียด” เพื่ออ่านข้อมูลทั้งหมดของหลักสูตรในหน้าเดียว แล้วคัดลอกหรือพิมพ์ได้',
       'เลือก “ปี” ที่ตัวกรองเพื่อดูชั่วโมงและคะแนนสะสมของปีนั้น และตั้ง “เป้าหมายชั่วโมงต่อปี” เพื่อดูความคืบหน้า'],
     tips:['นับชั่วโมงและคะแนนเฉพาะรายการที่สถานะ “เข้าร่วมแล้ว”', 'อบรมแสดงในปฏิทินเป็นสีชมพู ลากไปวางวันอื่นเพื่อเลื่อน อบรมหลายวันจะเลื่อนทั้งช่วงให้', 'สรุปค่าลงทะเบียนแสดงเฉพาะผู้ดูแล']},
   folio: {icon:'🗂️', name:'แฟ้มผลงาน', what:'รวมประวัติ ผลงานเด่น อบรม ตัวชี้วัด สมรรถนะ และแผนพัฒนาของแต่ละคนไว้ในแฟ้มเดียว ใช้ประเมินรอบ เลื่อนตำแหน่ง ต่อสัญญา หรือรับการตรวจคุณภาพได้',
@@ -1403,10 +1411,13 @@ const HELP = {
     tips:['ถ้าตั้ง LINE ไว้ ผู้ดูแลจะได้รับแจ้งเตือนเมื่อมีโน้ตใหม่']},
   users: {icon:'👤', name:'ผู้ใช้', what:'จัดการบัญชีผู้ใช้ กำหนดสิทธิ์ว่าใครแก้ไขได้ ใครดูอย่างเดียว',
     steps:['บัญชีใหม่จะรออนุมัติ ผู้ดูแลเลือกสิทธิ์ให้: ผู้ดูแล / หัวหน้างาน / ลูกทีม / ผู้เยี่ยมชม (ฝากโน้ตได้) / ดูอย่างเดียว (บัญชีกลาง)', 'ลูกทีมแต่ละคน: เลือก “หัวหน้า” ของเขา (หัวหน้า 1 คนมีลูกทีมได้หลายคน แต่ละทีมเห็นเฉพาะข้อมูลทีมตัวเอง)', 'ช่อง “หน้าที่” ใส่ตำแหน่งหรือหน้าที่ของแต่ละคน ระบบนำไปเติมในรายงานให้', 'ช่อง “LINE User ID” ใส่เมื่ออยากให้คนนั้นได้แจ้งเตือน LINE ของตัวเอง (ต้องรัน line-notify.sql ฉบับใหม่)', 'บัญชีสิทธิ์ “ดูอย่างเดียว” ไม่ฝากโน้ตและไม่เห็นข้อมูลติดต่อ'],
-    tips:['หัวหน้างานมอบงานให้ลูกทีมได้ แต่แก้หรือลบงานของลูกทีมไม่ได้ ให้เปิดงานแล้วเขียน “โน้ตถึงลูกทีม” ลูกทีมจะเห็นโน้ตและมีแจ้งเตือน', 'เมื่อลูกทีมส่งรายงานให้รับรอง หัวหน้าจะเห็นที่ระฆังแจ้งเตือนและเมนู “สรุป / รายงาน” (และ LINE ถ้าใส่ LINE User ID ไว้)', 'ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ', 'ผู้ดูแลสลับดูข้อมูลของแต่ละทีมได้จากแถบด้านบน', 'ลูกทีมที่ยังไม่มีหัวหน้าจะยังไม่เห็นข้อมูลของทีม']}
+    tips:['หัวหน้างานมอบงานให้ลูกทีมได้ แต่แก้หรือลบงานของลูกทีมไม่ได้ ให้เปิดงานแล้วเขียน “โน้ตถึงลูกทีม” ลูกทีมจะเห็นโน้ต มีแจ้งเตือน และตอบกลับใต้เรื่องนั้นได้', 'เมื่อลูกทีมส่งรายงานให้รับรอง หัวหน้าจะเห็นที่ระฆังแจ้งเตือนและเมนู “สรุป / รายงาน” (และ LINE ถ้าใส่ LINE User ID ไว้)', 'ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ', 'ผู้ดูแลสลับดูข้อมูลของแต่ละทีมได้จากแถบด้านบน', 'ลูกทีมที่ยังไม่มีหัวหน้าจะยังไม่เห็นข้อมูลของทีม']}
 };
 const HELP_ORDER = ['today','calendar','holidays','timeline','tasks','watch','follows','meetings','training','folio','stats','report','contacts','notes','users'];
 const HELP_COMMON = [
+  ...(SUPA ? [['แก้เรื่องเดียวกันพร้อมกัน', 'ถ้าแก้คนละช่อง ระบบรวมให้เองและบอกว่าอีกคนแก้อะไรไป ถ้าแก้ช่องเดียวกันจะถามก่อนบันทึกว่าใช้ของใคร กด “ยังไม่บันทึก” สิ่งที่พิมพ์ไว้จะยังอยู่'],
+  ['โน้ตและคำตอบ', 'หัวหน้าฝากโน้ตไว้ที่งาน ประสานงาน หรืออบรมของลูกทีมได้ ลูกทีมตอบกลับใต้เรื่องนั้น อีกฝ่ายได้แจ้งเตือนที่กระดิ่ง'],
+  ['เวอร์ชันใหม่', 'เมื่อมีแถบ “มีเวอร์ชันใหม่” ด้านบน กด “อัปเดตตอนนี้” ได้เลย ไม่ต้องกด Ctrl+F5']] : []),
   ['เลื่อนกำหนด', 'ทั้งงาน ประชุม และเรื่องประสานงานมีปุ่ม “📅 เลื่อน” เลือกวันใหม่จากปุ่มลัด (พรุ่งนี้ จันทร์หน้า +1 สัปดาห์ +1 เดือน) หรือเลือกวันเอง ใส่เหตุผลหรือเว้นว่างก็ได้ กด “เลิกทำ” ที่แจ้งเตือนถ้าเลื่อนผิด'],
   ['แจ้งเตือน', 'แถบเตือนด้านบนและตัวเลขที่เมนูบอกงานใกล้ครบกำหนด ปรับจำนวนวันและเวลาเตือนประชุมได้ที่ “ตั้งค่า” ถ้าต่อ LINE ไว้ ระบบส่งสรุปตอนเช้าและเตือนก่อนประชุมให้ด้วย'],
   ['ค้นหา', 'ช่องค้นหา (กด / เพื่อไปที่ช่อง) ค้นได้ทั้งงาน ประชุม เรื่องประสานงาน ผู้ติดต่อ และวันหยุด กด Esc เพื่อล้างคำค้น'],
@@ -1462,9 +1473,9 @@ function renderNow() {
 }
 const navMini = () => { try { return localStorage.getItem('worknote.nav') === 'mini'; } catch (e) { return false; } };
 function renderNav() {
-  const all = alerts(), count = fn => all.filter(fn).length;
-  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => (a.type === 'task' && !a.rec.cat) || a.type === 'tnote'), watch: count(a => a.type === 'task' && a.rec.cat), follows: count(a => a.type === 'follow'),
-    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training'), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote', 'folio'].includes(a.type)), folio: count(a => a.type === 'folio'), notes: RO || teamUser() ? 0 : openNotes()};
+  const all = alerts(), count = fn => all.filter(fn).length, talk = (a, coll) => (a.type === 'tnote' || a.type === 'treply') && a.rec.coll === coll && !a.rec.cat;
+  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => ((a.type === 'task' || a.type === 'given') && !a.rec.cat) || talk(a, 'tasks')), watch: count(a => ['task', 'given', 'treply'].includes(a.type) && a.rec.cat), follows: count(a => a.type === 'follow' || talk(a, 'follows')),
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training' || talk(a, 'trainings')), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote', 'treply', 'given', 'folio'].includes(a.type)), folio: count(a => a.type === 'folio'), notes: RO || teamUser() ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
   const mini = navMini();
@@ -1488,7 +1499,7 @@ function renderBanners() {
   const age = diffDays(db.settings.lastExport || db.settings.firstUse, today());
   if (hasReal && age > 7 && !teamUser())
     h += `<div class="banner"><span>${db.settings.lastExport ? `สำรองข้อมูลครั้งล่าสุดเมื่อ ${age} วันก่อน` : 'ยังไม่เคยสำรองข้อมูล'}</span><button data-act="export-json">สำรองตอนนี้</button></div>`;
-  $('#banners').innerHTML = h;
+  $('#banners').innerHTML = updBar() + h;
 }
 
 /* ---------- แถวรายการ ---------- */
@@ -1514,12 +1525,12 @@ function taskRow(t) {
   return `<div class="row ${t.status === 'done' ? 'done' : ''}">
   <input type="checkbox" data-done="${esc(t.id)}" ${t.status === 'done' ? 'checked' : ''} ${canEditItem('tasks', t) ? '' : 'disabled'} aria-label="ทำเสร็จ: ${esc(t.title)}">
   <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b>
-  <span class="meta">${taskPill(t)}${assigneePill(t)}${locked() ? `<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>` : ''}
+  <span class="meta">${givePill(t)}${taskPill(t)}${assigneePill(t)}${locked() ? `<span class="pill p${t.priority}">${PRIO[t.priority]}</span><span>${STATUS[t.status]}</span>` : ''}
   ${t.due ? `<span class="${isLate(t) ? 'late' : ''}">กำหนด ${rel(t.due)}</span>` : isOpen(t) ? '<span title="งานระยะยาว ไม่มีกำหนดส่ง">ไม่มีกำหนดส่ง</span>' : ''}${t.moves.length ? `<span title="เลื่อนมาแล้ว">เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}
   ${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}
   ${t.project ? `<span>โปรเจกต์ ${esc(t.project)}</span>` : ''}${pname(t.assigner) ? `<span>จาก ${esc(pname(t.assigner))}</span>` : ''}
   ${pname(t.owner) ? `<span>ผู้ทำ ${esc(pname(t.owner))}</span>` : ''}${t.repeat ? `<span>↻ ${REPEAT[t.repeat]}</span>` : ''}${t.tags.map(x => `<span>#${esc(x)}</span>`).join('')}
-  ${t.status === 'done' ? (t.result ? `<span class="res">ผลที่ได้: ${esc(clip(t.result, 80))}</span>` : `<span class="res none">＋ ใส่ผลที่ได้ (ใช้ในรายงาน)</span>`) : ''}</span></button><span class="row-a">${quickBar(t)}${dtBtn('task', t)}${followBtn(t)}${ppBtn('tasks', t)}${noteBtn('tasks', t)}</span></div>`;
+  ${t.status === 'done' ? (t.result ? `<span class="res">ผลที่ได้: ${esc(clip(t.result, 80))}</span>` : `<span class="res none">＋ ใส่ผลที่ได้ (ใช้ในรายงาน)</span>`) : ''}</span></button><span class="row-a">${ackBtn(t)}${quickBar(t)}${dtBtn('task', t)}${followBtn(t)}${ppBtn('tasks', t)}${noteBtn('tasks', t)}</span></div>`;
 }
 function followRow(f) {
   const waited = Math.max(0, diffDays(f.since, today()));
@@ -1536,7 +1547,7 @@ function meetRow(m) {
   <span class="meta">${meetPill(m)}<span>${rel(m.date)}${m.start ? ` ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}</span>${m.place ? `<span>${esc(m.place)}</span>` : ''}
   ${m.attendees.length ? `<span>ผู้เข้าร่วม ${m.attendees.length} คน</span>` : ''}${m.actions.length ? `<span>Action ${m.actions.length} ข้อ</span>` : ''}
   ${m.moves.length ? `<span>เลื่อนแล้ว ${m.moves.length} ครั้ง</span>` : ''}${c.length ? `<span class="late">เวลาชนกับ ${esc(c.map(x => x.title).join(', '))}</span>` : ''}</span></button>
-  ${ppBtn('meetings', m)} <button data-act="summary-meeting" data-id="${esc(m.id)}">✨ สรุปอัตโนมัติ</button> <button data-act="copy-meeting" data-id="${esc(m.id)}">คัดลอกบันทึกเต็ม</button></div>`;
+  <span class="row-a">${dtBtn('meeting', m)}${ppBtn('meetings', m)}<button data-act="summary-meeting" data-id="${esc(m.id)}">✨ สรุปอัตโนมัติ</button><button data-act="copy-meeting" data-id="${esc(m.id)}">คัดลอกบันทึกเต็ม</button></span></div>`;
 }
 
 /* ---------- วันนี้ ---------- */
@@ -1557,7 +1568,7 @@ function viewToday() {
   const bossTile = !boss ? '' : tile('รอคุณตัดสินใจ', wait.length + theirs.length, (wait.length ? list(wait) : '') + (theirs.length ? `<h3 class="late">งานลูกทีมที่เลยกำหนด (${theirs.length})</h3>${list(theirs.slice(0, 5).map(taskRow))}${theirs.length > 5 ? '<p class="bulk"><button data-act="tasks-late">ดูทั้งหมด</button></p>' : ''}` : '') || empty('ไม่มีเรื่องค้าง ลูกทีมไม่มีงานเลยกำหนด'), 'boss');
   return `<div class="bento">
   <div class="tile dayhead hero" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>${holidayLine(t)}
-    ${boss ? '' : quick}</div>${bossTile}
+    ${boss ? '' : quick}</div>${newJobTile(tile)}${bossTile}
   ${stat(late.length, 'งานเลยกำหนด', late.length ? 'bad' : '')}${stat(now.length, 'ครบกำหนดวันนี้')}${stat(meets.length, 'ประชุมวันนี้')}${stat(follows.length, 'ต้องติดตาม')}
   ${mineLate.length ? tile(boss ? 'งานของฉันที่เลยกำหนด' : 'เลยกำหนด', mineLate.length, `<p class="bulk"><button data-act="postpone-late">📅 เลื่อนทั้งหมด ${mineLate.length} งาน…</button></p>` + list(mineLate.map(taskRow)), 'danger', 'late') : ''}
   ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
@@ -1888,7 +1899,7 @@ function trainRow(t) {
   ${t.hours ? `<span>${t.hours} ชม.</span>` : ''}${t.points ? `<span>${t.points} คะแนน</span>` : ''}
   ${t.status === 'done' ? `<span class="${t.cert ? '' : 'late'}">${t.cert ? '📜 ได้ใบรับรองแล้ว' : '📜 รอใบรับรอง'}</span>${t.result ? `<span class="res">ผลที่ได้: ${esc(clip(t.result, 80))}</span>` : `<span class="res none">＋ ใส่ผลที่ได้ (ใช้ในรายงาน)</span>`}` : ''}
   ${t.status === 'plan' && t.regDeadline ? `<span>ปิดรับสมัคร ${rel(t.regDeadline)}</span>` : ''}${t.moves.length ? `<span>เลื่อนแล้ว ${t.moves.length} ครั้ง</span>` : ''}</span></button>
-  ${locked() || !canEditItem('trainings', t) ? '' : `<span class="qbar">${quickSel('tstatus', t, 'สถานะ', Object.entries(TSTATUS), t.status)}</span>`}${ppBtn('trainings', t)}${noteBtn('trainings', t)}</div>`;
+  <span class="row-a">${locked() || !canEditItem('trainings', t) ? '' : `<span class="qbar">${quickSel('tstatus', t, 'สถานะ', Object.entries(TSTATUS), t.status)}</span>`}${dtBtn('training', t)}${ppBtn('trainings', t)}${noteBtn('trainings', t)}</span></div>`;
 }
 
 /* สรุปชั่วโมง/คะแนน นับเฉพาะอบรมที่เข้าร่วมแล้ว ในปีที่เลือก (ว่าง = ทุกปี) */
@@ -2206,7 +2217,7 @@ function openEditor(type, id, preset = {}) {
     d.actions.forEach(a => a.whoName = pname(a.who));
     d.newName = ''; d.newAction = '';
   }
-  ed = {type, d, isNew:!found, dirty:false};
+  ed = {type, d, isNew:!found, dirty:false, base:DBMODE && SH.dbx?.peek && found ? JSON.stringify(shSplit(coll, found).pub) : ''}; /* base = ข้อมูลตอนเปิดฟอร์ม ใช้เทียบว่ามีคนแก้ระหว่างนั้นไหม */
   drawEditor();
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;
@@ -2355,7 +2366,8 @@ const FORMS = {
       <input type="text" data-f="actions.${i}.text" value="${esc(a.text)}" placeholder="ทำอะไร" aria-label="ทำอะไร">
       <input type="text" data-f="actions.${i}.whoName" value="${esc(a.whoName)}" list="people" placeholder="ใครรับผิดชอบ" aria-label="ใครรับผิดชอบ">
       <input type="date" data-f="actions.${i}.due" value="${esc(a.due)}" aria-label="ส่งเมื่อไร">
-      <div>${byId('tasks', a.taskId) ? `<button data-act="open" data-type="task" data-id="${esc(a.taskId)}">เปิดงานที่สร้างแล้ว</button>` : `<button data-act="to-task" data-i="${i}">สร้างเป็นงาน</button>`}
+      <small class="acthint" data-hint="${i}">${actMade(a) ? '' : actHint(a.whoName)}</small>
+      <div>${byId('tasks', a.taskId) ? `<button data-act="open" data-type="task" data-id="${esc(a.taskId)}">เปิดงานที่สร้างแล้ว</button>` : actMade(a) ? '<span class="meta">✓ สร้างเป็นงานแล้ว</span>' : `<button data-act="to-task" data-i="${i}">สร้างเป็นงาน</button>`}
       <button class="danger" data-act="del-item" data-list="actions" data-i="${i}">ลบข้อนี้</button></div></div>`).join('')
       + `<div class="line"><input type="text" data-f="newAction" data-enter="add-action" value="${esc(d.newAction)}" placeholder="พิมพ์งาน แล้วกด Enter"><button data-act="add-action">เพิ่ม</button></div>`, 's-act'))
     + more('➕ วาระและเนื้อหาที่คุย (ไม่ต้องกรอกก็ได้)', area('วาระ', 'agenda', d.agenda) + area('เนื้อหาที่คุย', 'notes', d.notes, 6), filled(d.agenda, d.notes), '', 's-extra');
@@ -2394,7 +2406,9 @@ const clashText = d => { const c = isDate(d.date) ? clashes(d) : [], off = isDat
   return (off.length ? '⚠️ ตรงกับวันหยุด: ' + esc(off.map(h => h.name).join(', ')) + (c.length ? '<br>' : '') : '') + (c.length ? '⚠️ เวลาชนกับ ' + esc(c.map(x => `${x.title} (${x.start}–${endTime(x)})`).join(', ')) : ''); };
 
 function datalists() {
-  return `<datalist id="people">${db.contacts.map(c => `<option value="${esc(c.name)}">`).join('')}</datalist>
+  /* ฟอร์มประชุม: มีชื่อคนในทีมให้เลือกด้วย งานจะได้ไปถึงบัญชีของคนนั้น */
+  const names = [...new Set([...(SUPA && ed?.type === 'meeting' ? teamPeople().map(p => p.name) : []), ...db.contacts.map(c => c.name)])];
+  return `<datalist id="people">${names.map(x => `<option value="${esc(x)}">`).join('')}</datalist>
   <datalist id="projects">${[...new Set(db.tasks.map(t => t.project).filter(Boolean))].map(p => `<option value="${esc(p)}">`).join('')}</datalist>`;
 }
 /* ดูอย่างเดียว (เช่น หัวหน้าเปิดดูงานลูกทีม): ตัดช่องว่าง ปุ่มเพิ่ม และการ์ดที่ไม่มีอะไรให้ดู ให้อ่านเหมือนเอกสาร */
@@ -2410,7 +2424,7 @@ function drawEditor() {
   const top = dlg.scrollTop;
   dlg.dataset.view = 'editor';
   dlg.innerHTML = `<div class="dh"><h2>${ed.isNew && ed.type === 'meeting' ? 'เพิ่มประชุม' : (ed.isNew ? 'เพิ่ม' : dlgLocked() ? 'รายละเอียด' : 'แก้ไข') + (ed.d.cat ? W_TITLE[ed.d.cat] : TITLES[ed.type])}</h2><button data-act="close" aria-label="ปิด">✕</button>${formPaged() ? '<div class="fnav" role="tablist" aria-label="หน้าของฟอร์ม"></div>' : ''}</div>
-  <div class="db form">${tnoteBlock(ed)}${FORMS[ed.type](ed.d)}${ed.isNew ? '' : (x => x && `<div class="s-extra pp-b">${x}</div>`)(postponeBlock(ed))}${datalists()}</div>
+  <div class="db form">${jobStrip(ed)}${tnoteBlock(ed)}${FORMS[ed.type](ed.d)}${ed.isNew ? '' : (x => x && `<div class="s-extra pp-b">${x}</div>`)(postponeBlock(ed))}${datalists()}</div>
   <div class="df">${ed.isNew ? '' : canNote() && NOTE_TYPES[ed.type] ? '<button data-act="note-item">💬 ฝากโน้ตขอแก้ไข</button>' : dlgLocked() || !canDeleteItem(COLL[ed.type], ed.d) ? '' : '<button class="danger" data-act="delete">ลบ</button>'}${ed.type === 'meeting' ? '<button data-act="summary-auto" data-onpg="s-dec">✨ สรุปอัตโนมัติ</button> <button data-act="copy-draft" data-onpg="s-dec">คัดลอกบันทึกเต็ม</button>' : ''}
   <span class="sp"></span>${formPaged() ? '<button class="pgbtn" data-act="pg" data-n="-1" aria-label="หน้าก่อนหน้า">‹<span> ก่อนหน้า</span></button><button class="pgbtn" data-act="pg" data-n="1" aria-label="หน้าถัดไป"><span>ถัดไป </span>›</button>' : ''}<button class="cancel" data-act="close">${dlgLocked() ? 'ปิด' : 'ยกเลิก'}</button>${dlgLocked() && !locked() ? '' : `<button class="primary" data-act="save" title="Ctrl + Enter">${ed.isNew ? 'เพิ่ม' + ({meeting:'ประชุม', follow:'เรื่องประสานงาน'}[ed.type] || W_TITLE[ed.d.cat] || TITLES[ed.type]) : 'บันทึก'}</button>`}</div>`;
   dlg.classList.toggle('view', dlgLocked());
@@ -2431,6 +2445,7 @@ function onEdit(el) {
   o[key] = el.type === 'checkbox' ? el.checked : key === 'priority' ? Number(el.value) : el.value;
   ed.dirty = true;
   if (key === 'assignee' && ed.d.guide) gdWho();
+  if (key === 'whoName') { const h = dlg.querySelector(`[data-hint="${el.dataset.f.split('.')[1]}"]`); if (h) h.innerHTML = actHint(el.value); }
   if (el.type === 'date') {
     o[key] = fixYear(el.value);
     const hint = el.parentElement.querySelector('small');
@@ -2527,6 +2542,8 @@ function commit() {
   rec.sample = false;
   const newStatus = rec.status;
   if (type === 'task') rec.status = old ? old.status : newStatus;
+  /* มอบให้คนอื่น (งานใหม่หรือเปลี่ยนคน) = เขาจะได้แจ้งเตือน · เจ้าของแก้งานเอง = รับทราบแล้ว */
+  if (type === 'task' && SUPA) { if (rec.assignee && rec.assignee !== (old?.assignee || '')) giveTo(rec, rec.assignee); else ackSet(rec); }
   if (old) db[coll][db[coll].indexOf(old)] = rec; else db[coll].push(rec);
   if (type === 'task') {
     setStatus(rec, newStatus);
@@ -2538,6 +2555,7 @@ function commit() {
       rec.doneAt = want;
     }
   }
+  if (ed.base) (SH.from ||= {})[coll + '/' + rec.id] = ed.base;
   save();
   if (d.guide) gdSaved(d);
   ed.dirty = false; ed.isNew = false;
@@ -2564,8 +2582,10 @@ function showAlerts() {
   ed = null;
   dlg.dataset.view = 'alerts';
   const all = alerts();
-  const row = a => a.type === 'folio' ? folioAlertRow(a) : (a.type === 'cert' || a.type === 'certres' || a.type === 'tnote') ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
-  const groups = Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
+  const row = a => a.type === 'folio' ? folioAlertRow(a) : ['cert', 'certres', 'tnote', 'treply', 'given'].includes(a.type) ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
+  /* เรื่องจากคนในทีมอยู่บนสุด ใหม่สุดก่อน แล้วค่อยงานตามกำหนด */
+  const team = all.filter(a => ['given', 'tnote', 'treply', 'cert', 'certres'].includes(a.type)), when = a => a.rec.at || a.rec.given?.at || a.date;
+  const groups = (team.length ? `<h2 class="al-team">จากคนในทีม (${team.length})</h2>${list(team.sort((a, b) => when(b).localeCompare(when(a))).map(row))}` : '') + Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k && !team.includes(a)); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
   dlg.innerHTML = `<div class="dh"><h2>🔔 การแจ้งเตือน</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db">${groups || empty('ไม่มีเรื่องใกล้ครบกำหนด')}</div>
   <div class="df"><span class="meta">เตือนล่วงหน้า ${db.settings.remindDays} วัน</span><span class="sp"></span><button data-act="settings">ตั้งค่าการเตือน</button></div>`;
@@ -2660,6 +2680,7 @@ function shRefresh(keys) {
   let changed = shApply(keys);
   if (shMaybeReady()) changed = true;
   if (changed) shRender();
+  if (SUPA) liveNews();
 }
 function shMaybeReady() {
   if (SH.state === 'ready') return false;
@@ -2732,7 +2753,8 @@ function sharedSave() {
     for (const item of db[k]) {
       seen.add(item.id);
       const {pub, priv} = shSplit(k, item), js = JSON.stringify(pub);
-      if (SH.last[k][item.id] !== js) { ops.push({op:'set', path:`${k}/${item.id}`, data:pub, k, id:item.id}); SH.last[k][item.id] = js; }
+      const from = SH.from?.[shKey(k, item.id)];
+      if (SH.last[k][item.id] !== js) { ops.push({op:'set', path:`${k}/${item.id}`, data:pub, k, id:item.id, base:from || SH.last[k][item.id] || ''}); SH.last[k][item.id] = js; }
       if (k === 'contacts' && !teamUser()) { /* เบอร์โทร/อีเมล/LINE เก็บได้เฉพาะผู้ดูแล */
         const pj = priv ? JSON.stringify(priv) : '';
         if ((SH.last.private[item.id] || '') !== pj) {
@@ -2743,10 +2765,11 @@ function sharedSave() {
     }
     for (const id of Object.keys(SH.last[k])) {
       if (seen.has(id)) continue;
-      ops.push({op:'delete', path:`${k}/${id}`, k, id}); delete SH.last[k][id];
+      ops.push({op:'delete', path:`${k}/${id}`, k, id, base:SH.last[k][id]}); delete SH.last[k][id];
       if (k === 'contacts' && !teamUser()) { if (SH.last.private[id]) ops.push({op:'delete', path:`private/${id}`, k:'private', id}); delete SH.last.private[id]; }
     }
   }
+  SH.from = {};
   const st = {...db.settings, notify:false}, sj = JSON.stringify(st);
   if (teamUser()) { teamLocalSave(); SH.last.settings = sj; } /* หัวหน้า/ลูกทีม: การตั้งค่าเก็บในเครื่องนี้ */
   else if (sj !== SH.last.settings) { ops.push({op:'set', path:'meta/settings', data:st, k:'settings'}); SH.last.settings = sj; }
@@ -2756,17 +2779,35 @@ function sharedSave() {
   SH.lastBatch = run;
   SH.queue = run.finally(() => {
     SH.busy--;
-    if (!SH.busy) setTimeout(() => { if (!SH.busy && SH.stale) { SH.stale = false; shRefresh([...shColls(), 'settings']); } }, 1000);
+    if (!SH.busy) setTimeout(() => { if (!SH.busy && SH.stale) { SH.stale = false; if (SH.dbx?.peek) SH.dbx.refresh(); else shRefresh([...shColls(), 'settings']); } }, 1000);
   });
 }
 async function shRun(ops) {
-  let failed = 0, why = '';
-  for (const o of ops) {
+  let failed = 0, why = '', quiet = 0, bad = null, at = 0; const notes = [], now = new Map();
+  /* มีฐานข้อมูลกลาง: ดูของจริงก่อนเขียน กันทับกับที่คนอื่นเพิ่งแก้ (5merge.js) */
+  const guard = o => !!SH.dbx.peek && MERGE_COLLS.includes(o.k);
+  const look = async l => { l = l.filter(o => guard(o) && o.base); if (!l.length) return; const got = await SH.dbx.peek(l.map(o => [o.k, o.id])); l.forEach(o => { if (got.has(o.path)) now.set(o.path, got.get(o.path)); else now.delete(o.path); }); at = Date.now(); };
+  try { await look(ops); } catch (e) { bad = e; }
+  for (const [i, o] of ops.entries()) {
+    const again = () => look(ops.slice(i));
     try {
       const ref = SH.dbx.doc(o.path);
-      if (o.op === 'set') await ref.set(o.data); else await ref.delete();
+      if (guard(o)) {
+        if (bad && o.base) throw bad;
+        if (o.base && Date.now() - at > 2000) await again(); /* รายการก่อนหน้าใช้เวลานาน: ของที่อ่านไว้อาจเก่าแล้ว */
+        if (o.op === 'delete') {
+          if (await shMayDelete(o, now, again)) await ref.delete(); else { failed++; quiet++; shAdopt(o, shPub(o.k, o.id, now.get(o.path))); }
+          continue;
+        }
+        const r = await shSettle(o, now, again);
+        if (r.stop) { failed++; quiet++; toast(r.msg); shAdopt(o, r.theirs); continue; }
+        await ref.set(r.data); SH.miss?.delete(o.path); if (r.merged) shAdopt(o, r.pub); notes.push(...r.notes);
+      }
+      else if (o.op === 'set') await ref.set(o.data); else await ref.delete();
     } catch (e) {
       failed++; if (!why) why = typeof spWhy === 'function' ? spWhy(e) : '';
+      /* จำจุดเทียบไว้ใช้ตอนลองบันทึกใหม่ · รายการที่ยังสร้างไม่สำเร็จ ไม่ใช่รายการที่ถูกลบ */
+      if (o.op === 'set') { if (o.base) (SH.from ||= {})[o.path] = o.base; else (SH.miss ||= new Set()).add(o.path); }
       /* ลืมสถานะของรายการนี้ เพื่อให้การบันทึกครั้งถัดไปลองส่งใหม่ */
       const mark = o.op === 'set' ? undefined : 'x';
       if (o.k === 'settings') SH.last.settings = '';
@@ -2774,7 +2815,9 @@ async function shRun(ops) {
       else if (mark) SH.last[o.k][o.id] = mark; else delete SH.last[o.k][o.id];
     }
   }
-  if (failed) { fail(`บันทึกไม่สำเร็จ ${failed} รายการ${why ? ' — ' + why : ' ลองกดบันทึกหรือแก้ไขอีกครั้ง'}`); if (teamUser()) setTimeout(() => SH.dbx?.refresh?.(), 300); } /* ลูกทีมแก้ของคนอื่นไม่ได้: ดึงข้อมูลจริงกลับมาแทนที่ที่แก้ค้างในหน้า */
+  if (notes.length || quiet) shRender();
+  if (notes.length) setTimeout(() => notes.slice(0, 2).forEach(x => toast(x)), 80); /* รอให้หน้าต่างแก้ไขปิดก่อน ข้อความจะได้ไม่หายไปด้วย */
+  if (failed > quiet) { fail(`บันทึกไม่สำเร็จ ${failed - quiet} รายการ${why ? ' — ' + why : ' ลองกดบันทึกหรือแก้ไขอีกครั้ง'}`); if (teamUser()) setTimeout(() => SH.dbx?.refresh?.(), 300); } /* ลูกทีมแก้ของคนอื่นไม่ได้: ดึงข้อมูลจริงกลับมาแทนที่ที่แก้ค้างในหน้า */
   return failed;
 }
 
@@ -3001,6 +3044,16 @@ async function spFetch(path, {method = 'GET', body, headers = {}, auth = true, r
   return text ? JSON.parse(text) : null;
 }
 const spQ = v => encodeURIComponent(String(v));
+/* ฐานข้อมูลส่งให้ครั้งละไม่เกิน 1,000 แถว: อ่านต่อจากรหัสสุดท้ายจนครบ ไม่งั้นรายการที่เกินจะหายไปจากหน้าจอเงียบ ๆ */
+const SP_PAGE = 1000;
+async function spAll(path) {
+  const out = [];
+  for (let from = '';;) {
+    const rows = await spFetch(`${path}&order=id.asc&limit=${SP_PAGE}${from}`); out.push(...rows);
+    if (rows.length < SP_PAGE) return out;
+    from = '&id=gt.' + spQ(rows.at(-1).id);
+  }
+}
 /* แปลงข้อความ error จากฐานข้อมูลเป็นสาเหตุที่คนทั่วไปแก้เองได้ */
 function spWhy(e) {
   const m = String(e?.pg?.message || ''), c = String(e?.pg?.code || '');
@@ -3033,7 +3086,7 @@ function spShim() {
   const fetchers = {
     coll: async k => k === 'private' ? snap(await spFetch('/rest/v1/contact_private?select=id,data'))
       : k === 'requests' ? snap(await loadRequests())
-      : snap(await spFetch('/rest/v1/items?select=id,data&coll=eq.' + spQ(k))),
+      : snap(await spAll('/rest/v1/items?select=id,data&coll=eq.' + spQ(k))),
     doc: async path => {
       const [k, id] = path.split('/');
       if (k === 'requests') return one((await loadRequests(id))[0]);
@@ -3077,6 +3130,15 @@ function spShim() {
     })
   };
   dbx.refresh = () => listeners.slice().forEach(l => l.run(false));
+  /* อ่านของจริงของบางรายการ [[ตาราง, รหัส], …] → Map('ตาราง/รหัส' → ข้อมูล) */
+  dbx.peek = async list => {
+    const out = new Map(), by = {}; list.forEach(([k, id]) => (by[k] ||= []).push(id));
+    for (const k of Object.keys(by)) for (let i = 0; i < by[k].length; i += 60) {
+      const ids = by[k].slice(i, i + 60), q = ids.length === 1 ? 'eq.' + ids[0] : `in.(${ids.map(x => '"' + x.replace(/["\\]/g, '\\$&') + '"').join(',')})`;
+      (await spFetch('/rest/v1/items?select=id,data&coll=eq.' + spQ(k) + '&id=' + spQ(q))).forEach(r => out.set(k + '/' + r.id, r.data));
+    }
+    return out;
+  };
   return dbx;
 }
 
@@ -3103,7 +3165,7 @@ async function spLoadProfiles() {
 }
 function spResetData() {
   clearTimeout(SH.timer); clearInterval(SP.poll);
-  Object.assign(SH, {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, notes:{}, uid:'', me:'',
+  Object.assign(SH, {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, from:{}, notes:{}, uid:'', me:'',
     queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
   db = normalize({}); RO = true; ready = false; SP.rows = []; SP.profiles = []; SP.roster = [];
 }
@@ -3113,6 +3175,7 @@ function spLogout(msg) {
   try { localStorage.removeItem(SP_STORE); sessionStorage.removeItem(SP_STORE); } catch (e) {}
   SP.session = null; SP.state = 'login'; SP.err = msg || ''; SP.role = ''; SP.name = ''; SP.duty = ''; SP.boss = '';
   if (ed) { ed = null; } if (dlg.open) { dlg.close(); dlg.innerHTML = ''; }
+  if ($('#mrg')?.open) $('#mrg').close();
   spResetData(); route = 'today'; query = '';
   render();
 }
@@ -3169,7 +3232,7 @@ function renderLogin() {
   document.body.classList.add('nologin');
   $('#nav').innerHTML = ''; $('#banners').innerHTML = '';
   const s = SP.state;
-  $('#view').innerHTML = `<div class="login"><div class="logo" aria-hidden="true">ส</div><h1>สมุดงาน</h1>` + (s === 'noconfig'
+  $('#view').innerHTML = updBar() + `<div class="login"><div class="logo" aria-hidden="true">ส</div><h1>สมุดงาน</h1>` + (s === 'noconfig'
     ? `<div class="banner"><span><span class="late">ยังไม่ได้ตั้งค่าการเชื่อมต่อ</span> ต้องมีไฟล์ config.json (url และ anonKey ของโปรเจกต์ Supabase) อยู่ข้างไฟล์ index.html ดูวิธีในคู่มือ README${SP.cfgErr === 'key' ? '<br><b>สาเหตุ:</b> ค่า anonKey ต้องเป็นตัวอักษรอังกฤษและตัวเลขล้วน (ขึ้นต้น sb_publishable_ หรือ eyJ) ตรวจว่าไม่มีภาษาไทย ช่องว่าง หรือข้อความตัวอย่างติดมาด้วย' : ''}</span></div>`
     : s === 'boot' ? '<p class="meta">⏳ กำลังตรวจสอบ…</p>'
     : `<p class="meta sub">เข้าสู่ระบบเพื่อดูและจัดการงาน</p><form id="login" autocomplete="on"><label class="f"><span>อีเมล</span><input type="email" name="email" autocomplete="username" value="${esc(SP.email || '')}" required ${s === 'busy' ? 'disabled' : ''}></label>
@@ -3342,7 +3405,10 @@ NORM.evals = e => ({id:str(e.id) || uid(), to:foS(e.to, 40), cyc:foS(e.cyc, 6), 
   approver:foS(e.approver, 120), approverPos:foS(e.approverPos, 120), at:dstr(e.at), wk:Math.min(100, num(e.wk, 100)) || 0, snap:foKpis(e.snap)});
 for (const k of Object.keys(NORM)) {
   const f = NORM[k], who = k === 'tasks' ? 'assignee' : 'by';
-  NORM[k] = x => { const r = f(x), t = uuidv(x?.team), o = uuidv(x?.[who]); if (t) r.team = t; if (o) r[who] = o; return r; };
+  NORM[k] = x => { const r = f(x), t = uuidv(x?.team), o = uuidv(x?.[who]); if (t) r.team = t; if (o) r[who] = o;
+    if (k === 'tasks' && uuidv(x?.given?.by)) { r.given = {by:uuidv(x.given.by), name:foS(x.given.name, 120), at:foS(x.given.at, 16)}; if (x.ack) r.ack = foS(x.ack, 16); }
+    if (PERSONAL.includes(k) && x?.replies?.length) r.replies = foRows(x.replies, 100, y => ({n:foS(y.n, 64), text:foS(y.text, 1000), at:foS(y.at, 16)}));
+    return r; };
 }
 KIND.certs = ['รายงานรับรอง', 'name'];
 KIND.tnotes = ['โน้ตจากหัวหน้า', 'title'];
@@ -3538,17 +3604,17 @@ const ownerOf = (coll, rec) => coll === 'tasks' ? rec?.assignee : rec?.by;
 const nowStamp = () => today() + ' ' + nowTime();
 function tnoteBlock(e) {
   if (!SUPA || !teamUser() || e.isNew || !PERSONAL.includes(COLL[e.type])) return '';
-  const coll = COLL[e.type], d = e.d, owner = ownerOf(coll, d), list = tnotesOf(coll, d.id).filter(n => isSup() ? true : n.to === myId());
+  const coll = COLL[e.type], d = e.d, owner = ownerOf(coll, d), list = talkOf(coll, d);
   const canWrite = isSup() && owner && owner !== myId() && accOf(owner);
   if (!canWrite && !list.length) return '';
-  if (!isSup()) tnMark(list.map(n => 'n' + n.id));
-  const row = n => `<div class="tnote"><div class="meta"><b>${esc(n.from || 'หัวหน้า')}</b>${isSup() ? ` → ${esc(accName(n.to) || 'ลูกทีม')}` : ''} · ${esc(n.at.replace('-', '/').replace('-', '/'))}
-    ${isSup() && n.by === myId() ? `<button data-act="tnote-del" data-id="${esc(n.id)}" aria-label="ลบโน้ตนี้">ลบ</button>` : ''}</div><div>${nl(n.text)}</div></div>`;
-  return `<section class="tnotes ${canWrite ? 'write' : ''}"><h3>💬 ${canWrite ? 'ฝากโน้ตถึง ' + esc(accName(owner)) : 'โน้ตจากหัวหน้า'}</h3>
-    ${canWrite ? `<p>รายการนี้เป็นของ <b>${esc(accName(owner))}</b> หัวหน้าแก้ไขเองไม่ได้<br>ถ้าอยากให้แก้อะไร ให้พิมพ์ข้อความในช่องด้านล่าง แล้วกดปุ่ม “ส่งโน้ต” ลูกทีมจะเห็นทันที</p>
+  tnMark(list.filter(x => !x.me).map(x => (x.rep ? 'r' : 'n') + x.id));
+  const talk = list.length ? `<div class="tnlist">${list.map(talkRow).join('')}</div>` : '';
+  if (!canWrite) return `<section class="tnotes"><h3>💬 ${isSup() ? 'โน้ต' : 'โน้ตจากหัวหน้า'}</h3>${talk}${!isSup() && canEditItem(coll, d) ? `<textarea data-tn-reply maxlength="1000" rows="2" aria-label="ตอบกลับหัวหน้า" placeholder="พิมพ์ตอบหัวหน้าตรงนี้"></textarea>
+    <p class="tnbtn"><button type="button" class="primary" data-act="tn-reply">ส่งคำตอบ</button><button type="button" data-act="tn-ok">✓ รับทราบ</button></p>` : ''}</section>`;
+  return `<section class="tnotes write"><h3>💬 ฝากโน้ตถึง ${esc(accName(owner))}</h3>${talk}
+    ${talk ? '' : `<p>รายการนี้เป็นของ <b>${esc(accName(owner))}</b> หัวหน้าแก้ไขเองไม่ได้<br>ถ้าอยากให้แก้อะไร ให้พิมพ์ข้อความในช่องด้านล่าง แล้วกดปุ่ม “ส่งโน้ต” ลูกทีมจะเห็นทันทีและตอบกลับได้</p>`}
       <textarea data-tnote-text maxlength="1000" rows="3" aria-label="ข้อความถึง ${esc(accName(owner))}" placeholder="พิมพ์ข้อความตรงนี้ เช่น ขอให้เพิ่มรายละเอียด / แก้กำหนดส่งเป็นวันศุกร์"></textarea>
-      <p><button type="button" class="primary big" data-act="tnote-send">📨 ส่งโน้ตถึง ${esc(accName(owner))}</button></p>` : ''}
-    ${list.length ? `<div class="tnlist">${canWrite ? '<p class="meta">โน้ตที่เคยส่ง</p>' : ''}${list.map(row).join('')}</div>` : ''}</section>`;
+      <p><button type="button" class="primary big" data-act="tnote-send">📨 ส่งโน้ตถึง ${esc(accName(owner))}</button></p></section>`;
 }
 /* ปุ่มลัดบนแถวรายการ: หัวหน้ากดฝากโน้ตได้เลยโดยไม่ต้องหา */
 function noteBtn(coll, rec) {
@@ -3557,7 +3623,7 @@ function noteBtn(coll, rec) {
   const n = tnotesOf(coll, rec.id).length;
   return `<button class="notebtn" data-act="open" data-type="${NOTE_TYPE[coll]}" data-id="${esc(rec.id)}" data-note="1" title="ฝากข้อความถึง ${esc(accName(o))}">💬 ฝากโน้ต${n ? ` (${n})` : ''}</button>`;
 }
-function focusNote() { const ta = dlg.querySelector('[data-tnote-text]'); if (ta) { ta.scrollIntoView({block:'center'}); ta.focus(); } }
+function focusNote() { const ta = dlg.querySelector('[data-tnote-text],[data-tn-reply]'); if (ta) { ta.scrollIntoView({block:'center'}); ta.focus(); } }
 Object.assign(certActs, {
   'tnote-send': () => {
     if (!ed || ed.isNew || !isSup()) return;
@@ -3591,6 +3657,9 @@ function teamAlerts() {
   if (teamUser()) {
     db.certs.filter(c => c.by === me && c.status !== 'pending' && !seen.has('c' + c.id + c.status))
       .forEach(c => out.push({lv:'now', type:'certres', rec:c, date:c.at || today(), title:`รายงานของคุณ${c.status === 'ok' ? 'ได้รับการรับรองแล้ว' : 'ไม่ได้รับการรับรอง'}`}));
+    db.tasks.filter(isNewJob).forEach(t => out.push({lv:'now', type:'given', rec:t, date:t.given.at.slice(0, 10) || today(), title:`งานใหม่จาก ${t.given.name}: ${t.title}`}));
+    if (isSup()) for (const k of PERSONAL) for (const x of db[k]) if (x.replies?.length && ownerOf(k, x) !== me) x.replies.filter(r => !seen.has('r' + r.id))
+      .forEach(r => { const who = accName(ownerOf(k, x)) || 'ลูกทีม', nm = x.title || x.topic; out.push({lv:'now', type:'treply', rec:{id:r.id, coll:k, rid:x.id, who, nm, text:r.text, at:r.at, cat:x.cat || ''}, date:r.at.slice(0, 10) || today(), title:`${who} ตอบโน้ต: ${nm}`}); });
     (db.tnotes || []).filter(n => n.coll !== 'folios' && n.to === me && !seen.has('n' + n.id))
       .forEach(n => out.push({lv:'now', type:'tnote', rec:n, date:n.at.slice(0, 10) || today(), title:`โน้ตจากหัวหน้า: ${n.title}`}));
   }
@@ -3598,7 +3667,11 @@ function teamAlerts() {
 }
 function teamAlertRow(a) {
   const r = a.rec;
-  if (a.type === 'tnote') return `<div class="row"><span aria-hidden="true">💬</span><button class="grow" data-act="open" data-type="${NOTE_TYPE[r.coll]}" data-id="${esc(r.rid)}"><b>โน้ตจาก${esc(r.from || 'หัวหน้า')}</b>
+  if (a.type === 'given') return `<div class="row"><span aria-hidden="true">📌</span><button class="grow" data-act="open" data-type="task" data-id="${esc(r.id)}"><b>${esc(r.title)}</b>
+    <span class="meta">${givePill(r)}${r.due ? `<span>กำหนด ${rel(r.due)}</span>` : ''}</span></button><span class="row-a">${ackBtn(r)}</span></div>`;
+  if (a.type === 'treply') return `<div class="row"><span aria-hidden="true">💬</span><button class="grow" data-act="open" data-type="${NOTE_TYPE[r.coll]}" data-id="${esc(r.rid)}" data-note="1"><b>${esc(r.who)} ตอบโน้ต</b>
+    <span class="meta"><span>${esc(r.nm)}</span><span>${esc(clip(r.text, 80))}</span></span></button></div>`;
+  if (a.type === 'tnote') return `<div class="row"><span aria-hidden="true">💬</span><button class="grow" data-act="open" data-type="${NOTE_TYPE[r.coll]}" data-id="${esc(r.rid)}" data-note="1"><b>โน้ตจาก${esc(r.from || 'หัวหน้า')}</b>
     <span class="meta"><span>${esc(r.title)}</span><span>${esc(clip(r.text, 80))}</span></span></button></div>`;
   return `<div class="row"><span aria-hidden="true">${a.type === 'cert' ? '📨' : r.status === 'ok' ? '✅' : '❌'}</span><button class="grow" data-act="cert-goto" data-id="${esc(r.id)}"><b>${esc(a.title)}</b>
     <span class="meta"><span>${fmt(r.from)} – ${fmt(r.to)}</span>${a.type === 'certres' && r.comment ? `<span>${esc(clip(r.comment, 80))}</span>` : ''}</span></button></div>`;
@@ -3634,6 +3707,319 @@ function repPicker() {
     <option value="__all" ${w === '__all' ? 'selected' : ''}>ทั้งทีม (รวมทุกคนไว้ด้วยกัน)</option><option value="__split" ${w === '__split' ? 'selected' : ''}>ทั้งทีม (แยกเป็นรายบุคคล)</option>
     ${teamPeople().map(p => `<option value="${esc(p.id)}" ${w === p.id ? 'selected' : ''}>เฉพาะ ${esc(p.name)}${p.id === me ? ' (ฉัน)' : ''}</option>`).join('')}</select></label>`;
 }
+/* ---------- แก้เรื่องเดียวกันพร้อมกันหลายคน: ไม่ให้คนบันทึกทีหลังทับของคนแรก ----------
+   ก่อนเขียนทุกครั้ง อ่านของจริงในฐานข้อมูล แล้วเทียบสามทาง
+     base = ข้อมูลตอนที่เริ่มแก้ · mine = ที่จะบันทึก · theirs = ที่อยู่ในฐานข้อมูลตอนนี้
+   แก้คนละช่อง = รวมให้เอง แล้วบอกว่าอีกคนแก้อะไร · แก้ช่องเดียวกัน = ถามก่อน ยังไม่เขียนอะไร */
+const MERGE_COLLS = ['tasks', 'follows', 'meetings', 'trainings', 'contacts', 'holidays', 'folios', 'certs'];
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+const isRows = v => Array.isArray(v) && v.every(x => isObj(x) && x.id);
+/* เทียบเนื้อหาโดยไม่สนรหัสแถวย่อย: ข้อมูลเก่าบางรายการไม่มีรหัส ระบบสุ่มให้ใหม่ทุกครั้งที่อ่าน */
+const sig = v => JSON.stringify(v, (k, x) => k === 'id' ? undefined : x) ?? 'null';
+const same = (a, b) => sig(a) === sig(b);
+const findRow = (l, x) => l.find(y => y.id === x.id) || l.find(y => same(y, x));
+/* จับคู่แถวของสองฝั่งแบบหนึ่งต่อหนึ่ง: ตามรหัสก่อน ที่เหลือค่อยดูเนื้อหา · แถวที่ข้อความเหมือนกันจึงไม่ถูกจับคู่ซ้ำ */
+function pairRows(a, b) {
+  const to = new Map(), used = new Set(), ids = new Map(b.map(x => [x.id, x])), put = (x, y) => { if (y && !used.has(y)) { to.set(x, y); used.add(y); } };
+  a.forEach(x => put(x, ids.get(x.id)));
+  a.forEach(x => { if (!to.has(x)) put(x, b.find(y => !used.has(y) && same(y, x))); });
+  return to;
+}
+const flip = m => new Map([...m].map(([x, y]) => [y, x]));
+
+function merge3(b, m, t, path, clash) {
+  if (same(m, t) || same(t, b)) return m;
+  if (same(m, b)) return t;
+  if (isObj(m) && isObj(t)) {
+    const B = isObj(b) ? b : {}, out = {};
+    for (const k of new Set([...Object.keys(t), ...Object.keys(m)])) { if (k === 'id' && t.id) { out.id = t.id; continue; } const v = merge3(B[k], m[k], t[k], [...path, k], clash); if (v !== undefined) out[k] = v; }
+    return out;
+  }
+  if (isRows(m) && isRows(t)) return mergeRows(isRows(b) ? b : [], m, t, path, clash);
+  if (Array.isArray(m) && Array.isArray(t)) { const B = Array.isArray(b) ? b : [], has = (l, x) => l.some(y => same(y, x)); return [...t.filter(x => has(m, x) || !has(B, x)), ...m.filter(x => !has(t, x) && !has(B, x))]; }
+  /* ข้อความหลายบรรทัดที่ต่างคนต่างเติม (ไม่มีใครลบหรือแก้ของเดิม): เก็บของทั้งสองคน */
+  if (typeof m === 'string' && typeof t === 'string' && MG_LONG.has(path.at(-1))) {
+    const L = s => String(s ?? '').split('\n').map(x => x.trim()).filter(Boolean), bl = L(b);
+    if (bl.every(x => L(m).includes(x) && L(t).includes(x))) return joinText(b, m, t);
+  }
+  clash.push({path, mine:m, theirs:t, base:b});
+  return m;
+}
+/* แถวย่อย (บันทึก ขั้นตอน เรื่องที่ต้องทำ): จับคู่ตามรหัส · คนหนึ่งลบแต่อีกคนเพิ่งแก้ = เก็บไว้ */
+function mergeRows(b, m, t, path, clash) {
+  const out = [], bm = pairRows(b, m), bt = pairRows(b, t), mb = flip(bm), tb = flip(bt), used = new Set();
+  /* แถวที่ไม่มีในของเดิม: อาจเป็นแถวเดียวกันที่บันทึกไปแล้วแต่คำตอบหายระหว่างทาง หรือทั้งสองคนเพิ่มเหมือนกัน */
+  const tm = pairRows(t.filter(x => !tb.has(x)), m.filter(y => !bt.has(mb.get(y))));
+  for (const x of t) {
+    const y = tb.has(x) ? bm.get(tb.get(x)) : tm.get(x), o = tb.get(x) || mb.get(y);
+    if (y) { const sub = []; used.add(y); out.push(merge3(o, y, x, [...path, x.id], sub)); sub.forEach(c => { c.row ||= y; clash.push(c); }); }
+    else if (!o || !same(o, x)) out.push(x);
+  }
+  for (const y of m) if (!used.has(y)) { const o = mb.get(y); if (!o || !same(o, y)) out.push(y); }
+  return out;
+}
+/* ของเขาทั้งหมด + บรรทัดที่ฉันเพิ่มเข้าไป */
+function joinText(b, m, t) {
+  const has = new Set([...String(b ?? '').split('\n'), ...t.split('\n')].map(x => x.trim())), add = m.split('\n').filter(x => x.trim() && !has.has(x.trim()));
+  return add.length ? (t.trim() ? t.replace(/\s+$/, '') + '\n' : '') + add.join('\n') : t;
+}
+/* ช่องที่เวอร์ชันนี้ไม่รู้จัก (มาจากเวอร์ชันใหม่กว่า) ต้องไม่หายเมื่อบันทึกจากหน้าเก่า */
+function keepNew(raw, known, out) {
+  if (isObj(raw) && isObj(out)) { for (const k of Object.keys(raw)) { if (!(k in known)) { if (!(k in out)) out[k] = raw[k]; } else keepNew(raw[k], known[k], out[k]); } }
+  else if (Array.isArray(raw) && isRows(out) && isRows(known)) raw.forEach((r, i) => { const n = known[i], o = isObj(r) && n && findRow(out, n); if (o) keepNew(r, n, o); });
+}
+
+/* ---------- ชื่อช่องและค่าที่คนอ่านรู้เรื่อง ---------- */
+const MG_LONG = new Set(['detail', 'result', 'agenda', 'notes', 'decisions', 'text', 'note', 'duties']);
+const MG_NAME = {title:'ชื่อเรื่อง', topic:'เรื่องที่ประสาน', name:'ชื่อ', detail:'รายละเอียด', project:'โปรเจกต์', tags:'แท็ก', assigner:'ผู้มอบหมาย', owner:'ผู้ทำ', assignee:'ผู้รับผิดชอบ', received:'วันที่รับงาน', due:'กำหนดส่ง',
+  priority:'ความสำคัญ', status:'สถานะ', result:'ผลที่ได้', checklist:'ขั้นตอนย่อย', links:'ลิงก์', log:'บันทึก', repeat:'ทำซ้ำ', doneAt:'วันที่เสร็จ', moves:'การเลื่อนกำหนด', replies:'คำตอบโน้ต',
+  org:'หน่วยงานที่สั่งการ', ref:'เลขที่หนังสือ', end:'กำหนดแล้วเสร็จ', verNow:'รุ่นที่ใช้อยู่', verNew:'รุ่นใหม่ที่พบ', every:'รอบติดตาม', guide:'คู่มือ',
+  contactId:'ผู้ติดต่อ', dept:'หน่วยงาน', channel:'ช่องทาง', taskId:'งานที่เกี่ยวข้อง', nextDate:'วันติดตาม', since:'วันที่เริ่ม',
+  date:'วันที่', start:'เวลาเริ่ม', place:'สถานที่', attendees:'ผู้เข้าร่วม', agenda:'วาระ', notes:'เนื้อหาที่คุย', decisions:'มติที่ประชุม', actions:'งานที่ต้องทำต่อ',
+  kind:'ประเภท', organizer:'หน่วยงานที่จัด', endDate:'วันสุดท้าย', regDeadline:'วันปิดรับสมัคร', hours:'ชั่วโมง', points:'คะแนน', cost:'ค่าลงทะเบียน', cert:'ใบรับรอง', link:'ลิงก์', role:'ตำแหน่ง', from:'วันที่เริ่ม', to:'วันที่สิ้นสุด', type:'ประเภท', note:'หมายเหตุ', approver:'ผู้รับรอง', approverPos:'ตำแหน่งผู้รับรอง', comment:'ความเห็น'};
+const MG_NAME_BY = {meetings:{end:'เวลาเลิก'}, trainings:{end:'เวลาเลิก', notes:'บันทึก', date:'วันที่เริ่ม'}};
+const MG_ROW = {text:'ข้อความ', who:'ใครรับผิดชอบ', due:'กำหนด', done:'ทำแล้ว'};
+/* ช่องภายในที่ผู้ใช้ไม่เห็น: ไม่ต้องถาม */
+const MG_SYS = new Set(['_c', 'team', 'by', 'sample', 'spawned', 'repeatDay', 'closedAt', 'meetingId', 'at', 'rk', 'ready', 'given', 'ack', 'ev', 'g', 'r', 'time', 'taskId_']);
+const mgLabel = (k, f) => MG_NAME_BY[k]?.[f] || MG_NAME[f] || '';
+function mgPath(k, c) {
+  const [f, a] = c.path, top = mgLabel(k, f) || 'ข้อมูลบางส่วน';
+  if (c.path.length === 1) return top;
+  if (f === 'guide') return GD[a]?.[1] || top;
+  const row = c.row, nm = row && (row.text || row.title || row.name || row.topic);
+  return `${top}${nm ? ` “${clip(nm, 40)}”` : ''}${MG_ROW[c.path.at(-1)] && c.path.at(-1) !== 'text' ? ' · ' + MG_ROW[c.path.at(-1)] : ''}`;
+}
+function mgVal(k, f, v) {
+  if (v === '' || v === undefined || v === null || (Array.isArray(v) && !v.length)) return '(ว่าง)';
+  if (f === 'status') return ({follows:FSTATUS, trainings:TSTATUS, certs:{pending:'รอรับรอง', ok:'รับรองแล้ว', no:'ไม่รับรอง'}}[k] || STATUS)[v] || String(v);
+  if (f === 'priority') return PRIO[v] || String(v);
+  if (f === 'repeat') return REPEAT[v] || 'ไม่ทำซ้ำ';
+  if (f === 'every') return W_EVERY[v] || String(v);
+  if (['assigner', 'owner', 'contactId', 'who'].includes(f)) return pname(v) || '(ไม่พบชื่อ)';
+  if (f === 'assignee') return accName(v) || '(ไม่พบชื่อ)';
+  if (f === 'taskId') return byId('tasks', v)?.title || '(งานที่ไม่เห็น)';
+  if (typeof v === 'boolean') return v ? 'ใช่' : 'ไม่';
+  if (typeof v === 'string' && isDate(v)) return fmt(v);
+  return typeof v === 'object' ? 'มีการแก้ไข' : String(v);
+}
+/* ใครแก้ล่าสุด (เก็บไว้กับรายการตอนบันทึก) */
+const mgWho = raw => !raw?._by ? 'อีกคน' : raw._by === myId() ? 'คุณเองจากอีกหน้าจอ' : accName(raw._by) || String(raw._bn || '') || 'อีกคน';
+const mgWhen = raw => { const [d, t] = String(raw?._at || '').split(' '); return !t ? '' : d === today() ? `เมื่อ ${t} น.` : `เมื่อ ${fmt(d)} ${t} น.`; };
+
+/* ---------- หน้าต่างถาม: ใช้ของใคร ---------- */
+function mgAsk(k, title, raw, clash, got) {
+  return new Promise(done => {
+    let d = $('#mrg');
+    if (!d) { d = document.createElement('dialog'); d.id = 'mrg'; d.setAttribute('aria-labelledby', 'mrg-t'); document.body.append(d); }
+    const who = mgWho(raw);
+    d.innerHTML = `<div class="dh"><h2 id="mrg-t">มีคนแก้เรื่องนี้พร้อมกับคุณ</h2></div><div class="db"><p><b>${esc(who)}</b> แก้ “${esc(clip(title, 80))}” ไปแล้ว${mgWhen(raw) ? ' ' + mgWhen(raw) : ''} และเป็นช่องเดียวกับที่คุณแก้ เลือกว่าจะใช้ของใคร</p>
+    ${clash.map((c, i) => { const f = c.path.at(-1), long = c.both !== undefined, opt = (v, n, x) => `<label class="mgo"><input type="radio" name="mg${i}" value="${v}" ${(long ? 'b' : 'm') === v ? 'checked' : ''}><span><b>${n}</b><span class="mgv">${esc(mgVal(k, f, x))}</span></span></label>`;
+      return `<fieldset class="mg"><legend>${esc(mgPath(k, c))}</legend>${long ? opt('b', 'เก็บทั้งสอง', c.both) : ''}${opt('m', 'ของคุณ', c.mine)}${opt('t', 'ของ ' + esc(who), c.theirs)}</fieldset>`; }).join('')}
+    ${got.length ? `<p class="meta">ช่องที่ ${esc(who)} แก้แต่คุณไม่ได้แก้ รวมให้แล้ว: ${esc(got.join(', '))}</p>` : ''}</div>
+    <div class="df"><button data-no>ยังไม่บันทึก</button><span class="sp"></span><button class="primary" data-yes>บันทึกตามที่เลือก</button></div>`;
+    const end = ok => { d.onclose = null; if (d.open) d.close(); if (ok) clash.forEach((c, i) => { c.pick = d.querySelector(`[name=mg${i}]:checked`).value; }); done(ok); };
+    d.onclick = e => { const b = e.target.closest('button'); if (b) end(b.hasAttribute('data-yes')); };
+    d.onclose = () => end(false);
+    d.showModal(); d.scrollTop = 0; d.querySelector('[data-yes]').focus();
+  });
+}
+const setAt = (o, path, v) => { const k = path[0], next = Array.isArray(o) ? o.find(x => x.id === k) : o; if (Array.isArray(o)) return next && path.length > 1 ? setAt(next, path.slice(1), v) : undefined; if (path.length === 1) { if (v === undefined) delete o[k]; else o[k] = v; } else if (o[k]) setAt(o[k], path.slice(1), v); };
+
+/* ---------- ก่อนเขียนหนึ่งรายการ ----------
+   คืน {data: ที่ต้องเขียนจริง, merged + pub: รวมของอีกคนมาแล้ว หน้าจอต้องแสดงตามนี้, note: ข้อความบอกผู้ใช้} หรือ {stop: true, theirs} เมื่อผู้ใช้เลือกไม่บันทึก */
+const shPub = (k, id, raw) => { const {_c, _by, _bn, _at, ...rest} = raw; return shSplit(k, NORM[k]({...rest, id})).pub; };
+async function shReconcile(o, raw) {
+  const k = o.k, stamp = {_by:myId(), _bn:String(SP.name || '').slice(0, 60), _at:nowStamp()};
+  if (!o.base || (!raw && SH.miss?.has(o.path))) return {data:{...o.data, ...stamp}};
+  /* จัดรูปข้อมูลให้เหมือนกันก่อนเทียบ: ของบนหน้าจอที่เพิ่งสร้างอาจขาดช่องว่าง ๆ ที่ของในฐานข้อมูลมี */
+  const base = shPub(k, o.id, JSON.parse(o.base)), name = r => r.title || r.topic || r.name || KIND[k]?.[0] || 'รายการนี้';
+  if (!raw) {
+    const ok = await new Promise(r => askDialog(`“${clip(name(base), 80)}” ถูกลบหรือย้ายไปให้คนอื่นแล้ว ระหว่างที่คุณแก้อยู่\nต้องการบันทึกกลับเข้าไปไหม`, () => r(true), () => r(false)));
+    return ok ? {data:{...o.data, ...stamp}, pub:o.data, asked:true} : {stop:true, theirs:null, msg:'ยังไม่ได้บันทึก เพราะรายการนี้ถูกลบหรือย้ายไปแล้ว'};
+  }
+  const theirs = shPub(k, o.id, raw), mine = shPub(k, o.id, o.data); let pub = o.data, note = '', merged = false, asked = false;
+  if (!same(theirs, base)) {
+    const all = [], out = merge3(base, clone(mine), clone(theirs), [], all), clash = all.filter(c => !MG_SYS.has(c.path.at(-1)));
+    const got = Object.keys(theirs).filter(f => !same(theirs[f], base[f]) && !clash.some(c => c.path[0] === f)).map(f => mgLabel(k, f)).filter(Boolean);
+    if (clash.length) {
+      clash.forEach(c => { if (typeof c.mine === 'string' && typeof c.theirs === 'string' && MG_LONG.has(c.path.at(-1)) && c.mine.trim() && c.theirs.trim()) c.both = joinText(c.base, c.mine, c.theirs); });
+      asked = true;
+      if (!await mgAsk(k, name(mine), raw, clash, got)) return {stop:true, theirs, msg:'ยังไม่ได้บันทึก สิ่งที่คุณแก้ยังอยู่ในฟอร์ม'};
+      clash.forEach(c => { if (c.pick !== 'm') setAt(out, c.path, c.pick === 'b' ? c.both : c.theirs); });
+    } else if (got.length) note = `${mgWho(raw)} แก้เรื่องนี้ไปก่อนหน้านี้ รวมให้แล้ว: ${got.join(', ')}`;
+    /* ช่องที่ผูกกับสถานะ */
+    if (k === 'tasks' && out.status !== 'done') out.doneAt = ''; else if (k === 'tasks' && !out.doneAt) out.doneAt = today();
+    if (k === 'follows' && out.status !== 'closed') out.closedAt = '';
+    pub = shPub(k, o.id, out); merged = true;
+  }
+  const data = {...clone(pub), ...stamp}, {_c, _by, _bn, _at, ...known} = raw;
+  keepNew(known, NORM[k]({...known, id:o.id}), data);
+  return {data, pub, note, merged, asked};
+}
+/* หน้าต่างถามอาจเปิดค้างอยู่นาน จึงดูของจริงซ้ำทุกครั้งหลังผู้ใช้ตอบ · มีคนบันทึกต่ออีก = เทียบใหม่ นับจากสิ่งที่ผู้ใช้เห็นและตอบไปแล้ว
+   now = ของจริงที่อ่านมาล่าสุด · look() อ่านรายการนี้และรายการที่ยังไม่ได้เขียนใหม่ แล้วใส่กลับใน now */
+async function shSettle(o, now, look) {
+  let q = o, merged = false; const notes = [];
+  for (;;) {
+    const raw = now.get(o.path), r = await shReconcile(q, raw);
+    if (r.stop) return r;
+    merged ||= !!r.merged; if (r.note) notes.push(r.note);
+    if (r.asked) { await look(); if (!same(now.get(o.path), raw)) { q = {...q, data:r.pub, ...(raw ? {base:JSON.stringify(shPub(o.k, o.id, raw))} : null)}; continue; } }
+    return {...r, merged, notes};
+  }
+}
+/* ลบ: ถ้าอีกคนเพิ่งแก้หลังจากที่เราเห็นล่าสุด ถามก่อน */
+async function shMayDelete(o, now, look) {
+  let seen = o.base && shPub(o.k, o.id, JSON.parse(o.base));
+  for (;;) {
+    const raw = now.get(o.path), cur = raw && shPub(o.k, o.id, raw);
+    if (!seen || !raw || same(cur, seen)) return true;
+    const nm = raw.title || raw.topic || raw.name || 'รายการนี้';
+    if (!await new Promise(r => askDialog(`${mgWho(raw)} เพิ่งแก้ “${clip(nm, 80)}” ${mgWhen(raw)}\nยังต้องการลบไหม`, () => r(true), () => r(false)))) return false;
+    seen = cur; await look();
+  }
+}
+/* เลิกทำ: ย้อนเฉพาะสิ่งที่ฉันเพิ่งเปลี่ยน (was → now) ไม่แตะสิ่งที่คนอื่นแก้หลังจากนั้น */
+function undoRec(coll, was, now) {
+  const i = db[coll].findIndex(x => x.id === was.id), N = x => NORM[coll](clone(x));
+  if (i >= 0) db[coll][i] = N(merge3(N(now), N(was), N(db[coll][i]), [], []));
+}
+/* หลังเขียนสำเร็จหรือเลือกไม่บันทึก: ให้หน้าจอตรงกับฐานข้อมูล (ถ้าผู้ใช้แก้ต่อไปแล้ว รายการถัดไปในคิวจะรวมให้เอง) */
+function shAdopt(o, pub) {
+  const l = db[o.k], i = l.findIndex(x => x.id === o.id), js = pub && JSON.stringify(pub);
+  if (i >= 0 && JSON.stringify(shSplit(o.k, l[i]).pub) !== JSON.stringify(o.data)) return;
+  if (!pub) { if (i >= 0) l.splice(i, 1); delete SH.last[o.k][o.id]; return; }
+  const {_c, ...rest} = pub, rec = NORM[o.k]({...rest, ...(o.k === 'contacts' ? (i >= 0 ? Object.fromEntries(SH_PRIV.map(f => [f, l[i][f]])) : SH.priv[o.id]) : null), id:o.id});
+  if (i >= 0) l[i] = rec; else l.push(rec);
+  SH.last[o.k][o.id] = js;
+}
+
+/* ---------- แจ้งเมื่อมีเวอร์ชันใหม่ ----------
+   อ่านหน้านี้บนเว็บเฉพาะช่วงต้นจนเจอเลขเวอร์ชัน แล้วหยุดโหลด */
+const buildNo = s => { const m = /(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/.exec(s || ''); return m ? Number(m[3] + m[2] + m[1] + m[4] + m[5]) : 0; };
+let newBuild = '', bAt = 0;
+async function checkBuild() {
+  if (!(SUPA || STATIC) || newBuild || !/^https?:$/.test(location.protocol) || Date.now() - bAt < 60000) return;
+  bAt = Date.now();
+  try {
+    const r = await fetch(location.pathname, {cache:'no-store'});
+    if (!r.ok || !r.body) return;
+    const rd = r.body.getReader(), dec = new TextDecoder(); let s = '', m = null;
+    while (!m && s.length < 8192) { const {done:end, value} = await rd.read(); if (end) break; s += dec.decode(value, {stream:true}); m = /<meta name="build" content="([^"]+)"/.exec(s); }
+    rd.cancel().catch(() => {});
+    if (m && buildNo(m[1]) > buildNo(BUILD)) { newBuild = m[1]; if (SUPA && !spIn()) render(); else renderBanners(); }
+  } catch (e) {}
+}
+const updBar = () => newBuild ? `<div class="banner upd" role="status"><span>🔄 <b>มีเวอร์ชันใหม่ของสมุดงาน</b> (${esc(newBuild)}) กดอัปเดตก่อนทำงานต่อ</span><button class="primary" data-act="app-update">อัปเดตตอนนี้</button></div>` : '';
+Object.assign(certActs, {
+  'app-update': async el => {
+    el.disabled = true; el.textContent = 'กำลังอัปเดต…';
+    try { if (SH.queue) await SH.queue; await fetch(location.pathname, {cache:'reload'}); } catch (e) {}
+    location.reload();
+  }
+});
+if (SUPA || STATIC) {
+  setTimeout(checkBuild, 15000); setInterval(() => { if (document.visibilityState === 'visible') checkBuild(); }, 600000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkBuild(); });
+}
+/* ---------- ทำงานร่วมกันในทีม: งานใหม่ที่ได้รับ · งานจากประชุมไปถึงคนทำ · คุยกันใต้เรื่อง ----------
+   ทั้งหมดเก็บไว้กับตัวรายการ จึงใช้สิทธิ์เดิมของฐานข้อมูลได้ ไม่ต้องรัน SQL เพิ่ม
+     given = ใครมอบให้ เมื่อไร · ack = เวลาที่ผู้รับกดรับทราบ · replies = คำตอบของลูกทีมต่อโน้ตหัวหน้า */
+const canGive = () => SUPA && (isSup() || (SP.role === 'admin' && !!SH.scope));
+function giveTo(t, to) {
+  t.assignee = to; delete t.given; delete t.ack;
+  if (to !== myId()) t.given = {by:myId(), name:SP.name || 'หัวหน้า', at:nowStamp()};
+}
+const isNewJob = t => SUPA && !!t.given && !t.ack && t.assignee === myId() && isOpen(t);
+/* เริ่มทำหรือแก้งานแล้ว = รับทราบแล้ว ไม่ต้องกดซ้ำ */
+const ackSet = t => { if (SUPA && t?.given && !t.ack && t.assignee === myId()) t.ack = nowStamp(); };
+const stampText = s => { const [d, h] = String(s || '').split(' '); return d ? `${d === today() ? 'วันนี้' : fmt(d)}${h ? ` ${h} น.` : ''}` : ''; };
+const givePill = t => !SUPA || !t.given || !isOpen(t) ? '' : t.assignee === myId() ? (t.ack ? '' : `<span class="pill al-now">📌 งานใหม่จาก ${esc(t.given.name)}</span>`)
+  : !t.ack ? '<span class="pill">⏳ ยังไม่รับทราบ</span>' : t.status === 'todo' ? '<span class="pill ackok">✓ รับทราบแล้ว</span>' : '';
+const ackBtn = t => isNewJob(t) ? `<button class="ackbtn" data-act="ack" data-id="${esc(t.id)}" aria-label="รับทราบงาน: ${esc(t.title)}">✓ รับทราบ</button>` : '';
+/* แถบบนฟอร์ม: ผู้รับกดรับทราบได้ · หัวหน้าเห็นว่ารับทราบเมื่อไร */
+function jobStrip(e) {
+  const t = e.type === 'task' && !e.isNew && SUPA && e.d.given ? e.d : null; if (!t) return '';
+  if (t.assignee === myId()) return isNewJob(t) ? `<div class="jobnew"><span>📌 งานใหม่จาก <b>${esc(t.given.name)}</b> ${stampText(t.given.at)}</span>${ackBtn(t)}</div>` : '';
+  return `<div class="jobnew"><span>มอบหมายให้ <b>${esc(accName(t.assignee))}</b> ${stampText(t.given.at)} · ${t.ack ? `✓ รับทราบ${stampText(t.ack)}` : '⏳ ยังไม่รับทราบ'}</span></div>`;
+}
+const giveFacts = t => SUPA && t.given ? [['มอบหมายโดย', `${esc(t.given.name)} ${stampText(t.given.at)}`], ['รับทราบ', t.ack ? stampText(t.ack) : 'ยังไม่รับทราบ']] : [];
+const newJobTile = tile => { const l = teamUser() ? sortTasks(db.tasks.filter(isNewJob)) : []; return l.length ? tile('งานใหม่ที่ได้รับมอบหมาย', l.length, list(l.map(taskRow)) + (l.length > 1 ? '<p class="bulk"><button data-act="ack-all">✓ รับทราบทั้งหมด</button></p>' : ''), 'newjob') : ''; };
+/* แก้รายการจากปุ่มในฟอร์มโดยไม่แตะสิ่งที่พิมพ์ค้างไว้: ปรับทั้งตัวรายการ ร่าง และจุดเทียบของฟอร์ม */
+function edPatch(rec, patch) {
+  Object.assign(rec, patch); if (!ed || ed.d.id !== rec.id) return;
+  Object.assign(ed.d, clone(patch)); if (ed.base) ed.base = JSON.stringify({...JSON.parse(ed.base), ...patch});
+}
+
+/* ---------- ข้อความเด้งเมื่อมีเรื่องใหม่จากคนในทีม (ระหว่างที่เปิดหน้าไว้) ---------- */
+const NEWS = {given:'📌 ', tnote:'💬 ', treply:'💬 ', cert:'📨 ', certres:'📝 '};
+let news = null;
+function liveNews() {
+  if (!SUPA || SH.state !== 'ready') { news = null; return; }
+  const key = a => a.type + a.rec.id + (a.rec.status || ''), l = teamAlerts().filter(a => NEWS[a.type]);
+  if (!news) { news = new Set(l.map(key)); return; }
+  const fresh = l.filter(a => !news.has(key(a))); l.forEach(a => news.add(key(a)));
+  if (fresh.length) toast(fresh.length === 1 ? NEWS[fresh[0].type] + fresh[0].title : `มีเรื่องใหม่ ${fresh.length} เรื่อง: ${clip(fresh.map(a => a.title).join(' · '), 120)}`, 'เปิดดู', () => { if (!ed?.dirty) showAlerts(); else toast('บันทึกหรือปิดฟอร์มที่ค้างอยู่ก่อน แล้วกดกระดิ่ง'); });
+}
+
+/* ---------- งานจากประชุม: จับคู่ชื่อกับบัญชีในทีม ---------- */
+const nameKey = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/^(?:นางสาว|นาง|นาย|น\.ส\.|คุณ|พี่|น้อง|นพ\.|พญ\.|ทพ\.|ทพญ\.|ภก\.|ภญ\.|ดร\.)\s*/, '');
+function accByName(name) {
+  const k = nameKey(name); if (!k || !SUPA) return '';
+  const l = teamPeople().map(p => [p.id, nameKey(p.name)]), full = l.filter(p => p[1] === k); if (full.length) return full.length === 1 ? full[0][0] : '';
+  /* ใส่แค่ชื่อต้น: จับคู่เมื่อในทีมมีชื่อนี้คนเดียว */
+  const near = l.filter(p => (!k.includes(' ') || !p[1].includes(' ')) && p[1].split(' ')[0] === k.split(' ')[0]); return near.length === 1 ? near[0][0] : '';
+}
+const actTo = a => accByName(a.owner || a.whoName || pname(a.who));
+/* สร้างเป็นงานแล้วหรือยัง: ลูกทีมมองไม่เห็นงานของเพื่อน จึงดูจากที่ผูกไว้ */
+const actMade = a => !!byId('tasks', a.taskId) || (!!a.taskId && SUPA && SP.role === 'member');
+/* ลูกทีม: เห็นและสร้างได้เฉพาะเรื่องของตัวเอง (เรื่องที่ไม่ระบุชื่อในทีม เป็นของคนจดประชุม) */
+const actMine = (a, m) => { if (!SUPA || SP.role !== 'member') return true; const to = actTo(a); return to ? to === myId() : !m || !m.by || m.by === myId(); };
+function actHint(name) {
+  const to = SUPA && (teamUser() || SH.scope) ? accByName(name) : ''; if (!to) return '';
+  return canGive() ? (to === myId() ? '→ เข้ารายการของฉัน' : `→ งานจะเข้ารายการของ ${esc(accName(to))}`) : to === myId() ? '' : `→ ของ ${esc(accName(to))} ให้หัวหน้ากดสร้างเป็นงาน`;
+}
+/* สร้างงานหนึ่งเรื่องจากประชุม */
+function taskFromAction(a, m) {
+  const to = canGive() ? actTo(a) : '', t = NORM.tasks({title:a.text.trim(), owner:to ? '' : a.who, due:a.due, received:m.date, meetingId:m.id});
+  if (to) giveTo(t, to);
+  db.tasks.push(t); a.taskId = t.id; return t;
+}
+const madeText = l => { const c = new Map(); l.forEach(t => { const n = t.given ? accName(t.assignee) : 'ฉัน'; c.set(n, (c.get(n) || 0) + 1); }); return canGive() && c.size ? ': ' + [...c].map(([n, x]) => `${n} ${x}`).join(', ') : ''; };
+
+/* ---------- คุยกันใต้เรื่อง: โน้ตจากหัวหน้า + คำตอบของลูกทีม เรียงตามเวลา ---------- */
+function talkOf(coll, d) {
+  const owner = ownerOf(coll, d), byTime = (a, b) => a.at.localeCompare(b.at) || (a.id < b.id ? -1 : 1);
+  const out = tnotesOf(coll, d.id).filter(n => isSup() || n.to === myId()).map(n => ({id:n.id, who:n.from || 'หัวหน้า', me:n.by === myId(), text:n.text, at:n.at, del:isSup() && n.by === myId() ? 'tnote-del' : ''}));
+  /* คำตอบอยู่ต่อจากโน้ตที่ตอบเสมอ (นาฬิกาแต่ละเครื่องอาจไม่ตรงกัน) · โน้ตนั้นถูกลบแล้ว = เรียงตามเวลา */
+  for (const r of [...(d.replies || [])]) {
+    const at = out.findIndex(x => x.id === r.n); let i = at < 0 ? out.filter(x => byTime(x, r) < 0).length : at + 1;
+    if (at >= 0) while (out[i]?.rep) i++;
+    out.splice(i, 0, {id:r.id, who:accName(owner) || 'ลูกทีม', me:owner === myId(), text:r.text, at:r.at, del:owner === myId() && !isSup() ? 'tn-undo' : '', rep:true});
+  }
+  return out;
+}
+const talkRow = x => `<div class="tnote ${x.me ? 'me' : ''}"><div class="meta"><b>${x.me ? 'ฉัน' : esc(x.who)}</b> · ${stampText(x.at)}${x.del ? `<button data-act="${x.del}" data-id="${esc(x.id)}" aria-label="ลบข้อความนี้">ลบ</button>` : ''}</div><div>${nl(x.text)}</div></div>`;
+function sendReply(text) {
+  if (!ed || ed.isNew || isSup() || !teamUser()) return;
+  const coll = COLL[ed.type], rec = byId(coll, ed.d.id), last = rec && tnotesOf(coll, rec.id).filter(n => n.to === myId()).at(-1);
+  if (!text) { fail('พิมพ์คำตอบก่อนส่ง'); return dlg.querySelector('[data-tn-reply]')?.focus(); }
+  if (!rec || !last || !canEditItem(coll, rec)) return fail('ตอบได้เฉพาะเรื่องของตัวเองที่มีโน้ตจากหัวหน้า');
+  edPatch(rec, {replies:[...(rec.replies || []), {id:uid(), n:last.id, text:text.slice(0, 1000), at:nowStamp()}]});
+  save(); drawEditor(); done(`ส่งคำตอบถึง ${last.from || 'หัวหน้า'} แล้ว`);
+}
+Object.assign(certActs, {
+  ack: el => {
+    const t = byId('tasks', el.dataset.id); if (!t || !isNewJob(t)) return;
+    edPatch(t, {ack:nowStamp()}); save(); render();
+    if (ed?.d.id === t.id) drawEditor(); else if (dlg.open && dlg.dataset.view === 'alerts') showAlerts();
+    done(`แจ้ง ${t.given.name} แล้วว่ารับทราบ`);
+  },
+  'ack-all': () => { const l = db.tasks.filter(isNewJob); if (!l.length) return; l.forEach(ackSet); save(); render(); done(`รับทราบแล้ว ${l.length} งาน`); },
+  'tn-reply': () => sendReply((dlg.querySelector('[data-tn-reply]')?.value || '').trim()),
+  'tn-ok': () => sendReply('รับทราบ'),
+  'tn-undo': el => { const rec = ed && byId(COLL[ed.type], ed.d.id); if (!rec?.replies || !canEditItem(COLL[ed.type], rec)) return; edPatch(rec, {replies:rec.replies.filter(r => r.id !== el.dataset.id)}); save(); drawEditor(); done('ลบคำตอบแล้ว'); }
+});
 /* ---------- ปุ่ม “ดูประสานงาน” บนรายการงาน: เปิดดูเรื่องประสานที่ผูกกับงานนั้น (ไม่มีเรื่องประสาน = ไม่แสดงปุ่ม) ---------- */
 const followsOf = t => db.follows.filter(f => f.taskId === t.id).sort((a, b) => (a.status === 'closed') - (b.status === 'closed') || b.since.localeCompare(a.since));
 function followBtn(t) {
@@ -3658,9 +4044,9 @@ function showFollows(taskId) {
   if (!dlg.open) dlg.showModal();
 }
 Object.assign(certActs, {'show-follows': el => showFollows(el.dataset.id)});
-/* ---------- ดูรายละเอียดแบบรายงาน: อ่านอย่างเดียว สะอาดตา พิมพ์/คัดลอกได้ (งาน และเรื่องประสานงาน) ---------- */
+/* ---------- ดูรายละเอียดแบบรายงาน: อ่านอย่างเดียว สะอาดตา พิมพ์/คัดลอกได้ (งาน ประสานงาน ประชุม อบรม) ---------- */
 const DT_LOGS = 5;
-const dtBtn = (type, r) => `<button class="dtbtn" data-act="detail" data-type="${type}" data-id="${esc(r.id)}" aria-label="ดูรายละเอียด: ${esc(type === 'task' ? r.title : r.topic)}">📄 ดูรายละเอียด</button>`;
+const dtBtn = (type, r) => `<button class="dtbtn" data-act="detail" data-type="${type}" data-id="${esc(r.id)}" aria-label="ดูรายละเอียด: ${esc(r.title || r.topic)}">📄 ดูรายละเอียด</button>`;
 const dtFacts = rows => { const r = rows.filter(x => x[1]); return r.length ? `<dl class="dt-facts">${r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
 const dtSec = (title, body, n) => body ? `<section class="dt-sec"><h4>${title}${n ? ` <span class="meta">${n}</span>` : ''}</h4>${body}</section>` : '';
 const dtPill = (st, text) => `<span class="dt-st st-${st}">${esc(text)}</span>`;
@@ -3672,14 +4058,15 @@ function dtLogs(log) {
   return `<ul class="dt-log">${rows.slice(0, DT_LOGS).join('')}</ul>${rows.length > DT_LOGS ? `<details class="dt-more"><summary>ดูบันทึกก่อนหน้าอีก ${rows.length - DT_LOGS} ครั้ง</summary><ul class="dt-log">${rows.slice(DT_LOGS).join('')}</ul></details>` : ''}`;
 }
 const dtMoves = m => m.length ? `<ul class="dt-list">${m.map(x => `<li>${fmt(x.from) || 'ไม่มีกำหนด'} → ${fmt(x.to) || 'ไม่มีกำหนด'}${x.reason ? ` <span class="meta">เหตุผล: ${esc(x.reason)}</span>` : ''}</li>`).join('')}</ul>` : '';
+/* โน้ตจากหัวหน้าและคำตอบ (อ่านอย่างเดียว) */
+const dtTalk = (coll, r) => { const l = SUPA && teamUser() ? talkOf(coll, r) : []; return dtSec('คุยกันใต้เรื่องนี้', l.length ? `<ul class="dt-log">${l.map(x => `<li><time>${stampText(x.at)}</time><div><b>${esc(x.who)}</b>${rich(x.text)}</div></li>`).join('')}</ul>` : ''); };
 const followWho = f => [pname(f.contactId), f.dept].filter(Boolean).join(' · ');
 function dtTask(t) {
   const nDone = t.checklist.filter(c => c.done).length, fs = followsOf(t), m = t.meetingId && byId('meetings', t.meetingId);
-  const notes = SUPA && teamUser() ? tnotesOf('tasks', t.id).filter(n => isSup() || n.to === myId()) : [];
   const links = t.links.filter(u => /^(https?:\/\/|mailto:)/i.test(u));
   const days = t.received && t.doneAt ? dayN(Math.max(0, diffDays(t.received, t.doneAt))) : isOpen(t) && t.received && t.received <= today() ? sofarN(diffDays(t.received, today())) : '';
   return `<header class="dt-head">${dtPill(t.status, t.cat === 'soft' ? (isOpen(t) ? 'ติดตามอยู่' : 'หยุดติดตาม') : STATUS[t.status])}${t.cat ? wDue(t) : taskPill(t)}<h3>${esc(t.title)}</h3></header>
-  ${dtFacts([['ผู้ทำ', esc(ownerName(t))], ['ผู้มอบหมาย', esc(pname(t.assigner))], ['วันที่รับงาน', fmt(t.received)],
+  ${dtFacts([['ผู้ทำ', esc(ownerName(t))], ['ผู้มอบหมาย', esc(pname(t.assigner))], ['วันที่รับงาน', fmt(t.received)], ...giveFacts(t),
     ...(t.cat ? watchFacts(t) : [['กำหนดส่ง', t.due ? `<span class="${isLate(t) ? 'late' : ''}">${fmt(t.due)}</span>` : 'ไม่มีกำหนดส่ง']]), ['วันที่เสร็จ', fmt(t.doneAt)], ['ระยะเวลา', days],
     ['ความสำคัญ', t.cat ? '' : PRIO[t.priority]], ['โปรเจกต์', esc(t.project)], ['ทำซ้ำ', t.repeat ? REPEAT[t.repeat] : ''], ['แท็ก', t.tags.map(x => '#' + esc(x)).join(' ')], ['จากประชุม', m ? esc(m.title) : '']])}
   ${dtSec('ผลที่ได้', t.result.trim() ? rich(autoFmt(t.result)) : t.status === 'done' ? '<p class="meta">ยังไม่ได้เขียนผลที่ได้</p>' : '')}
@@ -3689,19 +4076,53 @@ function dtTask(t) {
   ${dtSec('บันทึกความคืบหน้า', dtLogs(t.log))}
   ${dtSec('ประวัติการเลื่อนกำหนด', dtMoves(t.moves), t.moves.length ? `${t.moves.length} ครั้ง` : '')}
   ${dtSec('ลิงก์เอกสาร', links.length ? `<ul class="dt-list">${links.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`).join('')}</ul>` : '')}
-  ${dtSec('โน้ตจากหัวหน้า', notes.length ? `<ul class="dt-log">${notes.slice().reverse().map(n => `<li><time>${fmt(n.at.slice(0, 10))}${n.at.slice(11) ? ` ${esc(n.at.slice(11))} น.` : ''}</time><div>${rich(n.text)}</div></li>`).join('')}</ul>` : '')}`;
+  ${dtTalk('tasks', t)}`;
 }
 function dtFollow(f) {
   const t = f.taskId && byId('tasks', f.taskId);
   return `<header class="dt-head">${dtPill(f.status, FSTATUS[f.status])}${followPill(f)}<h3>${esc(f.topic)}</h3></header>
   ${dtFacts([['ประสานกับ', esc(pname(f.contactId))], ['หน่วยงาน', esc(f.dept)], ['ช่องทาง', esc(f.channel)], ['เริ่มเมื่อ', fmt(f.since)], ['นัดติดตาม', f.status !== 'closed' ? fmt(f.nextDate) : ''], ['จบเมื่อ', f.status === 'closed' ? fmt(f.closedAt) : ''], ['เกี่ยวกับงาน', t ? esc(t.title) : '']])}
   ${dtSec('บันทึกการคุย', dtLogs(f.log) || '<p class="meta">ยังไม่มีบันทึกการคุย</p>', f.log.length ? `${f.log.length} ครั้ง` : '')}
+  ${dtTalk('follows', f)}
   ${dtSec('ประวัติการเลื่อนวันติดตาม', dtMoves(f.moves), f.moves.length ? `${f.moves.length} ครั้ง` : '')}`;
 }
-const DT = {task:['รายละเอียดงาน', dtTask], follow:['รายละเอียดการประสานงาน', dtFollow]};
+const dtRich = s => s.trim() ? rich(autoFmt(s)) : '';
+const dtWhoDid = r => SUPA && r.by ? esc(accName(r.by)) : '';
+/* ประชุม: มติและงานที่ต้องทำต่อมาก่อน เนื้อหาที่คุย (ยาวสุด) อยู่ท้าย */
+function dtMeeting(m) {
+  const over = m.date < today() || (m.date === today() && !!m.start && endTime(m) <= nowTime()), hit = over ? [] : clashes(m);
+  const names = m.attendees.map(pname).filter(Boolean), acts = m.actions.filter(a => a.text.trim());
+  const act = a => { const t = byId('tasks', a.taskId), who = pname(a.who) || (t ? ownerName(t) : ''), due = actDue(a), late = due && due < today() && (!t || isOpen(t));
+    const meta = [who && 'ผู้รับผิดชอบ ' + esc(who), due && `<span class="${late ? 'late' : ''}">กำหนด ${fmt(due)}</span>`].filter(Boolean);
+    return `<div class="dt-fol"><p><b>${esc(a.text)}</b> ${t ? dtPill(t.status, STATUS[t.status]) : dtPill('', actMade(a) ? 'สร้างเป็นงานแล้ว' : 'ยังไม่ได้สร้างเป็นงาน')}</p>${meta.length ? `<p class="meta">${meta.map(x => `<span>${x}</span>`).join('')}</p>` : ''}</div>`; };
+  return `<header class="dt-head">${meetPill(m) || dtPill(over ? 'done' : '', over ? 'ประชุมแล้ว' : 'ยังไม่ถึงวันประชุม')}<h3>${esc(m.title)}</h3></header>
+  ${dtFacts([['วันที่', fmtLong(m.date)], ['เวลา', m.start ? `${m.start}${m.end ? '–' + m.end : ''} น.` : ''], ['สถานที่', esc(m.place)], ['ผู้จดบันทึก', dtWhoDid(m)]])}
+  ${hit.length ? `<p class="late">เวลาชนกับ ${esc(hit.map(x => x.title).join(', '))}</p>` : ''}
+  ${dtSec('ผู้เข้าร่วม', names.length ? `<p>${names.map(esc).join(', ')}</p>` : '', names.length ? `${names.length} คน` : '')}
+  ${dtSec('วาระ', dtRich(m.agenda))}
+  ${dtSec('มติที่ประชุม', dtRich(m.decisions))}
+  ${dtSec('งานที่ต้องทำต่อ', acts.map(act).join(''), acts.length ? `${acts.length} เรื่อง` : '')}
+  ${dtSec('เนื้อหาที่คุย', dtRich(m.notes) || (over ? '<p class="meta">ยังไม่ได้จดเนื้อหาที่คุย</p>' : ''))}
+  ${dtSec('ประวัติการเลื่อนประชุม', dtMoves(m.moves), m.moves.length ? `${m.moves.length} ครั้ง` : '')}`;
+}
+const trainDays = t => t.endDate ? `${fmt(t.date)} – ${fmt(t.endDate)} (${diffDays(t.date, t.endDate) + 1} วัน)` : fmtLong(t.date);
+const trainFacts = t => [['ประเภท', t.kind], ['วันที่', trainDays(t)], ['เวลา', trainTime(t)], ['สถานที่', t.place], ['หน่วยงานที่จัด', t.organizer], ['วันปิดรับสมัคร', fmt(t.regDeadline)],
+  ['จำนวนชั่วโมง', t.hours ? `${t.hours} ชั่วโมง` : ''], ['คะแนน', t.points ? `${t.points} คะแนน` : ''], ['ค่าลงทะเบียน', t.cost && !locked() ? `${t.cost.toLocaleString('th-TH')} บาท` : ''], ['ใบรับรอง', t.status === 'done' ? (t.cert ? 'ได้รับแล้ว' : 'ยังไม่ได้รับ') : '']];
+function dtTraining(t) {
+  const over = !trainOpen(t) && (t.status === 'plan' || t.status === 'reg'), ok = /^(https?:\/\/|mailto:)/i.test(t.link);
+  return `<header class="dt-head">${dtPill(t.status, TSTATUS[t.status])}${trainPills(t)}<h3>${esc(t.title)}</h3></header>
+  ${dtFacts([...trainFacts(t).map(([k, v]) => [k, esc(v)]), ['ผู้เข้าอบรม', dtWhoDid(t)]])}
+  ${over ? '<p class="late">ผ่านวันอบรมแล้ว ยังไม่ได้บันทึกผล</p>' : ''}
+  ${dtSec('ผลที่ได้', dtRich(t.result) || (t.status === 'done' ? '<p class="meta">ยังไม่ได้เขียนผลที่ได้</p>' : ''))}
+  ${dtSec('บันทึก', dtRich(t.notes))}
+  ${dtSec('ลิงก์', t.link.trim() ? `<ul class="dt-list"><li>${ok ? `<a href="${esc(t.link)}" target="_blank" rel="noopener noreferrer">${esc(t.link)}</a>` : esc(t.link)}</li></ul>` : '')}
+  ${dtTalk('trainings', t)}
+  ${dtSec('ประวัติการเลื่อนวันอบรม', dtMoves(t.moves), t.moves.length ? `${t.moves.length} ครั้ง` : '')}`;
+}
+const DT = {task:['รายละเอียดงาน', dtTask], follow:['รายละเอียดการประสานงาน', dtFollow], meeting:['รายละเอียดการประชุม', dtMeeting], training:['รายละเอียดการอบรม', dtTraining]};
 function showDetail(type, id) {
   const r = byId(COLL[type], id); if (!r || !DT[type]) return;
-  const can = !locked() && canEditItem(COLL[type], r), note = locked() ? '' : noteBtn(COLL[type], r);
+  const can = !locked() && canEditItem(COLL[type], r), note = locked() || !NOTE_TYPE[COLL[type]] ? '' : noteBtn(COLL[type], r);
   ed = null; dlg.dataset.view = 'detail'; dlg.dataset.type = type; dlg.dataset.rid = id;
   dlg.innerHTML = `<div class="dh"><h2>📄 ${DT[type][0]}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db"><article class="dt">${DT[type][1](r)}</article></div>
@@ -3722,6 +4143,8 @@ function dtText() {
   const type = dlg.dataset.type, r = byId(COLL[type], dlg.dataset.rid); if (!r) return '';
   const lg = (log, pre = '') => log.filter(l => l.text || l.ev.length).map(l => `${pre}- ${fmt(l.date)} ${l.time} ${l.text.replace(/\s*\n\s*/g, ' ')}${l.ev.length ? ` [หลักฐาน: ${l.ev.map(e => e.name || e.url).join(', ')}]` : ''}`);
   const line = (k, v) => v ? [`${k}: ${v}`] : [], sec = (k, a) => a.length ? ['', k, ...a] : [];
+  if (type === 'meeting') return meetingText(r, r.attendees.map(pname).filter(Boolean), a => pname(a.who));
+  if (type === 'training') return [r.title, ...line('สถานะ', TSTATUS[r.status]), ...trainFacts(r).flatMap(([k, v]) => line(k, v)), ...line('ลิงก์', r.link.trim()), ...sec('ผลที่ได้', r.result.trim() ? [r.result.trim()] : []), ...sec('บันทึก', r.notes.trim() ? [r.notes.trim()] : [])].join('\n');
   const fol = f => [`- ${f.topic} (${FSTATUS[f.status]})${followWho(f) ? ' กับ ' + followWho(f) : ''}`, ...lg(f.log, '  ')];
   return (type === 'task'
     ? [r.title, ...line('สถานะ', STATUS[r.status] + (r.checklist.length ? ` ${progress(r)}%` : '')), ...line('ผู้ทำ', ownerName(r)), ...line('ผู้มอบหมาย', pname(r.assigner)), ...line('วันที่รับงาน', fmt(r.received)), ...line('กำหนดส่ง', fmt(r.due) || 'ไม่มีกำหนดส่ง'), ...line('วันที่เสร็จ', fmt(r.doneAt)),
@@ -3747,7 +4170,7 @@ const sortMixed = l => [...sortTasks(l.filter(isOpen)), ...sortEnded(l.filter(t 
 function kbCard(t) {
   const can = !locked() && canEditItem('tasks', t), ended = !isOpen(t);
   const when = t.status === 'done' ? (t.doneAt ? `<span>เสร็จ ${rel(t.doneAt)}</span>` : '') : t.due && !taskPill(t) ? `<span>กำหนด ${rel(t.due)}</span>` : '';
-  const meta = `${taskPill(t)}${t.priority === 2 || ended ? '' : `<span class="pill p${t.priority}">${PRIO[t.priority]}</span>`}${t.assignee && SUPA && t.assignee === myId() ? '' : assigneePill(t)}${when}${t.status === 'done' && !t.result.trim() ? '<span class="nores">ยังไม่ใส่ผลที่ได้</span>' : ''}`;
+  const meta = `${givePill(t)}${taskPill(t)}${t.priority === 2 || ended ? '' : `<span class="pill p${t.priority}">${PRIO[t.priority]}</span>`}${t.assignee && SUPA && t.assignee === myId() ? '' : assigneePill(t)}${when}${t.status === 'done' && !t.result.trim() ? '<span class="nores">ยังไม่ใส่ผลที่ได้</span>' : ''}`;
   return `<div class="card" data-id="${esc(t.id)}" ${can ? `draggable="true" data-drag="task:${esc(t.id)}"` : ''}><button class="card-t" data-act="open" data-type="task" data-id="${esc(t.id)}" title="${esc(t.title)}">${esc(t.title)}</button>
   ${!ended && t.checklist.length ? `<div class="card-p"><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</div>` : ''}${meta ? `<div class="meta">${meta}</div>` : ''}
   <div class="card-f"><button class="link" data-act="detail" data-type="task" data-id="${esc(t.id)}" aria-label="ดูรายละเอียด: ${esc(t.title)}">ดูรายละเอียด</button>${can ? quickSel('status', t, 'ย้ายไปสถานะ', Object.entries(STATUS), t.status, 'kb-move') : ''}</div></div>`;
@@ -4183,11 +4606,11 @@ const wDue = t => isOpen(t) && t.due ? pill(level(t.due), dueText(t.due, t.cat =
 function watchRow(t) {
   const can = !locked() && canEditItem('tasks', t), last = wLast(t), url = t.links.find(u => /^https?:\/\//i.test(u)), s = t.cat === 'soft';
   return `<div class="row ${t.status === 'done' || t.status === 'cancel' ? 'done' : ''}"><span aria-hidden="true">${W_ICON[t.cat]}</span>
-  <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span class="meta">${wDue(t)}${assigneePill(t)}
+  <button class="grow" data-act="open" data-type="task" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span class="meta">${givePill(t)}${wDue(t)}${assigneePill(t)}
   ${s ? `${t.verNew ? `<span class="pill al-soon">มีรุ่นใหม่ ${esc(t.verNew)}</span>` : ''}${isOpen(t) && ckDone(t) ? `<span class="pill">☑️ กำลังอัปเดต ${ckDone(t)}/${t.checklist.length}</span>` : ''}<span>${t.verNow ? 'ใช้อยู่ ' + esc(t.verNow) : 'ยังไม่ระบุรุ่นที่ใช้'}</span><span>${last ? 'ตรวจล่าสุด ' + rel(last.date) : 'ยังไม่เคยตรวจ'}</span>${t.every ? `<span>↻ ${W_EVERY[t.every]}</span>` : ''}${isOpen(t) ? '' : '<span>หยุดติดตามแล้ว</span>'}`
     : `<span>${STATUS[t.status]}</span>${t.org ? `<span>${esc(t.org)}</span>` : ''}${t.end ? `<span class="${isOpen(t) && t.end < today() ? 'late' : ''}">กำหนดแล้วเสร็จ ${fmt(t.end)}</span>` : ''}${t.checklist.length ? `<span><span class="bar"><i style="width:${progress(t)}%"></i></span>${progress(t)}%</span>` : ''}${last && isOpen(t) ? `<span class="${last.r === 'prob' ? 'late' : ''}">ล่าสุด: ${W_NAME[last.r]}</span>` : ''}`}
   ${isOpen(t) && t.due ? `<span>${s ? 'ตรวจครั้งถัดไป' : 'ติดตามครั้งถัดไป'} ${rel(t.due)}</span>` : ''}</span></button>
-  <span class="row-a">${can && isOpen(t) ? `<button class="w-do" data-act="w-check" data-id="${esc(t.id)}">${s ? '✔ บันทึกการตรวจ' : '✔ บันทึกการติดตาม'}</button>` : ''}${s ? gdBtn(t) : ''}${s && url ? `<a class="w-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">เปิดหน้าตรวจรุ่น ↗</a>` : ''}${dtBtn('task', t)}${followBtn(t)}${noteBtn('tasks', t)}</span></div>`;
+  <span class="row-a">${ackBtn(t)}${can && isOpen(t) ? `<button class="w-do" data-act="w-check" data-id="${esc(t.id)}">${s ? '✔ บันทึกการตรวจ' : '✔ บันทึกการติดตาม'}</button>` : ''}${s ? gdBtn(t) : ''}${s && url ? `<a class="w-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">เปิดหน้าตรวจรุ่น ↗</a>` : ''}${dtBtn('task', t)}${followBtn(t)}${noteBtn('tasks', t)}</span></div>`;
 }
 const wList = cat => db.tasks.filter(t => t.cat === cat && isOpen(t) !== watchOld).sort((a, b) => watchOld ? endedAt(b).localeCompare(endedAt(a)) : (a.due || '9999').localeCompare(b.due || '9999'));
 function viewWatch() {
@@ -4709,7 +5132,7 @@ const ACT = {
     if (!b) { closeEditor(true); render(); ret(); return done(msg); }
     /* มีฐานข้อมูล: คงหน้าต่างไว้พร้อม spinner จนเขียนเสร็จ สำเร็จค่อยปิดและแจ้ง ถ้าไม่สำเร็จคงหน้าต่างไว้ให้กดบันทึกซ้ำ (toast ผิดพลาดมาจาก shRun) */
     render();
-    spin(el, b).then(failed => { if (failed) return; const here = ed && ed.d.id === rec.id; if (here) closeEditor(true); render(); if (here) ret(); toast(msg, null, null, 'ok'); });
+    spin(el, b).then(failed => { const here = ed && ed.d.id === rec.id; if (failed) { if (here) ed.dirty = true; return; } /* ยังไม่ได้บันทึก: ปิดฟอร์มต้องถามก่อน */ if (here) closeEditor(true); render(); if (here) ret(); toast(msg, null, null, 'ok'); });
   },
   delete: el => { const {type, d} = ed; remove(COLL[type], d.id, el, () => closeEditor(true)); },
   'del-item': el => { const [gone] = ed.d[el.dataset.list].splice(Number(el.dataset.i), 1); if (el.dataset.list === 'log' && gone?.ev?.length) evRemoveFiles(gone.ev); redraw(); },
@@ -4737,14 +5160,13 @@ const ACT = {
     ed.d.newAction = ''; redraw(); refocus('[data-f=newAction]');
   },
   'to-task': el => {
-    const i = Number(el.dataset.i), actionId = ed.d.actions[i].id;
-    if (!ed.d.actions[i].text.trim()) return toast('ใส่ว่าต้องทำอะไรก่อน');
+    const i = Number(el.dataset.i), actionId = ed.d.actions[i].id, x = ed.d.actions[i], to = actTo({whoName:x.whoName});
+    if (!x.text.trim()) return toast('ใส่ว่าต้องทำอะไรก่อน');
+    if (SUPA && SP.role === 'member' && to && to !== myId()) return fail(`เรื่องนี้เป็นของ ${accName(to)} ให้หัวหน้ากดสร้างเป็นงาน งานจะเข้ารายการของเขาเอง`);
     const m = commit();
     if (!m) return;
-    const a = m.actions.find(x => x.id === actionId);
-    const t = NORM.tasks({title:a.text, owner:a.who, due:a.due, received:m.date, meetingId:m.id});
-    db.tasks.push(t); a.taskId = t.id;
-    save(); reload(m); render(); done(`สร้าง${quoted('tasks', t)} จากเรื่องที่ต้องทำแล้ว`);
+    const t = taskFromAction(m.actions.find(x => x.id === actionId), m);
+    save(); reload(m); render(); done(`สร้าง${quoted('tasks', t)} ${t.given ? `ให้ ${accName(t.assignee)} แล้ว` : 'จากเรื่องที่ต้องทำแล้ว'}`);
   },
   'follow-from-task': () => {
     const t = ed.dirty || ed.isNew ? commit() : byId('tasks', ed.d.id);
@@ -4798,7 +5220,7 @@ const ACT = {
   'summary-auto': () => { const m = commit(); if (m) { render(); showMeetingSummary(m.id); } },
   'summary-edit': () => openEditor('meeting', dlg.dataset.meeting),
   'copy-summary': () => { const m = byId('meetings', dlg.dataset.meeting); if (m) copy(meetingSummary(m)); },
-  'summary-tasks': () => { const m = byId('meetings', dlg.dataset.meeting); if (!m) return; const n = tasksFromMeeting(m); showMeetingSummary(m.id); render(); toast(n ? `สร้างงาน ${n} รายการแล้ว` : 'ไม่มีข้อที่ต้องสร้างเพิ่ม'); },
+  'summary-tasks': () => { const m = byId('meetings', dlg.dataset.meeting); if (!m) return; const r = tasksFromMeeting(m); showMeetingSummary(m.id); render(); toast((r.n ? `สร้างงาน ${r.n} รายการแล้ว${r.who}` : 'ไม่มีข้อที่ต้องสร้างเพิ่ม') + (r.skip.length ? ` · ของ ${r.skip.join(', ')} ให้หัวหน้ากดสร้าง` : '')); },
   settings: () => showSettings(),
   alerts: () => showAlerts(),
   holidays: () => { if (dlg.open) closeEditor(true); go('holidays'); },
@@ -4923,9 +5345,10 @@ document.addEventListener('change', e => {
     if (kind === 'prio') { t.priority = pick(Number(el.value), [0,1,2,3], t.priority); t.sample = false; }
     else setStatus(t, pick(el.value, Object.keys(STATUS), t.status));
     if (JSON.stringify(snap) === JSON.stringify(t)) return;
+    const now = clone(t);
     save(); render();
     done(kind === 'prio' ? `เปลี่ยนความสำคัญของ${quoted('tasks', t)} เป็น “${PRIO[t.priority]}”` : `เปลี่ยนสถานะของ${quoted('tasks', t)} เป็น “${STATUS[t.status]}”`, 'เลิกทำ', () => {
-      const i = db.tasks.findIndex(x => x.id === t.id); if (i >= 0) db.tasks[i] = NORM.tasks(snap); save(); render();
+      undoRec('tasks', snap, now); save(); render();
     });
     return;
   }
@@ -4969,7 +5392,7 @@ ACT['quick-add'] = quickAdd;
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && dlg.open && ed) { const b = dlg.querySelector('[data-act="save"]'); if (b) { e.preventDefault(); b.click(); } return; }
   if (e.key === 'Escape') {
-    if ($('#cfm')?.open) return;
+    if ($('#cfm')?.open || $('#mrg')?.open) return;
     if (dlg.open) { e.preventDefault(); closeEditor(); if (!dlg.open) render(); }
     else if (query) go(route);
     return;
@@ -5006,9 +5429,9 @@ document.addEventListener('drop', e => {
   if (z.dataset.dropStatus) {
     if (x.status === z.dataset.dropStatus) return z.classList.remove('over');
     const snap = clone(x), coll = COLL[type];
-    setStatus(x, z.dataset.dropStatus);
+    setStatus(x, z.dataset.dropStatus); const now = clone(x);
     done(`ย้าย${quoted(coll, x)} ไปสถานะ “${(type === 'follow' ? FSTATUS : STATUS)[z.dataset.dropStatus] || z.dataset.dropStatus}”`, 'เลิกทำ', () => {
-      const i = db[coll].findIndex(r => r.id === snap.id); if (i >= 0) db[coll][i] = NORM[coll](snap); save(); render();
+      undoRec(coll, snap, now); save(); render();
     });
   }
   else {
