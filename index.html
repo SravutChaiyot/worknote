@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="text-scale" content="scale">
-<meta name="build" content="25/12/2569 10:14">
+<meta name="build" content="25/12/2569 15:25">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; img-src data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>สมุดงาน</title>
 <meta name="robots" content="noindex,nofollow">
@@ -667,7 +667,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '25/12/2569 10:14'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '25/12/2569 15:25'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -4613,12 +4613,61 @@ function watchRow(t) {
   <span class="row-a">${ackBtn(t)}${can && isOpen(t) ? `<button class="w-do" data-act="w-check" data-id="${esc(t.id)}">${s ? '✔ บันทึกการตรวจ' : '✔ บันทึกการติดตาม'}</button>` : ''}${s ? gdBtn(t) : ''}${s && url ? `<a class="w-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">เปิดหน้าตรวจรุ่น ↗</a>` : ''}${dtBtn('task', t)}${followBtn(t)}${noteBtn('tasks', t)}</span></div>`;
 }
 const wList = cat => db.tasks.filter(t => t.cat === cat && isOpen(t) !== watchOld).sort((a, b) => watchOld ? endedAt(b).localeCompare(endedAt(a)) : (a.due || '9999').localeCompare(b.due || '9999'));
+/* ---------- รพ.อัจฉริยะ 2570: เปิดผังขั้นตอน และเพิ่มเป็นงานตามนโยบายพร้อมเช็กลิสต์ ---------- */
+const SM70_FILE = 'smart-hospital-2570.html';
+const SM70 = [
+  ['team', 'ตั้งทีมและสำรวจช่องว่าง', 'ให้ทุกหมวดมีเจ้าของและกำหนดเสร็จ แล้วเทียบของที่มีกับคะแนนจำเป็น 560', [
+    'ออกคำสั่งคณะกรรมการพัฒนาบุคลากร (ข้อ 4.4)', 'แต่งตั้ง HR Admin, DPO, คณะกรรมการ DG และไซเบอร์, งานสื่อสารองค์กร, คณะกรรมการรับข้อร้องเรียน PHR',
+    'ทำตารางเจ้าของหมวด กำหนดเสร็จนับถอยหลังจากวันตรวจ', 'เจ้าของหมวดกรอก มี / บางส่วน / ไม่มี ครบ 56 หมวดบังคับ พร้อมหลักฐาน',
+    'แยกข้อที่ต้องจัดซื้อออกมาก่อน (License Firewall, อินเทอร์เน็ตเส้นที่ 2, UPS)', 'เริ่มเก็บ Log 90 วัน และ Usage Log 3 เดือน',
+    'หาเครื่องที่ยังใช้ Windows Server 2016 (สิ้นสุดซัพพอร์ต 12 ม.ค. 2570)']],
+  ['d1', 'ด้าน 1 ความปลอดภัย', 'คะแนนจำเป็น 170 จาก 300', [
+    '1.1–1.2 ห้อง Server ปลอดภัย ไฟไม่ดับ ไม่ร้อน', '1.3 เวรดูแลระบบ', '1.4 Server Platform', '1.5 ความพร้อมใช้ HIS', '1.6–1.7 สำรองข้อมูล 3-2-1 และกู้คืนได้จริง',
+    '1.8 แผนเมื่อ HIS ล่ม', '1.9 อินเทอร์เน็ต 2 ค่าย', '1.10 Firewall (ผ่านครบระดับ 1 และ 2)', '1.11 สำรอง Firewall และ Core', '1.12 แบ่ง VLAN',
+    '1.13 คุมการเข้าเครือข่าย', '1.14 ระบบที่เปิดอินเทอร์เน็ต', '1.15 Monitoring และ DNS', '1.16 ทะเบียนทรัพย์สิน', '1.17 OS ยังรองรับ 100% แพตช์ 95% ขึ้นไป',
+    '1.18 Antivirus/EDR', '1.19 Hardening และ LAPS', '1.20 บัญชีรายบุคคล', '1.21 บัญชีสิทธิ์สูง', '1.22 MFA', '1.23 ลิขสิทธิ์',
+    '1.24–1.25 เก็บ Log 90 วัน และมีคนตอบสนองเมื่อแจ้งเตือน', '1.26 VA และ PenTest', '1.27 HIS ระบบเดียว', '1.28 Audit Log ของ HIS',
+    '1.29 ฐานข้อมูล HIS (บังคับเต็ม)', '1.30 ธรรมาภิบาลไซเบอร์ (บังคับเต็ม 10 คะแนน)']],
+  ['d2', 'ด้าน 2 บริหารจัดการ', 'คะแนนจำเป็น 170 จาก 300', [
+    '2.1–2.2 Provider ID และส่งข้อมูลเข้า PHR', '2.3–2.4 ส่งข้อมูลเข้า FDH และใบส่งตัวผ่าน MOPH Refer', '2.5 งานสื่อสารองค์กร', '2.6 ช่องทางสื่อสารภายใน',
+    '2.7 e-Office', '2.8 Payment', '2.9 Health ID', '2.10 ERP', '2.11–2.12 PDPA ธรรมาภิบาลข้อมูล และ Dashboard']],
+  ['d3', 'ด้าน 3 บริการ', 'คะแนนจำเป็น 170 จาก 300 · เก็บ Usage Log, SOP และ KPI ย้อนหลังอย่างน้อย 3 เดือน', [
+    '3.1–3.4 ผู้ป่วยนอก: Kiosk, คิว, Digital Hospital Card, นัดผ่านหมอพร้อม, OPD ไร้กระดาษ', '3.5 ผู้ป่วยใน: เริ่มจาก 1 หอแล้วขยาย', '3.6 Smart IoT',
+    '3.7–3.8 Telemed และเยี่ยมบ้าน', '3.10 นวัตกรรม IT', '3.11 MOPH CERT']],
+  ['d4', 'ด้าน 4 บุคลากร', 'คะแนนจำเป็น 50 จาก 100', [
+    '4.1 ผอ. เรียนหลักสูตร MOPH Digital Health Platform Concept', '4.2 ส่งอบรม DPO และ CISO อย่างน้อยอย่างละ 1 คน',
+    '4.3 IT ทุกคนเรียน Concept และวิชาเครื่องมือ 1 วิชา ครบ 100%', '4.3 บุคลากรทั่วไปอย่างน้อย 50% เรียนครบ 4 วิชา (Digital Literacy, Cybercrime, PDPA, Gen AI)',
+    '4.4 มีคำสั่งคณะกรรมการพัฒนาบุคลากร', 'รวมใบประกาศไว้ที่เดียว ตั้งชื่อไฟล์ตามชื่อคนและวิชา']],
+  ['d5', 'ด้าน 5 AI (เสริม ไม่บังคับ)', 'คะแนนเสริม เต็ม 100 ไต่ระดับละ 20', [
+    'ออกนโยบาย AI มีคนกำกับ และห้ามใส่ข้อมูลผู้ป่วยใน GenAI สาธารณะ', 'ทำทะเบียน AI ที่ใช้อยู่ และอบรม AI Literacy',
+    'เลือกงานที่วัดผลได้ 1 งาน และเช็กว่าเข้าข่ายเครื่องมือแพทย์ (อย.) หรือไม่', 'ทดสอบก่อนใช้จริง กำหนดคนแก้ผลแทน AI และวิธีทำงานเมื่อ AI ใช้ไม่ได้',
+    'เก็บค่าก่อนใช้ แล้ววัดผลทุกเดือน']],
+  ['proof', 'เก็บหลักฐาน ซ้อมตรวจ และส่งประเมิน', 'ส่งผลประเมินตนเองถึงคณะกรรมการจังหวัดก่อนวันตรวจอย่างน้อย 5 วัน', [
+    'สร้างโฟลเดอร์หลักฐานตามเลขหมวด ตั้งชื่อ เลขหมวด_ชื่อหลักฐาน_วันที่', 'ซ้อมสาธิตจากระบบจริง: MFA, Log 90 วัน, Audit Log, บล็อกเว็บอันตราย, Ping จาก Guest',
+    'ให้คนนอกทีมสุ่มถามแบบกรรมการ แล้วแก้ก่อนวันจริง', 'รวมคะแนน เช็กว่าคะแนนจำเป็นครบ 560', 'ให้ ผอ. รับรองผลประเมินตนเอง',
+    'ส่งคณะกรรมการจังหวัดก่อนวันตรวจอย่างน้อย 5 วัน', 'นัดห้อง อุปกรณ์ และคนสาธิตของแต่ละหมวด']]
+];
+function sm70Card(can) {
+  const added = db.tasks.some(t => t.links.some(u => u.includes(SM70_FILE)));
+  return `<div class="list" style="margin-bottom:12px"><div class="row"><span aria-hidden="true">🏥</span><span style="flex:1 1 11rem;min-width:0"><b>เตรียมประเมิน รพ.อัจฉริยะ ปีงบ 2570</b><span class="meta">ผังขั้นตอนแบบเคลื่อนไหว พร้อมตัวอย่างการทำ${added ? ' · เพิ่มเป็นงานแล้ว' : ''}</span></span>
+  <span class="row-a"><a class="w-link" href="${SM70_FILE}" target="_blank" rel="noopener" style="border:1px solid var(--accent);border-radius:var(--r-s);padding:7px 14px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600">เปิด Flow ↗</a>${can && !added && SP.role !== 'member' ? `<button data-act="sm70-add">+ เพิ่มเป็นงาน ${SM70.length} รายการ</button>` : ''}</span></div></div>`;
+}
+function sm70Add() {
+  if (!confirm(`เพิ่มงานตามนโยบาย ${SM70.length} รายการพร้อมเช็กลิสต์?\nงานเดิมไม่ถูกแก้ ลบหรือแก้รายการที่เพิ่มได้ภายหลัง`)) return;
+  const url = new URL(SM70_FILE, location.href).href;
+  const made = SM70.map(([key, title, detail, items]) => NORM.tasks({title:`รพ.อัจฉริยะ 2570: ${title}`, cat:'policy', org:'กระทรวงสาธารณสุข',
+    detail, checklist:items.map(text => ({text})), links:[`${url}#${key}`], received:today()}));
+  db.tasks.push(...made); save(); render();
+  const ids = new Set(made.map(t => t.id));
+  done(`เพิ่มแล้ว ${made.length} รายการ ตั้งวันติดตามได้ในแต่ละงาน`, 'เลิกทำ', () => { db.tasks = db.tasks.filter(t => !ids.has(t.id)); save(); render(); });
+}
 function viewWatch() {
   const open = c => db.tasks.filter(t => t.cat === c && isOpen(t)), s = watchTab === 'soft', l = wList(watchTab), news = open('soft').filter(t => t.verNew).length;
   const can = !locked() && (!teamUser() || SP.role !== 'guest');
   return `<div class="head"><h1>งานติดตาม</h1>${can ? `<button class="primary" data-act="w-new" data-cat="${watchTab}">+ ${s ? 'ซอฟต์แวร์ที่ต้องตรวจ' : 'งานตามนโยบาย'}</button>` : ''}</div>
   <div class="fo-tabs w-tabs" role="tablist">${[['policy', 'นโยบายกระทรวง / รัฐบาล'], ['soft', 'อัปเดตซอฟต์แวร์']].map(([k, n]) => `<button role="tab" aria-selected="${watchTab === k}" class="${watchTab === k ? 'on' : ''}" data-act="w-tab" data-k="${k}">${W_ICON[k]} ${n} (${open(k).length})</button>`).join('')}</div>
   <p class="meta">${s ? `ตรวจตามรอบที่ตั้งไว้ บันทึกแล้วระบบนัดครั้งถัดไปให้เอง${news ? ` · <b>มีรุ่นใหม่รออัปเดต ${news} รายการ</b>` : ''}` : 'งานที่ต้องทำหรือรายงานตามหนังสือสั่งการ ไม่ปนกับหน้างานทั่วไป'}</p>
+  ${!s && !watchOld ? sm70Card(can) : ''}
   ${list(l.map(watchRow), watchOld ? (s ? 'ไม่มีรายการที่หยุดติดตาม' : 'ยังไม่มีงานนโยบายที่จบแล้ว') : s ? 'ยังไม่มีซอฟต์แวร์ที่ต้องตรวจ เช่น HOSxP, Windows Server, โปรแกรมป้องกันไวรัส' : 'ยังไม่มีงานตามนโยบาย')}
   <p class="bulk w-foot"><button data-act="w-old">${watchOld ? '‹ กลับไปรายการที่ยังติดตาม' : s ? 'ดูรายการที่หยุดติดตามแล้ว' : 'ดูงานที่จบแล้ว'}</button></p>`;
 }
@@ -4716,6 +4765,7 @@ Object.assign(certActs, {
   'w-old': () => { watchOld = !watchOld; render(); },
   'w-new': el => { const s = el.dataset.cat === 'soft'; openEditor('task', '', {cat:s ? 'soft' : 'policy', status:s ? 'doing' : 'todo', every:s ? '1m' : '', due:s ? wNext('1m') : '', ...(s ? {checklist:ckStd()} : null)}); },
   'w-check': el => showCheck(el.dataset.id),
+  'sm70-add': sm70Add,
   'w-save': saveCheck
 });
 /* ---------- คู่มือและเช็กลิสต์ของซอฟต์แวร์ (อยู่กับรายการในแท็บ "อัปเดตซอฟต์แวร์" ของหน้างานติดตาม) ----------
@@ -5262,7 +5312,7 @@ function flushOne(key) {
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
 const MUTATING = new Set(['quick-add','ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
   'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
-  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del']);
+  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del','sm70-add']);
 Object.assign(ACT, certActs);
 document.addEventListener('click', e => {
   if (e.target.matches('input,select,textarea,a')) return;
