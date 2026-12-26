@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="text-scale" content="scale">
-<meta name="build" content="25/12/2569 18:48">
+<meta name="build" content="26/12/2569 09:32">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; img-src data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>สมุดงาน</title>
 <meta name="robots" content="noindex,nofollow">
@@ -203,7 +203,8 @@ p.bulk.w-foot{margin-top:14px}
 .smk{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r,16px);background:var(--surface)}.smk h2{margin:0 0 2px;font-size:1.0625rem}.smk .meta{margin:0}.smk .row-a{justify-content:flex-start;margin:12px 0 0}.smk .row-a>*{font-size:.875rem;padding:7px 14px;min-block-size:36px}
 .smk-p{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.smk-p .bar{flex:1;block-size:10px;border-radius:5px;margin:0}.smk-p b{flex:none;font-variant-numeric:tabular-nums}.smk .smk-n{font-size:.9375rem}.smk-n b{color:var(--ink)}
 .sm-st .sm-big{font-size:1.0625rem;margin:0 0 6px}.sm-big b{font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}.sm-st .dt-prog .bar{block-size:10px;border-radius:5px}.sm-st>.meta{margin:0 0 4px}.sm-st .late{color:var(--danger);font-weight:600}.sm-st ul:not(.dt-check){margin:0;padding-inline-start:1.25rem}.sm-st li{overflow-wrap:anywhere}.sm-st .smt{margin:14px 0 8px}.sm-st .smt td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}.sm-st .smt .bar{display:block;inline-size:100%;block-size:6px;margin:6px 0 2px}
-.sm-at{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.sm-at button{font-size:.875rem;padding:6px 14px;min-block-size:36px}.sm-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,var(--surface));font-size:.9375rem}
+.sm-at{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.sm-at button{font-size:.875rem;padding:6px 14px;min-block-size:36px}.mt-ag{margin:10px 0 0}.mt-ag>summary{cursor:pointer;font-weight:600;color:var(--accent);inline-size:fit-content}.mt-ag ol{margin:6px 0 0;padding-inline-start:1.5rem}.mt-ag li{margin:2px 0;overflow-wrap:anywhere}
+.sm-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,var(--surface));font-size:.9375rem}
 .sm-dom{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--surface)}.sm-dom[open]{border-color:var(--accent)}.sm-dom>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 1.25rem;gap:4px 10px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none}.sm-dom>summary::-webkit-details-marker{display:none}.sm-dom>summary::after{content:"▾";color:var(--muted);grid-column:3;grid-row:1;text-align:end;transition:transform .15s}.sm-dom[open]>summary::after{transform:rotate(180deg)}#dlg .sm-dom[open]>summary{position:sticky;inset-block-start:var(--dh,0px);z-index:1;background:var(--surface);border-radius:12px;border-block-end:1px solid var(--line)}
 .sm-dt{font-weight:600;overflow-wrap:anywhere}.sm-dom>summary b{font-variant-numeric:tabular-nums}.sm-dom>summary>.bar{grid-column:1/-1;inline-size:100%;block-size:8px;border-radius:4px;margin:0}.sm-dom>summary>.meta{grid-column:1/-1;margin:0}.sm-db{padding:2px 14px 10px}.sm-db .row-a{justify-content:flex-start;margin:6px 0 8px}.sm-db .ck-x .meta{margin:0;display:inline-flex}
 .dt-p.sm-st button,.dt-p .sm-dom>summary::after{display:none}.dt-p .sm-dom{border:0;border-radius:0;margin:0 0 8pt}.dt-p .sm-dom>summary{padding:4pt 0;break-after:avoid}.dt-p .sm-db{padding:0}.dt-p .sm-db .row-a{display:none}.dt-p .sm-big b{font-size:1.6em}.dt-p .sm-note{padding:2pt 0;background:none}.dt-p .smt{overflow:visible;margin:8pt 0 6pt}.dt-p.sm-st .dt-head{gap:4pt 8pt;margin-bottom:4pt}.dt-p.sm-st .dt-head h3{flex-basis:auto;order:-1}.dt-p.sm-st .dt-sec{margin-top:8pt}.dt-p.sm-st .dt-sec h4{margin:0 0 2pt}.dt-p .sm-dom>summary{grid-template-columns:minmax(0,1fr) auto}
@@ -680,7 +681,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '25/12/2569 18:48'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '26/12/2569 09:32'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -1381,7 +1382,7 @@ const HELP = {
     steps:['กด “+ เรื่องใหม่” ระบุเรื่อง ผู้ติดต่อ ช่องทาง (โทร ไลน์ อีเมล ฯลฯ) และวันที่จะตามต่อ', 'สถานะ “รอเขาตอบ” = เราส่งเรื่องไปแล้ว · “รอเราตอบ” = ถึงตาเรา · “จบแล้ว” = ปิดเรื่อง', 'จดบันทึกการคุยแต่ละครั้งในช่องบันทึกของเรื่องนั้น เพื่อดูย้อนหลังได้', 'ถึงวันตามแล้วเขายังไม่ตอบ กด “📅 เลื่อน” เพื่อนัดวันตามครั้งถัดไป'],
     tips:['เรื่องที่รอนานจะขึ้นสีเตือน และสรุปไว้ในหน้า “สถิติ”', 'ในหน้าต่างแก้ไขของงาน มีปุ่มสร้างเรื่องประสานงานต่อจากงานนั้นได้']},
   meetings: {icon:'👥', name:'ประชุม', what:'นัดประชุม บันทึกวาระ มติ และ Action items ของแต่ละการประชุม',
-    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', 'กด “📄 ดูรายละเอียด” เพื่ออ่านทั้งเรื่องในหน้าเดียว ทั้งวาระ มติ และงานที่ต้องทำต่อ แล้วคัดลอกหรือพิมพ์ได้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
+    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หัวข้อความมั่นคงปลอดภัยไซเบอร์มีร่างวาระเตรียมไว้ในการ์ดด้านบน กด “+ ใส่วันแล้วเพิ่มประชุม” เลือกวัน แล้วแก้วาระได้ก่อนเพิ่ม', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', 'กด “📄 ดูรายละเอียด” เพื่ออ่านทั้งเรื่องในหน้าเดียว ทั้งวาระ มติ และงานที่ต้องทำต่อ แล้วคัดลอกหรือพิมพ์ได้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
     tips:[...(SUPA ? ['ช่อง “ใครรับผิดชอบ” เลือกชื่อคนในทีม แล้วให้หัวหน้ากด “สร้างเป็นงาน” งานจะเข้ารายการของคนนั้นและเขาได้แจ้งเตือน'] : []), 'ประชุมที่ผ่านไปแล้วจะไม่มีปุ่มเลื่อน เพราะถือว่าจัดไปแล้ว']},
   watch: {icon:'🏛️', name:'งานติดตาม', what:'แยกงานที่ต้องตามเป็นระยะออกจากงานทั่วไป มี 2 แท็บ คือ งานตามนโยบายกระทรวงหรือรัฐบาล และการอัปเดตซอฟต์แวร์ ซึ่งเก็บคู่มือและเช็กลิสต์ของแต่ละตัวไว้ด้วย',
     steps:['เลือกแท็บ “นโยบายกระทรวง / รัฐบาล” หรือ “อัปเดตซอฟต์แวร์” แล้วกดปุ่ม + เพื่อเพิ่ม', 'ตั้งรอบ เช่น ทุก 1 เดือน ระบบจะเตือนเมื่อถึงวัน', 'ถึงรอบแล้วกด “✔ บันทึกการติดตาม” หรือ “✔ บันทึกการตรวจ” เลือกผล ระบบนัดครั้งถัดไปให้เอง'],
@@ -1649,6 +1650,7 @@ function meetingResults() {
 }
 function viewMeetings() {
   return `<div class="head"><h1>บันทึกการประชุม</h1><button class="primary" data-act="new" data-type="meeting">+ ประชุมใหม่</button></div>
+  ${mtCard()}
   ${filterBar('meetings', people('meetings') + dateFilter('meetings','from','ตั้งแต่') + dateFilter('meetings','to','ถึง'))}
   <div id="results">${meetingResults()}</div>`;
 }
@@ -5146,12 +5148,14 @@ const smBar = (pct, name) => `<span class="bar" role="img" aria-label="${name} $
 const smCount = S => S.val ? `<b>คะแนนจำเป็น ${S.got} จาก ${S.val}</b><span>ทำแล้ว ${S.n} จาก ${S.all} หมวด</span>` : `<b>ทำแล้ว ${S.done} จาก ${S.of} ข้อ</b>`;
 
 /* ผู้ดูแลกำลังดูอีกที่หนึ่ง แต่ชุดนี้อยู่ในทีม: บอกทางไว้ จะได้ไม่เข้าใจว่าเป็น 0% หรือเพิ่มซ้ำ */
-const smElse = () => SUPA && SP.role === 'admin' && SH.state === 'ready' ? [...new Set((SH.raw.tasks || []).filter(r => r.data?.status !== 'cancel' && Array.isArray(r.data?.links) && r.data.links.some(u => String(u).includes(SM70_FILE + '#'))).map(r => uuidv(r.data.team)))].filter(v => v !== (SH.scope || '')) : [];
+const smWhere = (coll, hit) => SUPA && SP.role === 'admin' && SH.state === 'ready' ? [...new Set((SH.raw[coll] || []).filter(r => r.data && hit(r.data)).map(r => uuidv(r.data.team)))].filter(v => v !== (SH.scope || '')) : [];
+const smElse = () => smWhere('tasks', d => d.status !== 'cancel' && Array.isArray(d.links) && d.links.some(u => String(u).includes(SM70_FILE + '#')));
+const smPlace = v => v ? `ทีมของ ${esc(accName(v) || 'คนอื่น')}` : 'ข้อมูลกลาง (ของฉัน)';
 function smCard(can) {
   const S = smStat(), see = S.on || !SUPA || isSup() || SP.role === 'admin', add = can && !S.sets.length && SP.role !== 'member', at = S.sets.length ? [] : smElse(), addBtn = c => `<button class="${c}" data-act="sm70-add">+ เพิ่มเป็นงาน ${SM_TASKS.length} รายการ</button>`;
   return `<section class="smk" aria-label="${SM_NAME}"><div><h2>🏥 เตรียมประเมิน ${SM_NAME}</h2><p class="meta"><span>ระดับทองต้องได้ 700 คะแนนขึ้นไป และคะแนนจำเป็นครบ 560 จาก 56 หมวด</span></p></div>
   ${see ? `<div class="smk-p">${smBar(S.pct, 'ความคืบหน้า')}<b>${S.pct}%</b></div><p class="meta smk-n">${smCount(S)}${S.some ? '<span>เฉพาะส่วนที่คุณรับผิดชอบ</span>' : add && !at.length ? '<span>เพิ่มเป็นงานก่อน แล้วแถบจะขยับเมื่อติ๊กแต่ละหมวด</span>' : ''}${S.can ? `<span>ติ๊ก${S.val ? 'หมวด' : 'ข้อ'}ที่เสร็จได้ใน “ดูรายละเอียด”</span>` : ''}</p>` : ''}
-  ${at.map(v => `<p class="sm-note sm-at"><span>ชุดงานนี้อยู่ใน <b>${v ? `ทีมของ ${esc(accName(v) || 'คนอื่น')}` : 'ข้อมูลกลาง (ของฉัน)'}</b> แถบด้านบนนับเฉพาะข้อมูลที่กำลังดู</span><button class="primary" data-act="sm-team" data-id="${v}">ไปดูที่นั่น</button></p>`).join('')}
+  ${at.map(v => `<p class="sm-note sm-at"><span>ชุดงานนี้อยู่ใน <b>${smPlace(v)}</b> แถบด้านบนนับเฉพาะข้อมูลที่กำลังดู</span><button class="primary" data-act="sm-team" data-id="${v}">ไปดูที่นั่น</button></p>`).join('')}
   <div class="row-a">${add && !at.length ? addBtn('primary') : ''}${see ? `<button class="${add ? '' : 'primary'}" data-act="sm-stat">📄 ดูรายละเอียด</button><button data-act="sm-sum">✨ สรุป</button>` : ''}<button class="${see ? '' : 'primary'}" data-act="sm-open">📋 ดูเกณฑ์ทุกหมวด</button><a class="btn" href="${SUPA ? SM70_FILE : smUrl()}" target="_blank" rel="noopener">เปิด Flow ↗</a>${add && at.length ? addBtn('') : ''}</div></section>`;
 }
 
@@ -5354,6 +5358,33 @@ function smAdd() {
   const undo = made.every(t => canDeleteItem('tasks', t)); /* มอบให้ลูกทีมแล้ว หัวหน้าลบแทนไม่ได้ตามกฎสิทธิ์ */
   done(`เพิ่มแล้ว ${made.length} รายการ`, undo && 'เลิกทำ', () => { db.tasks = db.tasks.filter(t => !ids.has(t.id)); save(); render(); });
 }
+/* ---------- หน้าประชุม: หัวข้อที่เตรียมร่างวาระไว้ให้ ----------
+   กดเพิ่ม = เปิดฟอร์มประชุมปกติที่กรอกหัวข้อกับวาระไว้แล้ว เว้นวันที่ให้เลือกเอง · นัดและมีวาระแล้วการ์ดหายไปเอง */
+const MT_TITLE = 'การดำเนินงานด้านความมั่นคงปลอดภัยไซเบอร์เครือข่ายโรงพยาบาล', MT_HIDE = 'worknote.mthide';
+const mtIs = m => String(m.title || '').replace(/\s+/g, '').includes(MT_TITLE);
+const mtHidden = () => { try { return localStorage.getItem(MT_HIDE) === '1'; } catch (e) { return false; } };
+const mtSetHide = v => { try { v ? localStorage.setItem(MT_HIDE, '1') : localStorage.removeItem(MT_HIDE); } catch (e) {} };
+/* วาระตามกลุ่มของเกณฑ์ด้าน 1 · ถ้าทีมติ๊กงานด้าน 1 ไว้ บอกคะแนนและหมวดที่ยังเหลือ ณ วันที่กด */
+function mtLines() {
+  const t = smTabOf('d1'), S = smStat(), d = S.some ? null : S.doms.find(x => x.k === 'd1' && x.tasks.length);
+  const left = g => { const l = d ? g.c.map(c => S.by.get(c[0])).filter(c => !c.ok) : []; return !d ? '' : l.length ? ` (ยังเหลือ ${l.map(c => c.id).join(', ')})` : ' (ครบแล้ว)'; };
+  const name = g => { const s = g.h.replace(/\s*\([^()]*\)\s*$/, ''); return /\d\.\d/.test(s) ? s : `หมวดที่${s}: ${g.c.map(c => `${c[0]} ${c[1]}`).join(', ')}`; };
+  return [`สถานะปัจจุบันเทียบเกณฑ์ รพ.อัจฉริยะ ด้าน 1 ${d ? `ได้ ${d.got} จาก ${d.val} คะแนน (${d.n} จาก ${d.all} หมวด) ณ ${fmt(today())}` : `(คะแนนจำเป็น ${t.must} คะแนน)`}`, ...t.g.map(g => name(g) + left(g)), 'งานที่ต้องทำต่อ ผู้รับผิดชอบ และกำหนดเสร็จ'];
+}
+const mtAgenda = () => mtLines().map((x, i) => `${i + 1}. ${x}`).join('\n');
+function mtCard() {
+  if (locked() || SP.role === 'member' || mtHidden()) return '';
+  const l = db.meetings.filter(mtIs), m = l.filter(x => canEditItem('meetings', x)).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (l.some(x => x.agenda.trim()) || (l.length && !m)) return '';
+  const head = `<section class="smk" aria-label="หัวข้อประชุมที่เตรียมไว้"><div><h2>🛡️ ${MT_TITLE}</h2>`, hide = '<button data-act="mt-hide">ซ่อน</button></div></section>', at = l.length ? [] : smWhere('meetings', mtIs);
+  if (at.length) return `${head}</div>${at.map(v => `<p class="sm-note sm-at"><span>นัดไว้แล้วใน <b>${smPlace(v)}</b></span><button class="primary" data-act="sm-team" data-id="${v}">ไปดูที่นั่น</button></p>`).join('')}<div class="row-a">${hide}`;
+  const lines = mtLines(), alone = !m && SUPA && SP.role === 'admin' && !SH.scope;
+  return `${head}<p class="meta"><span>${m ? `นัดไว้ ${fmt(m.date)} แต่ยังไม่มีวาระ` : 'ยังไม่ได้นัด'}</span><span>มีร่างวาระ ${lines.length} ข้อ จากเกณฑ์ รพ.อัจฉริยะ ด้าน 1 แก้ได้ก่อนบันทึก</span></p></div>
+  <details class="mt-ag"><summary>ดูร่างวาระ</summary><ol>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
+  ${alone ? '<p class="sm-note">กำลังดูข้อมูลกลาง (ของฉัน) ทีมจะไม่เห็นประชุมนี้ ถ้าต้องการให้เห็น เลือกทีมที่ช่อง “ดูข้อมูลของ” ด้านบนก่อน</p>' : ''}
+  <div class="row-a">${m ? `<button class="primary" data-act="mt-fill" data-id="${esc(m.id)}">+ ใส่ร่างวาระ</button>` : '<button class="primary" data-act="mt-new">+ ใส่วันแล้วเพิ่มประชุม</button>'}<button data-act="sm-open" data-k="d1">📋 ดูเกณฑ์ด้าน 1</button>${hide}`;
+}
+
 Object.assign(certActs, {
   'sm-open': el => smShow(el.dataset.k || 'sum', el.dataset.text ? smIds(el.dataset.text) : el.dataset.id || []),
   'sm-close': () => $('#smd').close(),
@@ -5366,6 +5397,17 @@ Object.assign(certActs, {
     const c = SM_ALL.find(x => x.id === el.dataset.id); $('#smd').close();
     openEditor('task', '', {cat:'policy', status:'todo', title:`รพ.อัจฉริยะ 2570: ${c.id} ${c.name}`, org:SM_ORG, links:[smOwnUrl(c.id)], detail:[smPts(c), ...smParts(c).map(([h, s], i) => `# ${h}\n${i ? smRaw(s) : smSplit(smRaw(s)).map(x => '- ' + x).join('\n')}`)].join('\n')});
   },
+  'mt-new': () => {
+    openEditor('meeting', null, {title:MT_TITLE, agenda:mtAgenda()});
+    if (ed?.type !== 'meeting' || !ed.isNew) return;
+    ed.d.date = ''; drawEditor(); dlg.querySelector('[data-f=date]')?.focus(); /* ไม่เดาวันให้: ต้องเลือกเองจึงบันทึกได้ */
+  },
+  'mt-fill': el => {
+    openEditor('meeting', el.dataset.id);
+    if (ed?.d.id !== el.dataset.id || ed.d.agenda.trim()) return;
+    ed.d.agenda = mtAgenda(); ed.dirty = true; ed.pg = 's-extra'; drawEditor();
+  },
+  'mt-hide': () => { mtSetHide(true); render(); toast('ซ่อนหัวข้อนี้แล้ว', 'เลิกทำ', () => { mtSetHide(false); render(); }); },
   'sm-team': el => setScope(el.dataset.id),
   'sm-stat': el => smViewShow('smstat', el.dataset.k ? [el.dataset.k] : []),
   'sm-sum': () => smViewShow('smsum'),
@@ -5741,7 +5783,7 @@ function flushOne(key) {
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
 const MUTATING = new Set(['quick-add','ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
   'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
-  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del','sm70-add','sm-add','sm-task']);
+  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del','sm70-add','sm-add','sm-task','mt-new','mt-fill']);
 Object.assign(ACT, certActs);
 document.addEventListener('click', e => {
   if (e.target.matches('input,select,textarea,a')) return;
