@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="text-scale" content="scale">
-<meta name="build" content="26/12/2569 09:32">
+<meta name="build" content="28/12/2569 12:40">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; img-src data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'">
 <title>สมุดงาน</title>
 <meta name="robots" content="noindex,nofollow">
@@ -203,7 +203,7 @@ p.bulk.w-foot{margin-top:14px}
 .smk{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r,16px);background:var(--surface)}.smk h2{margin:0 0 2px;font-size:1.0625rem}.smk .meta{margin:0}.smk .row-a{justify-content:flex-start;margin:12px 0 0}.smk .row-a>*{font-size:.875rem;padding:7px 14px;min-block-size:36px}
 .smk-p{display:flex;align-items:center;gap:10px;margin:12px 0 4px}.smk-p .bar{flex:1;block-size:10px;border-radius:5px;margin:0}.smk-p b{flex:none;font-variant-numeric:tabular-nums}.smk .smk-n{font-size:.9375rem}.smk-n b{color:var(--ink)}
 .sm-st .sm-big{font-size:1.0625rem;margin:0 0 6px}.sm-big b{font-size:2rem;line-height:1.2;font-variant-numeric:tabular-nums}.sm-st .dt-prog .bar{block-size:10px;border-radius:5px}.sm-st>.meta{margin:0 0 4px}.sm-st .late{color:var(--danger);font-weight:600}.sm-st ul:not(.dt-check){margin:0;padding-inline-start:1.25rem}.sm-st li{overflow-wrap:anywhere}.sm-st .smt{margin:14px 0 8px}.sm-st .smt td:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}.sm-st .smt .bar{display:block;inline-size:100%;block-size:6px;margin:6px 0 2px}
-.sm-at{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.sm-at button{font-size:.875rem;padding:6px 14px;min-block-size:36px}.mt-ag{margin:10px 0 0}.mt-ag>summary{cursor:pointer;font-weight:600;color:var(--accent);inline-size:fit-content}.mt-ag ol{margin:6px 0 0;padding-inline-start:1.5rem}.mt-ag li{margin:2px 0;overflow-wrap:anywhere}
+.sm-at{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}.sm-at button{font-size:.875rem;padding:6px 14px;min-block-size:36px}.mt-ag{margin:10px 0 0}.mt-ag>summary{cursor:pointer;font-weight:600;color:var(--accent);inline-size:fit-content}.mt-pv{max-block-size:22rem;overflow-y:auto;margin:8px 0 0;padding:4px 16px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow-wrap:anywhere}.mt-pv .rt{max-inline-size:46rem}.mt-pv:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.smk .smk-n{margin:2px 0 0}.sm-note.mt-ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface));margin:0 0 12px}.mt-pv .rh,.dt .rh{font-weight:700;margin:14px 0 4px}.mt-pv .rh2,.dt .rh2{color:var(--accent)}.dt .rt>:first-child{margin-top:0}.dt-p .rh{margin:8pt 0 2pt;break-after:avoid}.dt-p .rh2{color:inherit}
 .sm-note{margin:8px 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--warn) 12%,var(--surface));font-size:.9375rem}
 .sm-dom{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;background:var(--surface)}.sm-dom[open]{border-color:var(--accent)}.sm-dom>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 1.25rem;gap:4px 10px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none}.sm-dom>summary::-webkit-details-marker{display:none}.sm-dom>summary::after{content:"▾";color:var(--muted);grid-column:3;grid-row:1;text-align:end;transition:transform .15s}.sm-dom[open]>summary::after{transform:rotate(180deg)}#dlg .sm-dom[open]>summary{position:sticky;inset-block-start:var(--dh,0px);z-index:1;background:var(--surface);border-radius:12px;border-block-end:1px solid var(--line)}
 .sm-dt{font-weight:600;overflow-wrap:anywhere}.sm-dom>summary b{font-variant-numeric:tabular-nums}.sm-dom>summary>.bar{grid-column:1/-1;inline-size:100%;block-size:8px;border-radius:4px;margin:0}.sm-dom>summary>.meta{grid-column:1/-1;margin:0}.sm-db{padding:2px 14px 10px}.sm-db .row-a{justify-content:flex-start;margin:6px 0 8px}.sm-db .ck-x .meta{margin:0;display:inline-flex}
@@ -253,6 +253,28 @@ p.bulk.w-foot{margin-top:14px}
 .dt-more .dt-log>li:first-child{border-top:1px solid var(--line)}
 .dt-log time{font-size:.8125rem;color:var(--muted);line-height:1.85}.dt-log>li.sys{color:var(--muted)}
 .dt-more summary{cursor:pointer;color:var(--accent);font-size:.875rem;padding:6px 0}
+/* ระบบและเว็บไซต์ที่เฝ้าอยู่ (5monitor.js) · สถานะบอกด้วยเครื่องหมาย คำ และสี · แถบรายวันบอกด้วยความสูงและสี */
+.sr{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mn-st{--c:var(--muted);display:inline-flex;gap:5px;align-items:baseline;border-radius:99px;padding:0 10px;background:color-mix(in srgb,var(--c) 11%,var(--surface));color:var(--c);font-size:.8125rem;font-weight:600;line-height:1.75}
+.mn-st.ok{--c:var(--ok)}.mn-st.warn{--c:var(--warn)}.mn-st.down{--c:var(--danger)}.mn-st.lost,.mn-st.stale{--c:var(--now)}.mn-st.plan{--c:var(--accent)}
+.mn-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:2px 0 12px}.mn-sum{display:flex;flex-wrap:wrap;gap:6px}.mn-sum .mn-st{font-size:.875rem;padding:2px 12px}.mn-top .row-a button{font-size:.875rem;padding:6px 14px;min-block-size:38px}
+.mn-row .meta{align-items:center;margin-top:3px}.mn-row.down{box-shadow:inset 4px 0 0 var(--danger)}.mn-row.lost,.mn-row.stale{box-shadow:inset 4px 0 0 var(--now)}.mn-row.warn{box-shadow:inset 4px 0 0 var(--warn)}.tile .mn-row{box-shadow:none}
+.mn-up{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:7px;color:var(--muted);font-size:.8125rem}.mn-up b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mn-n{white-space:nowrap}.w-link{color:var(--accent)}
+.mn-strip{display:inline-flex;gap:2px;align-items:flex-end;block-size:20px;flex:none}.mn-strip i{inline-size:5px;block-size:3px;border-radius:2px;background:var(--thumb)}
+.mn-strip .o{block-size:55%;background:color-mix(in srgb,var(--ok) 65%,var(--surface))}.mn-strip .w{block-size:78%;background:var(--warn)}.mn-strip .d{block-size:100%;background:var(--danger)}.mn-strip .p{block-size:55%;background:color-mix(in srgb,var(--accent) 45%,var(--surface))}.mn-strip .g{block-size:55%;background:none;border:1px dashed var(--muted)}
+.mn-key{display:flex;flex-wrap:wrap;gap:2px 14px}.mn-key>span{display:inline-flex;gap:5px;align-items:center}.mn-key .mn-strip{block-size:14px}
+.mn-ups{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:10px;margin:0 0 10px}.mn-ups>div{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-s);padding:10px 14px;break-inside:avoid}.mn-ups>div>span{font-size:.8125rem;color:var(--muted)}.mn-ups>div>b{font-size:1.625rem;line-height:1.35;font-variant-numeric:tabular-nums}.mn-ups .late{color:var(--danger)}
+.dt-log>li.mn-i{grid-template-columns:9.5rem minmax(0,1fr) auto}.mn-i.down>div>b{color:var(--danger)}.mn-i.warn>div>b{color:var(--warn)}.mn-i button{font-size:.8125rem;padding:3px 10px;min-block-size:32px;align-self:start}.mn-i .late{color:var(--danger);font-weight:600}.mn-fx{display:flex;gap:6px}.mn-fx .meta{flex:none;line-height:1.85}
+.mn-r{border:1px solid var(--line);border-radius:var(--r-s);padding:12px 14px;margin:0 0 10px}.form .mn-r h3{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;justify-content:space-between;margin:0;font-size:1rem}.mn-look{color:var(--muted);font-size:.875rem}.mn-look p{margin:0}.mn-r .w-res{margin:10px 0 0}.mn-r .f{margin:10px 0 0}.mn-r .meta{margin:0}.mn-r .late{color:var(--danger)}
+.mn-all{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 14px}
+.w-res .mn-ok input:checked+span{background:var(--ok);border-color:var(--ok);color:var(--surface)}.w-res .mn-warn input:checked+span{background:var(--warn);border-color:var(--warn);color:var(--surface)}.w-res .mn-down input:checked+span{background:var(--danger);border-color:var(--danger);color:var(--surface)}
+.mn-kit label{display:flex;gap:12px;align-items:flex-start;padding:9px 2px;border-top:1px solid var(--line);cursor:pointer}.mn-kit label:first-child{border-top:0}.mn-kit label>span{display:flex;flex-direction:column;min-inline-size:0}
+.mn-setup ol,.mn-how ol{margin:6px 0 8px;padding-inline-start:1.5rem}.mn-setup li,.mn-how li{margin:0 0 6px}.mn-how button{font-size:.875rem;padding:4px 12px;min-block-size:34px;margin:2px 0;color:var(--ink)}.mn-how .meta{display:block;margin:0 0 6px}
+.mn-how code{display:block;margin-top:4px;padding:8px 12px;border-radius:8px;background:var(--bg);font-size:.8125rem;overflow-wrap:anywhere;user-select:all}
+article.mn-rep{overflow-x:auto}.mn-rep h4 .meta{display:inline;font-weight:400}article.mn-rep .ct{min-inline-size:33rem;font-size:.875rem}article.mn-rep .ct th,article.mn-rep .ct td{border-color:var(--line);padding:6px 9px}article.mn-rep .ct th{background:var(--bg)}article.mn-rep .ct .sub{color:var(--muted);font-size:.8125rem}
+.dt-p .mn-st{border:1px solid #000;background:none}.dt-p .mn-strip i{-webkit-print-color-adjust:exact;print-color-adjust:exact}.dt-p .mn-ups>div{border-color:#000}
+@media (max-width:50em){.dt-log>li.mn-i{grid-template-columns:minmax(0,1fr) auto}.mn-i time{grid-column:1/-1}.mn-top .row-a{margin-inline-start:0;justify-content:flex-start}}
 .dt-fol{padding:10px 0;border-top:1px solid var(--line)}.dt-fol:first-of-type{border-top:0;padding-top:0}
 .dt-list>li{padding:3px 0;overflow-wrap:anywhere}
 @media (max-width:50em){.dt-log>li{grid-template-columns:minmax(0,1fr)}.dt-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -401,9 +423,10 @@ dialog.view[data-view="editor"] .more>summary::after{content:""}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}
 .line{display:flex;gap:6px;margin-bottom:6px;align-items:center}
 .line>input[type=text]{flex:1;min-width:0}
-.action{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:6px}
+.action{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px}
 .action>input{width:100%;min-width:0}
-.action>div{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end}
+.action>input:first-child,.acthint{grid-column:1/-1}.acthint:empty{display:none}
+.action>div{grid-area:2/3;display:flex;gap:6px;justify-content:flex-end;align-items:center}
 .tag{display:inline-flex;gap:4px;align-items:center;background:var(--bg);border-radius:99px;padding:1px 4px 1px 10px;margin:0 5px 5px 0}
 .tag button{border:0;background:none;padding:0 5px}
 .warnbox{color:var(--danger);font-weight:600;margin-bottom:10px}
@@ -428,7 +451,7 @@ pre.report{white-space:pre-wrap;padding:16px 18px;font:inherit}
   .side .badge{position:absolute;top:0;right:2px;min-width:16px;font-size:0.625rem}
   .main{padding:10px 10px 90px}
   .top{gap:6px;margin-bottom:10px}.top input{flex-basis:100%}.top [data-act=new]:not(.primary){display:none}.top .m-only{display:block}.top>button{flex:1 1 auto;padding-inline:10px}
-  .cols,.g2,.g3,.action{grid-template-columns:minmax(0,1fr)}
+  .cols,.g2,.g3,.action{grid-template-columns:minmax(0,1fr)}.action>div{grid-area:auto}
   .bento{gap:10px}.tile{padding:14px}.tile.stat{grid-column:span 6}.tile.hero{padding-left:22px}.tile.hero h1{font-size:1.4rem}.w5,.w7{grid-column:span 12}
   .cell{min-height:70px;padding:2px}
   .cal:not(.week) .hol{font-size:0.5625rem;white-space:nowrap;overflow:hidden;text-overflow:clip}
@@ -670,9 +693,9 @@ const REPEAT = {'':'ไม่ทำซ้ำ', daily:'ทุกวัน', weekl
 const TSTATUS = {plan:'ยังไม่สมัคร', reg:'สมัครแล้ว', done:'เข้าร่วมแล้ว', cancel:'ยกเลิก/ไม่ได้ไป'};
 const TKIND = ['อบรม','สัมมนา','ประชุมวิชาการ','อบรมออนไลน์','ศึกษาดูงาน','อื่น ๆ'];
 const ICON = {task:'📌', meeting:'👥', follow:'📞', training:'🎓'};
-const COLL = {task:'tasks', meeting:'meetings', follow:'follows', person:'contacts', holiday:'holidays', training:'trainings'};
+const COLL = {task:'tasks', meeting:'meetings', follow:'follows', person:'contacts', holiday:'holidays', training:'trainings', monitor:'monitors'};
 /* ข้อความแจ้งผลหลังทำรายการ: บอกว่าทำอะไรกับอะไรสำเร็จ */
-const KIND = {tasks:['งาน','title'], meetings:['ประชุม','title'], follows:['เรื่องประสานงาน','topic'], contacts:['ผู้ติดต่อ','name'], holidays:['วันหยุด','name'], trainings:['อบรม','title']};
+const KIND = {tasks:['งาน','title'], meetings:['ประชุม','title'], follows:['เรื่องประสานงาน','topic'], contacts:['ผู้ติดต่อ','name'], holidays:['วันหยุด','name'], trainings:['อบรม','title'], monitors:['ระบบ','name'], moninc:['เหตุขัดข้อง','why']};
 const quoted = (coll, rec) => { const [label, key] = KIND[coll], n = String(rec?.[key] || '').trim(); return label + (n ? ` “${n.length > 40 ? n.slice(0, 40) + '…' : n}”` : ''); };
 /* หน้าแชร์ของผู้ดูแล: แจ้งว่าสำเร็จหลังเขียนลงฐานข้อมูลได้จริงเท่านั้น ถ้าเขียนไม่ได้จะมีข้อความบันทึกไม่สำเร็จแทน */
 function done(msg, label, fn) {
@@ -681,7 +704,7 @@ function done(msg, label, fn) {
 }
 
 /* ---------- ตัวช่วย ---------- */
-const BUILD = '26/12/2569 09:32'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
+const BUILD = '28/12/2569 12:40'; /* build.sh ใส่วันเวลาที่สร้างไฟล์ */
 const $ = (s, el = document) => el.querySelector(s);
 /* ข้อความยาว (บันทึกการคุย ผลที่ได้ ฯลฯ): จัดรูปแบบอย่างง่าย — บรรทัดที่ขึ้นต้น "- " = หัวข้อย่อย, "1. " = ข้อเลขลำดับ, "# " = หัวข้อ, **ตัวหนา** */
 function rich(s) {
@@ -693,12 +716,14 @@ function rich(s) {
     if (!t) { close(); continue; }
     if ((m = t.match(/^[-•*·–]\s+(.+)$/))) { if (list !== 'ul') { close(); out += '<ul>'; list = 'ul'; } out += `<li>${inl(m[1])}</li>`; }
     else if ((m = t.match(/^(\d{1,2})[.)](?:\s+|(?=[^\d\s]))(.+)$/))) { if (list !== 'ol') { close(); out += '<ol>'; list = 'ol'; } out += `<li value="${m[1]}">${inl(m[2])}</li>`; }
-    else if ((m = t.match(/^#{1,3}\s+(.+)$/))) { close(); out += `<p class="rh">${inl(m[1])}</p>`; }
+    else if ((m = t.match(/^(#{1,3})\s+(.+)$/))) { close(); out += `<p class="rh${m[1].length > 1 ? ' rh2' : ''}">${inl(m[2])}</p>`; }
     else { close(); out += `<p>${inl(t)}</p>`; }
   }
   close();
   return `<div class="rt">${out}</div>`;
 }
+/* ตอนคัดลอกไปวางที่อื่น: เอาเครื่องหมายจัดรูปแบบออก */
+const unfmt = s => String(s ?? '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^[ \t]*#{1,3}[ \t]+/gm, '');
 /* ข้อความที่พิมพ์ติดกันเป็นพรืด "1.… 2.… 3.…" → แยกเป็นบรรทัดละข้อ (ทำเมื่อเรียงเลข 1,2,… ต่อกันอย่างน้อย 2 ข้อเท่านั้น) */
 function autoFmt(s) {
   s = String(s ?? '').replace(/\r/g, '');
@@ -752,6 +777,11 @@ const logs = v => objs(v).map(l => ({id:str(l.id)||uid(), date:dstr(l.date), tim
 const GD_MAX = 5000, guideOf = g => ({text:str(g?.text).slice(0, GD_MAX), ev:evs(g?.ev), at:dstr(g?.at)});
 const W_EVERY = {'':'ไม่เป็นรอบ', '1w':'1 สัปดาห์', '1m':'1 เดือน', '3m':'3 เดือน', '6m':'6 เดือน', '12m':'1 ปี'};
 
+/* ระบบและเว็บไซต์ที่ต้องเฝ้า (5monitor.js) · days = ผลตรวจรายวัน เดือนละ 31 ตัวอักษร (o ปกติ w มีปัญหา d ใช้ไม่ได้ - ไม่ได้ตรวจ) เก็บได้หลายปีโดยรายการไม่โต */
+const MN_EVERY = {'1d':'ทุกวัน', wd:'ทุกวันทำการ', '1w':'ทุกสัปดาห์', '1m':'ทุกเดือน', '3m':'ทุก 3 เดือน', '':'เมื่อมีเหตุ'}, MN_CHK = 62;
+const stampOf = v => { const s = str(v).slice(0, 16); return isDate(s.slice(0, 10)) && s[10] === ' ' && tstr(s.slice(11)) ? s : ''; };
+const mnDaysOf = v => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {}).filter(([k, x]) => /^\d{4}-(0[1-9]|1[0-2])$/.test(k) && typeof x === 'string').sort().slice(-120).map(([k, x]) => [k, x.slice(0, 31).replace(/[^owd]/g, '-').padEnd(31, '-')]));
+
 const moves = v => objs(v).map(m => ({id:str(m.id)||uid(), at:dstr(m.at), from:dstr(m.from), to:dstr(m.to), reason:str(m.reason)}));
 const NORM = {
   tasks: t => ({id:str(t.id)||uid(), title:str(t.title), detail:str(t.detail), project:str(t.project), tags:arr(t.tags).map(String),
@@ -773,6 +803,11 @@ const NORM = {
     return {id:str(t.id)||uid(), title:str(t.title), kind:pick(t.kind,TKIND,TKIND[0]), organizer:str(t.organizer), date, endDate:last > date ? last : '',
       start:tstr(t.start), end:tstr(t.end), place:str(t.place), status:pick(t.status,Object.keys(TSTATUS),'plan'), regDeadline:dstr(t.regDeadline),
       hours:num(t.hours, 9999), points:num(t.points, 9999), cost:num(t.cost), cert:!!t.cert, link:str(t.link), notes:str(t.notes), result:str(t.result), moves:moves(t.moves), sample:!!t.sample}; },
+  monitors: m => ({id:str(m.id)||uid(), name:str(m.name).slice(0, 120), mode:pick(m.mode, ['round', 'web', 'ping'], 'round'), url:/^https?:\/\//i.test(str(m.url)) ? str(m.url).slice(0, 300) : '',
+    every:pick(m.every, Object.keys(MN_EVERY), '1d'), due:dstr(m.due), who:str(m.who).slice(0, 80), note:str(m.note).slice(0, 2000), goal:pick(Number(m.goal), [0, 99, 99.5, 99.9], 0), start:dstr(m.start)||today(), off:dstr(m.off), autoFrom:dstr(m.autoFrom),
+    key:/^[0-9a-f]{32}$/.test(str(m.key)) ? m.key : '', days:mnDaysOf(m.days),
+    chk:objs(m.chk).map(c => ({id:str(c.id)||uid(), at:stampOf(c.at), s:pick(c.s, ['ok', 'warn', 'down'], 'ok'), by:str(c.by).slice(0, 60), text:str(c.text).slice(0, 300)})).filter(c => c.at).sort((a, b) => a.at.localeCompare(b.at)).slice(-MN_CHK), sample:!!m.sample}),
+  moninc: i => { const from = stampOf(i.from) || today() + ' 00:00', to = stampOf(i.to); return {id:str(i.id)||uid(), mon:str(i.mon).slice(0, 64), from, to:to && to < from ? from : to, s:pick(i.s, ['down', 'warn', 'plan', 'gap'], 'down'), why:str(i.why).slice(0, 500), fix:str(i.fix).slice(0, 500), auto:!!i.auto}; },
   contacts: c => ({id:str(c.id)||uid(), name:str(c.name), role:str(c.role), dept:str(c.dept), phone:str(c.phone), email:str(c.email), line:str(c.line), sample:!!c.sample}),
   holidays: h => { const from = dstr(h.from) || today(), to = dstr(h.to);
     return {id:str(h.id)||uid(), name:str(h.name), from, to:to >= from ? to : from, type:pick(h.type,Object.keys(HOL_TYPE),'emergency'), repeat:pick(h.repeat,['','yearly'],''), note:str(h.note)}; }
@@ -782,7 +817,7 @@ function normalize(raw) {
   const out = {version:VERSION, settings:{be:s.be !== false, theme:pick(s.theme,['auto','light','dark'],'auto'), notify:!!s.notify,
     showTh:s.showTh !== false, showIntl:s.showIntl !== false,
     remindDays:pick(s.remindDays,[0,1,2,3,5,7],3), meetMin:pick(s.meetMin,[5,15,30,60],15),
-    lineNote:s.lineNote !== false, lineDigest:s.lineDigest !== false, lineMeet:s.lineMeet !== false,
+    lineNote:s.lineNote !== false, lineDigest:s.lineDigest !== false, lineMeet:s.lineMeet !== false, lineMon:s.lineMon !== false,
     lineHour:pick(Number(s.lineHour),LINE_HOURS,8), lineDays:pick(Number(s.lineDays),[0,1,2,3,5,7],3),
     lineLeads:Array.isArray(s.lineLeads) ? LINE_LEADS.filter(n => s.lineLeads.map(Number).includes(n)) : [15],
     trainGoal:num(s.trainGoal, 9999),
@@ -864,6 +899,7 @@ function alerts() {
   });
   if (typeof teamAlerts === 'function') out.push(...teamAlerts());
   if (typeof folioAlerts === 'function') out.push(...folioAlerts());
+  if (typeof mnAlerts === 'function') out.push(...mnAlerts());
   return out.sort((a,b) => a.date.localeCompare(b.date));
 }
 const LEVELS = {late:'เลยกำหนด', now:'วันนี้', soon:'ใกล้ถึง'};
@@ -1103,6 +1139,10 @@ function meetingParts(m) {
 }
 const pendingActions = m => meetingParts(m).actions.filter(a => !actMade(a) && actMine(a, m));
 
+/* วาระที่แบ่งหัวข้อไว้ (# หัวข้อ): ในสรุปบอกเฉพาะหัวข้อใหญ่ */
+const agendaHeads = s => { const h = String(s).split('\n').filter(l => /^\s*#\s/.test(l)); return lines(unfmt((h.length > 1 ? h : [s]).join('\n'))); };
+/* ข้อเสนอของประชุมที่ยังไม่ถึงวัน และยังไม่มีคนรับหรือวันส่ง: ยังไม่ใช่งานค้าง */
+const actReal = (a, m) => !!a.text.trim() && (m.date <= today() || !!a.who || !!a.due);
 function meetingSummary(m) {
   const {decisions, actions, points} = meetingParts(m), names = m.attendees.map(pname).filter(Boolean);
   const noWho = actions.filter(a => !a.owner).length, noDue = actions.filter(a => !a.due).length;
@@ -1110,7 +1150,7 @@ function meetingSummary(m) {
   const head = [`สรุปการประชุม: ${m.title}`, `วันที่: ${isDate(m.date) ? fmt(m.date) : '-'}${m.start ? ` เวลา ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}`];
   if (m.place) head.push('สถานที่: ' + m.place);
   if (names.length) head.push(`ผู้เข้าร่วม (${names.length}): ${names.join(', ')}`);
-  if (m.agenda.trim()) head.push('วาระ: ' + lines(m.agenda).join('; '));
+  if (m.agenda.trim()) head.push('วาระ: ' + agendaHeads(m.agenda).join('; '));
   const blocks = [head.join('\n'), `ภาพรวม: มติ ${decisions.length} ข้อ, งานต้องทำ ${actions.length} ข้อ${warn ? ` (${warn})` : ''}`];
   if (points.length) blocks.push('ประเด็นสำคัญ\n' + points.slice(0, 5).map(p => '• ' + clip(p)).join('\n') + (points.length > 5 ? `\n(และอีก ${points.length - 5} ประเด็น ดูในบันทึกเต็ม)` : ''));
   if (decisions.length) blocks.push('มติที่ประชุม\n' + decisions.map((d, i) => `${i + 1}. ${d}`).join('\n'));
@@ -1154,7 +1194,7 @@ function assignGroups(R = repData()) {
   const map = new Map(), t0 = today();
   const put = (id, item, nm) => { id = pname(id) ? id : (nm ? 'n:' + nm : ''); if (!map.has(id)) map.set(id, {key:id, name:pname(id) || nm || NO_OWNER, items:[], late:0}); const g = map.get(id); g.items.push(item); if (item.late) g.late++; };
   [...R.tasks, ...R.watch.filter(t => t.cat === 'policy')].filter(isOpen).forEach(t => put(t.owner, {kind:'task', title:t.title, due:t.due, late:isLate(t), from:pname(t.assigner), meeting:''}, ownerName(t)));
-  R.meetings.forEach(m => m.actions.filter(a => a.text.trim() && !actMade(a)).forEach(a =>
+  R.meetings.forEach(m => m.actions.filter(a => actReal(a, m) && !actMade(a)).forEach(a =>
     put(a.who, {kind:'action', title:a.text.trim(), due:a.due, late:!!a.due && a.due < t0, from:'', meeting:m.title})));
   const gs = [...map.values()];
   gs.forEach(g => g.items.sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999') || a.title.localeCompare(b.title)));
@@ -1382,9 +1422,9 @@ const HELP = {
     steps:['กด “+ เรื่องใหม่” ระบุเรื่อง ผู้ติดต่อ ช่องทาง (โทร ไลน์ อีเมล ฯลฯ) และวันที่จะตามต่อ', 'สถานะ “รอเขาตอบ” = เราส่งเรื่องไปแล้ว · “รอเราตอบ” = ถึงตาเรา · “จบแล้ว” = ปิดเรื่อง', 'จดบันทึกการคุยแต่ละครั้งในช่องบันทึกของเรื่องนั้น เพื่อดูย้อนหลังได้', 'ถึงวันตามแล้วเขายังไม่ตอบ กด “📅 เลื่อน” เพื่อนัดวันตามครั้งถัดไป'],
     tips:['เรื่องที่รอนานจะขึ้นสีเตือน และสรุปไว้ในหน้า “สถิติ”', 'ในหน้าต่างแก้ไขของงาน มีปุ่มสร้างเรื่องประสานงานต่อจากงานนั้นได้']},
   meetings: {icon:'👥', name:'ประชุม', what:'นัดประชุม บันทึกวาระ มติ และ Action items ของแต่ละการประชุม',
-    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หัวข้อความมั่นคงปลอดภัยไซเบอร์มีร่างวาระเตรียมไว้ในการ์ดด้านบน กด “+ ใส่วันแล้วเพิ่มประชุม” เลือกวัน แล้วแก้วาระได้ก่อนเพิ่ม', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', 'กด “📄 ดูรายละเอียด” เพื่ออ่านทั้งเรื่องในหน้าเดียว ทั้งวาระ มติ และงานที่ต้องทำต่อ แล้วคัดลอกหรือพิมพ์ได้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
+    steps:['กด “+ ประชุมใหม่” (หรือกดปุ่ม M) ใส่วัน เวลา สถานที่ ผู้เข้าร่วม และวาระ ระบบเตือนถ้าเวลาชนกับประชุมอื่นหรือตรงวันหยุด', 'หัวข้อความมั่นคงปลอดภัยไซเบอร์เตรียมวาระเต็มและงานที่ต้องทำต่อไว้ในการ์ดด้านบน กด “+ ใส่วันแล้วเพิ่มประชุม” (หรือ “+ เติมให้ครบ” ถ้านัดไว้แล้ว) แล้วใส่วัน เวลา สถานที่ ผู้เข้าร่วม', 'ผู้เข้าร่วมทั้งทีม กด “+ ทุกคนในทีม” ครั้งเดียว แล้วเอาคนที่ไม่มาออก', 'หลังประชุมจดสรุปและ “Action items” (ใครทำอะไร เมื่อไร) แล้วกด “✨ สรุปอัตโนมัติ” เพื่อสร้างสรุปและแปลง Action เป็นงานในครั้งเดียว', 'ประชุมเลื่อนวัน/เวลา กด “📅 เลื่อน” เลือกวันใหม่ (แก้เวลาได้ด้วย) ประวัติจะถูกเก็บไว้', 'กด “📄 ดูรายละเอียด” เพื่ออ่านทั้งเรื่องในหน้าเดียว ทั้งวาระ มติ และงานที่ต้องทำต่อ แล้วคัดลอกหรือพิมพ์ได้', '“คัดลอกบันทึกเต็ม” เอาไปวางในอีเมลหรือไลน์ได้'],
     tips:[...(SUPA ? ['ช่อง “ใครรับผิดชอบ” เลือกชื่อคนในทีม แล้วให้หัวหน้ากด “สร้างเป็นงาน” งานจะเข้ารายการของคนนั้นและเขาได้แจ้งเตือน'] : []), 'ประชุมที่ผ่านไปแล้วจะไม่มีปุ่มเลื่อน เพราะถือว่าจัดไปแล้ว']},
-  watch: {icon:'🏛️', name:'งานติดตาม', what:'แยกงานที่ต้องตามเป็นระยะออกจากงานทั่วไป มี 2 แท็บ คือ งานตามนโยบายกระทรวงหรือรัฐบาล และการอัปเดตซอฟต์แวร์ ซึ่งเก็บคู่มือและเช็กลิสต์ของแต่ละตัวไว้ด้วย',
+  watch: {icon:'🏛️', name:'งานติดตาม', what:`แยกงานที่ต้องตามเป็นระยะออกจากงานทั่วไป แบ่งเป็นแท็บ คือ งานตามนโยบายกระทรวงหรือรัฐบาล และการอัปเดตซอฟต์แวร์ ซึ่งเก็บคู่มือและเช็กลิสต์ของแต่ละตัวไว้ด้วย${SHARED || STATIC ? '' : ' อีกแท็บคือระบบและเว็บไซต์ที่ต้องเฝ้า เห็นเฉพาะคนในทีม'}`,
     steps:['เลือกแท็บ “นโยบายกระทรวง / รัฐบาล” หรือ “อัปเดตซอฟต์แวร์” แล้วกดปุ่ม + เพื่อเพิ่ม', 'ตั้งรอบ เช่น ทุก 1 เดือน ระบบจะเตือนเมื่อถึงวัน', 'ถึงรอบแล้วกด “✔ บันทึกการติดตาม” หรือ “✔ บันทึกการตรวจ” เลือกผล ระบบนัดครั้งถัดไปให้เอง'],
     parts:[
       ['เมื่อซอฟต์แวร์มีรุ่นใหม่', ['กด “✔ บันทึกการตรวจ” เลือก “มีรุ่นใหม่ ยังไม่อัปเดต” แล้วใส่เลขรุ่น จะมีป้ายเตือนค้างไว้ที่รายการ', 'กด “📖 คู่มือ / เช็กลิสต์” ทำตามเช็กลิสต์ทีละข้อ ติ๊กแล้วบันทึกให้ทันที ปิดไว้แล้วกลับมาทำต่อวันหลังได้', 'อัปเดตเสร็จ กด “บันทึกว่าอัปเดตแล้ว” ใส่เลขรุ่นใหม่ ระบบเก็บผลเช็กลิสต์ลงประวัติ แล้วล้างเครื่องหมายไว้ใช้รอบหน้า']],
@@ -1392,6 +1432,12 @@ const HELP = {
       ['ปรับเช็กลิสต์ให้ตรงกับโปรแกรม', ['ในแท็บ “เช็กลิสต์” กด “✏️ แก้ไข” พิมพ์บรรทัดละ 1 ข้อ แบ่งเป็น ก่อน ระหว่าง และหลังอัปเดต', 'กด “พิมพ์ / PDF” จะได้แบบฟอร์มกระดาษ มีช่องติ๊กและช่องลงชื่อผู้ดำเนินการกับผู้ตรวจสอบ']],
       ['เตรียมประเมิน รพ.อัจฉริยะ ปีงบ 2570', ['หัวหน้ากด “+ เพิ่มเป็นงาน 7 รายการ” ครั้งเดียวก่อน จากนั้นแถบบนการ์ดจะบอกคะแนนจำเป็นที่ทำได้จาก 560', 'ติ๊กหมวดที่เสร็จ: กด “📄 ดูรายละเอียด” บนการ์ด กดที่ด้าน แล้วติ๊กได้เลย บันทึกให้ทันที ลูกทีมติ๊กงานของตัวเอง หัวหน้าติ๊กแทนไม่ได้', 'อ่านเกณฑ์: กด “📋 ดูเกณฑ์ทุกหมวด” ค้นหาด้วยคำหรือเลขหมวดได้ เปิดหมวดแล้วติ๊ก “หมวดนี้เสร็จแล้ว” ตรงนั้นก็ได้', 'กด “✨ สรุป” จะได้สรุปสั้นสำหรับผู้บริหาร คัดลอกส่ง LINE หรือพิมพ์เป็น PDF ได้', 'หมวดที่ต้องมีเจ้าของหรือกำหนดของตัวเอง เปิดหมวดนั้นในหน้าเกณฑ์แล้วกด “+ ทำเป็นงานแยก” เมื่องานแยกเสร็จ หมวดนั้นถูกนับให้เอง', 'ตัวเลขนับจากหมวดที่ติ๊กในสมุดงาน ไม่ใช่ผลประเมินจริง ปิดงานโดยไม่ติ๊กจะไม่ได้คะแนน']]],
     tips:['งานติดตามไม่ปนในหน้างาน กระดาน และสถิติ แต่ขึ้นในปฏิทิน แจ้งเตือน และรายงาน', 'ระบบไม่ได้เช็กรุ่นจากอินเทอร์เน็ตให้เอง ใส่ลิงก์หน้าดาวน์โหลดไว้จะเปิดตรวจได้เร็ว', 'เช็กลิสต์มาตรฐานเป็นจุดเริ่มต้น ให้ยึดขั้นตอนของผู้ผลิตโปรแกรมเป็นหลัก', 'คู่มือเห็นได้เฉพาะผู้รับผิดชอบ หัวหน้า และผู้ดูแล อย่าใส่รหัสผ่านหรือข้อมูลผู้ป่วย']},
+  monitor: {icon:'🖥️', name:'ระบบและเว็บไซต์ที่ต้องเฝ้า', what:'ดูว่าระบบและเว็บไซต์ของโรงพยาบาลยังใช้งานได้ไหม จดทุกครั้งที่ล่ม แล้วคำนวณ Uptime ให้ ใช้ประกอบ รพ.อัจฉริยะ ข้อ 1.5 ได้ (อยู่ในหน้างานติดตาม แท็บ “ระบบ / เว็บไซต์”)',
+    steps:['กด “+ ระบบหรือเว็บไซต์” หรือเลือกจากรายการที่เตรียมไว้', 'ถึงรอบตรวจ กด “✓ ตรวจตามรอบวันนี้” ถ้าทุกระบบใช้ได้ กด “ปกติทั้งหมด” แล้วบันทึก', 'ระบบมีปัญหา กด “▲ แจ้งปัญหา” ใส่เวลาที่เริ่มและอาการ พอใช้ได้แล้วกด “✓ กลับมาใช้ได้แล้ว” ใส่เวลาและวิธีแก้'],
+    parts:[
+      ...(SUPA ? [['ให้ตรวจเองตลอดเวลา', ['เว็บไซต์ที่เปิดจากอินเทอร์เน็ตได้: เลือก “เว็บไซต์ ตรวจให้อัตโนมัติ” แล้วใส่ที่อยู่เว็บ จะตรวจให้ทุก 5 นาที แม้ไม่มีใครเปิดสมุดงาน', 'ระบบภายใน เช่น HOSxP: เลือก “ระบบภายใน ส่งสัญญาณมาเอง” แล้วทำตามวิธีตั้งค่าที่ขึ้นมา ต้องมีคอมพิวเตอร์ในโรงพยาบาล 1 เครื่องที่เปิดตลอด', 'ล่มเมื่อไร ทุกคนในทีมเห็นที่กระดิ่งและหน้า “วันนี้” และส่ง LINE ให้ด้วยถ้าผู้ดูแลต่อไว้']]] : []),
+      ['รายงาน Uptime', ['กด “📊 รายงาน Uptime” เลือกช่วงเวลา แล้วพิมพ์หรือคัดลอกส่งได้', 'เคยล่มแต่จดไว้ที่อื่น: กด “📄 ดูรายละเอียด” แล้ว “+ บันทึกเหตุย้อนหลัง” ตัวเลขจะคำนวณย้อนหลังให้', 'ตั้งเป้าหมาย เช่น 99% ได้ในหน้าแก้ไข รายงานจะบอกว่าผ่านหรือไม่ผ่าน']]],
+    tips:['Uptime นับจากเวลาที่จดว่าใช้งานไม่ได้ ถ้าล่มแล้วไม่ได้จด ตัวเลขจะสูงเกินจริง', ...(SUPA ? ['ทุกคนในทีมตรวจแทนกันได้ ถ้าใส่ผู้รับผิดชอบไว้ จะเตือนรอบตรวจเฉพาะคนนั้นกับหัวหน้า', 'ตัวตรวจอัตโนมัติดูแค่ว่าหน้าเว็บนั้นตอบกลับปกติ ไม่ได้ลองใช้ทุกเมนู'] : []), 'อย่าใส่รหัสผ่านหรือ IP ภายในในชื่อและหมายเหตุ']},
   training: {icon:'🎓', name:'อบรม', what:'จดอบรม สัมมนา ประชุมวิชาการที่จะไปหรือไปแล้ว เก็บชั่วโมงและคะแนนสะสมรายปี และเตือนก่อนวันอบรมหรือก่อนปิดรับสมัคร',
     steps:['กด “+ เพิ่มอบรม” ใส่ชื่อหลักสูตร วันที่เริ่ม (อบรมหลายวันใส่ “วันสุดท้าย” ด้วย) สถานที่ หน่วยงานที่จัด จำนวนชั่วโมง และคะแนน',
       'ตั้ง “สถานะ” เป็น ยังไม่สมัคร / สมัครแล้ว / เข้าร่วมแล้ว / ยกเลิก/ไม่ได้ไป เปลี่ยนจากแถวรายการได้เลยโดยไม่ต้องเปิดรายละเอียด',
@@ -1428,7 +1474,7 @@ const HELP = {
     steps:['บัญชีใหม่จะรออนุมัติ ผู้ดูแลเลือกสิทธิ์ให้: ผู้ดูแล / หัวหน้างาน / ลูกทีม / ผู้เยี่ยมชม (ฝากโน้ตได้) / ดูอย่างเดียว (บัญชีกลาง)', 'ลูกทีมแต่ละคน: เลือก “หัวหน้า” ของเขา (หัวหน้า 1 คนมีลูกทีมได้หลายคน แต่ละทีมเห็นเฉพาะข้อมูลทีมตัวเอง)', 'ช่อง “หน้าที่” ใส่ตำแหน่งหรือหน้าที่ของแต่ละคน ระบบนำไปเติมในรายงานให้', 'ช่อง “LINE User ID” ใส่เมื่ออยากให้คนนั้นได้แจ้งเตือน LINE ของตัวเอง (ต้องรัน line-notify.sql ฉบับใหม่)', 'บัญชีสิทธิ์ “ดูอย่างเดียว” ไม่ฝากโน้ตและไม่เห็นข้อมูลติดต่อ'],
     tips:['หัวหน้างานมอบงานให้ลูกทีมได้ แต่แก้หรือลบงานของลูกทีมไม่ได้ ให้เปิดงานแล้วเขียน “โน้ตถึงลูกทีม” ลูกทีมจะเห็นโน้ต มีแจ้งเตือน และตอบกลับใต้เรื่องนั้นได้', 'เมื่อลูกทีมส่งรายงานให้รับรอง หัวหน้าจะเห็นที่ระฆังแจ้งเตือนและเมนู “สรุป / รายงาน” (และ LINE ถ้าใส่ LINE User ID ไว้)', 'ควรมีผู้ดูแลอย่างน้อย 1 คนเสมอ', 'ผู้ดูแลสลับดูข้อมูลของแต่ละทีมได้จากแถบด้านบน', 'ลูกทีมที่ยังไม่มีหัวหน้าจะยังไม่เห็นข้อมูลของทีม']}
 };
-const HELP_ORDER = ['today','calendar','holidays','timeline','tasks','watch','follows','meetings','training','folio','stats','report','contacts','notes','users'];
+const HELP_ORDER = ['today','calendar','holidays','timeline','tasks','watch','monitor','follows','meetings','training','folio','stats','report','contacts','notes','users'];
 const HELP_COMMON = [
   ...(SUPA ? [['แก้เรื่องเดียวกันพร้อมกัน', 'ถ้าแก้คนละช่อง ระบบรวมให้เองและบอกว่าอีกคนแก้อะไรไป ถ้าแก้ช่องเดียวกันจะถามก่อนบันทึกว่าใช้ของใคร กด “ยังไม่บันทึก” สิ่งที่พิมพ์ไว้จะยังอยู่'],
   ['โน้ตและคำตอบ', 'หัวหน้าฝากโน้ตไว้ที่งาน ประสานงาน หรืออบรมของลูกทีมได้ ลูกทีมตอบกลับใต้เรื่องนั้น อีกฝ่ายได้แจ้งเตือนที่กระดิ่ง'],
@@ -1447,12 +1493,13 @@ const helpSet = (page, open) => {
 };
 const helpBody = h => `<p>${esc(h.what)}</p><ol>${h.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>${(h.parts || []).map(([t, l]) => `<h4>${esc(t)}</h4><ol>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ol>`).join('')}${h.tips.length ? `<ul class="tips">${h.tips.map(x => `<li>💡 ${esc(x)}</li>`).join('')}</ul>` : ''}`;
 function pageHelp(page) {
+  if (page === 'watch' && watchTab === 'mon' && mnOn()) page = 'monitor';
   const h = HELP[page];
   if (!h) return '';
   return `<details class="phelp" data-help="${page}" ${helpOpened().includes(page) ? 'open' : ''}><summary>ℹ️ หน้านี้ใช้ทำอะไร</summary>${helpBody(h)}<p class="more"><button class="link" data-act="go" data-to="help">ดูวิธีใช้งานทั้งหมด</button></p></details>`;
 }
 function viewHelp() {
-  const pages = HELP_ORDER.filter(k => HELP[k] && (k !== 'notes' || notesEnabled()) && (k !== 'users' || SUPA) && (k !== 'folio' || folioOn()));
+  const pages = HELP_ORDER.filter(k => HELP[k] && (k !== 'notes' || notesEnabled()) && (k !== 'users' || SUPA) && (k !== 'folio' || folioOn()) && (k !== 'monitor' || mnOn()));
   return `<div class="head"><h1>วิธีใช้งาน</h1></div>
   <p class="lead">สมุดงานช่วยจดและติดตามงานที่รับมอบหมาย ประชุม และเรื่องที่ต้องประสานกับคนอื่น ให้อยู่ในที่เดียว กดหัวข้อด้านล่างเพื่อดูวิธีใช้ของแต่ละหน้า</p>
   <div class="helpgrid">${pages.map(k => `<details class="tile phelp" ${k === 'today' ? 'open' : ''}><summary><span aria-hidden="true">${HELP[k].icon}</span> ${esc(HELP[k].name)}</summary>${helpBody(HELP[k])}${PAGES.some(p => p[0] === k) || k === 'holidays' || k === 'timeline' ? `<p class="more"><button data-act="go" data-to="${k}">ไปที่หน้า${esc(HELP[k].name)}</button></p>` : ''}</details>`).join('')}</div>
@@ -1489,8 +1536,8 @@ function renderNow() {
 const navMini = () => { try { return localStorage.getItem('worknote.nav') === 'mini'; } catch (e) { return false; } };
 function renderNav() {
   const all = alerts(), count = fn => all.filter(fn).length, talk = (a, coll) => (a.type === 'tnote' || a.type === 'treply') && a.rec.coll === coll && !a.rec.cat;
-  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => ((a.type === 'task' || a.type === 'given') && !a.rec.cat) || talk(a, 'tasks')), watch: count(a => ['task', 'given', 'treply'].includes(a.type) && a.rec.cat), follows: count(a => a.type === 'follow' || talk(a, 'follows')),
-    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training' || talk(a, 'trainings')), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote', 'treply', 'given', 'folio'].includes(a.type)), folio: count(a => a.type === 'folio'), notes: RO || teamUser() ? 0 : openNotes()};
+  const badge = {today: count(a => a.lv !== 'soon'), tasks: count(a => ((a.type === 'task' || a.type === 'given') && !a.rec.cat) || talk(a, 'tasks')), watch: count(a => (['task', 'given', 'treply'].includes(a.type) && a.rec.cat) || a.type === 'mon' || a.type === 'monr'), follows: count(a => a.type === 'follow' || talk(a, 'follows')),
+    meetings: count(a => a.type === 'meeting' || a.type === 'action'), training: count(a => a.type === 'training' || talk(a, 'trainings')), report: count(a => a.type === 'cert' || a.type === 'certres'), calendar: count(a => !['action', 'cert', 'certres', 'tnote', 'treply', 'given', 'folio', 'mon', 'monr'].includes(a.type)), folio: count(a => a.type === 'folio'), notes: RO || teamUser() ? 0 : openNotes()};
   $('#bell').innerHTML = '🔔 แจ้งเตือน' + (all.length ? `<span class="badge">${all.length}</span>` : '');
   document.title = (all.length ? `(${all.length}) ` : '') + 'สมุดงาน';
   const mini = navMini();
@@ -1560,7 +1607,7 @@ function meetRow(m) {
   return `<div class="row"><span aria-hidden="true">${ICON.meeting}</span>
   <button class="grow" data-act="open" data-type="meeting" data-id="${esc(m.id)}"><b>${esc(m.title)}</b>
   <span class="meta">${meetPill(m)}<span>${rel(m.date)}${m.start ? ` ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}</span>${m.place ? `<span>${esc(m.place)}</span>` : ''}
-  ${m.attendees.length ? `<span>ผู้เข้าร่วม ${m.attendees.length} คน</span>` : ''}${m.actions.length ? `<span>Action ${m.actions.length} ข้อ</span>` : ''}
+  ${m.attendees.length ? `<span>ผู้เข้าร่วม ${m.attendees.length} คน</span>` : ''}${m.actions.length ? `<span>งานที่ต้องทำต่อ ${m.actions.length} ข้อ</span>` : ''}
   ${m.moves.length ? `<span>เลื่อนแล้ว ${m.moves.length} ครั้ง</span>` : ''}${c.length ? `<span class="late">เวลาชนกับ ${esc(c.map(x => x.title).join(', '))}</span>` : ''}</span></button>
   <span class="row-a">${dtBtn('meeting', m)}${ppBtn('meetings', m)}<button data-act="summary-meeting" data-id="${esc(m.id)}">✨ สรุปอัตโนมัติ</button><button data-act="copy-meeting" data-id="${esc(m.id)}">คัดลอกบันทึกเต็ม</button></span></div>`;
 }
@@ -1583,7 +1630,7 @@ function viewToday() {
   const bossTile = !boss ? '' : tile('รอคุณตัดสินใจ', wait.length + theirs.length, (wait.length ? list(wait) : '') + (theirs.length ? `<h3 class="late">งานลูกทีมที่เลยกำหนด (${theirs.length})</h3>${list(theirs.slice(0, 5).map(taskRow))}${theirs.length > 5 ? '<p class="bulk"><button data-act="tasks-late">ดูทั้งหมด</button></p>' : ''}` : '') || empty('ไม่มีเรื่องค้าง ลูกทีมไม่มีงานเลยกำหนด'), 'boss');
   return `<div class="bento">
   <div class="tile dayhead hero" style="--day:var(--d${new Date().getDay()})"><h1>${fmtLong(t)}</h1>${holidayLine(t)}
-    ${boss ? '' : quick}</div>${newJobTile(tile)}${bossTile}
+    ${boss ? '' : quick}</div>${mnTile(tile)}${newJobTile(tile)}${bossTile}
   ${stat(late.length, 'งานเลยกำหนด', late.length ? 'bad' : '')}${stat(now.length, 'ครบกำหนดวันนี้')}${stat(meets.length, 'ประชุมวันนี้')}${stat(follows.length, 'ต้องติดตาม')}
   ${mineLate.length ? tile(boss ? 'งานของฉันที่เลยกำหนด' : 'เลยกำหนด', mineLate.length, `<p class="bulk"><button data-act="postpone-late">📅 เลื่อนทั้งหมด ${mineLate.length} งาน…</button></p>` + list(mineLate.map(taskRow)), 'danger', 'late') : ''}
   ${tile('ครบกำหนดวันนี้', now.length, list(now.map(taskRow), 'วันนี้ไม่มีงานครบกำหนด'), 'w7')}
@@ -1729,8 +1776,9 @@ function viewSearch() {
   const trains = db.trainings.filter(x => has(x.title, x.kind, x.organizer, x.place, x.notes, x.link, TSTATUS[x.status]));
   const contacts = db.contacts.filter(c => has(c.name, c.role, c.dept, c.phone, c.email, c.line));
   const hols = db.holidays.filter(h => has(h.name, h.note, HOL_TYPE[h.type]));
+  const mons = mnOn() ? db.monitors.filter(m => has(m.name, m.url, m.who, m.note, ...mnIncs(m).map(i => i.why + ' ' + i.fix))) : [];
   const sec = (n, l, fn) => l.length ? `<h2>${n} (${l.length})</h2>${list(l.map(fn))}` : '';
-  const out = sec('งาน', sortTasks(tasks.filter(t => !t.cat)), taskRow) + sec('งานติดตาม', sortTasks(tasks.filter(t => t.cat)), taskRow) + sec('ประชุม', sortMeet(meets), meetRow) + sec('ประสานงาน', follows, followRow) + sec('อบรม', sortTrain(trains), trainRow) + sec('ผู้ติดต่อ', contacts, personRow) + sec('วันหยุดที่เพิ่มเอง', hols, h => holRow(customRec(h)));
+  const out = sec('งาน', sortTasks(tasks.filter(t => !t.cat)), taskRow) + sec('งานติดตาม', sortTasks(tasks.filter(t => t.cat)), taskRow) + sec('ระบบและเว็บไซต์', mnSorted(mons), mnRow) + sec('ประชุม', sortMeet(meets), meetRow) + sec('ประสานงาน', follows, followRow) + sec('อบรม', sortTrain(trains), trainRow) + sec('ผู้ติดต่อ', contacts, personRow) + sec('วันหยุดที่เพิ่มเอง', hols, h => holRow(customRec(h)));
   return `<h1>ผลค้นหา “${esc(query)}”</h1>${out || empty('ไม่พบรายการ ลองใช้คำที่สั้นลง')}`;
 }
 
@@ -1749,8 +1797,8 @@ function reportText(R = repData(), label = repLabel()) {
     ...sortTasks(R.tasks.filter(t => isOpen(t) && within(t.due, na, nb))).map(t => `${t.title} กำหนด ${fmt(t.due)}${who(t)}`),
     ...sortMeet(R.meetings.filter(m => within(m.date, na, nb))).map(m => `ประชุม ${m.title} ${fmt(m.date)} ${m.start}`.trim()),
     ...sortTrain(R.trainings.filter(x => (x.status === 'plan' || x.status === 'reg') && within(x.date, na, nb))).map(x => `อบรม ${x.title} ${trainDates(x)}`)];
-  const wat = weekWatch(R.watch, a, b, na, nb);
-  return `สรุปงานสัปดาห์ ${fmt(a)} – ${fmt(b)}${label ? ' · ' + label : ''}\n\n${sec('ทำเสร็จแล้ว', done)}\n${sec('กำลังทำ', doing)}\n${sec('ติดปัญหา / รอ', stuck)}\n${sec('แผนสัปดาห์ถัดไป', plan)}${wat.length ? '\n' + sec('งานติดตาม (นโยบาย / ซอฟต์แวร์)', wat) : ''}`;
+  const wat = weekWatch(R.watch, a, b, na, nb), mon = mnWeek(R.who || '', a, b);
+  return `สรุปงานสัปดาห์ ${fmt(a)} – ${fmt(b)}${label ? ' · ' + label : ''}\n\n${sec('ทำเสร็จแล้ว', done)}\n${sec('กำลังทำ', doing)}\n${sec('ติดปัญหา / รอ', stuck)}\n${sec('แผนสัปดาห์ถัดไป', plan)}${wat.length ? '\n' + sec('งานติดตาม (นโยบาย / ซอฟต์แวร์)', wat) : ''}${mon.length ? '\n' + sec('ระบบและเว็บไซต์ที่เฝ้าอยู่', mon) : ''}`;
 }
 function viewAssign() {
   const gs = assignGroups();
@@ -1962,6 +2010,8 @@ certPageCss();
 const certFmtSave = () => { try { localStorage.setItem('worknote.certfmt', JSON.stringify({font:cert.font, size:cert.size, hide:cert.hide, top:cert.top})); } catch (e) {} };
 const SEC_KEYS = ['line', 'done', 'open', 'meet', 'train', 'follow', 'watch'];
 const SEC_NAMES = {line:'ไทม์ไลน์ระยะเวลาปฏิบัติงาน', done:'งานที่ทำเสร็จและผลที่ได้', open:'งานที่ยังไม่เสร็จ', meet:'การประชุม', train:'การอบรม / สัมมนา', follow:'การประสานงาน', watch:'งานตามนโยบายและการติดตามซอฟต์แวร์'};
+/* มีระบบที่เฝ้าอยู่ด้วย: หัวข้อต้องบอกให้ครบ */
+const secName = (k, mon) => k === 'watch' && mon ? 'งานตามนโยบาย การติดตามซอฟต์แวร์ และการเฝ้าระบบ' : SEC_NAMES[k];
 const TL_NAMES = {done:'งานที่ทำเสร็จ', open:'งานที่ยังไม่เสร็จ', follow:'ประสานงาน', train:'อบรม', meet:'ประชุม'};
 const OPT_NAMES = {dates:'วันที่ (รับงาน / กำหนดส่ง / เสร็จ)', result:'ผลที่ได้ / มติที่ประชุม', prog:'ความคืบหน้า / เหตุที่ยังไม่เสร็จ', people:'ชื่อผู้ทำ โปรเจกต์ และผู้เข้าร่วม', durTb:'เวลาที่ใช้ในตารางและการ์ด', durTl:'เวลาที่ใช้ในไทม์ไลน์', signEvery:'พิมพ์ช่องลงชื่อกำกับท้ายทุกหน้า'};
 const CERT_PRESETS = [['week','สัปดาห์นี้'],['month','เดือนนี้'],['lastmonth','เดือนก่อน'],['quarter','ไตรมาสนี้'],['fy','ปีงบประมาณนี้ (ต.ค.–ก.ย.)'],['year','ปีนี้ (ม.ค.–ธ.ค.)'],['custom','เลือกวันที่เอง']];
@@ -2010,7 +2060,8 @@ function certData() {
   const cancelled = db.tasks.filter(t => mineT(t) && t.status === 'cancel' && certWithin(t.received, from, to)).length;
   /* งานติดตาม: นโยบายที่ยังทำอยู่หรือเสร็จในช่วงนี้ · ซอฟต์แวร์ที่ยังติดตามหรือตรวจในช่วงนี้ */
   const watch = db.tasks.filter(t => mineW(t) && t.status !== 'cancel' && (!t.received || t.received <= to) && (t.status === 'done' ? certWithin(t.doneAt, from, to) : true)).sort((a, b) => a.title.localeCompare(b.title, 'th'));
-  return {from, to, done, open, meets, trains, follows, cancelled, watch};
+  const mons = mnRows(mnOf(w), from, to).filter(x => !x.m.off || x.incs.length).map(x => x.m);
+  return {from, to, done, open, meets, trains, follows, cancelled, watch, mons};
 }
 const nl = s => s && s.trim() ? rich(s.trim()) : '—';
 const lastNote = t => { const l = [...t.log].reverse().find(x => x.text && !x.text.startsWith('เปลี่ยนสถานะ')); return l ? `${fmt(l.date)}: ${l.text}` : ''; };
@@ -2093,7 +2144,7 @@ function certDoc() {
   const sh = k => inc[k];
   const sums = [sh('done') ? `งานที่ทำเสร็จ ${D.done.length} เรื่อง` : '', sh('open') ? `งานที่ยังไม่เสร็จ ${D.open.length} เรื่อง${late ? ` (เลยกำหนด ${late})` : ''}` : '',
     sh('meet') ? `ประชุม ${D.meets.length} ครั้ง` : '', sh('train') ? `อบรม ${D.trains.length} หลักสูตร (เข้าร่วมแล้ว ${attended}${hrs ? ` รวม ${hrs} ชม.` : ''})` : '',
-    sh('follow') ? `ประสานงาน ${D.follows.length} เรื่อง` : '', sh('watch') && D.watch.length ? `งานติดตาม ${D.watch.length} เรื่อง` : ''].filter(Boolean);
+    sh('follow') ? `ประสานงาน ${D.follows.length} เรื่อง` : '', sh('watch') && D.watch.length ? `งานติดตาม ${D.watch.length} เรื่อง` : '', sh('watch') && D.mons.length ? `เฝ้าระบบ ${D.mons.length} ระบบ` : ''].filter(Boolean);
   /* ตาราง: cols = [หัวคอลัมน์, ฟังก์ชันสร้างเซลล์, ความกว้าง %] คอลัมน์สุดท้ายกินที่เหลือ */
   const tbl = (cols, list) => { const w = cols.map(c => c[2] || 0); w[w.length - 1] = 0; return certTable(cols.map(c => c[0]), list.map(r => cols.map(c => c[1](r))), cols.length > 1 ? w : [0]); };
   const secs = {};
@@ -2109,7 +2160,7 @@ function certDoc() {
     + '<p class="ct-note">แสดงสถานะ ณ วันที่พิมพ์ เฉพาะงานที่รับมาก่อนสิ้นสุดช่วงรายงานและกำหนดส่งไม่เกินช่วงนั้น</p>';
   if (inc.meet) secs.meet = ctCards(D.meets.map(m => {
     const names = m.attendees.map(pname).filter(Boolean);
-    const acts = m.actions.filter(a => a.text.trim()).map(a => { const who = pname(a.who), meta = [who, a.due ? 'ภายใน ' + fmt(a.due) : ''].filter(Boolean).join(' · '); return `• ${esc(a.text)}${meta ? ` <span class="sub">(${esc(meta)})</span>` : ''}`; }).join('<br>');
+    const acts = m.actions.filter(a => actReal(a, m)).map(a => { const who = pname(a.who), meta = [who, a.due ? 'ภายใน ' + fmt(a.due) : ''].filter(Boolean).join(' · '); return `• ${esc(a.text)}${meta ? ` <span class="sub">(${esc(meta)})</span>` : ''}`; }).join('<br>');
     return {head: esc(m.title), sub: [`${fmt(m.date)}${m.start ? ' เวลา ' + esc(m.start) + (m.end ? '–' + esc(m.end) : '') + ' น.' : ''}`, m.place ? esc(clip(m.place, 60)) : '', O.durTb && meetDur(m) ? 'ใช้เวลา ' + meetDur(m) : '', m.date > today() ? 'ยังไม่ถึงวันประชุม' : ''].filter(Boolean).join(' · '),
       rows: [...(O.people ? [['ผู้เข้าร่วม', names.length ? esc(names.join(', ')) : '']] : []), ...(O.result ? [['สรุปมติ / ผลที่ได้', nl(m.decisions)], ['งานที่ต้องทำต่อ', acts]] : [])]};
   }));
@@ -2127,16 +2178,16 @@ function certDoc() {
         ['สถานะ', FSTATUS[f.status] + (f.status === 'closed' ? (f.closedAt ? ' เมื่อ ' + fmt(f.closedAt) : '') : f.nextDate ? ` · นัดติดตาม ${fmt(f.nextDate)}` : '')],
         ...(O.prog ? [['ความคืบหน้า', logs]] : []), ['งานที่เกี่ยวข้อง', task ? esc(task) : '']]};
   }));
-  if (inc.watch) secs.watch = certWatch(D);
+  if (inc.watch) secs.watch = certWatch(D) + mnCert(D);
   /* เรียงตามหน้าที่เลือก (หัวข้อที่อยู่หน้าเดียวกันต่อกันตามลำดับปกติ) หน้าที่ต่างกัน = ขึ้นหน้าใหม่ตอนพิมพ์ */
-  const keys = SEC_KEYS.filter(k => inc[k] && (k !== 'watch' || D.watch.length)).map((k, i) => [k, i]).sort((a, b) => (cert.page[a[0]] || 1) - (cert.page[b[0]] || 1) || a[1] - b[1]).map(x => x[0]);
+  const keys = SEC_KEYS.filter(k => inc[k] && (k !== 'watch' || D.watch.length || D.mons.length)).map((k, i) => [k, i]).sort((a, b) => (cert.page[a[0]] || 1) - (cert.page[b[0]] || 1) || a[1] - b[1]).map(x => x[0]);
   let n = 0, last = null, pages = 0, flow = '';
   keys.forEach(k => {
     const pg = cert.page[k] || 1;
     if (last === null) { flow += '<div class="ct-page">'; pages = 1; }
     else if (pg !== last) { pages++; flow += `</div><div class="ct-pgmark no-print" aria-hidden="true"><span>ขึ้นหน้าใหม่ · หน้า ${pages}</span></div><div class="ct-page ct-newpage">`; }
     last = pg;
-    flow += k === 'line' ? certTimeline(D, tl, O) : `<section class="ct-sec"><h2>${++n}. ${SEC_NAMES[k]}</h2>${secs[k]}</section>`;
+    flow += k === 'line' ? certTimeline(D, tl, O) : `<section class="ct-sec"><h2>${++n}. ${secName(k, D.mons.length)}</h2>${secs[k]}</section>`;
   });
   if (flow) flow += '</div>';
   const blank = '<div class="gap"></div>', nb = !!cert.blank;
@@ -2173,7 +2224,7 @@ function viewCert() {
     <div class="g3"><label class="f"><span>ช่วงเวลา</span><select data-cert="preset">${CERT_PRESETS.map(([v, n]) => `<option value="${v}" ${cert.preset === v ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       ${cert.preset === 'custom' ? `<label class="f"><span>ตั้งแต่</span><input type="date" data-cert="from" value="${esc(D.from)}"></label><label class="f"><span>ถึง</span><input type="date" data-cert="to" value="${esc(D.to)}"></label>` : `<p class="meta" style="align-self:end">${fmt(D.from)} – ${fmt(D.to)}</p>`}</div>
     <fieldset class="cc-box"><legend>1) หัวข้อในรายงาน และให้อยู่หน้าไหน (ตอนพิมพ์ PDF)</legend>
-      <div class="cc-rows">${SEC_KEYS.map(k => `<div class="cc-r"><label class="chk"><input type="checkbox" data-cert="inc.${k}" ${inc[k] ? 'checked' : ''}> ${SEC_NAMES[k]}</label>
+      <div class="cc-rows">${SEC_KEYS.map(k => `<div class="cc-r"><label class="chk"><input type="checkbox" data-cert="inc.${k}" ${inc[k] ? 'checked' : ''}> ${secName(k, mnOn() && db.monitors.length)}</label>
         <label class="cc-pg">อยู่หน้า <select data-cert="page.${k}" ${inc[k] ? '' : 'disabled'} aria-label="หน้าของ ${SEC_NAMES[k]}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${(cert.page[k] || 1) === n ? 'selected' : ''}>หน้า ${n}</option>`).join('')}</select></label></div>`).join('')}</div>
       <p class="meta"><button data-act="cert-pages" data-mode="one">รวมต่อเนื่อง ไม่ขึ้นหน้าใหม่</button> <button data-act="cert-pages" data-mode="each">แยกหน้าละหัวข้อ</button>
       เลขหน้าเดียวกัน = อยู่ต่อกัน · เลขถัดไป = ขึ้นหน้าใหม่ตอนพิมพ์ (หน้าจอแสดงเส้นประ)</p></fieldset>
@@ -2248,6 +2299,7 @@ function closeEditor(force) {
 const field = (label, path, value, type = 'text', extra = '') =>
   `<label class="f"><span>${label}</span><input type="${type}" data-f="${path}" value="${esc(value)}" ${extra}>${type === 'date' ? `<small>${esc(dateHint(value))}</small>` : ''}</label>`;
 const fmtBar = path => `<div class="fmtbar" role="toolbar" aria-label="จัดรูปแบบข้อความ"><span class="meta">จัดข้อความ:</span><button type="button" data-act="fmt" data-k="ul" data-for="${path}" title="ขึ้นต้นบรรทัดด้วย - เป็นหัวข้อย่อย">• หัวข้อย่อย</button><button type="button" data-act="fmt" data-k="ol" data-for="${path}" title="ใส่เลข 1. 2. 3. ให้แต่ละบรรทัด">1. เลขลำดับ</button><button type="button" data-act="fmt" data-k="b" data-for="${path}" title="ทำตัวหนา (ครอบข้อความที่เลือกด้วย **)"><b>B</b> ตัวหนา</button><button type="button" data-act="fmt" data-k="auto" data-for="${path}" title="ข้อความที่ติดกันเป็นพรืด เช่น 1.… 2.… 3.… ให้แยกเป็นบรรทัดละข้อ">✨ จัดให้อ่านง่าย</button></div>`;
+const teamLeft = d => SUPA ? teamPeople().map(p => p.name).filter(n => n && !d.names.includes(n)) : []; /* คนในทีมที่ยังไม่อยู่ในรายชื่อผู้เข้าร่วม */
 const area = (label, path, value, rows = 3, ph = '', fmt = true, extra = '') => `<label class="f"><span>${label}</span><textarea data-f="${path}" rows="${rows}" placeholder="${ph}" ${extra}>${esc(value)}</textarea></label>${fmt ? fmtBar(path) : ''}`;
 const choose = (label, path, value, options) => `<label class="f"><span>${label}</span><select data-f="${path}">${options.map(([v,n]) => `<option value="${esc(v)}" ${String(v) === String(value) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
 /* ตัวเลือกน้อย ๆ ที่ใช้บ่อย: ปุ่มกดครั้งเดียว · ข้างใต้ยังเป็น select ตัวเดิม (ย่อไว้) เพื่อให้ค่าและคีย์บอร์ดทำงานทางเดียวกัน */
@@ -2370,11 +2422,11 @@ const FORMS = {
         + (byId('tasks', d.taskId) ? `<p><button class="link" data-act="open" data-type="task" data-id="${esc(d.taskId)}">เปิดงานที่ผูกไว้</button></p>` : ''), extra, '', 's-extra');
   },
   meeting(d) {
-    return sect('📅', 'ประชุมเรื่องอะไร เมื่อไร', '', field('หัวข้อประชุม', 'title', d.title, 'text', 'data-autofocus placeholder="เช่น ประชุมติดตามงบประมาณประจำเดือน"')
+    return sect('📅', 'ประชุมเรื่องอะไร เมื่อไร', '', (ed.note ? `<p class="sm-note mt-ok" role="status">${esc(ed.note)}</p>` : '') + field('หัวข้อประชุม', 'title', d.title, 'text', 'data-autofocus placeholder="เช่น ประชุมติดตามงบประมาณประจำเดือน"')
       + `<div class="g3">${field('วันที่', 'date', d.date, 'date')}${field('เริ่ม', 'start', d.start, 'time')}${field('สิ้นสุด', 'end', d.end, 'time')}</div>` + quickDates('date', [[today(), 'วันนี้'], [addDays(today(), 1), 'พรุ่งนี้'], [addDays(today(), 7), 'อีก 7 วัน']])
       + `<div class="warnbox" id="clash" role="alert">${clashText(d)}</div>` + field('สถานที่หรือลิงก์ประชุม', 'place', d.place), 's-main')
     + sect('👥', 'ผู้เข้าร่วม', '', `<div>${d.names.map((n, i) => `<span class="tag">${esc(n)}<button data-act="del-item" data-list="names" data-i="${i}" aria-label="เอา ${esc(n)} ออก">✕</button></span>`).join('')}</div>
-        <div class="line"><input type="text" data-f="newName" data-enter="add-name" value="${esc(d.newName)}" list="people" placeholder="พิมพ์ชื่อ แล้วกด Enter" aria-label="เพิ่มผู้เข้าร่วม"><button data-act="add-name">เพิ่ม</button></div>`, 's-names')
+        <div class="line"><input type="text" data-f="newName" data-enter="add-name" value="${esc(d.newName)}" list="people" placeholder="พิมพ์ชื่อ แล้วกด Enter" aria-label="เพิ่มผู้เข้าร่วม"><button data-act="add-name">เพิ่ม</button></div>${(l => l.length > 1 ? `<p><button data-act="add-team">+ ทุกคนในทีม (${l.length} คน)</button></p>` : '')(teamLeft(d))}`, 's-names')
     + (x => ed.isNew && formLong() ? more('📌 ผลการประชุมและงานที่ต้องทำต่อ (กรอกหลังประชุมได้)', x, filled(d.decisions, d.actions.length)) : x)(''
     + sect('📌', 'ผลการประชุม', 'สรุปสั้น ๆ ว่าตกลงอะไรกัน ข้อความนี้จะขึ้นในรายงานส่งหัวหน้า', area('มติที่ประชุม', 'decisions', d.decisions, 3, 'เช่น อนุมัติงบ 100,000 บาท / ให้ส่งเอกสารภายในวันศุกร์'), 's-dec')
     + sect('✅', 'งานที่ต้องทำต่อ (Action Item)', 'ใครต้องทำอะไร ภายในวันไหน',
@@ -2386,7 +2438,7 @@ const FORMS = {
       <div>${byId('tasks', a.taskId) ? `<button data-act="open" data-type="task" data-id="${esc(a.taskId)}">เปิดงานที่สร้างแล้ว</button>` : actMade(a) ? '<span class="meta">✓ สร้างเป็นงานแล้ว</span>' : `<button data-act="to-task" data-i="${i}">สร้างเป็นงาน</button>`}
       <button class="danger" data-act="del-item" data-list="actions" data-i="${i}">ลบข้อนี้</button></div></div>`).join('')
       + `<div class="line"><input type="text" data-f="newAction" data-enter="add-action" value="${esc(d.newAction)}" placeholder="พิมพ์งาน แล้วกด Enter"><button data-act="add-action">เพิ่ม</button></div>`, 's-act'))
-    + more('➕ วาระและเนื้อหาที่คุย (ไม่ต้องกรอกก็ได้)', area('วาระ', 'agenda', d.agenda) + area('เนื้อหาที่คุย', 'notes', d.notes, 6), filled(d.agenda, d.notes), '', 's-extra');
+    + more('➕ วาระและเนื้อหาที่คุย (ไม่ต้องกรอกก็ได้)', area('วาระ', 'agenda', d.agenda, Math.min(14, Math.max(3, d.agenda.split('\n').length))) + (/^\s*#|\*\*/m.test(d.agenda) ? '<p class="hint">เครื่องหมาย # และ ** ใช้ทำหัวข้อและตัวหนา ไม่แสดงตอนเปิดดูหรือพิมพ์</p>' : '') + area('เนื้อหาที่คุย', 'notes', d.notes, 6), filled(d.agenda, d.notes), '', 's-extra');
   },
   training(d) {
     const link = d.link.trim(), safe = /^(https?:\/\/|mailto:)/i.test(link);
@@ -2460,6 +2512,7 @@ function onEdit(el) {
   const key = path[0];
   o[key] = el.type === 'checkbox' ? el.checked : key === 'priority' ? Number(el.value) : el.value;
   ed.dirty = true;
+  if (key === 'mode' && ed.type === 'monitor') { drawEditor(); return dlg.querySelector('.pick [data-for=mode][aria-pressed=true]')?.focus(); } /* แต่ละแบบใช้ช่องไม่เหมือนกัน */
   if (key === 'assignee' && ed.d.guide) gdWho();
   if (key === 'whoName') { const h = dlg.querySelector(`[data-hint="${el.dataset.f.split('.')[1]}"]`); if (h) h.innerHTML = actHint(el.value); }
   if (el.type === 'date') {
@@ -2531,6 +2584,7 @@ function commit() {
     if (isDate(d.received) && d.doneAt < d.received) { toast('วันที่เสร็จต้องไม่ก่อนวันที่รับงาน'); return null; }
   }
   if (type === 'task' && d.cat && !watchFix(d)) return null;
+  if (type === 'monitor' && !mnFix(d)) return null;
   flush(type, d);
   const old = byId(coll, d.id);
   if (type === 'task') {
@@ -2583,9 +2637,10 @@ function reload(rec) { const type = ed.type; ed = null; openEditor(type, rec.id)
 function remove(coll, id, btn, onDone) {
   const i = db[coll].findIndex(x => x.id === id);
   if (i < 0) return;
-  const [gone] = db[coll].splice(i, 1), what = quoted(coll, gone);
+  const [gone] = db[coll].splice(i, 1), what = quoted(coll, gone), kids = coll === 'monitors' ? db.moninc.filter(x => x.mon === id) : [];
+  if (kids.length) db.moninc = db.moninc.filter(x => x.mon !== id); /* ลบระบบ = ลบประวัติเหตุขัดข้องด้วย */
   save(); render();
-  const undo = () => { if (!byId(coll, gone.id)) db[coll].splice(i, 0, gone); save(); render(); done(`กู้คืน${what} แล้ว`); };
+  const undo = () => { if (!byId(coll, gone.id)) { db[coll].splice(i, 0, gone); db.moninc.push(...kids.filter(x => !byId('moninc', x.id))); } save(); render(); done(`กู้คืน${what} แล้ว`); };
   const b = btn && pendingBatch();
   if (!b) { onDone?.(); return done(`ลบ${what} แล้ว`, 'เลิกทำ', undo); }
   spin(btn, b, 'กำลังลบ…').then(failed => {
@@ -2598,10 +2653,11 @@ function showAlerts() {
   ed = null;
   dlg.dataset.view = 'alerts';
   const all = alerts();
-  const row = a => a.type === 'folio' ? folioAlertRow(a) : ['cert', 'certres', 'tnote', 'treply', 'given'].includes(a.type) ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
+  const row = a => a.type === 'mon' || a.type === 'monr' ? mnAlertRow(a) : a.type === 'folio' ? folioAlertRow(a) : ['cert', 'certres', 'tnote', 'treply', 'given'].includes(a.type) ? teamAlertRow(a) : ({task:taskRow, follow:followRow, meeting:meetRow, action:actionRow, training:trainRow})[a.type](a.rec);
   /* เรื่องจากคนในทีมอยู่บนสุด ใหม่สุดก่อน แล้วค่อยงานตามกำหนด */
   const team = all.filter(a => ['given', 'tnote', 'treply', 'cert', 'certres'].includes(a.type)), when = a => a.rec.at || a.rec.given?.at || a.date;
-  const groups = (team.length ? `<h2 class="al-team">จากคนในทีม (${team.length})</h2>${list(team.sort((a, b) => when(b).localeCompare(when(a))).map(row))}` : '') + Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k && !team.includes(a)); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
+  const mon = all.filter(a => a.type === 'mon' || a.type === 'monr');
+  const groups = (mon.length ? `<h2 class="${mon.some(a => a.type === 'mon') ? 'al-late' : 'al-now'}">ระบบและเว็บไซต์ (${mon.length})</h2>${list(mon.map(row))}` : '') + (team.length ? `<h2 class="al-team">จากคนในทีม (${team.length})</h2>${list(team.sort((a, b) => when(b).localeCompare(when(a))).map(row))}` : '') + Object.entries(LEVELS).map(([k,n]) => { const g = all.filter(a => a.lv === k && !team.includes(a) && !mon.includes(a)); return g.length ? `<h2 class="al-${k}">${n} (${g.length})</h2>${list(g.map(row))}` : ''; }).join('');
   dlg.innerHTML = `<div class="dh"><h2>🔔 การแจ้งเตือน</h2><button data-act="close" aria-label="ปิด">✕</button></div>
   <div class="db">${groups || empty('ไม่มีเรื่องใกล้ครบกำหนด')}</div>
   <div class="df"><span class="meta">เตือนล่วงหน้า ${db.settings.remindDays} วัน</span><span class="sp"></span><button data-act="settings">ตั้งค่าการเตือน</button></div>`;
@@ -2639,7 +2695,7 @@ function showPerson(id) {
 /* เจ้าของหน้า = แก้ไขได้ คนอื่น = ดูอย่างเดียว · แต่ละรายการเป็นเอกสารของตัวเอง (tasks/<id> ฯลฯ)
    เบอร์โทร/อีเมล/LINE ของผู้ติดต่ออยู่ใน private/<id> ซึ่งฐานข้อมูลไม่ให้ใครนอกจากเจ้าของอ่าน */
 const SH = {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, timer:0, busy:0, stale:false, pendingRender:false,
-  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
+  queue:Promise.resolve(), lastBatch:null, notes:{}, uid:'', me:'', last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, monitors:{}, moninc:{}, contacts:{}, holidays:{}, private:{}, settings:''}};
 const SH_COLLS = ['tasks','meetings','follows','trainings','contacts','holidays'], SH_PRIV = ['phone','email','line'], SH_LOCAL = ['be','theme','showTh','showIntl'];
 let shC = 0;
 const nextC = () => (shC = Math.max(shC + 1, Date.now())); /* ลำดับการสร้าง ใช้เรียงรายการให้คงที่ */
@@ -2696,13 +2752,13 @@ function shRefresh(keys) {
   let changed = shApply(keys);
   if (shMaybeReady()) changed = true;
   if (changed) shRender();
-  if (SUPA) liveNews();
+  if (SUPA) { liveNews(); if (keys.includes('moninc')) mnNews(); if (keys.includes('monitors')) mnPull(); }
 }
 function shMaybeReady() {
   if (SH.state === 'ready') return false;
   if (![...shColls(), ...(RO || teamUser() ? [] : ['private']), 'settings'].every(k => SH.got[k])) return false; /* ต้องได้คำตอบจริง ไม่ใช่แคช */
   clearTimeout(SH.timer);
-  SH.state = 'ready'; ready = true;
+  SH.state = 'ready'; ready = true; if (SUPA) setTimeout(mnPull, 0);
   return true;
 }
 function shRender() {
@@ -3076,7 +3132,7 @@ function spWhy(e) {
   if (/no team/i.test(m)) return 'บัญชีนี้ยังไม่มีทีม: ให้ผู้ดูแลเลือก “หัวหน้า” ให้ในเมนูผู้ใช้ (และหัวหน้าต้องมีบทบาท “หัวหน้างาน”)';
   if (/assignee not in team/i.test(m)) return 'ผู้ปฏิบัติไม่ได้อยู่ในทีมนี้';
   if (e?.status === 401) return 'หมดเวลาเข้าสู่ระบบ ให้ล็อกอินใหม่';
-  if (/items_data_check|pg_column_size/i.test(m)) return 'ข้อมูลในรายการนี้ยาวเกินที่ระบบเก็บได้ ให้ย่อข้อความลง';
+  if (/(items|monitors|monitor_inc)_data_check|pg_column_size/i.test(m)) return 'ข้อมูลในรายการนี้ยาวเกินที่ระบบเก็บได้ ให้ย่อข้อความลง';
   if (/items_coll_check/i.test(m)) return 'ฐานข้อมูลยังไม่ได้เปิดใช้แฟ้มผลงาน: ให้ผู้ดูแลรัน upgrade-folio.sql ใน Supabase SQL Editor หนึ่งครั้ง';
   if (c === 'PGRST204' || c === '42703' || /column .*(owner|team)/i.test(m) || /check constraint/i.test(m)) return 'ฐานข้อมูลยังไม่ได้อัปเกรด: ให้ผู้ดูแลรัน upgrade-team.sql (และ upgrade-training.sql) ใน Supabase SQL Editor';
   if (c === '42501' || /row-level security|permission denied/i.test(m) || e?.status === 403) return 'ไม่มีสิทธิ์บันทึกรายการนี้ (แก้ได้เฉพาะงานที่ได้รับมอบหมายและรายการที่ตัวเองสร้าง)';
@@ -3099,8 +3155,14 @@ function spShim() {
     SP.rows = uid ? [...SP.rows.filter(r => r.uid !== uid), ...rows] : rows;
     return groupNotes(rows);
   };
+  /* ระบบที่ต้องเฝ้าอยู่ในตารางของตัวเอง (upgrade-monitor.sql) · ยังไม่ได้รัน หรืออ่านไม่ได้ตอนเปิดหน้า ต้องไม่ทำให้ส่วนอื่นของแอปใช้ไม่ได้ */
+  const TAB = {monitors:'monitors', moninc:'monitor_inc'}, tabRows = async k => {
+    if (MN.missing) return [];
+    try { const r = await spAll(`/rest/v1/${TAB[k]}?select=id,data`); (MN.got ||= {})[k] = true; MN.err = false; return r; }
+    catch (e) { if (MN.got?.[k]) throw e; if (e?.status === 404) MN.missing = true; else MN.err = true; return []; }
+  };
   const fetchers = {
-    coll: async k => k === 'private' ? snap(await spFetch('/rest/v1/contact_private?select=id,data'))
+    coll: async k => TAB[k] ? snap(await tabRows(k)) : k === 'private' ? snap(await spFetch('/rest/v1/contact_private?select=id,data'))
       : k === 'requests' ? snap(await loadRequests())
       : snap(await spAll('/rest/v1/items?select=id,data&coll=eq.' + spQ(k))),
     doc: async path => {
@@ -3111,18 +3173,20 @@ function spShim() {
   };
   const add = (kind, path, next, err) => {
     const l = {kind, path, next, err, run(first) {
-      fetchers[kind](path).then(next).catch(e => { if (first) err?.(e); });
+      return fetchers[kind](path).then(next).catch(e => { if (first) err?.(e); });
     }};
     listeners.push(l); l.run(true);
     return () => listeners.splice(listeners.indexOf(l), 1);
   };
   const writeItem = async (path, data) => {
     const [k, id] = path.split('/');
+    if (TAB[k]) return spFetch(`/rest/v1/${TAB[k]}?on_conflict=id`, {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:[{id, data}]});
     if (k === 'private') return spFetch('/rest/v1/contact_private?on_conflict=id', {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:[{id, data}]});
     return spFetch('/rest/v1/items?on_conflict=coll,id', {method:'POST', headers:{Prefer:'resolution=merge-duplicates,return=minimal'}, body:[{coll:k, id, data}]});
   };
   const delItem = async path => {
     const [k, id] = path.split('/');
+    if (TAB[k]) return spFetch(`/rest/v1/${TAB[k]}?id=eq.${spQ(id)}`, {method:'DELETE'});
     if (k === 'private') return spFetch('/rest/v1/contact_private?id=eq.' + spQ(id), {method:'DELETE'});
     return spFetch('/rest/v1/items?coll=eq.' + spQ(k) + '&id=eq.' + spQ(id), {method:'DELETE'});
   };
@@ -3145,13 +3209,13 @@ function spShim() {
       delete: async () => path.startsWith('requests/') ? setNotes(path.split('/')[1], {name:'', notes:[]}) : delItem(path)
     })
   };
-  dbx.refresh = () => listeners.slice().forEach(l => l.run(false));
+  dbx.refresh = () => Promise.all(listeners.slice().map(l => l.run(false)));
   /* อ่านของจริงของบางรายการ [[ตาราง, รหัส], …] → Map('ตาราง/รหัส' → ข้อมูล) */
   dbx.peek = async list => {
     const out = new Map(), by = {}; list.forEach(([k, id]) => (by[k] ||= []).push(id));
     for (const k of Object.keys(by)) for (let i = 0; i < by[k].length; i += 60) {
       const ids = by[k].slice(i, i + 60), q = ids.length === 1 ? 'eq.' + ids[0] : `in.(${ids.map(x => '"' + x.replace(/["\\]/g, '\\$&') + '"').join(',')})`;
-      (await spFetch('/rest/v1/items?select=id,data&coll=eq.' + spQ(k) + '&id=' + spQ(q))).forEach(r => out.set(k + '/' + r.id, r.data));
+      (await spFetch(`/rest/v1/${TAB[k] || 'items'}?select=id,data${TAB[k] ? '' : '&coll=eq.' + spQ(k)}&id=${spQ(q)}`)).forEach(r => out.set(k + '/' + r.id, r.data));
     }
     return out;
   };
@@ -3182,7 +3246,8 @@ async function spLoadProfiles() {
 function spResetData() {
   clearTimeout(SH.timer); clearInterval(SP.poll);
   Object.assign(SH, {state:'loading', scope:'', got:{}, raw:{}, priv:{}, rawSettings:{}, created:{}, local:{}, dbx:null, busy:0, stale:false, pendingRender:false, lastBatch:null, from:{}, notes:{}, uid:'', me:'',
-    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
+    queue:Promise.resolve(), last:{tasks:{}, meetings:{}, follows:{}, trainings:{}, certs:{}, tnotes:{}, monitors:{}, moninc:{}, contacts:{}, holidays:{}, private:{}, settings:''}});
+  Object.assign(MN, {live:new Map(), at:0, sig:'', missing:false, err:false, news:null, got:{}});
   db = normalize({}); RO = true; ready = false; SP.rows = []; SP.profiles = []; SP.roster = [];
 }
 function spLogout(msg) {
@@ -3203,7 +3268,7 @@ async function spStartApp() {
   const user = {canEdit: async () => SP.role === 'admin' || TEAM_ROLES.includes(SP.role), id: async () => SP.session.user.id, me: async () => ({name:SP.role === 'viewer' ? 'ผู้เยี่ยมชม' : SP.name || 'ผู้เยี่ยมชม'})};
   await shStart(dbx, user);
   if (SP.role === 'admin') spLoadProfiles();
-  SP.poll = setInterval(() => { if (document.visibilityState === 'visible') { dbx.refresh(); spLoadProfiles(); spLoadRoster(); } }, 30000);
+  SP.poll = setInterval(() => { if (document.visibilityState === 'visible') { dbx.refresh(); mnPull(); spLoadProfiles(); spLoadRoster(); } }, 30000);
   SP.dbx = dbx;
 }
 async function spSignIn(email, password, remember, asGuest) {
@@ -3389,7 +3454,7 @@ const teamUser = () => SUPA && TEAM_ROLES.includes(SP.role);
 const isSup = () => SUPA && SP.role === 'supervisor';
 const myId = () => SP.session?.user?.id || SH.uid || '';
 const uuidv = v => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v || '')) ? String(v).toLowerCase() : '';
-const shColls = () => SUPA ? [...SH_COLLS, 'certs', 'tnotes', 'folios', 'evals'] : SH_COLLS;
+const shColls = () => SUPA ? [...SH_COLLS, 'certs', 'tnotes', 'folios', 'evals', ...(teamUser() || SP.role === 'admin' ? ['monitors', 'moninc'] : [])] : SH_COLLS; /* ระบบที่เฝ้าอยู่: ผู้เยี่ยมชมไม่โหลดและไม่เห็น */
 
 /* ข้อมูลของทีมต้องไม่ทำให้ข้อมูลเดิมเปลี่ยน: เก็บ team / ผู้รับผิดชอบ (assignee) / ผู้สร้าง (by) เฉพาะเมื่อมีค่า */
 NORM.certs = c => ({id:str(c.id)||uid(), from:dstr(c.from), to:dstr(c.to), status:pick(c.status, ['pending', 'ok', 'no'], 'pending'),
@@ -3443,12 +3508,13 @@ const dutyOf = id => accOf(id)?.duty || '';
 function canEditItem(coll, rec) {
   if (!teamUser()) return true;
   if (coll === 'holidays') return false;
+  if (coll === 'monitors' || coll === 'moninc') return true; /* ระบบที่ต้องเฝ้า: ทั้งทีมตรวจและบันทึกแทนกันได้ */
   if (SP.role === 'supervisor' && !PERSONAL.includes(coll)) return true; /* ประชุม/ผู้ติดต่อของทีม หัวหน้าแก้ได้ · งาน ประสานงาน อบรมของลูกทีม หัวหน้าแก้ไม่ได้ ฝากโน้ตแทน */
   const owner = coll === 'tasks' ? rec?.assignee : rec?.by;
   return !owner || owner === myId();
 }
 /* ลูกทีมลบงานไม่ได้ (ลบได้เฉพาะประชุม/อบรม/อื่น ๆ ที่ตัวเองสร้าง) */
-const canDeleteItem = (coll, rec) => canEditItem(coll, rec) && !(SP.role === 'member' && teamUser() && coll === 'tasks');
+const canDeleteItem = (coll, rec) => canEditItem(coll, rec) && !(SP.role === 'member' && teamUser() && (coll === 'tasks' || (coll === 'monitors' && !!rec?.by && rec.by !== myId())));
 
 const dlgLocked = () => locked() || (!!ed && !ed.isNew && !canEditItem(COLL[ed.type], ed.d));
 
@@ -3470,7 +3536,7 @@ function teamStamp() {
   const me = myId();
   for (const k of shColls()) if (k !== 'holidays') for (const it of db[k]) {
     if (k === 'tasks') { if (!it.assignee) it.assignee = me; }
-    else if (!it.by) it.by = me;
+    else if (!it.by && !it.auto) it.by = me;
   }
 }
 /* ลูกทีม/หัวหน้าเขียนการตั้งค่าลงฐานข้อมูลกลางไม่ได้ จึงเก็บไว้ในเครื่องนี้ แยกตามบัญชี */
@@ -3500,7 +3566,7 @@ const assigneePill = t => t.assignee && accName(t.assignee) && (teamUser() || SH
 const ROLE_DUTY = {
   admin:'จัดการได้ทุกอย่าง: ข้อมูลกลาง วันหยุด ผู้ใช้ สิทธิ์ การแจ้งเตือน LINE ดูทุกทีม และรับรองรายงานของหัวหน้างาน',
   supervisor:'ดูข้อมูลทั้งทีม · มอบหมายงานให้ลูกทีมได้ (มอบแล้วแก้เองไม่ได้ ฝากโน้ตบอกลูกทีมแทน) · กดรับรองรายงานของลูกทีมในระบบ · ไม่เห็นข้อมูลกลางของผู้ดูแลและทีมอื่น',
-  member:'เห็นเฉพาะงาน ประสานงาน อบรม และรายงานของตัวเอง (ประชุมและผู้ติดต่อของทีมเห็นร่วมกัน) · แก้ไขได้เฉพาะรายการของตัวเอง · ส่งรายงานให้หัวหน้ารับรองได้',
+  member:'เห็นเฉพาะงาน ประสานงาน อบรม และรายงานของตัวเอง (ประชุม ผู้ติดต่อ และระบบที่เฝ้าอยู่ของทีมเห็นร่วมกัน) · แก้ไขได้เฉพาะรายการของตัวเอง · ส่งรายงานให้หัวหน้ารับรองได้',
   guest:'ดูข้อมูลกลางอย่างเดียว และฝากโน้ตขอแก้ไขได้', viewer:'ดูข้อมูลกลางอย่างเดียว (บัญชีกลาง) ฝากโน้ตไม่ได้', pending:'รอผู้ดูแลอนุมัติ ยังเข้าใช้งานไม่ได้'
 };
 function teamBanner() {
@@ -3705,7 +3771,7 @@ const repLabel = () => { const w = repSel(); return w === '__all' || w === '__sp
 function repData(w) {
   w = w === undefined ? repSel() : w;
   if (!repMode() || w === '__all' || w === '__split') return {tasks:db.tasks.filter(t => !t.cat), watch:db.tasks.filter(t => t.cat), follows:db.follows, meetings:db.meetings, trainings:db.trainings};
-  return {tasks:db.tasks.filter(t => t.assignee === w && !t.cat), watch:db.tasks.filter(t => t.assignee === w && t.cat), follows:db.follows.filter(f => f.by === w), meetings:db.meetings.filter(m => m.by === w), trainings:db.trainings.filter(x => x.by === w)};
+  return {tasks:db.tasks.filter(t => t.assignee === w && !t.cat), watch:db.tasks.filter(t => t.assignee === w && t.cat), follows:db.follows.filter(f => f.by === w), meetings:db.meetings.filter(m => m.by === w), trainings:db.trainings.filter(x => x.by === w), who:w};
 }
 /* ปฏิทิน/ไทม์ไลน์ของหัวหน้า: เลือกดูทั้งทีมหรือเฉพาะลูกทีมแต่ละคน (ใช้ตัวเลือกคนเดียวกันทั้งสองหน้า) */
 const calSel = () => repMode() && teamPeople().some(p => p.id === calWho) ? calWho : '';
@@ -3728,7 +3794,7 @@ function repPicker() {
    ก่อนเขียนทุกครั้ง อ่านของจริงในฐานข้อมูล แล้วเทียบสามทาง
      base = ข้อมูลตอนที่เริ่มแก้ · mine = ที่จะบันทึก · theirs = ที่อยู่ในฐานข้อมูลตอนนี้
    แก้คนละช่อง = รวมให้เอง แล้วบอกว่าอีกคนแก้อะไร · แก้ช่องเดียวกัน = ถามก่อน ยังไม่เขียนอะไร */
-const MERGE_COLLS = ['tasks', 'follows', 'meetings', 'trainings', 'contacts', 'holidays', 'folios', 'certs'];
+const MERGE_COLLS = ['tasks', 'follows', 'meetings', 'trainings', 'contacts', 'holidays', 'folios', 'certs', 'monitors', 'moninc'];
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const isRows = v => Array.isArray(v) && v.every(x => isObj(x) && x.id);
 /* เทียบเนื้อหาโดยไม่สนรหัสแถวย่อย: ข้อมูลเก่าบางรายการไม่มีรหัส ระบบสุ่มให้ใหม่ทุกครั้งที่อ่าน */
@@ -3747,6 +3813,7 @@ const flip = m => new Map([...m].map(([x, y]) => [y, x]));
 function merge3(b, m, t, path, clash) {
   if (same(m, t) || same(t, b)) return m;
   if (same(m, b)) return t;
+  if (path[0] === 'days' && path.length === 2) return mnDayMerge(b, m, t);
   if (isObj(m) && isObj(t)) {
     const B = isObj(b) ? b : {}, out = {};
     for (const k of new Set([...Object.keys(t), ...Object.keys(m)])) { if (k === 'id' && t.id) { out.id = t.id; continue; } const v = merge3(B[k], m[k], t[k], [...path, k], clash); if (v !== undefined) out[k] = v; }
@@ -3793,8 +3860,8 @@ const MG_NAME = {title:'ชื่อเรื่อง', topic:'เรื่อ�
   org:'หน่วยงานที่สั่งการ', ref:'เลขที่หนังสือ', end:'กำหนดแล้วเสร็จ', verNow:'รุ่นที่ใช้อยู่', verNew:'รุ่นใหม่ที่พบ', every:'รอบติดตาม', guide:'คู่มือ',
   contactId:'ผู้ติดต่อ', dept:'หน่วยงาน', channel:'ช่องทาง', taskId:'งานที่เกี่ยวข้อง', nextDate:'วันติดตาม', since:'วันที่เริ่ม',
   date:'วันที่', start:'เวลาเริ่ม', place:'สถานที่', attendees:'ผู้เข้าร่วม', agenda:'วาระ', notes:'เนื้อหาที่คุย', decisions:'มติที่ประชุม', actions:'งานที่ต้องทำต่อ',
-  kind:'ประเภท', organizer:'หน่วยงานที่จัด', endDate:'วันสุดท้าย', regDeadline:'วันปิดรับสมัคร', hours:'ชั่วโมง', points:'คะแนน', cost:'ค่าลงทะเบียน', cert:'ใบรับรอง', link:'ลิงก์', role:'ตำแหน่ง', from:'วันที่เริ่ม', to:'วันที่สิ้นสุด', type:'ประเภท', note:'หมายเหตุ', approver:'ผู้รับรอง', approverPos:'ตำแหน่งผู้รับรอง', comment:'ความเห็น'};
-const MG_NAME_BY = {meetings:{end:'เวลาเลิก'}, trainings:{end:'เวลาเลิก', notes:'บันทึก', date:'วันที่เริ่ม'}};
+  kind:'ประเภท', organizer:'หน่วยงานที่จัด', endDate:'วันสุดท้าย', regDeadline:'วันปิดรับสมัคร', hours:'ชั่วโมง', points:'คะแนน', cost:'ค่าลงทะเบียน', cert:'ใบรับรอง', link:'ลิงก์', role:'ตำแหน่ง', from:'วันที่เริ่ม', to:'วันที่สิ้นสุด', type:'ประเภท', note:'หมายเหตุ', approver:'ผู้รับรอง', approverPos:'ตำแหน่งผู้รับรอง', comment:'ความเห็น', mode:'เฝ้าแบบไหน', url:'ที่อยู่เว็บ', who:'ผู้รับผิดชอบ', goal:'เป้าหมาย Uptime', off:'หยุดเฝ้า', chk:'ผลตรวจ', why:'สาเหตุ', fix:'การแก้ไข', s:'ประเภทเหตุ'};
+const MG_NAME_BY = {meetings:{end:'เวลาเลิก'}, trainings:{end:'เวลาเลิก', notes:'บันทึก', date:'วันที่เริ่ม'}, monitors:{due:'วันตรวจครั้งถัดไป', every:'รอบตรวจ', start:'วันที่เริ่มนับ'}, moninc:{from:'เวลาที่เริ่ม', to:'เวลาที่กลับมา'}};
 const MG_ROW = {text:'ข้อความ', who:'ใครรับผิดชอบ', due:'กำหนด', done:'ทำแล้ว'};
 /* ช่องภายในที่ผู้ใช้ไม่เห็น: ไม่ต้องถาม */
 const MG_SYS = new Set(['_c', 'team', 'by', 'sample', 'spawned', 'repeatDay', 'closedAt', 'meetingId', 'at', 'rk', 'ready', 'given', 'ack', 'ev', 'g', 'r', 'time', 'taskId_']);
@@ -3811,6 +3878,10 @@ function mgVal(k, f, v) {
   if (f === 'status') return ({follows:FSTATUS, trainings:TSTATUS, certs:{pending:'รอรับรอง', ok:'รับรองแล้ว', no:'ไม่รับรอง'}}[k] || STATUS)[v] || String(v);
   if (f === 'priority') return PRIO[v] || String(v);
   if (f === 'repeat') return REPEAT[v] || 'ไม่ทำซ้ำ';
+  if (k === 'monitors' && f === 'mode') return MN_MODE[v] || String(v);
+  if (k === 'moninc' && f === 's') return MN_INC[v] || String(v);
+  if (k === 'monitors' && f === 'every') return MN_EVERY[v] || String(v);
+  if (k === 'monitors' && f === 'who') return String(v);
   if (f === 'every') return W_EVERY[v] || String(v);
   if (['assigner', 'owner', 'contactId', 'who'].includes(f)) return pname(v) || '(ไม่พบชื่อ)';
   if (f === 'assignee') return accName(v) || '(ไม่พบชื่อ)';
@@ -3856,7 +3927,7 @@ async function shReconcile(o, raw) {
   }
   const theirs = shPub(k, o.id, raw), mine = shPub(k, o.id, o.data); let pub = o.data, note = '', merged = false, asked = false;
   if (!same(theirs, base)) {
-    const all = [], out = merge3(base, clone(mine), clone(theirs), [], all), clash = all.filter(c => !MG_SYS.has(c.path.at(-1)));
+    const all = [], out = merge3(base, clone(mine), clone(theirs), [], all), clash = all.filter(c => !MG_SYS.has(c.path.at(-1)) && !(k === 'monitors' && c.path[0] === 'due')); /* วันตรวจครั้งถัดไประบบคิดให้เอง ไม่ต้องถาม */
     const got = Object.keys(theirs).filter(f => !same(theirs[f], base[f]) && !clash.some(c => c.path[0] === f)).map(f => mgLabel(k, f)).filter(Boolean);
     if (clash.length) {
       clash.forEach(c => { if (typeof c.mine === 'string' && typeof c.theirs === 'string' && MG_LONG.has(c.path.at(-1)) && c.mine.trim() && c.theirs.trim()) c.both = joinText(c.base, c.mine, c.theirs); });
@@ -4064,7 +4135,7 @@ function showFollows(taskId) {
 Object.assign(certActs, {'show-follows': el => showFollows(el.dataset.id)});
 /* ---------- ดูรายละเอียดแบบรายงาน: สะอาดตา พิมพ์/คัดลอกได้ (งาน ประสานงาน ประชุม อบรม) · แก้ได้อย่างเดียวคือติ๊กขั้นตอนย่อย ---------- */
 const DT_LOGS = 5;
-const dtBtn = (type, r) => `<button class="dtbtn" data-act="detail" data-type="${type}" data-id="${esc(r.id)}" aria-label="ดูรายละเอียด: ${esc(r.title || r.topic)}">📄 ดูรายละเอียด</button>`;
+const dtBtn = (type, r) => `<button class="dtbtn" data-act="detail" data-type="${type}" data-id="${esc(r.id)}" aria-label="ดูรายละเอียด: ${esc(r.title || r.topic || r.name)}">📄 ดูรายละเอียด</button>`;
 const dtFacts = rows => { const r = rows.filter(x => x[1]); return r.length ? `<dl class="dt-facts">${r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
 const dtSec = (title, body, n) => body ? `<section class="dt-sec"><h4>${title}${n ? ` <span class="meta">${n}</span>` : ''}</h4>${body}</section>` : '';
 const dtPill = (st, text) => `<span class="dt-st st-${st}">${esc(text)}</span>`;
@@ -4188,6 +4259,7 @@ function dtText() {
   const type = dlg.dataset.type, r = byId(COLL[type], dlg.dataset.rid); if (!r) return '';
   const lg = (log, pre = '') => log.filter(l => l.text || l.ev.length).map(l => `${pre}- ${fmt(l.date)} ${l.time} ${l.text.replace(/\s*\n\s*/g, ' ')}${l.ev.length ? ` [หลักฐาน: ${l.ev.map(e => e.name || e.url).join(', ')}]` : ''}`);
   const line = (k, v) => v ? [`${k}: ${v}`] : [], sec = (k, a) => a.length ? ['', k, ...a] : [];
+  if (type === 'monitor') return mnText(r);
   if (type === 'meeting') return meetingText(r, r.attendees.map(pname).filter(Boolean), a => pname(a.who));
   if (type === 'training') return [r.title, ...line('สถานะ', TSTATUS[r.status]), ...trainFacts(r).flatMap(([k, v]) => line(k, v)), ...line('ลิงก์', r.link.trim()), ...sec('ผลที่ได้', r.result.trim() ? [r.result.trim()] : []), ...sec('บันทึก', r.notes.trim() ? [r.notes.trim()] : [])].join('\n');
   const fol = f => [`- ${f.topic} (${FSTATUS[f.status]})${followWho(f) ? ' กับ ' + followWho(f) : ''}`, ...lg(f.log, '  ')];
@@ -4230,11 +4302,12 @@ function kanbanView(all) {
   });
   return `<div class="kanban" style="--kc:${cols.map(c => c.slim ? 'minmax(7.5rem,.5fr)' : 'minmax(13rem,1fr)').join(' ')}">${cols.map(c => c.html).join('')}</div>`;
 }
-/* วาดใหม่แล้วตำแหน่งที่เลื่อนไว้ในกระดานต้องอยู่ที่เดิม */
+/* วาดใหม่แล้วตำแหน่งที่เลื่อนไว้ในกระดาน และวาระที่กางอ่านอยู่ ต้องอยู่ที่เดิม */
 function kbKeep(draw) {
-  const b = $('.kanban'), x = b?.scrollLeft || 0, y = {};
+  const b = $('.kanban'), x = b?.scrollLeft || 0, y = {}, pv = $('.mt-ag[open] .mt-pv')?.scrollTop;
   if (b) b.querySelectorAll('.kcol-b').forEach(c => { y[c.dataset.k] = c.scrollTop; });
   draw();
+  const ag = pv != null && $('.mt-ag'); if (ag) { ag.open = true; ag.lastElementChild.scrollTop = pv; }
   const a = b && $('.kanban'); if (!a) return;
   a.scrollLeft = x; a.querySelectorAll('.kcol-b').forEach(c => { c.scrollTop = y[c.dataset.k] || 0; });
 }
@@ -4660,13 +4733,13 @@ function watchRow(t) {
 const wList = cat => db.tasks.filter(t => t.cat === cat && isOpen(t) !== watchOld).sort((a, b) => watchOld ? endedAt(b).localeCompare(endedAt(a)) : (a.due || '9999').localeCompare(b.due || '9999'));
 function viewWatch() {
   const open = c => db.tasks.filter(t => t.cat === c && isOpen(t)), s = watchTab === 'soft', l = wList(watchTab), news = open('soft').filter(t => t.verNew).length;
-  const can = !locked() && (!teamUser() || SP.role !== 'guest');
-  return `<div class="head"><h1>งานติดตาม</h1>${can ? `<button class="primary" data-act="w-new" data-cat="${watchTab}">+ ${s ? 'ซอฟต์แวร์ที่ต้องตรวจ' : 'งานตามนโยบาย'}</button>` : ''}</div>
-  <div class="fo-tabs w-tabs" role="tablist">${[['policy', 'นโยบายกระทรวง / รัฐบาล'], ['soft', 'อัปเดตซอฟต์แวร์']].map(([k, n]) => `<button role="tab" aria-selected="${watchTab === k}" class="${watchTab === k ? 'on' : ''}" data-act="w-tab" data-k="${k}">${W_ICON[k]} ${n} (${open(k).length})</button>`).join('')}</div>
-  <p class="meta">${s ? `ตรวจตามรอบที่ตั้งไว้ บันทึกแล้วระบบนัดครั้งถัดไปให้เอง${news ? ` · <b>มีรุ่นใหม่รออัปเดต ${news} รายการ</b>` : ''}` : 'งานที่ต้องทำหรือรายงานตามหนังสือสั่งการ ไม่ปนกับหน้างานทั่วไป'}</p>
+  const can = !locked() && (!teamUser() || SP.role !== 'guest'), mon = watchTab === 'mon' && mnOn();
+  return `<div class="head"><h1>งานติดตาม</h1>${!can || (mon && (MN.missing || MN.err)) ? '' : mon ? '<button class="primary" data-act="new" data-type="monitor">+ ระบบหรือเว็บไซต์</button>' : `<button class="primary" data-act="w-new" data-cat="${watchTab}">+ ${s ? 'ซอฟต์แวร์ที่ต้องตรวจ' : 'งานตามนโยบาย'}</button>`}</div>
+  <div class="fo-tabs w-tabs" role="tablist">${[['policy', 'นโยบายกระทรวง / รัฐบาล'], ['soft', 'อัปเดตซอฟต์แวร์']].map(([k, n]) => `<button role="tab" aria-selected="${watchTab === k}" class="${watchTab === k ? 'on' : ''}" data-act="w-tab" data-k="${k}">${W_ICON[k]} ${n} (${open(k).length})</button>`).join('')}${mnOn() ? `<button role="tab" aria-selected="${mon}" class="${mon ? 'on' : ''}" data-act="w-tab" data-k="mon">🖥️ ระบบ / เว็บไซต์ (${db.monitors.filter(m => !m.off).length})</button>` : ''}</div>
+  ${mon ? mnBoard() : `<p class="meta">${s ? `ตรวจตามรอบที่ตั้งไว้ บันทึกแล้วระบบนัดครั้งถัดไปให้เอง${news ? ` · <b>มีรุ่นใหม่รออัปเดต ${news} รายการ</b>` : ''}` : 'งานที่ต้องทำหรือรายงานตามหนังสือสั่งการ ไม่ปนกับหน้างานทั่วไป'}</p>
   ${!s && !watchOld ? smCard(can) : ''}
   ${list(l.map(watchRow), watchOld ? (s ? 'ไม่มีรายการที่หยุดติดตาม' : 'ยังไม่มีงานนโยบายที่จบแล้ว') : s ? 'ยังไม่มีซอฟต์แวร์ที่ต้องตรวจ เช่น HOSxP, Windows Server, โปรแกรมป้องกันไวรัส' : 'ยังไม่มีงานตามนโยบาย')}
-  <p class="bulk w-foot"><button data-act="w-old">${watchOld ? '‹ กลับไปรายการที่ยังติดตาม' : s ? 'ดูรายการที่หยุดติดตามแล้ว' : 'ดูงานที่จบแล้ว'}</button></p>`;
+  <p class="bulk w-foot"><button data-act="w-old">${watchOld ? '‹ กลับไปรายการที่ยังติดตาม' : s ? 'ดูรายการที่หยุดติดตามแล้ว' : 'ดูงานที่จบแล้ว'}</button></p>`}`;
 }
 /* ฟอร์มเพิ่ม/แก้ไข: ใช้ช่องร่วมกับฟอร์มงาน */
 function watchForm(d) {
@@ -4758,7 +4831,7 @@ function weekWatch(l, a, b, na, nb) {
   return out;
 }
 Object.assign(certActs, {
-  'w-tab': el => { watchTab = el.dataset.k; watchOld = false; render(); $(`.fo-tabs [data-k="${watchTab}"]`)?.focus(); },
+  'w-tab': el => { watchTab = el.dataset.k; watchOld = false; MN.old = false; render(); $(`.fo-tabs [data-k="${watchTab}"]`)?.focus(); },
   'w-old': () => { watchOld = !watchOld; render(); },
   'w-new': el => { const s = el.dataset.cat === 'soft'; openEditor('task', '', {cat:s ? 'soft' : 'policy', status:s ? 'doing' : 'todo', every:s ? '1m' : '', due:s ? wNext('1m') : '', ...(s ? {checklist:ckStd()} : null)}); },
   'w-check': el => showCheck(el.dataset.id),
@@ -5275,7 +5348,7 @@ function smCat(c, open) {
   const x = smS.by.get(c.id), hits = (smS.hit[c.id] || []).filter(h => ckCan(h.t)), own = smOwnTask(c.id), can = !locked() && (!teamUser() || SP.role !== 'guest');
   return `<details class="smc" data-id="${c.id}" ${open ? 'open' : ''}><summary><b>${c.id}</b><span>${esc(c.name)}</span><span class="sm-ok" ${x.ok ? '' : 'hidden'}>✓ เสร็จแล้ว</span><span class="pill">${smPts(c)}</span></summary>
   <div class="smc-b">${hits.length ? `<ul class="dt-check">${hits.map(h => ckRow(h.t, h.c, {live:true, on:smOn(h.t, h.c, smS), fix:smOn(h.t, h.c, smS) && !h.c.done, text:h.one && hits.length === 1 ? 'หมวดนี้เสร็จแล้ว' : h.c.text})).join('')}</ul>` : ''}${smParts(c).map(([h, s], i) => `<h5>${h}</h5>${i ? `<p>${smTxt(s)}</p>` : smList(s)}`).join('')}
-  ${own ? `<p><button data-act="sm-goto" data-id="${esc(own.id)}">เปิดงานของหมวดนี้</button></p>` : can ? `<p><button data-act="sm-task" data-id="${c.id}">+ ทำเป็นงานแยก</button></p>` : ''}</div></details>`;
+  ${own ? `<p><button data-act="sm-goto" data-id="${esc(own.id)}">เปิดงานของหมวดนี้</button></p>` : can ? `<p><button data-act="sm-task" data-id="${c.id}">+ ทำเป็นงานแยก</button></p>` : ''}${c.id === '1.5' && mnOn() ? `<p><button data-act="mn-smart">${db.monitors.length ? '📊 ดู Uptime 12 เดือนที่จดไว้' : '🖥️ เริ่มจดเวลาที่ระบบล่ม'}</button></p>` : ''}</div></details>`;
 }
 function smBody() {
   if (smQ) {
@@ -5358,31 +5431,65 @@ function smAdd() {
   const undo = made.every(t => canDeleteItem('tasks', t)); /* มอบให้ลูกทีมแล้ว หัวหน้าลบแทนไม่ได้ตามกฎสิทธิ์ */
   done(`เพิ่มแล้ว ${made.length} รายการ`, undo && 'เลิกทำ', () => { db.tasks = db.tasks.filter(t => !ids.has(t.id)); save(); render(); });
 }
-/* ---------- หน้าประชุม: หัวข้อที่เตรียมร่างวาระไว้ให้ ----------
-   กดเพิ่ม = เปิดฟอร์มประชุมปกติที่กรอกหัวข้อกับวาระไว้แล้ว เว้นวันที่ให้เลือกเอง · นัดและมีวาระแล้วการ์ดหายไปเอง */
-const MT_TITLE = 'การดำเนินงานด้านความมั่นคงปลอดภัยไซเบอร์เครือข่ายโรงพยาบาล', MT_HIDE = 'worknote.mthide';
+/* ---------- หน้าประชุม: หัวข้อที่เตรียมข้อมูลไว้ให้ครบ ----------
+   วาระเต็ม 5 ระเบียบวาระ เนื้อหาครบ 30 หมวดของเกณฑ์ด้าน 1 และงานที่ต้องทำต่อรายกลุ่ม · เติมเฉพาะช่องที่ยังว่าง
+   ไม่กรอกวัน เวลา สถานที่ ผู้เข้าร่วม และมติ เพราะเป็นข้อเท็จจริงของการประชุมที่แอปไม่รู้ (มติขึ้นในรายงานส่งหัวหน้าด้วย) */
+const MT_TITLE = 'การดำเนินงานด้านความมั่นคงปลอดภัยไซเบอร์เครือข่ายโรงพยาบาล', MT_HIDE = 'worknote.mthide2';
+const MT_OLD = 'สถานะปัจจุบันเทียบเกณฑ์ รพ.อัจฉริยะ ด้าน 1'; /* บรรทัดแรกของร่างสั้น 8 ข้อในรุ่น 26 ธ.ค. 09:32 */
 const mtIs = m => String(m.title || '').replace(/\s+/g, '').includes(MT_TITLE);
 const mtHidden = () => { try { return localStorage.getItem(MT_HIDE) === '1'; } catch (e) { return false; } };
 const mtSetHide = v => { try { v ? localStorage.setItem(MT_HIDE, '1') : localStorage.removeItem(MT_HIDE); } catch (e) {} };
-/* วาระตามกลุ่มของเกณฑ์ด้าน 1 · ถ้าทีมติ๊กงานด้าน 1 ไว้ บอกคะแนนและหมวดที่ยังเหลือ ณ วันที่กด */
-function mtLines() {
-  const t = smTabOf('d1'), S = smStat(), d = S.some ? null : S.doms.find(x => x.k === 'd1' && x.tasks.length);
-  const left = g => { const l = d ? g.c.map(c => S.by.get(c[0])).filter(c => !c.ok) : []; return !d ? '' : l.length ? ` (ยังเหลือ ${l.map(c => c.id).join(', ')})` : ' (ครบแล้ว)'; };
-  const name = g => { const s = g.h.replace(/\s*\([^()]*\)\s*$/, ''); return /\d\.\d/.test(s) ? s : `หมวดที่${s}: ${g.c.map(c => `${c[0]} ${c[1]}`).join(', ')}`; };
-  return [`สถานะปัจจุบันเทียบเกณฑ์ รพ.อัจฉริยะ ด้าน 1 ${d ? `ได้ ${d.got} จาก ${d.val} คะแนน (${d.n} จาก ${d.all} หมวด) ณ ${fmt(today())}` : `(คะแนนจำเป็น ${t.must} คะแนน)`}`, ...t.g.map(g => name(g) + left(g)), 'งานที่ต้องทำต่อ ผู้รับผิดชอบ และกำหนดเสร็จ'];
+const mtTxt = s => s.replace(/\[([^\]]+)\]\(https?:[^)\s]+\)/g, '$1');
+const mtHead = g => g.h.replace(/\s*\([^()]*\)\s*$/, ''), mtPts = g => g.c.reduce((n, c) => n + c[2], 0);
+const mtName = g => /\d\.\d/.test(mtHead(g)) ? mtHead(g) : `หมวดที่${mtHead(g)} ${g.c.map(c => c[0]).join(', ')}`;
+/* ถ้าทีมติ๊กงานด้าน 1 ไว้ ใช้บอกคะแนนและหมวดที่เสร็จแล้ว ณ วันที่กด */
+function mtNow() { const S = smStat(), d = S.some ? null : S.doms.find(x => x.k === 'd1' && x.tasks.length); return {d, ok:c => !!d && S.by.get(c[0]).ok}; }
+function mtAgenda() {
+  const t = smTabOf('d1'), {d, ok} = mtNow(), ask = smTabOf('src').b.flatMap(x => x.l || []).filter(x => /1\.17|Patch/.test(x)); /* จุดของด้าน 1 ที่เอกสารบอกว่าต้องเช็กกับคู่มือ */
+  const cat = c => [`**${c[0]} ${c[1]}** (${c[2]} คะแนน)${ok(c) ? ' เสร็จแล้ว' : ''}`, `- เกณฑ์: ${mtTxt(c[4])}`, c[5] && `- แนวทาง: ${mtTxt(c[5])}`, c[6] && `- หลักฐาน: ${mtTxt(c[6])}`].filter(Boolean).join('\n');
+  return [
+    '# ระเบียบวาระที่ 1 เรื่องที่ประธานแจ้งให้ที่ประชุมทราบ\n- (ประธานแจ้งในที่ประชุม)',
+    '# ระเบียบวาระที่ 2 เรื่องรับรองรายงานการประชุม\n- (ถ้าเป็นการประชุมครั้งแรก ไม่มีรายงานให้รับรอง)',
+    `# ระเบียบวาระที่ 3 เรื่องที่เสนอให้ที่ประชุมทราบ\n- เกณฑ์ รพ.อัจฉริยะ ปีงบ 2570 ${t.n} ${t.t}: ${t.p}\n- ที่มา: สไลด์สรุปเกณฑ์ ซึ่งอ้างคู่มือฉบับวันที่ 17 ธ.ค. 2569 ยังไม่ได้เทียบกับคู่มือฉบับเต็ม ส่วน “แนวทาง” ในวาระที่ 4 เป็นข้อเสนอ ไม่ใช่ข้อบังคับ\n- สถานะปัจจุบัน: ${d ? `ได้ ${d.got} จาก ${d.val} คะแนน (${d.n} จาก ${d.all} หมวด) ณ ${fmt(today())} ${SM_NOTE}` : 'ให้ผู้รับผิดชอบรายงานในที่ประชุม'}\n- **${t.warn.h}**\n${t.warn.l.map(x => `- ${mtTxt(x)}`).join('\n')}`,
+    `# ระเบียบวาระที่ 4 เรื่องที่เสนอให้ที่ประชุมพิจารณา\n- ขอให้ที่ประชุมกำหนดผู้รับผิดชอบและวันแล้วเสร็จของแต่ละกลุ่ม\n\n${t.g.map((g, i) => `## 4.${i + 1} ${mtName(g)} (${mtPts(g)} คะแนน)\n${g.c.map(cat).join('\n')}`).join('\n\n')}`,
+    `# ระเบียบวาระที่ 5 เรื่องอื่น ๆ\n${ask.map(x => `- ยืนยันกับคู่มือฉบับเต็ม: ${x}\n`).join('')}- กำหนดวันประชุมติดตามครั้งต่อไป`].join('\n\n');
 }
-const mtAgenda = () => mtLines().map((x, i) => `${i + 1}. ${x}`).join('\n');
+/* งานที่ต้องทำต่อ: กลุ่มละเรื่อง รอที่ประชุมกำหนดคนและวัน · กลุ่มที่เสร็จครบแล้วไม่ต้องมี */
+function mtActs() {
+  const {ok} = mtNow();
+  return smTabOf('d1').g.map(g => [g, g.c.filter(c => !ok(c))]).filter(x => x[1].length).map(([g, left]) => ({id:uid(), text:`${mtName(g)}${left.length < g.c.length ? ` (เหลือ ${left.map(c => c[0]).join(', ')})` : ''}: ทำให้ผ่านเกณฑ์และเก็บหลักฐาน`, who:'', whoName:'', due:'', taskId:''}));
+}
+/* ร่างสั้นที่แอปเคยใส่ให้และยังไม่มีใครแก้ = แทนที่ได้เลย */
+function mtAuto(s) {
+  const l = s.split('\n').map(x => x.trim()).filter(Boolean), g = smTabOf('d1').g, name = x => /\d\.\d/.test(mtHead(x)) ? mtHead(x) : `หมวดที่${mtHead(x)}: ${x.c.map(c => `${c[0]} ${c[1]}`).join(', ')}`;
+  const want = [MT_OLD, ...g.map(name), 'งานที่ต้องทำต่อ ผู้รับผิดชอบ และกำหนดเสร็จ'];
+  return l.length === want.length && want.every((w, i) => l[i].startsWith(`${i + 1}. ${w}`) && /^( \((ยังเหลือ [\d., ]+|ครบแล้ว|คะแนนจำเป็น \d+ คะแนน)\)| ได้ \d+ จาก \d+ คะแนน \(\d+ จาก \d+ หมวด\) ณ .{6,20})?$/.test(l[i].slice(`${i + 1}. ${w}`.length)));
+}
+const mtNeed = m => !m.agenda.trim() || m.agenda.includes(MT_OLD);
+/* ช่องที่คนต้องใส่เองและยังว่างอยู่ */
+const mtLeft = m => [!m.date && 'วันที่', !m.start && 'เวลา', !m.place.trim() && 'สถานที่', !(m.names || m.attendees).length && 'ผู้เข้าร่วม'].filter(Boolean).join(' ');
+/* เติมลงฟอร์มที่เปิดอยู่: ข้อความและงานที่คนกรอกเองไม่หาย */
+function mtPut(d) {
+  const old = d.agenda.trim(), mine = old && !mtAuto(old) ? old.replace(MT_OLD, 'สถานะปัจจุบันเทียบเกณฑ์ ด้าน 1') : '';
+  d.agenda = mtAgenda() + (mine ? `\n\n# วาระที่จดไว้เดิม\n${mine}` : '');
+  const own = d.actions.some(a => a.text.trim()), left = mtLeft(d);
+  if (!own) d.actions = mtActs();
+  /* บอกค้างไว้ในฟอร์ม: หน้าแรกของฟอร์มไม่เห็นวาระ ถ้าเป็นข้อความลอยที่หายไปจะดูเหมือนกดแล้วไม่มีอะไรเกิดขึ้น */
+  ed.note = `✓ ใส่วาระ 5 ระเบียบวาระ${own || !d.actions.length ? '' : ` และงานที่ต้องทำต่อ ${d.actions.length} ข้อ`} ให้แล้ว${mine ? ' (ข้อความเดิมอยู่ท้ายวาระ)' : ''}${left ? ` เหลือใส่ ${left} แล้ว` : ' '}กด “${ed.isNew ? 'เพิ่มประชุม' : 'บันทึก'}”`;
+  ed.dirty = true; drawEditor(); dlg.querySelector('[data-f=date]')?.focus();
+}
 function mtCard() {
   if (locked() || SP.role === 'member' || mtHidden()) return '';
-  const l = db.meetings.filter(mtIs), m = l.filter(x => canEditItem('meetings', x)).sort((a, b) => a.date.localeCompare(b.date))[0];
-  if (l.some(x => x.agenda.trim()) || (l.length && !m)) return '';
-  const head = `<section class="smk" aria-label="หัวข้อประชุมที่เตรียมไว้"><div><h2>🛡️ ${MT_TITLE}</h2>`, hide = '<button data-act="mt-hide">ซ่อน</button></div></section>', at = l.length ? [] : smWhere('meetings', mtIs);
+  const l = db.meetings.filter(mtIs), m = l.filter(x => mtNeed(x) && canEditItem('meetings', x)).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (l.length && !m) return '';
+  const head = `<section class="smk" aria-label="หัวข้อประชุมที่เตรียมไว้"><div><h2>🛡️ ${MT_TITLE}</h2>`, hide = '<button data-act="mt-hide">ซ่อน</button></div></section>', at = m ? [] : smWhere('meetings', mtIs);
   if (at.length) return `${head}</div>${at.map(v => `<p class="sm-note sm-at"><span>นัดไว้แล้วใน <b>${smPlace(v)}</b></span><button class="primary" data-act="sm-team" data-id="${v}">ไปดูที่นั่น</button></p>`).join('')}<div class="row-a">${hide}`;
-  const lines = mtLines(), alone = !m && SUPA && SP.role === 'admin' && !SH.scope;
-  return `${head}<p class="meta"><span>${m ? `นัดไว้ ${fmt(m.date)} แต่ยังไม่มีวาระ` : 'ยังไม่ได้นัด'}</span><span>มีร่างวาระ ${lines.length} ข้อ จากเกณฑ์ รพ.อัจฉริยะ ด้าน 1 แก้ได้ก่อนบันทึก</span></p></div>
-  <details class="mt-ag"><summary>ดูร่างวาระ</summary><ol>${lines.map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>
+  const alone = !m && SUPA && SP.role === 'admin' && !SH.scope, left = mtLeft(m || {place:'', attendees:[]});
+  return `${head}<p class="meta">${m ? `นัดไว้ ${fmt(m.date)} แต่วาระยังไม่ครบ` : 'ยังไม่ได้นัด'}</p>
+  <p class="smk-n">เตรียมร่างวาระจากเกณฑ์ รพ.อัจฉริยะ ด้าน 1 ไว้ให้แล้ว: 5 ระเบียบวาระ เนื้อหาครบ 30 หมวด และงานที่ต้องทำต่อ${left ? ` <b>เหลือคุณใส่ ${left}</b>` : ''}</p></div>
+  <details class="mt-ag"><summary>ดูวาระที่เตรียมไว้</summary><div class="mt-pv" tabindex="0" role="region" aria-label="วาระที่เตรียมไว้">${rich(mtAgenda())}</div></details>
   ${alone ? '<p class="sm-note">กำลังดูข้อมูลกลาง (ของฉัน) ทีมจะไม่เห็นประชุมนี้ ถ้าต้องการให้เห็น เลือกทีมที่ช่อง “ดูข้อมูลของ” ด้านบนก่อน</p>' : ''}
-  <div class="row-a">${m ? `<button class="primary" data-act="mt-fill" data-id="${esc(m.id)}">+ ใส่ร่างวาระ</button>` : '<button class="primary" data-act="mt-new">+ ใส่วันแล้วเพิ่มประชุม</button>'}<button data-act="sm-open" data-k="d1">📋 ดูเกณฑ์ด้าน 1</button>${hide}`;
+  <div class="row-a">${m ? `<button class="primary" data-act="mt-fill" data-id="${esc(m.id)}">+ เติมให้ครบ</button>` : '<button class="primary" data-act="mt-new">+ ใส่วันแล้วเพิ่มประชุม</button>'}<button data-act="sm-open" data-k="d1">📋 ดูเกณฑ์ด้าน 1</button>${hide}`;
 }
 
 Object.assign(certActs, {
@@ -5398,14 +5505,13 @@ Object.assign(certActs, {
     openEditor('task', '', {cat:'policy', status:'todo', title:`รพ.อัจฉริยะ 2570: ${c.id} ${c.name}`, org:SM_ORG, links:[smOwnUrl(c.id)], detail:[smPts(c), ...smParts(c).map(([h, s], i) => `# ${h}\n${i ? smRaw(s) : smSplit(smRaw(s)).map(x => '- ' + x).join('\n')}`)].join('\n')});
   },
   'mt-new': () => {
-    openEditor('meeting', null, {title:MT_TITLE, agenda:mtAgenda()});
+    openEditor('meeting', null, {title:MT_TITLE});
     if (ed?.type !== 'meeting' || !ed.isNew) return;
-    ed.d.date = ''; drawEditor(); dlg.querySelector('[data-f=date]')?.focus(); /* ไม่เดาวันให้: ต้องเลือกเองจึงบันทึกได้ */
+    ed.d.date = ''; mtPut(ed.d); /* ไม่เดาวันให้: ต้องเลือกเองจึงบันทึกได้ */
   },
   'mt-fill': el => {
     openEditor('meeting', el.dataset.id);
-    if (ed?.d.id !== el.dataset.id || ed.d.agenda.trim()) return;
-    ed.d.agenda = mtAgenda(); ed.dirty = true; ed.pg = 's-extra'; drawEditor();
+    if (ed?.d.id === el.dataset.id && mtNeed(ed.d)) mtPut(ed.d);
   },
   'mt-hide': () => { mtSetHide(true); render(); toast('ซ่อนหัวข้อนี้แล้ว', 'เลิกทำ', () => { mtSetHide(false); render(); }); },
   'sm-team': el => setScope(el.dataset.id),
@@ -5418,6 +5524,526 @@ Object.assign(certActs, {
   'sm-goto': el => { if (ed?.dirty) return toast('มีฟอร์มที่พิมพ์ค้างอยู่ บันทึกหรือปิดก่อน แล้วกดใหม่'); $('#smd').close(); showDetail('task', el.dataset.id); },
   'sm70-add': smAddAsk,
   'sm-add': smAdd
+});
+/* ---------- ติดตามระบบและเว็บไซต์ (แท็บที่ 3 ของหน้างานติดตาม) ----------
+   เก็บแยกจากงาน: monitors = ระบบที่ต้องเฝ้า · moninc = เหตุขัดข้อง (เริ่ม–จบ) ใช้คำนวณ Uptime
+   เฝ้าได้ 3 แบบ
+     round = คนตรวจเป็นรอบ
+     web   = ฐานข้อมูลเปิดเว็บเช็กทุก 5 นาที        (upgrade-monitor.sql)
+     ping  = คอมพิวเตอร์ในโรงพยาบาลเช็กแล้วส่งสัญญาณออกมา (upgrade-monitor.sql + ไฟล์ .ps1 ที่ปุ่มในหน้ารายละเอียดสร้างให้)
+   สองแบบหลังทำงานในฐานข้อมูล หน้านี้อ่านผลมาแสดงเท่านั้น จึงทำงานต่อแม้ไม่มีใครเปิดหน้านี้ */
+const MN = {live:new Map(), at:0, sig:'', missing:false, err:false, old:false, range:'30', busy:'', news:null};
+const MN_MODE = {round:'คนตรวจเป็นรอบ', web:'เว็บไซต์ ตรวจให้อัตโนมัติ', ping:'ระบบภายใน ส่งสัญญาณมาเอง'};
+const MN_ST = {down:['✕', 'ใช้งานไม่ได้'], lost:['?', 'ขาดสัญญาณ'], warn:['▲', 'ใช้ได้แต่มีปัญหา'], stale:['!', 'ตัวตรวจไม่ทำงาน'], plan:['Ⅱ', 'ปิดปรับปรุงตามแผน'], new:['○', 'ยังไม่มีผลตรวจ'], old:['○', 'ยังไม่ได้ตรวจตามรอบ'], ok:['✓', 'ปกติ'], off:['–', 'หยุดเฝ้าแล้ว']};
+const MN_INC = {down:'ใช้งานไม่ได้', warn:'ใช้ได้แต่มีปัญหา', plan:'ปิดปรับปรุงตามแผน', gap:'ไม่มีข้อมูล (ไม่นับว่าล่ม)'};
+const MN_RANK = Object.keys(MN_ST);
+const MN_SQL = 'upgrade-monitor.sql';
+const MN_NOTE = 'Uptime คำนวณจากเวลาที่บันทึกว่าใช้งานไม่ได้ ไม่นับช่วงที่ช้า ปิดปรับปรุงตามแผน หรือไม่มีข้อมูล';
+const mnOn = () => !SHARED && !STATIC && (!SUPA || teamUser() || SP.role === 'admin');
+const mnAuto = m => m.mode !== 'round';
+const mnMe = () => (SUPA ? SP.name : db.settings.repName) || '';
+
+/* ---------- เวลา ---------- */
+const mnMs = s => { const [d, t] = s.split(' '), x = pdate(d); x.setHours(+t.slice(0, 2), +t.slice(3)); return x.getTime(); };
+const mnAt = ms => { const d = new Date(ms); return `${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const mnDur = ms => { const n = Math.max(0, Math.round(ms / 60000)), d = Math.floor(n / 1440), h = Math.floor(n % 1440 / 60), m = n % 60; return !n ? 'ไม่ถึง 1 นาที' : [d && `${d} วัน`, h && `${h} ชม.`, !d && m && `${m} นาที`].filter(Boolean).join(' '); };
+const mnWhen = s => { const [d, t] = s.split(' '); return `${rel(d)} ${t} น.`; };
+const mnAgo = ms => { const n = Math.floor((Date.now() - ms) / 60000); return n < 1 ? 'เมื่อสักครู่' : n < 60 ? `${n} นาทีที่แล้ว` : mnWhen(mnAt(ms)); };
+const mnWork = d => { const w = pdate(d).getDay(); return w > 0 && w < 6 && !offHoliday(d); };
+const mnStep = (every, d) => every === '1d' ? addDays(d, 1) : every === '1w' ? addDays(d, 7) : every === '1m' ? addMonths(d, 1) : every === '3m' ? addMonths(d, 3) : every === 'wd' ? (() => { let x = addDays(d, 1), i = 0; while (!mnWork(x) && i++ < 30) x = addDays(x, 1); return x; })() : '';
+/* ครั้งถัดไป: ยึดจังหวะเดิม (เช่น ทุกวันจันทร์) ตรวจช้าไปก็ไม่เลื่อนตาม */
+function mnNext(m) {
+  const t = today(); if (!m.every || (m.due && m.due > t)) return m.every ? m.due : '';
+  let d = m.due || t, i = 0; do d = mnStep(m.every, d); while (d <= t && i++ < 4000);
+  return d;
+}
+const mnDue = m => m.mode === 'round' && !m.off && !!m.every && !!m.due && m.due <= today();
+/* คนที่ต้องเตือน: ถ้าระบุผู้รับผิดชอบไว้ เตือนเฉพาะคนนั้นกับหัวหน้า คนอื่นยังเข้ามาตรวจแทนได้ที่แท็บ */
+const mnDueMine = () => mnDueList().filter(m => !SUPA || SP.role !== 'member' || !m.who || nameKey(m.who) === nameKey(SP.name));
+const mnDueList = () => mnOn() ? db.monitors.filter(mnDue).sort((a, b) => a.due.localeCompare(b.due) || a.name.localeCompare(b.name, 'th')) : [];
+
+/* ---------- สถานะตอนนี้ ---------- */
+const mnIncs = m => db.moninc.filter(i => i.mon === m.id).sort((a, b) => a.from.localeCompare(b.from));
+const mnActive = m => { const n = nowStamp(), o = ['down', 'warn', 'gap', 'plan']; return mnIncs(m).filter(i => i.from <= n && (!i.to || i.to > n)).sort((a, b) => o.indexOf(a.s) - o.indexOf(b.s)); };
+function mnState(m) {
+  if (m.off) return {k:'off'};
+  const o = mnActive(m)[0], l = MN.live.get(m.id), seen = l?.seen ? Date.parse(l.seen) : 0;
+  if (o) return {k:o.s === 'gap' ? 'lost' : o.s, inc:o, seen, code:l?.code};
+  if (!mnAuto(m)) return {k:!m.chk.length ? 'new' : mnDue(m) && m.due < today() ? 'old' : 'ok'};
+  const born = l?.since ? Date.parse(l.since) : SH.created[shKey('monitors', m.id)] || Date.now();
+  if (!MN.at) return {k:'new', load:Date.now() - born > 6e4, wait:true};
+  if (l?.state === 'down' || l?.state === 'lost') return {k:l.state, seen, code:l.code, err:l.err}; /* มีคนปิดเหตุไปแล้ว แต่ตัวตรวจยังเห็นว่าไม่ผ่าน */
+  /* เงียบไปนานกว่าที่ควร = ตัวตรวจในฐานข้อมูลหยุด ไม่ใช่ระบบปกติ · นับถึงครั้งล่าสุดที่หน้านี้อ่านผลได้ (เน็ตของเราหลุดเองไม่เกี่ยว) */
+  const quiet = MN.at - (seen || born);
+  if (l?.state === 'up' && quiet < 45 * 6e4) return {k:'ok', seen, code:l.code};
+  if (m.mode === 'ping' && l && !seen) return {k:'new', wait:true};
+  if (quiet > 45 * 6e4 || (!l && quiet > 10 * 6e4)) return {k:'stale', seen};
+  return {k:'new', err:l?.err || '', seen, wait:true};
+}
+const mnBad = m => ['down', 'warn', 'lost', 'stale'].includes(mnState(m).k);
+const mnSorted = l => l.map(m => [m, mnState(m).k]).sort((a, b) => MN_RANK.indexOf(a[1]) - MN_RANK.indexOf(b[1]) || Number(mnDue(b[0])) - Number(mnDue(a[0])) || a[0].name.localeCompare(b[0].name, 'th')).map(x => x[0]);
+
+/* ---------- Uptime ---------- */
+/* รวมช่วงเวลาที่ซ้อนกันให้เป็นช่วงเดียว แล้วตัดให้อยู่ใน [a, b] */
+function mnUnion(l, a, b) {
+  const out = [];
+  l.map(([x, y]) => [Math.max(x, a), Math.min(y, b)]).filter(([x, y]) => y > x).sort((p, q) => p[0] - q[0]).forEach(p => { const z = out.at(-1); if (z && p[0] <= z[1]) z[1] = Math.max(z[1], p[1]); else out.push(p); });
+  return out;
+}
+const mnSum = l => l.reduce((n, [a, b]) => n + b - a, 0);
+/* a, b = วันแรกและวันสุดท้าย (รวมทั้งสองวัน) · คืน null ถ้าช่วงนั้นยังไม่ได้เฝ้า */
+function mnUp(m, a, b) {
+  const now = Date.now(), A = Math.max(mnMs(a + ' 00:00'), mnMs(m.start + ' 00:00')), B = Math.min(mnMs(addDays(b, 1) + ' 00:00'), now, m.off ? mnMs(addDays(m.off, 1) + ' 00:00') : Infinity);
+  if (B <= A || (!mnIncs(m).length && (mnAuto(m) ? mnState(m).wait : !m.chk.length))) return null; /* ยังไม่เคยได้ผลตรวจ: ไม่อ้างว่า 100% */
+  const l = mnIncs(m).map(i => ({...i, x:mnMs(i.from), y:i.to ? mnMs(i.to) : now})), of = s => l.filter(i => i.s === s).map(i => [i.x, i.y]);
+  const down = mnUnion(of('down'), A, B), D = mnSum(down), both = s => mnSum(mnUnion([...of('down'), ...of(s)], A, B)) - D; /* ช่วงที่ซ้อนกับเวลาล่ม นับเป็นล่ม */
+  const gap = both('gap'), base = B - A - gap, hit = l.filter(i => i.x < B && i.y > A);
+  return {pct:base > 0 ? (base - D) / base * 100 : null, down:D, gap, plan:both('plan'), n:hit.filter(i => i.s === 'down').length, warn:hit.filter(i => i.s === 'warn').length, from:mnAt(A).slice(0, 10), base};
+}
+/* ปัดลงเสมอ: มีเวลาล่มแม้นิดเดียวต้องไม่ขึ้นว่า 100% */
+const mnPct = u => !u || u.pct === null ? '–' : u.down ? `${(Math.floor(u.pct * 100) / 100).toFixed(2)}%` : '100%';
+const mnPass = (m, u) => !m.goal || !u || u.pct === null ? '' : u.pct >= m.goal ? 'ผ่าน' : 'ไม่ผ่าน';
+
+/* ---------- แถบรายวัน ---------- */
+const MN_DAY = {d:'ใช้งานไม่ได้', w:'มีปัญหา', g:'ไม่มีข้อมูล', p:'ปิดปรับปรุง', o:'ปกติ', n:'ไม่ได้ตรวจ'};
+function mnDayOf(m, d, incs) {
+  if (d > today() || d < m.start || (m.off && d > m.off)) return '';
+  const a = d + ' 00:00', b = addDays(d, 1) + ' 00:00', n = nowStamp(), hit = s => incs.some(i => i.s === s && i.from < b && (i.to || n) > a), c = m.days[d.slice(0, 7)]?.[+d.slice(8) - 1] || '-';
+  return hit('down') || c === 'd' ? 'd' : hit('warn') || c === 'w' ? 'w' : hit('gap') ? 'g' : hit('plan') ? 'p' : c === 'o' || (mnAuto(m) && m.autoFrom && d >= m.autoFrom && !mnState(m).wait) ? 'o' : 'n'; /* ก่อนวันที่ตัวตรวจเริ่มทำงาน = ไม่ได้ตรวจ */
+}
+function mnStrip(m, n = 30, key) {
+  const incs = mnIncs(m), l = Array.from({length:n}, (_, i) => { const d = addDays(today(), i - n + 1); return [d, mnDayOf(m, d, incs)]; }).filter(x => x[1]);
+  if (l.length < 2 || l.every(x => x[1] === 'n')) return '';
+  const cnt = Object.entries(MN_DAY).map(([k, t]) => [k, t, l.filter(x => x[1] === k).length]).filter(x => x[2]), sum = cnt.map(([, t, c]) => `${t} ${c} วัน`).join(' ');
+  return `<span class="mn-strip" role="img" aria-label="${l.length} วันล่าสุด: ${sum}">${l.map(([d, k]) => `<i class="${k}" title="${fmt(d)}: ${MN_DAY[k]}"></i>`).join('')}</span>${key ? `<span class="mn-key">${cnt.map(([k, t, c]) => `<span><span class="mn-strip" aria-hidden="true"><i class="${k}"></i></span>${t} ${c} วัน</span>`).join('')}</span>` : ''}`;
+}
+
+/* ---------- บันทึกผลตรวจ ---------- */
+const MN_CH = {ok:'o', warn:'w', down:'d'}, MN_BAD = 'dwo-';
+function mnDaySet(m, d, c) {
+  const k = d.slice(0, 7), a = (m.days[k] || '-'.repeat(31)).split(''), i = +d.slice(8) - 1;
+  if (MN_BAD.indexOf(c) < MN_BAD.indexOf(a[i])) a[i] = c;
+  m.days[k] = a.join('');
+}
+/* สองคนตรวจวันเดียวกัน: เทียบทีละวัน เก็บผลที่แย่กว่า (เรียกจาก merge3) */
+const mnDayMerge = (b, m, t) => Array.from({length:31}, (_, i) => { const [B, M, T] = [b, m, t].map(s => (s || '')[i] || '-'); return M === B ? T : T === B ? M : MN_BAD.indexOf(M) < MN_BAD.indexOf(T) ? M : T; }).join('');
+/* เหตุที่คนเป็นผู้ปิด: เหตุจากตัวตรวจอัตโนมัติจะปิดเอง เว้นแต่ระบบนั้นเปลี่ยนมาให้คนตรวจแล้ว */
+const mnHand = (m, i) => !i.auto || !mnAuto(m);
+function mnMark(m, s, text = '') {
+  const at = nowStamp(), open = mnActive(m).filter(i => mnHand(m, i)), same = open.find(i => i.s === s);
+  m.chk.push({id:uid(), at, s, by:mnMe(), text}); mnDaySet(m, today(), MN_CH[s]); m.due = mnNext(m); m.sample = false;
+  if (s === 'ok') open.forEach(i => { i.to = at; });
+  else if (same) { if (text && !same.why.includes(text)) same.why = [same.why, text].filter(Boolean).join('\n'); }
+  else { open.filter(i => i.s !== 'plan').forEach(i => { i.to = at; }); db.moninc.push(NORM.moninc({mon:m.id, from:at, s, why:text})); }
+}
+/* จำของเดิมไว้สำหรับ “เลิกทำ”: ย้อนเฉพาะที่เพิ่งเปลี่ยน ไม่แตะสิ่งที่คนอื่นบันทึกหลังจากนั้น */
+function mnTrack(ids, fn) {
+  const has = i => ids.includes(i.mon), was = {m:clone(db.monitors.filter(m => ids.includes(m.id))), i:clone(db.moninc.filter(has))};
+  fn(); save();
+  const now = {m:clone(db.monitors.filter(m => ids.includes(m.id))), i:clone(db.moninc.filter(has))};
+  return () => {
+    was.m.forEach(w => { const n = now.m.find(x => x.id === w.id); if (n) undoRec('monitors', w, n); });
+    was.i.forEach(w => { const n = now.i.find(x => x.id === w.id); if (n) undoRec('moninc', w, n); else if (!byId('moninc', w.id)) db.moninc.push(w); });
+    now.i.filter(n => !was.i.some(w => w.id === n.id)).forEach(n => { const k = db.moninc.findIndex(x => x.id === n.id); if (k >= 0) db.moninc.splice(k, 1); });
+    save(); mnDraw();
+  };
+}
+/* วาดหน้าและหน้าต่างรายละเอียดที่เปิดอยู่ใหม่ */
+function mnDraw(quiet) {
+  if (quiet) shRender(); else render();
+  if (dlg.open && !ed && dlg.dataset.view === 'detail' && dlg.dataset.type === 'monitor') { const y = dlg.scrollTop, r = byId('monitors', dlg.dataset.rid); if (!r) return closeEditor(true); const el = dlg.querySelector('article.dt'), op = [...el.querySelectorAll('details')].map(d => d.open); el.innerHTML = dtMonitor(r); el.querySelectorAll('details').forEach((d, i, a) => { if (a.length === op.length) d.open = op[i]; }); dlg.scrollTop = y; }
+}
+
+/* ---------- หน้ารายการ ---------- */
+const mnPill = (m, s = mnState(m)) => `<span class="mn-st ${s.k}"><span aria-hidden="true">${MN_ST[s.k][0]}</span> ${s.load ? 'กำลังโหลดผล' : s.k === 'new' && m.mode === 'ping' ? (s.err ? 'ยังเช็กไม่ผ่าน' : 'รอสัญญาณครั้งแรก') : s.k === 'new' && m.mode === 'web' ? (s.err ? 'ยังเปิดเว็บไม่ได้' : 'รอตรวจครั้งแรก') : s.k === 'new' ? 'ยังไม่เคยตรวจ' : MN_ST[s.k][1]}${s.inc && s.k !== 'plan' ? ` ${mnDur(Date.now() - mnMs(s.inc.from))}` : ''}</span>`;
+const mnLast = (m, s) => { const c = m.chk.at(-1); return mnAuto(m) ? (s.seen ? `${m.mode === 'ping' ? 'สัญญาณล่าสุด' : 'ตรวจล่าสุด'} ${mnAgo(s.seen)}` : '') : c ? `ตรวจล่าสุด ${mnWhen(c.at)}${c.by ? ` โดย ${esc(c.by)}` : ''}` : ''; };
+const mnLink = m => m.url ? `<a class="w-link" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">เปิดดู ↗</a>` : '';
+function mnBtns(m, s) {
+  if (locked()) return mnLink(m);
+  const id = `data-id="${esc(m.id)}"`, i = s.inc, b = (act, t, x = '', cls = '') => `<button data-act="${act}" ${id} ${x} ${cls ? `class="${cls}"` : ''}>${t}</button>`;
+  if (s.k === 'off') return '';
+  return (i ? (!mnHand(m, i) ? '' : b('mn-end', '✓ กลับมาใช้ได้แล้ว', `data-inc="${esc(i.id)}"`, 'w-do')) + b('mn-inc', i.why && !i.auto ? '✏️ แก้ไขเหตุ' : '✏️ ใส่สาเหตุ', `data-inc="${esc(i.id)}"`)
+    : (m.mode === 'round' ? b('mn-ok', '✓ ปกติ', '', mnDue(m) ? 'w-do' : '') : m.mode === 'web' ? b('mn-now', '↻ ตรวจตอนนี้') : '') + b('mn-inc', '▲ แจ้งปัญหา')) + mnLink(m);
+}
+function mnRow(m) {
+  const s = mnState(m), a = addDays(today(), -29), u = mnUp(m, a, today()), due = mnDue(m), next = mnActive(m).length ? null : mnIncs(m).find(i => i.s === 'plan' && i.from > nowStamp());
+  return `<div class="row mn-row ${s.k}" data-mn="${esc(m.id)}"><button class="grow" data-act="detail" data-type="monitor" data-id="${esc(m.id)}"><b>${esc(m.name)}</b>
+  <span class="meta">${mnPill(m, s)}${due ? pill(level(m.due), dueText(m.due, 'ถึงรอบตรวจวันนี้')) : ''}${s.k === 'plan' && s.inc.to ? `<span>ถึง ${mnWhen(s.inc.to)}</span>` : ''}${s.inc?.why ? `<span>${esc(clip(s.inc.why, 80))}</span>` : ''}${s.err ? `<span>${esc(s.err)}</span>` : ''}${next ? `<span>จะปิดปรับปรุง ${mnWhen(next.from)}</span>` : ''}
+  ${mnLast(m, s) ? `<span>${mnLast(m, s)}</span>` : ''}${s.k === 'off' ? '' : `<span>${m.mode === 'round' ? (m.every ? `↻ ตรวจ${MN_EVERY[m.every]}${due || !m.due ? '' : ` ครั้งถัดไป ${rel(m.due)}`}` : 'บันทึกเมื่อมีเหตุ') : m.mode === 'web' ? '🌐 ตรวจอัตโนมัติ' : '📡 ส่งสัญญาณเอง'}</span>`}${m.who ? `<span>ผู้รับผิดชอบ ${esc(m.who)}</span>` : ''}</span>
+  ${u && u.base >= 864e5 && s.k !== 'off' ? `<span class="mn-up">${mnStrip(m)}<span>Uptime ${u.from > a ? 'ตั้งแต่ ' + fmt(u.from) : '30 วัน'} <b>${mnPct(u)}</b></span></span>` : ''}</button><span class="row-a">${mnBtns(m, s)}${dtBtn('monitor', m)}</span></div>`;
+}
+const mnSetup = () => `<section class="smk mn-setup"><h2>🖥️ ต้องเปิดใช้ในฐานข้อมูลก่อน 1 ครั้ง</h2>
+  ${SP.role === 'admin' ? `<ol><li>เปิด Supabase › SQL Editor › New query</li><li>วางไฟล์ <b>${MN_SQL}</b> ทั้งไฟล์ แล้วกด Run</li><li>กลับมากดปุ่มด้านล่าง</li></ol><p class="meta">รันครั้งเดียว ข้อมูลเดิมไม่เปลี่ยน</p>` : `<p>ให้ผู้ดูแลรันไฟล์ <b>${MN_SQL}</b> ใน Supabase หนึ่งครั้ง จากนั้นทั้งทีมใช้แท็บนี้ได้</p>`}
+  <div class="row-a"><button class="primary" data-act="mn-retry">รันแล้ว ตรวจอีกครั้ง</button></div></section>`;
+function mnBoard() {
+  if (MN.missing) return mnSetup();
+  if (MN.err) return `<div class="banner"><span class="late">โหลดรายการระบบไม่ได้ในตอนนี้</span><button data-act="mn-retry">ลองอีกครั้ง</button></div>`;
+  const all = db.monitors, on = all.filter(m => !m.off), l = mnSorted(all.filter(m => !!m.off === MN.old)), due = mnDueList(), c = ks => on.filter(m => ks.includes(mnState(m).k)).length;
+  const chip = (n, t, k) => n ? `<span class="mn-st ${k}"><span aria-hidden="true">${MN_ST[k][0]}</span> ${t} ${n}</span>` : '';
+  if (!all.length) return `<section class="smk"><h2>ยังไม่มีระบบที่ต้องเฝ้า</h2><p class="smk-n">เริ่มจากรายการที่โรงพยาบาลมักต้องเฝ้า เลือกเฉพาะที่มี หรือเพิ่มเองทีละรายการ</p>${locked() ? '' : '<div class="row-a"><button class="primary" data-act="mn-kit">เลือกจากรายการที่เตรียมไว้</button><button data-act="new" data-type="monitor">เพิ่มเอง</button></div>'}</section>`;
+  const scope = SUPA && SP.role === 'admin' && !SH.scope && roster().some(p => p.role === 'supervisor') ? '<p class="sm-note">กำลังดูข้อมูลกลาง (ของฉัน) รายการในนี้ทีมจะไม่เห็น ถ้าต้องการให้เห็น เลือกทีมที่ช่อง “ดูข้อมูลของ” ด้านบนก่อนเพิ่ม</p>' : '';
+  return `<div class="mn-top"><span class="mn-sum">${chip(c(['down']), 'ใช้งานไม่ได้', 'down')}${chip(c(['lost', 'stale']), 'ขาดสัญญาณ', 'lost')}${chip(c(['warn']), 'มีปัญหา', 'warn')}${chip(c(['plan']), 'ปิดปรับปรุง', 'plan')}${chip(c(['ok']), 'ปกติ', 'ok')}${chip(c(['new', 'old']), 'รอตรวจ', 'new')}</span>
+  <span class="row-a">${due.length && !locked() ? `<button class="primary" data-act="mn-round">✓ ตรวจตามรอบวันนี้ (${due.length})</button>` : ''}<button data-act="mn-report">📊 รายงาน Uptime</button>${locked() ? '' : '<button data-act="mn-kit">+ เลือกจากรายการ</button>'}</span></div>${scope}
+  ${list(l.map(mnRow), MN.old ? 'ไม่มีรายการที่หยุดเฝ้า' : 'ทุกรายการหยุดเฝ้าแล้ว')}
+  ${MN.old || all.length > on.length ? `<p class="bulk w-foot"><button data-act="mn-old">${MN.old ? '‹ กลับไปรายการที่เฝ้าอยู่' : `ดูรายการที่หยุดเฝ้าแล้ว (${all.length - on.length})`}</button></p>` : ''}`;
+}
+
+/* ---------- ฟอร์มเพิ่ม / แก้ไข ---------- */
+const mnUrlOk = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) && !x.username && !x.password && /^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+([a-z]{2,}|xn--[a-z0-9-]+)$/i.test(x.hostname) && !/\.(local|localhost|internal|intranet|lan|home|corp|arpa|test|invalid)$/i.test(x.hostname) && u.length <= 300; } catch (e) { return false; } };
+const MN_HINT = {round:'ถึงรอบแล้วเตือนให้ตรวจ ใช้ได้กับทุกระบบ', web:'ฐานข้อมูลเปิดเว็บเช็กทุก 5 นาที ตลอด 24 ชั่วโมง ใช้กับเว็บที่เปิดจากอินเทอร์เน็ตได้เท่านั้น', ping:'คอมพิวเตอร์ 1 เครื่องในโรงพยาบาลเช็กทุก 5 นาทีแล้วส่งผลออกมา บันทึกแล้วจะบอกวิธีตั้งค่า'};
+FORMS.monitor = d => {
+  const r = d.mode === 'round', names = [...new Set([...(SUPA ? teamPeople().map(p => p.name) : []), ...db.monitors.map(m => m.who)].filter(Boolean))];
+  return sect('🖥️', 'ระบบหรือเว็บไซต์', '', field('ชื่อระบบหรือเว็บไซต์', 'name', d.name, 'text', 'data-autofocus maxlength="120" placeholder="เช่น HOSxP, เว็บไซต์โรงพยาบาล"')
+    + (SUPA ? chips('เฝ้าแบบไหน', 'mode', d.mode, Object.entries(MN_MODE)) + `<p class="hint">${MN_HINT[d.mode]}</p>` : '')
+    + field(d.mode === 'web' ? 'ที่อยู่เว็บ' : 'ลิงก์สำหรับเปิดดู (ถ้ามี)', 'url', d.url, 'text', 'maxlength="300" placeholder="https://" inputmode="url" autocomplete="off" spellcheck="false"')
+    + (r ? chips('ตรวจบ่อยแค่ไหน', 'every', d.every, Object.entries(MN_EVERY)) + field('ตรวจครั้งถัดไป', 'due', d.due, 'date') + quickDates('due', [[today(), 'วันนี้'], [addDays(today(), 1), 'พรุ่งนี้'], [addDays(today(), 7), 'อีก 7 วัน']]) : '')
+    + field('ผู้รับผิดชอบ (ถ้ามี)', 'who', d.who, 'text', 'maxlength="80" list="mn-who"') + `<datalist id="mn-who">${names.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`
+    + (ed.isNew ? '' : chips('สถานะ', 'run', d.run ?? (d.off ? 'off' : 'on'), [['on', 'เฝ้าอยู่'], ['off', 'หยุดเฝ้า']])), 's-main')
+    + more('➕ ข้อมูลเพิ่มเติม (ไม่ต้องกรอกก็ได้)', area('สิ่งที่ต้องดูทุกครั้ง หรือหมายเหตุ', 'note', d.note, 4, 'เช่น สำรองข้อมูลสำเร็จทุกงาน พื้นที่ว่างเกิน 20%')
+      + chips('เป้าหมาย Uptime', 'goal', d.goal, [[0, 'ไม่ตั้ง'], [99, '99%'], [99.5, '99.5%'], [99.9, '99.9%']]) + '<p class="hint">เกณฑ์ รพ.อัจฉริยะ 1.5 ความพร้อมใช้ HIS: รพช. 99% ขึ้นไป รพท. และ รพศ. 99.5% ขึ้นไป</p>'
+      + field('เริ่มนับ Uptime ตั้งแต่', 'start', d.start, 'date') + '<p class="hint">ใส่วันย้อนหลังได้ ถ้าจะบันทึกเหตุขัดข้องเก่าไว้คำนวณ 12 เดือน</p>', filled(d.note, d.goal || '', d.start !== today() && d.start), '', 's-extra');
+};
+TITLES.monitor = 'ระบบหรือเว็บไซต์';
+function mnFix(d) {
+  const no = (f, t) => { fail(t); const e = dlg.querySelector(`[data-f=${f}]`); if (e?.closest('details')) e.closest('details').open = true; e?.focus(); return false; };
+  d.url = str(d.url).trim(); d.who = str(d.who).trim();
+  if (d.url && !/^[a-z]+:/i.test(d.url) && /\./.test(d.url)) d.url = 'https://' + d.url;
+  if (/[^\x00-\x7f]/.test(d.url)) { try { d.url = new URL(d.url).href; } catch (e) {} } /* ชื่อเว็บภาษาไทย: เก็บแบบที่ฐานข้อมูลเปิดได้ */
+  if (d.mode === 'web' && !d.url) return no('url', 'ใส่ที่อยู่เว็บที่จะให้ตรวจ');
+  if (d.mode === 'web' && !mnUrlOk(d.url)) return no('url', /^https?:\/\/[^\s/]+/i.test(d.url) ? 'ที่อยู่นี้เป็นของเครือข่ายภายใน ตรวจจากอินเทอร์เน็ตไม่ได้ ให้เลือก “ระบบภายใน ส่งสัญญาณมาเอง”' : 'ที่อยู่เว็บไม่ถูกต้อง ตัวอย่าง https://www.hospital.go.th');
+  if (d.url && !/^https?:\/\/\S+$/i.test(d.url)) return no('url', 'ลิงก์ต้องขึ้นต้นด้วย https:// หรือ http://');
+  if (d.due && !isDate(d.due)) return no('due', 'วันที่ตรวจครั้งถัดไปไม่ถูกต้อง');
+  if (!isDate(d.start) || d.start > today()) return no('start', 'วันที่เริ่มนับต้องไม่เกินวันนี้');
+  if (d.mode === 'round') d.due = d.every ? d.due || today() : ''; else { d.due = ''; }
+  d.autoFrom = d.mode === 'round' ? '' : d.autoFrom || today();
+  if (d.mode === 'ping' && !d.key) d.key = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
+  if (d.run) d.off = d.run === 'off' ? d.off || today() : '';
+  d.goal = Number(d.goal) || 0;
+  return true;
+}
+/* หลังบันทึก: แบบอัตโนมัติพาไปดูผลครั้งแรกหรือวิธีตั้งค่า */
+function mnSaved(rec, was) {
+  if (rec.off && was && !was.off) { mnActive(rec).filter(i => !i.auto).forEach(i => { i.to = nowStamp(); }); save(); render(); } /* หยุดเฝ้า: เหตุที่ค้างไม่นับต่อ */
+  if (!rec.off && was?.off && was.off < today()) { db.moninc.push(NORM.moninc({mon:rec.id, from:addDays(was.off, 1) + ' 00:00', to:nowStamp(), s:'gap', why:'หยุดเฝ้าช่วงนี้'})); save(); render(); } /* ช่วงที่หยุดไป ไม่มีใครเห็น จึงไม่นับว่าใช้ได้ */
+  if (rec.off || !mnAuto(rec) || (was && was.mode === rec.mode && was.url === rec.url)) return;
+  showDetail('monitor', rec.id);
+  if (rec.mode === 'web') mnNow(rec.id);
+}
+
+/* ---------- รายการที่เตรียมไว้ ---------- */
+const MN_KIT = [['ระบบ HIS (เช่น HOSxP)', '1d', 'เข้าใช้งานได้ ค้นหาผู้ป่วยได้ ไม่ช้าผิดปกติ'], ['ผลสำรองข้อมูล (Backup)', '1d', 'งานสำรองเมื่อคืนสำเร็จทุกงาน มีไฟล์ล่าสุด ขนาดไม่ผิดปกติ'],
+  ['เว็บไซต์โรงพยาบาล', '1d', 'เปิดได้จากมือถือที่ใช้เน็ตนอกโรงพยาบาล'], ['อินเทอร์เน็ตสายหลักและสายสำรอง', '1d', 'ออกอินเทอร์เน็ตได้ทุกสาย ความเร็วไม่ผิดปกติ'],
+  ['ห้อง Server: ไฟ UPS และอุณหภูมิ', '1d', 'ไม่มีไฟเตือน UPS ไม่ได้ใช้แบตเตอรี่ อุณหภูมิอยู่ในเกณฑ์'], ['LIS และ PACS', '1d', 'ผลแล็บและภาพเอกซเรย์เข้าระบบตามปกติ'],
+  ['ระบบส่งข้อมูลกระทรวงและ สปสช.', '1d', 'ส่งข้อมูลรอบล่าสุดสำเร็จ ไม่มีรายการค้าง'], ['Firewall และ Core Switch', '1w', 'ไม่มีแจ้งเตือนค้าง License ไม่หมดอายุ สำรอง Config แล้ว'], ['พื้นที่ว่างของเซิร์ฟเวอร์และดิสก์', '1w', 'พื้นที่ว่างเกิน 20% ไม่มีดิสก์เสีย']];
+const mnHave = n => db.monitors.some(m => m.name.trim() === n);
+function mnKitShow() {
+  const l = MN_KIT.filter(k => !mnHave(k[0]));
+  ed = null; dlg.classList.remove('view', 'paged'); dlg.dataset.view = 'mnkit';
+  dlg.innerHTML = `<div class="dh"><h2>เลือกระบบที่ต้องเฝ้า</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db">${l.length ? `<p class="meta">เอาติ๊กออกถ้าโรงพยาบาลไม่มี เพิ่มแล้วแก้ชื่อ รอบตรวจ หรือเปลี่ยนเป็นตรวจอัตโนมัติได้</p><div class="mn-kit">${l.map(k => `<label><input type="checkbox" data-mnk="${MN_KIT.indexOf(k)}" checked><span><b>${k[0]}</b><span class="meta">${MN_EVERY[k[1]]} · ${k[2]}</span></span></label>`).join('')}</div>` : empty('เพิ่มครบทุกรายการแล้ว')}</div>
+  <div class="df"><span class="sp"></span><button data-act="close">ยกเลิก</button>${l.length ? `<button class="primary" data-act="mn-kit-add">เพิ่ม ${l.length} รายการ</button>` : ''}</div>`;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+
+/* ---------- ตรวจตามรอบ: กดผลทีละระบบ หรือปกติทั้งหมด ---------- */
+function mnRoundShow(mine) {
+  const l = mine ? mnDueMine() : mnDueList(); if (!l.length) return toast('วันนี้ไม่มีระบบที่ถึงรอบตรวจ');
+  ed = null; dlg.classList.remove('view', 'paged'); dlg.dataset.view = 'mnround';
+  dlg.innerHTML = `<div class="dh"><h2>ตรวจตามรอบวันนี้ (${l.length})</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db form"><p class="mn-all"><button class="primary" data-act="mn-allok">✓ ปกติทั้งหมด</button><span class="meta">หรือกดผลทีละระบบ ระบบที่ไม่ได้กดจะยังรอตรวจ</span></p>
+  ${l.map(m => { const o = mnActive(m).find(i => mnHand(m, i)), id = esc(m.id); return `<section class="mn-r" data-mnr="${id}"><h3>${esc(m.name)} ${mnLink(m)}</h3>${m.due < today() ? `<p class="meta late">เลยรอบตรวจมาแล้ว ${diffDays(m.due, today())} วัน</p>` : ''}${m.note.trim() ? `<div class="mn-look">${dtRich(m.note)}</div>` : ''}
+    ${o ? `<p class="sm-note">ยังมีเหตุค้าง: ${MN_INC[o.s]} ตั้งแต่ ${mnWhen(o.from)}${o.why ? ` ${esc(clip(o.why, 80))}` : ''} ถ้ากดปกติ จะบันทึกว่ากลับมาใช้ได้แล้ว</p>` : ''}
+    <fieldset class="w-res"><legend class="sr">ผลตรวจ ${esc(m.name)}</legend>${[['ok', '✓ ปกติ'], ['warn', '▲ มีปัญหา'], ['down', '✕ ใช้งานไม่ได้']].map(([v, n]) => `<label class="mn-${v}"><input type="radio" name="mnr-${id}" value="${v}"><span>${n}</span></label>`).join('')}</fieldset>
+    <label class="f" hidden><span>เกิดอะไรขึ้น</span><input type="text" data-mnt maxlength="300"></label></section>`; }).join('')}</div>
+  <div class="df"><span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="mn-round-save" disabled>บันทึกผลตรวจ</button></div>`;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+const mnPicked = () => [...dlg.querySelectorAll('[data-mnr]')].map(x => ({box:x, id:x.dataset.mnr, s:x.querySelector('input:checked')?.value, text:x.querySelector('[data-mnt]').value.trim()})).filter(x => x.s);
+function mnRoundSync() {
+  const n = mnPicked().length, b = dlg.querySelector('[data-act=mn-round-save]');
+  dlg.querySelectorAll('[data-mnr]').forEach(x => { const s = x.querySelector('input:checked')?.value; x.querySelector('.f').hidden = !s || s === 'ok'; });
+  if (b) { b.disabled = !n; b.textContent = n ? `บันทึกผลตรวจ ${n} ระบบ` : 'บันทึกผลตรวจ'; }
+}
+function mnRoundSave() {
+  const l = mnPicked(), bad = l.find(x => x.s !== 'ok' && !x.text);
+  if (bad) { fail(`พิมพ์สั้น ๆ ว่าเกิดอะไรขึ้นกับ ${byId('monitors', bad.id)?.name || 'ระบบนี้'}`); return bad.box.querySelector('[data-mnt]').focus(); }
+  const ok = l.map(x => [byId('monitors', x.id), x]).filter(x => x[0]), undo = mnTrack(ok.map(x => x[0].id), () => ok.forEach(([m, x]) => mnMark(m, x.s, x.s === 'ok' ? '' : x.text)));
+  closeEditor(true); render();
+  const n = ok.filter(x => x[1].s !== 'ok').length; done(`บันทึกผลตรวจ ${ok.length} ระบบแล้ว${n ? ` มีปัญหา ${n}` : ' ปกติทั้งหมด'}`, 'เลิกทำ', undo);
+}
+document.addEventListener('change', e => { if (e.target.closest?.('[data-mnr]')) mnRoundSync(); else if (e.target.dataset?.mnrep !== undefined) { MN.range = e.target.value; mnReportShow(); } else if (e.target.id === 'mn-done' || e.target.name === 'mn-s') mnIncSync();
+  else if (e.target.dataset?.mnk !== undefined) { const n = dlg.querySelectorAll('[data-mnk]:checked').length, b = dlg.querySelector('[data-act=mn-kit-add]'); b.disabled = !n; b.textContent = `เพิ่ม ${n} รายการ`; } });
+
+/* ---------- เหตุขัดข้อง: แจ้ง · แก้ · จบ · ย้อนหลัง ---------- */
+function mnIncShow(mid, iid, mode = '') {
+  const m = byId('monitors', mid), i = iid ? byId('moninc', iid) : null; if (!m || (iid && !i)) return;
+  const n = nowStamp().split(' '), [fd, ft] = (i ? i.from : mode === 'past' ? `${today()} ` : n.join(' ')).split(' '), [td, tt] = ((mode !== 'end' && i?.to) || (mode === 'past' ? `${today()} ` : n.join(' '))).split(' '), end = mode === 'end' || mode === 'past' || !!i?.to;
+  ed = null; dlg.classList.remove('view', 'paged'); Object.assign(dlg.dataset, {view:'mninc', rid:mid, inc:iid || '', mode});
+  dlg.innerHTML = `<div class="dh"><h2>${mode === 'end' ? 'กลับมาใช้ได้แล้ว' : i ? 'เหตุขัดข้อง' : mode === 'past' ? 'บันทึกเหตุย้อนหลัง' : 'แจ้งปัญหา'}</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db form"><p><b>${esc(m.name)}</b></p>
+  <fieldset class="w-res"><legend>เกิดอะไรขึ้น</legend>${Object.entries(MN_INC).filter(([k]) => k !== 'gap' || i?.s === 'gap' || i?.auto).map(([k, t]) => `<label class="mn-${k}"><input type="radio" name="mn-s" value="${k}" ${k === (i?.s || 'down') ? 'checked' : ''}><span>${t}</span></label>`).join('')}</fieldset>
+  <div class="g2"><label class="f"><span>เริ่มวันที่</span><input type="date" id="mn-fd" value="${fd}"></label><label class="f"><span>เวลา</span><input type="time" id="mn-ft" value="${ft || ''}"></label></div>
+  <label class="chk"><input type="checkbox" id="mn-done" ${end ? 'checked' : ''}> <span id="mn-dt">กลับมาใช้ได้แล้ว</span></label>
+  <div class="g2" id="mn-tb"><label class="f"><span>กลับมาวันที่</span><input type="date" id="mn-td" value="${td}"></label><label class="f"><span>เวลา</span><input type="time" id="mn-tt" value="${tt || ''}"></label></div>
+  <label class="f"><span>สาเหตุหรืออาการ</span><textarea id="mn-why" rows="2" maxlength="500">${esc(i?.why || '')}</textarea></label>
+  <label class="f" id="mn-fb"><span>แก้ไขอย่างไร</span><textarea id="mn-fix" rows="2" maxlength="500">${esc(i?.fix || '')}</textarea></label>
+  ${i?.auto ? '<p class="meta">เวลาเริ่มและจบมาจากตัวตรวจอัตโนมัติ แก้ได้ถ้าไม่ตรงกับความจริง</p>' : ''}</div>
+  <div class="df">${i ? '<button class="danger" data-act="mn-inc-del">ลบเหตุนี้</button>' : ''}<span class="sp"></span><button data-act="close">ยกเลิก</button><button class="primary" data-act="mn-inc-save">บันทึก</button></div>`;
+  mnIncSync(); if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+  (mode === 'end' ? $('#mn-fix') : mode === 'past' ? $('#mn-fd') : $('#mn-why')).focus();
+}
+function mnIncSync() {
+  if (dlg.dataset.view !== 'mninc') return;
+  const on = $('#mn-done').checked, plan = dlg.querySelector('[name=mn-s]:checked')?.value === 'plan';
+  $('#mn-tb').hidden = $('#mn-fb').hidden = !on; $('#mn-dt').textContent = plan ? 'กำหนดเวลาจบ หรือจบแล้ว' : 'กลับมาใช้ได้แล้ว';
+}
+function mnIncSave() {
+  const {rid, inc} = dlg.dataset, m = byId('monitors', rid), old = inc ? byId('moninc', inc) : null; if (!m || (inc && !old)) return closeEditor(true);
+  const s = dlg.querySelector('[name=mn-s]:checked').value, on = $('#mn-done').checked, get = (d, t) => { const v = fixYear($(d).value); return isDate(v) && tstr($(t).value) ? `${v} ${$(t).value}` : ''; }, from = get('#mn-fd', '#mn-ft'), to = on ? get('#mn-td', '#mn-tt') : '', n = nowStamp();
+  const no = (id, t) => { fail(t); $(id).focus(); };
+  if (!from) return no($('#mn-fd').value ? '#mn-ft' : '#mn-fd', 'ใส่วันและเวลาที่เริ่ม');
+  if (on && !to) return no($('#mn-td').value ? '#mn-tt' : '#mn-td', 'ใส่วันและเวลาที่กลับมาใช้ได้');
+  if (s !== 'plan' && from > n) return no('#mn-ft', 'เวลาที่เริ่มต้องไม่เกินตอนนี้');
+  if (on && s !== 'plan' && to > n) return no('#mn-tt', 'เวลาที่กลับมาต้องไม่เกินตอนนี้');
+  if (on && to < from) return no('#mn-tt', 'เวลาที่กลับมาต้องไม่ก่อนเวลาที่เริ่ม');
+  const back = dlg.dataset.from === 'detail', v = {from, to, s, why:$('#mn-why').value.trim(), fix:on ? $('#mn-fix').value.trim() : old?.fix || ''};
+  const undo = mnTrack([rid], () => {
+    if (dlg.dataset.mode === 'end') mnActive(m).filter(x => x !== old && mnHand(m, x)).forEach(x => { x.to = to < x.from ? x.from : to; }); /* กลับมาใช้ได้ = จบทุกเหตุที่แจ้งซ้อนกันไว้ */
+    if (old) Object.assign(old, v); else db.moninc.push(NORM.moninc({mon:rid, ...v}));
+    if (from.slice(0, 10) < m.start) m.start = from.slice(0, 10); /* บันทึกย้อนหลังไปก่อนวันที่เริ่มนับ: ขยายช่วงให้ครอบคลุม */
+  });
+  closeEditor(true); render(); if (back) showDetail('monitor', rid);
+  done(dlg.dataset.mode === 'end' ? `${m.name} กลับมาใช้ได้แล้ว หายไป ${mnDur(mnMs(to) - mnMs(from))}` : 'บันทึกแล้ว', 'เลิกทำ', undo);
+}
+
+/* ---------- ดูรายละเอียด ---------- */
+const mnIncLine = (i, print) => `<li class="mn-i ${i.s}"><time>${fmt(i.from.slice(0, 10))} ${i.from.slice(11)} น.</time><div><b>${MN_INC[i.s]}</b> ${i.to ? `ถึง ${i.to.slice(0, 10) === i.from.slice(0, 10) ? '' : fmt(i.to.slice(0, 10)) + ' '}${i.to.slice(11)} น. (${mnDur(mnMs(i.to) - mnMs(i.from))})` : i.from > nowStamp() ? '(ยังไม่ถึงเวลา)' : `<span class="late">ยังไม่จบ ${mnDur(Date.now() - mnMs(i.from))}</span>`}${i.why ? `<br>${nl(i.why)}` : i.s === 'down' ? '<br><span class="meta">ยังไม่ใส่สาเหตุ</span>' : ''}${i.fix ? `<div class="mn-fx"><span class="meta">แก้ไข:</span> ${nl(i.fix)}</div>` : ''}</div>${print || locked() ? '' : `<button data-act="mn-inc" data-id="${esc(i.mon)}" data-inc="${esc(i.id)}" data-from="detail" aria-label="แก้ไขเหตุวันที่ ${fmt(i.from.slice(0, 10))}">✏️ แก้ไข</button>`}</li>`;
+const mnRanges = () => { const t = today(); return [['30 วันล่าสุด', addDays(t, -29), t], ['12 เดือนล่าสุด', addDays(addMonths(t, -12), 1), t]]; };
+function dtMonitor(m, print) {
+  const s = mnState(m), incs = mnIncs(m).reverse(), link = m.url && /^https?:/i.test(m.url) ? `<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.url)}</a>` : '';
+  const li = l => `<ul class="dt-log">${l.map(i => mnIncLine(i, print)).join('')}</ul>`, ck = m.chk.slice().reverse().map(c => `<li><time>${fmt(c.at.slice(0, 10))} ${c.at.slice(11)} น.</time><div>${{ok:'ปกติ', warn:'มีปัญหา', down:'ใช้งานไม่ได้'}[c.s]}${c.text ? `: ${esc(c.text)}` : ''}${c.by ? ` <span class="meta">โดย ${esc(c.by)}</span>` : ''}</div></li>`);
+  const fold = (l, n, t, wrap) => l.length <= n ? wrap(l) : `${wrap(l.slice(0, n))}<details class="dt-more"><summary>${t} ${l.length - n} รายการ</summary>${wrap(l.slice(n))}</details>`;
+  return `<header class="dt-head">${mnPill(m, s)}<h3>${esc(m.name)}</h3></header>
+  ${s.k === 'new' && s.err ? `<p class="sm-note">${esc(s.err)}<br>${m.mode === 'ping' ? 'เครื่องส่งสัญญาณมาแล้ว แต่ยังเช็กระบบนี้ไม่ผ่านเลยสักครั้ง ให้ตรวจที่อยู่ในช่อง target ของไฟล์' : 'ถ้าเปิดจากเครื่องของคุณได้ปกติ แสดงว่าเว็บนี้อาจไม่ให้เข้าจากต่างประเทศ (ตัวตรวจอยู่นอกประเทศไทย) ให้แก้ไขเป็น “ระบบภายใน ส่งสัญญาณมาเอง” แทน'}</p>` : ''}${s.k === 'stale' ? `<p class="sm-note">ไม่ได้ผลตรวจมานาน ให้ผู้ดูแลเปิด pg_cron และ pg_net ใน Supabase แล้วรัน ${MN_SQL} อีกครั้ง</p>` : ''}
+  ${dtFacts([['เฝ้าแบบ', m.mode === 'round' ? (m.every ? `คนตรวจ${MN_EVERY[m.every]}` : 'บันทึกเมื่อมีเหตุ') : MN_MODE[m.mode]], ['ที่อยู่', link], [m.mode === 'ping' ? 'สัญญาณล่าสุด' : 'ตรวจล่าสุด', mnLast(m, s).replace(/^(ตรวจ|สัญญาณ)ล่าสุด /, '')], ['ตรวจครั้งถัดไป', m.mode === 'round' && !m.off ? fmt(m.due) : ''], ['ผู้รับผิดชอบ', esc(m.who)], ['เป้าหมาย Uptime', m.goal ? `${m.goal}% ขึ้นไป` : ''], ['เริ่มนับตั้งแต่', fmt(m.start)], ['หยุดเฝ้าเมื่อ', fmt(m.off)]])}
+  ${m.mode === 'ping' && !print && !m.off ? mnPingHelp(m, s) : ''}
+  ${dtSec('ความพร้อมใช้ (Uptime)', `<div class="mn-ups">${mnRanges().map(([n, a, b]) => { const u = mnUp(m, a, b), p = mnPass(m, u); return `<div><span>${n}</span><b>${mnPct(u)}</b><span>${!u ? 'ยังไม่มีข้อมูล' : u.down ? `ล่ม ${u.n} ครั้ง รวม ${mnDur(u.down)}` : 'ไม่มีเวลาล่ม'}${p ? ` · <b class="${p === 'ผ่าน' ? 'fo-ok' : 'late'}">${p}เป้า ${m.goal}%</b>` : ''}${u && u.from > a ? `<br>นับตั้งแต่ ${fmt(u.from)}` : ''}</span></div>`; }).join('')}</div>${mnStrip(m) ? `<p class="mn-up">${mnStrip(m, 30, true)}</p>` : ''}<p class="meta">${MN_NOTE}</p>`)}
+  ${dtSec('เหตุที่บันทึกไว้', (incs.length ? fold(incs, 5, 'ดูเหตุก่อนหน้าอีก', li) : '<p class="meta">ยังไม่มี</p>') + (print || locked() ? '' : `<p><button data-act="mn-past" data-id="${esc(m.id)}">+ บันทึกเหตุย้อนหลัง</button></p>`), incs.length ? `${incs.length} รายการ` : '')}
+  ${dtSec('สิ่งที่ต้องดู', dtRich(m.note))}
+  ${dtSec('ผลตรวจล่าสุด', ck.length ? fold(ck, 5, 'ดูผลตรวจก่อนหน้าอีก', l => `<ul class="dt-log">${l.join('')}</ul>`) : '')}`;
+}
+DT.monitor = ['รายละเอียดระบบ', dtMonitor];
+const mnText = m => { const s = mnState(m), u = mnRanges().map(([n, a, b]) => { const x = mnUp(m, a, b); return `Uptime ${n}: ${mnPct(x)}${x?.down ? ` (ล่ม ${x.n} ครั้ง รวม ${mnDur(x.down)})` : ''}`; });
+  return [m.name, `สถานะ: ${MN_ST[s.k][1]}`, ...u, ...(mnIncs(m).length ? ['', 'เหตุที่บันทึกไว้', ...mnIncs(m).reverse().map(mnIncText)] : [])].join('\n'); };
+const mnIncText = i => `- ${fmt(i.from.slice(0, 10))} ${i.from.slice(11)} น. ${MN_INC[i.s]}${i.to ? ` ${mnDur(mnMs(i.to) - mnMs(i.from))}` : ' (ยังไม่จบ)'}${i.why ? `: ${i.why.replace(/\s*\n\s*/g, ' ')}` : ''}${i.fix ? ` แก้ไข: ${i.fix.replace(/\s*\n\s*/g, ' ')}` : ''}`;
+
+/* ---------- ระบบภายใน: ไฟล์ที่ให้คอมพิวเตอร์ในโรงพยาบาลรัน ---------- */
+const mnApi = () => `${SP.url}/rest/v1/rpc/monitor_signal`;
+const mnCron = m => `*/5 * * * * curl -fsS -m 20 -X POST '${mnApi()}' -H 'apikey: ${SP.key}' -H 'Content-Type: application/json' -d '{"items":[{"k":"${m.key}"}]}' >/dev/null`;
+function mnPingHelp(m, s) {
+  const body = `<ol><li>เลือกคอมพิวเตอร์ Windows 1 เครื่องที่เปิดตลอดและออกอินเทอร์เน็ตได้ กด <button data-act="mn-ps1">⬇ ดาวน์โหลดไฟล์ส่งสัญญาณ</button> เก็บไว้ในโฟลเดอร์ที่จะไม่ลบ เช่น C:\\worknote ไฟล์เดียวใช้ได้กับทุกระบบแบบนี้</li>
+    <li>เปิดไฟล์ด้วย Notepad ใส่ที่อยู่ของแต่ละระบบในช่อง target ที่อยู่นี้อยู่ในเครื่องนั้นเท่านั้น ไม่ถูกส่งออกไป</li><li>เปิด PowerShell แบบ Administrator ในโฟลเดอร์ที่เก็บไฟล์ แล้วรัน<br><code>powershell -ExecutionPolicy Bypass -File .\\worknote-monitor.ps1 -Install</code></li></ol>
+    <p class="meta">จากนั้นเครื่องจะเช็กและส่งผลทุก 5 นาทีเอง ถ้าเงียบไปเกิน 12 นาทีจะขึ้นว่าขาดสัญญาณ ถ้าเพิ่มระบบแบบนี้ภายหลัง ให้ดาวน์โหลดไฟล์ใหม่ แล้วคัดลอกเฉพาะบรรทัดของระบบใหม่ไปต่อในไฟล์เดิม</p>
+    <p class="meta">เครื่อง Linux ที่ออกอินเทอร์เน็ตได้ บอกเองได้ว่ายังเปิดอยู่ ใส่บรรทัดเดียวใน crontab <button data-act="mn-cron" data-id="${esc(m.id)}">คัดลอกบรรทัด crontab</button></p>`;
+  return s.seen ? `<details class="dt-more mn-how"><summary>วิธีตั้งค่าเครื่องที่ส่งสัญญาณ</summary>${body}</details>` : `<section class="dt-sec mn-how"><h4>ตั้งค่าเครื่องที่ส่งสัญญาณ (ทำครั้งเดียว)</h4>${body}</section>`;
+}
+function mnPs1() {
+  const q = s => "'" + String(s).replace(/[\r\n]+/g, ' ').replace(/['‘’‚‛]/g, "''") + "'", l = db.monitors.filter(m => m.mode === 'ping' && !m.off && m.key);
+  return `# สมุดงาน: เช็กระบบในโรงพยาบาลทุก 5 นาที แล้วส่งออกไปเฉพาะผลว่าใช้ได้หรือไม่
+# ไม่ส่ง IP ชื่อเครื่อง หรือข้อมูลอื่น · เก็บไฟล์นี้ไว้ในเครื่องที่รันเท่านั้น ไม่ควรส่งต่อ
+#
+# 1) ใส่ที่อยู่ในช่อง target ของแต่ละระบบ
+#      '10.0.0.5:3306'     เช็กว่าพอร์ตเปิดอยู่ เช่น ฐานข้อมูล
+#      'http://10.0.0.5/'  เช็กว่าเปิดหน้าเว็บได้
+#      '10.0.0.5'          เช็กด้วย ping
+#      เว็บภายในที่ใบรับรองไม่ผ่าน ให้เช็กแบบพอร์ตแทน เช่น '10.0.0.5:443'
+#      ''                  แค่บอกว่าเครื่องที่รันไฟล์นี้ยังเปิดอยู่
+# 2) ลองรันหนึ่งครั้งโดยไม่ใส่ -Install จะเห็นผลของแต่ละระบบ
+# 3) ให้ทำงานเองทุก 5 นาที: เปิด PowerShell แบบ Administrator แล้วรัน
+#      powershell -ExecutionPolicy Bypass -File .\\worknote-monitor.ps1 -Install
+#    เลิกใช้: เปลี่ยน -Install เป็น -Uninstall
+param([switch]$Install, [switch]$Uninstall)
+
+$Systems = @(
+${l.map(m => `  @{ name = ${q(m.name)}; key = '${m.key}'; target = '' }`).join('\n')}
+)
+$Url = ${q(mnApi())}
+$ApiKey = ${q(SP.key)}
+
+$Task = 'worknote-monitor'
+if ($Uninstall) { Unregister-ScheduledTask -TaskName $Task -Confirm:$false; Write-Host 'เลิกตั้งเวลาแล้ว'; return }
+if ($Install) {
+  $a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"')
+  $t = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 3650)
+  $o = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 10)
+  Register-ScheduledTask -TaskName $Task -Action $a -Trigger $t -Settings $o -User 'SYSTEM' -RunLevel Highest -Force -ErrorAction Stop | Out-Null
+  Write-Host 'ตั้งให้ทำงานทุก 5 นาทีแล้ว ผลครั้งแรก:'
+}
+
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch { }
+function Test-Target([string]$t) {
+  if (-not $t) { return '' }
+  if ($t -match '^https?://') {
+    try { $null = Invoke-WebRequest -Uri $t -UseBasicParsing -TimeoutSec 10; return '' }
+    catch {
+      $c = 0; if ($_.Exception.Response) { $c = [int]$_.Exception.Response.StatusCode }
+      if (@(401, 403, 405, 407, 429) -contains $c) { return '' }
+      if ($c) { return ('เว็บตอบรหัส ' + $c) }
+      return 'เปิดหน้าเว็บไม่ได้'
+    }
+  }
+  if ($t -match '^(.+):(\\d+)$') {
+    $h = $Matches[1]; $p = [int]$Matches[2]; $s = New-Object Net.Sockets.TcpClient
+    try { $w = $s.BeginConnect($h, $p, $null, $null); if ($w.AsyncWaitHandle.WaitOne(5000) -and $s.Connected) { return '' } } catch { } finally { $s.Close() }
+    return 'ต่อพอร์ตไม่ได้'
+  }
+  if (Test-Connection -ComputerName $t -Count 2 -Quiet) { return '' }
+  return 'ping ไม่ตอบ'
+}
+
+$items = @()
+foreach ($x in $Systems) {
+  $why = Test-Target $x.target
+  if ($why) { Start-Sleep -Seconds 5; $why = Test-Target $x.target }   # ไม่ผ่าน: ลองอีกครั้งก่อนบอกว่าล่ม
+  $items += @{ k = $x.key; ok = (-not $why); why = [string]$why }
+  $show = 'ปกติ'; if ($why) { $show = $why }
+  Write-Host ($x.name + ': ' + $show)
+}
+$body = [Text.Encoding]::UTF8.GetBytes((ConvertTo-Json @{ items = @($items) } -Depth 4 -Compress))
+try {
+  $n = Invoke-RestMethod -Method Post -Uri $Url -Headers @{ apikey = $ApiKey } -ContentType 'application/json; charset=utf-8' -Body $body -TimeoutSec 20
+  Write-Host ('ส่งผลแล้ว ' + $n + ' จาก ' + $items.Count + ' ระบบ')
+} catch { Write-Host ('ส่งผลไม่ได้: ' + $_.Exception.Message); exit 1 }
+`.replace(/\r?\n/g, '\r\n');
+}
+
+/* ---------- อ่านผลของตัวตรวจอัตโนมัติ ---------- */
+async function mnPull() {
+  /* ผู้ดูแล: ดูทุกทีมที่โหลดไว้ ไม่ใช่เฉพาะทีมที่เลือกอยู่ สลับทีมแล้วจะได้เห็นผลทันที */
+  if (!SUPA || !mnOn() || MN.missing || SH.state !== 'ready' || ![...db.monitors, ...(SH.raw.monitors || []).map(r => r.data)].some(m => (m.mode === 'web' || m.mode === 'ping') && !m.off)) return;
+  try {
+    const r = await spFetch('/rest/v1/monitor_live?select=id,state,since,seen,code,err');
+    MN.at = Date.now(); MN.live = new Map(r.map(x => [x.id, x]));
+    const sig = JSON.stringify(r) + db.monitors.map(m => mnState(m).k); if (sig === MN.sig) return; /* สถานะเปลี่ยนได้เองเมื่อผลเก่าเกินไป แม้ข้อมูลเท่าเดิม */
+    MN.sig = sig;
+    if (route === 'watch' || route === 'today' || dlg.open) mnDraw(true); else renderNav();
+  } catch (e) {}
+}
+/* ตรวจเว็บตอนนี้: สั่งฐานข้อมูลให้เปิดเว็บ แล้วรออ่านผล */
+async function mnNow(id) {
+  if (MN.busy) return; MN.busy = id;
+  const box = toast('กำลังเปิดเว็บเช็ก…', null, null, 'busy'), rpc = send => spFetch('/rest/v1/rpc/monitor_now', {method:'POST', body:{p_id:id, p_send:send}});
+  try {
+    if (SH.queue) await SH.queue;
+    let r = await rpc(true); for (let i = 0; i < 9 && r?.busy; i++) { await new Promise(f => setTimeout(f, 1500)); r = await rpc(false); }
+    MN.sig = ''; await mnPull(); box.remove();
+    if (r?.busy || r?.state === 'none') toast('ยังไม่ได้ผล ตัวตรวจจะลองให้อีกครั้งในไม่กี่นาที');
+    else if (r?.err) fail(`${r.err}${r.state === 'wait' ? ' ดูคำแนะนำในรายละเอียด' : ''}`);
+    else toast('เปิดเว็บได้ปกติ ตัวตรวจจะเช็กให้ทุก 5 นาที', null, null, 'ok');
+  } catch (e) { box.remove(); fail(e?.status === 403 ? 'ไม่มีสิทธิ์ตรวจรายการนี้' : `ตัวตรวจอัตโนมัติยังไม่ทำงาน ให้ผู้ดูแลเปิด pg_net และ pg_cron ใน Supabase แล้วรัน ${MN_SQL} อีกครั้ง`); }
+  finally { MN.busy = ''; }
+}
+
+/* ---------- แจ้งเตือน · หน้าวันนี้ ---------- */
+function mnAlerts() {
+  if (!mnOn() || !db.monitors) return [];
+  const bad = db.monitors.filter(mnBad).map(m => { const s = mnState(m); return {lv:'now', type:'mon', rec:m, date:s.inc?.from.slice(0, 10) || today(), title:`${m.name}: ${MN_ST[s.k][1]}`}; }), d = mnDueMine();
+  return d.length && !locked() ? [...bad, {lv:d[0].due < today() ? 'late' : 'now', type:'monr', rec:{id:'round'}, date:d[0].due, title:`ถึงรอบตรวจระบบ ${d.length} รายการ`}] : bad;
+}
+const mnRoundRow = d => `<div class="row"><span aria-hidden="true">🖥️</span><button class="grow" data-act="mn-round" data-mine="1"><b>ถึงรอบตรวจ ${d.length} ระบบ</b><span class="meta"><span>${esc(clip(d.map(m => m.name).join(', '), 120))}</span></span></button><span class="row-a"><button class="w-do" data-act="mn-round" data-mine="1">✓ เริ่มตรวจ</button></span></div>`;
+const mnAlertRow = a => a.type === 'mon' ? mnRow(a.rec) : mnRoundRow(mnDueMine());
+function mnTile(tile) {
+  if (!mnOn() || !db.monitors.length) return '';
+  const bad = mnSorted(db.monitors.filter(mnBad)), d = locked() ? [] : mnDueMine();
+  return bad.length || d.length ? tile('ระบบและเว็บไซต์', bad.length + d.length, list([...bad.map(mnRow), ...(d.length ? [mnRoundRow(d)] : [])]), bad.length ? 'danger' : '', bad.length ? 'late' : '') : '';
+}
+/* ข้อความเด้งเมื่อมีระบบล่มหรือกลับมา ระหว่างที่เปิดหน้าไว้ (เฉพาะที่ตัวตรวจหรือคนอื่นบันทึก) */
+function mnNews() {
+  if (!SUPA || !mnOn() || SH.state !== 'ready') { MN.news = null; return; }
+  if (MN.scope !== SH.scope) { MN.scope = SH.scope; MN.news = null; } /* ผู้ดูแลเพิ่งสลับทีม: ของเดิมของทีมนั้นไม่ใช่ข่าวใหม่ */
+  const open = new Map(db.moninc.filter(i => !i.to && i.s !== 'plan' && i.from <= nowStamp() && byId('monitors', i.mon)).map(i => [i.id, i])), was = MN.news; MN.news = open;
+  if (!was) return;
+  const nm = i => byId('monitors', i.mon)?.name || '', add = [...open.values()].filter(i => !was.has(i.id) && (i.auto || i.by !== myId())), gone = [...was.values()].filter(i => !open.has(i.id) && byId('moninc', i.id)?.to && i.auto);
+  if (add.length) toast(add.length === 1 ? `🔴 ${nm(add[0])}: ${MN_ST[add[0].s === 'gap' ? 'lost' : add[0].s][1]} ตั้งแต่ ${add[0].from.slice(11)} น.` : `🔴 มีระบบขัดข้อง ${add.length} ระบบ: ${clip(add.map(nm).join(', '), 100)}`, 'เปิดดู', () => { if (!ed?.dirty) { if (dlg.open) closeEditor(true); watchTab = 'mon'; go('watch'); } }, 'err');
+  if (gone.length) toast(`🟢 กลับมาใช้ได้แล้ว: ${clip(gone.map(nm).join(', '), 100)}`, null, null, 'ok');
+}
+
+/* ---------- รายงาน Uptime ---------- */
+const MN_RANGE = [['30', '30 วันล่าสุด'], ['month', 'เดือนนี้'], ['last', 'เดือนก่อน'], ['12', '12 เดือนล่าสุด'], ['fy', 'ปีงบประมาณนี้']];
+function mnSpan(k = MN.range) {
+  const t = today(), d = pdate(t), y = d.getFullYear(), m = d.getMonth();
+  if (k === 'month') return [ymd(new Date(y, m, 1)), t];
+  if (k === 'last') return [ymd(new Date(y, m - 1, 1)), ymd(new Date(y, m, 0))];
+  if (k === '12') return [addDays(addMonths(t, -12), 1), t];
+  if (k === 'fy') return [`${m >= 9 ? y : y - 1}-10-01`, t];
+  return [addDays(t, -29), t];
+}
+/* จำนวนวันที่คนตรวจในช่วงนั้น (นับวันละครั้ง) */
+function mnChecked(m, a, b) { let n = 0; for (const [k, v] of Object.entries(m.days)) for (let i = 0; i < 31; i++) if (v[i] && v[i] !== '-') { const d = `${k}-${pad(i + 1)}`; if (d >= a && d <= b) n++; } return n; }
+const mnIn = (l, a, b) => l.filter(i => i.from.slice(0, 10) <= b && (i.to || nowStamp()).slice(0, 10) >= a);
+const mnHow = (m, a, b) => mnAuto(m) ? 'อัตโนมัติทุก 5 นาที' : `คนตรวจ ${mnChecked(m, a, b)} วัน`;
+/* all = รวมระบบที่เฝ้าอยู่แต่ยังไม่มีผลตรวจด้วย (รายงาน Uptime ต้องไม่ตัดออกเงียบ ๆ) */
+const mnRows = (l, a, b, all) => l.map(m => { const u = mnUp(m, a, b); return {m, u, incs:mnIn(mnIncs(m), a, b)}; }).filter(x => x.u || x.incs.length || (all && !x.m.off && x.m.start <= b));
+const mnTable = (l, a, b) => { const g = l.some(x => x.m.goal); return certTable(['ระบบ', 'Uptime', ...(g ? ['เป้าหมาย'] : []), 'ใช้งานไม่ได้', 'วิธีเฝ้า'], l.map(({m, u}) => [`<b>${esc(m.name)}</b>${m.who ? `<br><span class="sub">ผู้รับผิดชอบ ${esc(m.who)}</span>` : ''}`, `<b class="mn-n">${mnPct(u)}</b>`, ...(g ? [m.goal ? `${m.goal}% <span class="mn-n">${mnPass(m, u)}</span>` : '–'] : []),
+  !u ? 'ยังไม่มีข้อมูล' : `${u.down ? `${u.n} ครั้ง รวม ${mnDur(u.down)}` : 'ไม่มี'}${u.plan ? `<br><span class="sub">ปิดตามแผน ${mnDur(u.plan)}</span>` : ''}${u.gap ? `<br><span class="sub">ไม่มีข้อมูล ${mnDur(u.gap)}</span>` : ''}`, `${mnHow(m, a, b)}${u && u.from > a ? `<br><span class="sub">ตั้งแต่ ${fmt(u.from)}</span>` : ''}`]), g ? [27, 14, 13, 22, 0] : [32, 14, 27, 0]); };
+function mnReportHtml(a, b) {
+  const l = mnRows([...db.monitors].sort((x, y) => x.name.localeCompare(y.name, 'th')), a, b, true), inc = l.flatMap(x => x.incs.map(i => [x.m, i])).sort((x, y) => y[1].from.localeCompare(x[1].from));
+  return `<h3>รายงานความพร้อมใช้ของระบบ (Uptime)</h3><p class="meta">${fmt(a)} ถึง ${fmt(b)}</p>${mnTable(l, a, b)}<p class="meta">${MN_NOTE}</p>
+  <h4>เหตุที่บันทึกในช่วงนี้ ${inc.length ? `<span class="meta">${inc.length} รายการ</span>` : ''}</h4>${certTable(['ระบบ', 'เวลา', 'สาเหตุและการแก้ไข'], inc.map(([m, i]) => [`<b>${esc(m.name)}</b><br><span class="sub">${MN_INC[i.s]}</span>`, `<span class="mn-n">${fmt(i.from.slice(0, 10))}</span> <span class="mn-n">${i.from.slice(11)} น.</span><br><span class="sub">${i.to ? `นาน ${mnDur(mnMs(i.to) - mnMs(i.from))}` : 'ยังไม่จบ'}</span>`, [i.why, i.fix && 'แก้ไข: ' + i.fix].filter(Boolean).map(nl).join('') || '–']), [28, 27, 0])}`;
+}
+const mnReportText = (a, b) => { const l = mnRows([...db.monitors].sort((x, y) => x.name.localeCompare(y.name, 'th')), a, b, true);
+  return [`รายงานความพร้อมใช้ของระบบ (Uptime)\n${fmt(a)} ถึง ${fmt(b)}`, l.map(({m, u}) => `- ${m.name}: ${!u ? 'ยังไม่มีข้อมูล' : mnPct(u) + (u.down ? ` ล่ม ${u.n} ครั้ง รวม ${mnDur(u.down)}` : ' ไม่มีเวลาล่ม')}${mnPass(m, u) ? ` (${mnPass(m, u)}เป้า ${m.goal}%)` : ''}`).join('\n') || '- ไม่มีข้อมูลในช่วงนี้', MN_NOTE].join('\n\n'); };
+function mnReportShow() {
+  ed = null; dlg.classList.remove('view', 'paged'); dlg.dataset.view = 'mnreport'; const [a, b] = mnSpan();
+  dlg.innerHTML = `<div class="dh"><h2>📊 รายงาน Uptime</h2><button data-act="close" aria-label="ปิด">✕</button></div>
+  <div class="db"><label class="f"><span>ช่วงเวลา</span><select data-mnrep>${MN_RANGE.map(([k, n]) => `<option value="${k}" ${k === MN.range ? 'selected' : ''}>${n}</option>`).join('')}</select></label><article class="dt mn-rep">${mnReportHtml(a, b)}</article></div>
+  <div class="df"><button data-act="mn-rep-copy">คัดลอกข้อความ</button><button data-act="mn-rep-print">🖨️ พิมพ์ / PDF</button><span class="sp"></span><button class="primary" data-act="close">ปิด</button></div>`;
+  if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0;
+}
+const mnRepOpen = () => dlg.open && !ed && dlg.dataset.view === 'mnreport';
+function mnRepPrint() {
+  let p = $('#printroot'); if (!p) { p = document.createElement('div'); p.id = 'printroot'; p.setAttribute('aria-hidden', 'true'); document.body.append(p); }
+  const [a, b] = mnSpan(), org = db.settings.repOrg, sg = n => `<div><p class="sg">ลงชื่อ ${dots('', 9)} <span class="mn-n">${n}</span></p><p class="sg">( ${dots('', 9)} )</p><p class="sg">วันที่ ${dots('', 8)}</p></div>`;
+  p.innerHTML = `<div class="cert-doc dt dt-p mn-rep"><p class="dt-top"><b>${org ? esc(org) : 'สมุดงาน'}</b><span>พิมพ์เมื่อ ${fmt(today())}</span></p>${mnReportHtml(a, b)}<section class="ct-sign">${sg('ผู้จัดทำ')}${sg('ผู้ตรวจสอบ')}</section></div>`;
+}
+addEventListener('beforeprint', () => { if (mnRepOpen()) mnRepPrint(); });
+
+/* ---------- ส่วนที่ไปอยู่ในสรุปรายสัปดาห์และรายงานรับรอง ---------- */
+/* ของคนคนหนึ่ง = ที่เขารับผิดชอบ เป็นคนเพิ่ม หรือเป็นคนตรวจ */
+const mnOf = w => !mnOn() || !db.monitors ? [] : !w ? db.monitors : db.monitors.filter(m => m.by === w || (m.who && nameKey(m.who) === nameKey(accName(w))) || m.chk.some(c => c.by && c.by === accName(w)));
+function mnWeek(w, a, b) {
+  return mnRows(mnOf(w), a, b).filter(x => !x.m.off || x.incs.length).map(({m, u, incs}) => { const n = mnChecked(m, a, b), bad = incs.filter(i => i.s !== 'plan' && i.s !== 'gap'); return !bad.length && !n && !mnAuto(m) ? '' : `${m.name}: ${bad.length ? bad.map(i => mnIncText(i).slice(2)).join(' / ') : 'ปกติ'}${mnAuto(m) ? ` Uptime ${mnPct(u)}` : n ? ` ตรวจ ${n} วัน` : ''}`; }).filter(Boolean);
+}
+const mnCert = D => { const l = mnRows(D.mons, D.from, D.to); return l.length ? `<h3>การเฝ้าระบบและเว็บไซต์</h3>${mnTable(l, D.from, D.to)}<p class="ct-note">${MN_NOTE}</p>` : ''; };
+
+Object.assign(certActs, {
+  'mn-retry': async el => {
+    el.disabled = true; MN.missing = MN.err = false; SP.dbx?.refresh(); await new Promise(f => setTimeout(f, 1500));
+    render(); if (MN.missing) fail(`ยังไม่พบตารางในฐานข้อมูล ตรวจว่ารัน ${MN_SQL} แล้วขึ้นว่า “พร้อมใช้งาน”`); else mnPull();
+  },
+  'mn-old': () => { MN.old = !MN.old; render(); },
+  'mn-kit': () => mnKitShow(),
+  'mn-kit-add': () => {
+    const l = [...dlg.querySelectorAll('[data-mnk]:checked')].map(x => MN_KIT[+x.dataset.mnk]).filter(k => k && !mnHave(k[0])); if (!l.length) return;
+    const made = l.map(([name, every, note]) => NORM.monitors({name, every, note, due:today(), start:today()})); db.monitors.push(...made); save(); closeEditor(true); render();
+    done(`เพิ่ม ${made.length} รายการแล้ว`, 'เลิกทำ', () => { db.monitors = db.monitors.filter(m => !made.some(x => x.id === m.id)); save(); render(); });
+  },
+  'mn-round': el => mnRoundShow(!!el.dataset.mine),
+  'mn-allok': () => { dlg.querySelectorAll('[data-mnr] input[value=ok]').forEach(x => { if (!x.closest('[data-mnr]').querySelector('input:checked')) x.checked = true; }); mnRoundSync(); dlg.querySelector('[data-act=mn-round-save]').focus(); },
+  'mn-round-save': () => mnRoundSave(),
+  'mn-ok': el => { const m = byId('monitors', el.dataset.id); if (!m) return; const undo = mnTrack([m.id], () => mnMark(m, 'ok')); mnDraw(); done(`บันทึกว่า ${m.name} ปกติแล้ว`, 'เลิกทำ', undo); },
+  'mn-inc': el => { mnIncShow(el.dataset.id, el.dataset.inc); dlg.dataset.from = el.dataset.from || ''; },
+  'mn-end': el => { mnIncShow(el.dataset.id, el.dataset.inc, 'end'); dlg.dataset.from = ''; },
+  'mn-past': el => { mnIncShow(el.dataset.id, '', 'past'); dlg.dataset.from = 'detail'; },
+  'mn-inc-save': () => mnIncSave(),
+  'mn-inc-del': () => { const {rid, inc, from} = dlg.dataset, undo = mnTrack([rid], () => { db.moninc = db.moninc.filter(i => i.id !== inc); }); closeEditor(true); render(); if (from === 'detail') showDetail('monitor', rid); done('ลบเหตุขัดข้องแล้ว', 'เลิกทำ', undo); },
+  'mn-now': el => mnNow(el.dataset.id),
+  'mn-ps1': () => download('worknote-monitor.ps1', '\ufeff' + mnPs1(), 'text/plain'),
+  'mn-cron': el => { const m = byId('monitors', el.dataset.id); if (m) copy(mnCron(m), 'คัดลอกแล้ว วางใน crontab -e ของเครื่องนั้น'); },
+  'mn-report': () => mnReportShow(),
+  'mn-smart': () => { if (ed?.dirty) return toast('มีฟอร์มที่พิมพ์ค้างอยู่ บันทึกหรือปิดก่อน แล้วกดใหม่'); $('#smd')?.close(); if (dlg.open) closeEditor(true); if (db.monitors.length) { MN.range = '12'; mnReportShow(); } else { watchTab = 'mon'; go('watch'); } },
+  'mn-rep-copy': () => copy(mnReportText(...mnSpan())),
+  'mn-rep-print': () => { mnRepPrint(); setTimeout(() => print(), 50); }
 });
 /* ---------- แจ้งในแอป ---------- */
 /* kind: ok = สำเร็จ · err = ผิดพลาด · busy = กำลังทำ (มี spinner ไม่หายเอง ปิดด้วย box.remove()) · ไม่ระบุ = แจ้งทั่วไป */
@@ -5473,9 +6099,9 @@ function meetingText(m, names, who) {
   const out = [`สรุปการประชุม: ${m.title}`, `วันที่: ${isDate(m.date) ? fmt(m.date) : '-'}${m.start ? ` เวลา ${m.start}${m.end ? '–' + m.end : ''} น.` : ''}`];
   if (m.place) out.push('สถานที่: ' + m.place);
   if (names.length) out.push('ผู้เข้าร่วม: ' + names.join(', '));
-  if (m.agenda) out.push('', 'วาระ', m.agenda);
-  if (m.notes) out.push('', 'เนื้อหาที่คุย', m.notes);
-  if (m.decisions) out.push('', 'มติที่ประชุม', m.decisions);
+  if (m.agenda) out.push('', 'วาระ', unfmt(m.agenda));
+  if (m.notes) out.push('', 'เนื้อหาที่คุย', unfmt(m.notes));
+  if (m.decisions) out.push('', 'มติที่ประชุม', unfmt(m.decisions));
   const acts = m.actions.filter(a => a.text.trim());
   if (acts.length) out.push('', 'Action Items', ...acts.map((a,i) => `${i+1}. ${a.text}${who(a) ? ' — ' + who(a) : ''}${a.due ? ` (ส่ง ${fmt(a.due)})` : ''}`));
   return out.join('\n');
@@ -5508,8 +6134,9 @@ function fullBackup() {
   out.accounts = roster().map(({id, name, role, duty, boss}) => ({id, name, role, duty:duty || '', boss:boss || ''}));
   return out;
 }
-function exportJSON() {
+async function exportJSON() {
   db.settings.lastExport = today(); save();
+  if (SUPA && SP.role === 'admin' && SH.state === 'ready') { await SH.queue; await SP.dbx.refresh(); } /* ไฟล์ทุกทีมอ่านจากข้อมูลที่โหลดไว้ ต้องเอาของล่าสุดก่อน ไม่งั้นสิ่งที่เพิ่งเพิ่มจะไม่อยู่ในไฟล์ */
   const all = fullBackup();
   download(`สมุดงาน-สำรอง${all ? '-ทุกทีม' : ''}-${today()}.json`, JSON.stringify(all || db, null, 1), 'application/json');
   renderBanners();
@@ -5538,7 +6165,7 @@ function buildICS() {
   db.meetings.forEach(m => out.push(...ev(m.id, [
     ...(m.start ? [`DTSTART:${ymd8(m.date)}T${m.start.replace(':','')}00`, `DTEND:${ymd8(m.date)}T${endTime(m).replace(':','')}00`]
       : [`DTSTART;VALUE=DATE:${ymd8(m.date)}`, `DTEND;VALUE=DATE:${ymd8(addDays(m.date,1))}`]),
-    'SUMMARY:' + icsText(m.title), 'LOCATION:' + icsText(m.place), 'DESCRIPTION:' + icsText(m.agenda), ...alarm(m.start ? `-PT${db.settings.meetMin}M` : dayTrigger, m.title)])));
+    'SUMMARY:' + icsText(m.title), 'LOCATION:' + icsText(m.place), 'DESCRIPTION:' + icsText(unfmt(m.agenda)), ...alarm(m.start ? `-PT${db.settings.meetMin}M` : dayTrigger, m.title)])));
   db.follows.filter(f => f.status !== 'closed' && f.nextDate).forEach(f => allDay(f.id, f.nextDate, 'ติดตาม: ' + f.topic + (pname(f.contactId) ? ' กับ ' + pname(f.contactId) : '')));
   db.tasks.filter(t => isOpen(t) && t.due).forEach(t => allDay(t.id, t.due, (t.cat === 'soft' ? 'ตรวจอัปเดต: ' : t.cat ? 'ติดตามนโยบาย: ' : 'กำหนดส่ง: ') + t.title));
   db.trainings.filter(x => x.status !== 'cancel').forEach(x => out.push(...ev(x.id, [
@@ -5557,6 +6184,7 @@ async function importJSON(file) {
     const raw = JSON.parse(await file.text());
     if (raw.version !== VERSION || !['tasks','meetings','follows','contacts'].every(k => Array.isArray(raw[k]))) throw 0;
     data = normalize(raw); full = raw.scope === 'all' && SUPA && SP.role === 'admin';
+    if (!Array.isArray(raw.monitors)) Object.assign(data, {monitors:db.monitors, moninc:db.moninc}); /* ไฟล์สำรองรุ่นก่อนยังไม่มีส่วนนี้: คงของที่มีอยู่ */
   } catch (e) { return fail('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสมุดงาน'); }
   const apply = () => {
     if (full) { /* ไฟล์ทุกทีม: นำเข้าจากมุมมองข้อมูลกลาง ไม่งั้นข้อมูลกลางจะถูกย้ายเข้าทีมที่เปิดอยู่ */
@@ -5580,6 +6208,7 @@ function lineSettings(s, opt) {
   return `<h2>แจ้งเตือนทาง LINE</h2>
   <p class="meta">ส่งข้อความเข้า LINE ของผู้ดูแล ใช้ได้หลังตั้งค่าตามคู่มือ (ไฟล์ line-notify.sql) ข้อความผ่านเซิร์ฟเวอร์ของ LINE จึงไม่ควรใส่ข้อมูลผู้ป่วยในชื่องานหรือโน้ต</p>
   <p>${sw('lineNote', 'มีโน้ตใหม่จากผู้เยี่ยมชม (ส่งทันที)')}</p>
+  <p>${sw('lineMon', `ระบบหรือเว็บไซต์ใช้งานไม่ได้ และเมื่อกลับมา (ส่งทันที เฉพาะที่ตรวจอัตโนมัติ)`)}</p>
   <p>${sw('lineMeet', 'ประชุมใกล้เริ่ม')}</p>
   <fieldset class="leads" ${s.lineMeet ? '' : 'disabled'}><legend>เตือนก่อนเริ่มประชุม (เลือกได้หลายช่วง)</legend>
   ${LINE_LEADS.map(n => `<label class="chk"><input type="checkbox" data-lead="${n}" ${s.lineLeads.includes(n) ? 'checked' : ''}> ${leadName(n)}</label>`).join(' ')}</fieldset>
@@ -5643,7 +6272,7 @@ const ACT = {
   person: el => showPerson(el.dataset.id),
   close: () => { closeEditor(); render(); },
   save: el => {
-    const wasNew = ed.isNew, coll = COLL[ed.type], back = ed.back, rec = commit(), ret = () => { if (back) showGuide(rec.id, back); };
+    const wasNew = ed.isNew, coll = COLL[ed.type], back = ed.back, was = coll === 'monitors' && !wasNew ? clone(byId(coll, ed.d.id)) : null, rec = commit(), ret = () => { if (back) showGuide(rec.id, back); else if (coll === 'monitors') mnSaved(rec, was); };
     if (!rec) { /* พาไปหน้าที่มีช่องที่ต้องแก้ */
       if (formPaged() && ed.bad) { showPage(ed.bad, 0); ed.bad = ''; }
       else if (formPaged()) { const d = ed.d, nm = ed.type === 'follow' ? 'topic' : 'title', bad = d[nm] ? ed.type === 'task' ? 's-result' : ed.type === 'training' && d.regDeadline && !isDate(d.regDeadline) ? 's-extra' : 's-main' : 's-main'; showPage(bad, 0); if (!d[nm]) refocus(`[data-f=${nm}]`); }
@@ -5674,6 +6303,7 @@ const ACT = {
     if (ed.type === 'follow') { const d = ed.d; if (d.evBusy) return toast('รอให้อัปโหลดไฟล์เสร็จก่อน'); if (!d.newLog.text.trim() && !d.newEv.length) return refocus('[data-f="newLog.text"]'); flush('follow', d); if (formPaged()) ed.pg = 's-hist'; redraw(); }
     else { flushOne('newLog'); refocus('[data-f=newLog]'); }
   },
+  'add-team': () => { ed.d.names.push(...teamLeft(ed.d)); ed.dirty = true; redraw(); },
   'add-name': () => { const n = ed.d.newName.trim(); if (n && !ed.d.names.includes(n)) ed.d.names.push(n); ed.d.newName = ''; redraw(); refocus('[data-f=newName]'); },
   'add-action': () => {
     const text = ed.d.newAction.trim();
@@ -5781,9 +6411,9 @@ function flushOne(key) {
 
 /* ---------- เหตุการณ์ ---------- */
 /* คำสั่งที่เปลี่ยนข้อมูล: ถูกบล็อกเมื่ออยู่ในโหมดดูอย่างเดียวหรือยังโหลดไม่ครบ */
-const MUTATING = new Set(['quick-add','ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-action','to-task','follow-from-task',
+const MUTATING = new Set(['quick-add','ev-add','ev-del','new','save','delete','del-item','add-check','add-log','add-name','add-team','add-action','to-task','follow-from-task',
   'postpone','postpone-late','postpone-ed','pp-save','summary-tasks','summary-auto','add-on','import','remove-sample','wipe','export-json','export-public','notify',
-  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del','sm70-add','sm-add','sm-task','mt-new','mt-fill']);
+  'cert-send','cert-ok','cert-no','cert-del','tnote-send','tnote-del','sm70-add','sm-add','sm-task','mt-new','mt-fill','mn-kit','mn-kit-add','mn-round','mn-round-save','mn-ok','mn-inc','mn-end','mn-past','mn-inc-save','mn-inc-del','mn-now','mn-ps1','mn-cron']);
 Object.assign(ACT, certActs);
 document.addEventListener('click', e => {
   if (e.target.matches('input,select,textarea,a')) return;
